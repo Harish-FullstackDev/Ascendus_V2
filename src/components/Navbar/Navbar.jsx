@@ -40,6 +40,16 @@ const Chevron = ({ open, className = "size-6" }) => (
   />
 );
 
+// Figma's 16px chevron-right on the Services category rows (2px stroke).
+const ChevronRight = () => (
+  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="size-4 shrink-0">
+    <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+// Services groups in category-list order.
+const serviceGroups = (entry) => entry.columns.flat();
+
 const Navbar = () => {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -89,9 +99,20 @@ const Navbar = () => {
   // Desktop mega menu (Services / Industries), opened on hover or focus.
   const [openMegaMenu, setOpenMegaMenu] = useState(null);
   const megaCloseTimer = useRef(null);
+  // Services panel: the category whose pages show on the right. Opens on the
+  // current page's category, else the first one; hover or focus switches it.
+  const [activeGroup, setActiveGroup] = useState(null);
 
   const openMega = (label) => {
     clearTimeout(megaCloseTimer.current);
+    if (label !== openMegaMenu) {
+      const entry = NAV_LINKS.find((e) => e.label === label);
+      if (entry?.mega === "columns") {
+        const groups = serviceGroups(entry);
+        const here = groups.find((g) => g.items.some((item) => isUnder(pathname, item.href)));
+        setActiveGroup((here ?? groups[0]).name);
+      }
+    }
     setOpenMegaMenu(label);
   };
 
@@ -190,9 +211,11 @@ const Navbar = () => {
       accentText: "text-[#0061AF]",
       hoverAccent: "hover:text-[#0061AF] hover:border-[#0061AF]",
       panel: "bg-white/95 text-[#2E3033]",
-      panelRule: "border-[#2E3033]",
       subLink: "text-[#4B5563] hover:text-[#0061AF]",
       groupLink: "hover:text-[#0061AF]",
+      divider: "bg-[#D0D7DE]",
+      categoryIdle: "hover:bg-[#F3F6F9]",
+      serviceLink: "hover:text-[#0061AF]",
     }
     : {
       text: "text-white",
@@ -200,9 +223,11 @@ const Navbar = () => {
       accentText: "text-[#68C2F2]",
       hoverAccent: "hover:text-[#68C2F2] hover:border-[#68C2F2]",
       panel: "bg-black/70 text-white",
-      panelRule: "border-white",
       subLink: "text-[#D5E2F2] hover:text-[#68C2F2]",
       groupLink: "hover:text-[#68C2F2]",
+      divider: "bg-[#3D5066]",
+      categoryIdle: "hover:bg-white/5",
+      serviceLink: "hover:text-[#68C2F2]",
     };
 
   // Each top-level item: 6px padding, 18px Medium, and a 2px bottom rule that
@@ -217,56 +242,113 @@ const Navbar = () => {
     "aria-current": isUnder(pathname, href) ? "page" : undefined,
   });
 
-  const renderMegaPanel = (entry) => (
-    <div className="flex flex-col gap-[24px]">
-      <div className={`flex items-center border-b pb-[12px] ${tone.panelRule}`}>
-        <Link href={entry.href} onClick={closeMega} className={`text-[24px] font-medium leading-[1.2] capitalize transition-colors ${tone.groupLink}`}>
+  // Services (Figma "SAP Menu"): intro on the left, the five categories, a
+  // hairline, then the chosen category's pages in up to two columns.
+  const renderServicesPanel = (entry) => {
+    const groups = serviceGroups(entry);
+    const group = groups.find((g) => g.name === activeGroup) ?? groups[0];
+    const { intro } = entry;
+
+    return (
+      <div className="flex flex-col gap-[24px]">
+        <Link
+          href={entry.href}
+          onClick={closeMega}
+          className="w-fit text-[14px] font-medium leading-[16px] tracking-[0.05em] uppercase text-[#5C7088] transition-colors hover:text-current"
+        >
           {entry.label}
         </Link>
-      </div>
 
-      {entry.mega === "columns" ? (
-        // Grouped Services: four columns spread edge to edge.
-        <div className="flex items-start justify-between gap-x-[24px]">
-          {entry.columns.map((column, i) => (
-            <div key={i} className="flex flex-col gap-[24px]">
-              {column.map((group) => (
-                <div key={group.name} className="flex flex-col gap-[12px]">
-                  {/* 12px vertical rhythm (Figma had 16) so the tallest column fits a
-                      laptop screen without scrolling the panel. */}
-                  <p className="text-[18px] font-medium leading-[1.2]">{group.name}</p>
-                  <ul className="flex flex-col gap-[12px] pl-[24px]">
-                    {group.items.map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          {...megaLinkProps(item.href)}
-                          className={`text-[14px] font-normal leading-[1.4] transition-colors ${isUnder(pathname, item.href) ? tone.accentText : tone.subLink}`}
-                        >
-                          {item.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+        <div className="flex gap-[24px] min-[1440px]:gap-[40px]">
+          {/* Intro: 360px in Figma; gives way first on narrower desktops (the
+              40px gaps also tighten to 24 below 1440) and
+              drops out below xl, where the menu needs the whole row. */}
+          <div className="hidden xl:flex flex-col gap-[48px] basis-[360px] min-w-[220px]">
+            <div className="flex flex-col gap-[12px]">
+              <p className="text-[32px] font-medium leading-[1.2] capitalize">{intro.title}</p>
+              <p className="text-[14px] font-normal leading-[1.6]">{intro.text}</p>
             </div>
-          ))}
+            <Link
+              href={intro.cta.href}
+              onClick={closeMega}
+              className={`w-fit text-[18px] font-medium leading-[1.2] transition-colors ${tone.groupLink}`}
+            >
+              {intro.cta.label} <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+
+          <div className="flex-1 flex gap-[24px] min-[1440px]:gap-[40px]">
+            {/* Category list: five 64px rows, the open one on navy. */}
+            <ul className="flex flex-col w-[296px] shrink-0">
+              {groups.map((g) => {
+                const isActive = g.name === group.name;
+                return (
+                  <li key={g.name} className="flex-1 flex">
+                    <Link
+                      href={g.href}
+                      onClick={closeMega}
+                      onMouseEnter={() => setActiveGroup(g.name)}
+                      onFocus={() => setActiveGroup(g.name)}
+                      aria-current={isUnder(pathname, g.href) ? "page" : undefined}
+                      className={`flex-1 min-h-[64px] flex items-center justify-between gap-[4px] p-[12px] text-[16px] font-bold leading-[1.5] capitalize transition-colors duration-200 ${isActive ? "bg-[#00223D] text-white" : tone.categoryIdle
+                        }`}
+                    >
+                      {g.menuLabel ?? g.name}
+                      <ChevronRight />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <span aria-hidden="true" className={`w-px shrink-0 self-stretch ${tone.divider}`} />
+
+            {/* Pages: fill down seven rows, then start a second column; the
+                columns spread to the panel edge as in Figma. */}
+            <ul className="flex-1 grid grid-flow-col grid-rows-[repeat(7,auto)] justify-between content-start gap-x-[24px] gap-y-[24px] py-[8px]">
+              {group.items.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    {...megaLinkProps(item.href)}
+                    className={`whitespace-nowrap text-[16px] font-semibold leading-[1.4] transition-colors ${isUnder(pathname, item.href) ? tone.accentText : tone.serviceLink}`}
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      ) : (
-        // Flat Industries: a four-column grid.
-        <ul className="grid grid-cols-4 gap-[24px]">
-          {entry.links.map((link) => (
-            <li key={link.href}>
-              <Link
-                {...megaLinkProps(link.href)}
-                className={`text-[18px] font-medium leading-[1.2] transition-colors ${isUnder(pathname, link.href) ? tone.accentText : tone.groupLink}`}
-              >
-                {link.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
+      </div>
+    );
+  };
+
+  // Industries: same eyebrow and height as Services, then a four-column grid
+  // whose first row starts where Services' "Complexity to Clarity" sits. Links
+  // use the Services page-link type (16px Semibold).
+  const renderIndustriesPanel = (entry) => (
+    <div className="flex flex-col gap-[24px]">
+      <Link
+        href={entry.href}
+        onClick={closeMega}
+        className="w-fit text-[14px] font-medium leading-[16px] tracking-[0.05em] uppercase text-[#5C7088] transition-colors hover:text-current"
+      >
+        {entry.label}
+      </Link>
+      {/* 320px = the Services body (five 64px category rows), so both panels
+          come out the same height. */}
+      <ul className="min-h-[320px] grid grid-cols-4 content-start gap-[24px]">
+        {entry.links.map((link) => (
+          <li key={link.href}>
+            <Link
+              {...megaLinkProps(link.href)}
+              className={`text-[16px] font-semibold leading-[1.4] transition-colors ${isUnder(pathname, link.href) ? tone.accentText : tone.serviceLink}`}
+            >
+              {link.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 
@@ -341,17 +423,28 @@ const Navbar = () => {
                       className={`absolute left-0 top-full w-full transition-all duration-300 ${isOpen ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-2"
                         }`}
                     >
-                      <div className={`backdrop-blur-[12px] transition-colors duration-500 ${tone.panel}`}>
-                        {/* Always reaches the bottom of the screen (designer's request):
-                            on tall screens no hero strip shows under the panel; on short
-                            ones the links scroll inside it. */}
-                        <div
-                          className="overflow-y-auto px-8 xl:px-[64px] py-[12px]"
-                          style={{ height: `calc(100dvh - ${barHeight}px)` }}
-                        >
-                          {renderMegaPanel(entry)}
+                      {entry.mega === "columns" ? (
+                        // Services: content height (408px in Figma), the hero shows
+                        // below; capped at the screen so short screens scroll inside.
+                        <div className={`backdrop-blur-[12px] transition-colors duration-500 ${tone.panel}`}>
+                          <div
+                            className="overflow-y-auto px-8 xl:px-[64px] py-[24px]"
+                            style={{ maxHeight: `calc(100dvh - ${barHeight}px)` }}
+                          >
+                            {renderServicesPanel(entry)}
+                          </div>
                         </div>
-                      </div>
+                      ) : (
+                        // Industries: same height and padding as Services.
+                        <div className={`backdrop-blur-[12px] transition-colors duration-500 ${tone.panel}`}>
+                          <div
+                            className="overflow-y-auto px-8 xl:px-[64px] py-[24px]"
+                            style={{ maxHeight: `calc(100dvh - ${barHeight}px)` }}
+                          >
+                            {renderIndustriesPanel(entry)}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </li>
                 );

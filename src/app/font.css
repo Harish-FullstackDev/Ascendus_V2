@@ -1,8 +1,8 @@
 /* ---------------------------------------------------------------- */
 /* Switzer — the Ascendus typeface, for headings and body copy.      */
-/* Only Regular (400) and Medium (500) are shipped: lighter weights   */
-/* render as Regular, and the browser synthesises bolder weights      */
-/* from Medium. Add more cuts here if the design needs them.          */
+/* Regular (400), Medium (500), Semibold (600) and Bold (700) are     */
+/* shipped; lighter weights render as Regular. Add more cuts here if  */
+/* the design needs them.                                             */
 /* ---------------------------------------------------------------- */
 @font-face {
   font-family: 'Switzer';
@@ -20,6 +20,26 @@
        url('../fonts/switzer/Switzer-Medium.woff') format('woff'),
        url('../fonts/switzer/Switzer-Medium.ttf') format('truetype');
   font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('../fonts/switzer/Switzer-Semibold.woff2') format('woff2'),
+       url('../fonts/switzer/Switzer-Semibold.woff') format('woff'),
+       url('../fonts/switzer/Switzer-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('../fonts/switzer/Switzer-Bold.woff2') format('woff2'),
+       url('../fonts/switzer/Switzer-Bold.woff') format('woff'),
+       url('../fonts/switzer/Switzer-Bold.ttf') format('truetype');
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }

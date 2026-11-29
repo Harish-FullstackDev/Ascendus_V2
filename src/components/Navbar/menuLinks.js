@@ -176,13 +176,15 @@ const slug = (text) =>
 
 const service = (name, href) => ({ name, href });
 
-// Services mega menu, column by column as Figma lays it out (column 2 stacks
-// two groups). Each group href is its category overview page; item hrefs are
-// the service page URLs.
+// Services groups (kept in their old column nesting because the footer and
+// the home page Services cards read them with .flat()). Each group href is
+// its category overview page; item hrefs are the service page URLs.
+// `menuLabel` is the shorter name the navbar panel's category list shows.
 export const NAV_SERVICE_COLUMNS = [
   [
     {
       name: "SAP & Enterprise Applications",
+      menuLabel: "SAP Core Services",
       href: "/services/sap",
       items: [
         service("SAP S/4HANA Transformation", "/services/sap/s4hana-transformation"),
@@ -204,6 +206,7 @@ export const NAV_SERVICE_COLUMNS = [
   [
     {
       name: "E-Invoicing & Tax Technology",
+      menuLabel: "E-Invoicing & Tax Technology",
       href: "/services/e-invoicing",
       items: [
         service("Saudi Arabia – ZATCA E-Invoicing", "/services/e-invoicing/saudi-arabia"),
@@ -217,6 +220,7 @@ export const NAV_SERVICE_COLUMNS = [
     },
     {
       name: "Microsoft & Cloud Solutions",
+      menuLabel: "Microsoft & Cloud Solutions",
       href: "/services/microsoft",
       items: [
         service("Microsoft Azure", "/services/microsoft/azure"),
@@ -232,6 +236,7 @@ export const NAV_SERVICE_COLUMNS = [
   [
     {
       name: "Digital Engineering & Product Development",
+      menuLabel: "Digital Engineering",
       href: "/services/digital-engineering",
       items: [
         service("Custom Software Development", "/services/digital-engineering/custom-software"),
@@ -250,6 +255,7 @@ export const NAV_SERVICE_COLUMNS = [
   [
     {
       name: "Digital Transformation & Managed Services",
+      menuLabel: "Digital Transformation",
       href: "/services/digital-transformation",
       items: [
         service("Business Process Optimisation", "/services/digital-transformation/business-process-optimisation"),
@@ -285,7 +291,17 @@ export const NAV_INDUSTRIES = [
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
-  { label: "Services", href: "/services", mega: "columns", columns: NAV_SERVICE_COLUMNS },
+  {
+    label: "Services",
+    href: "/services",
+    mega: "columns",
+    columns: NAV_SERVICE_COLUMNS,
+    intro: {
+      title: "Complexity to Clarity",
+      text: "Enterprise landscapes grow more complex every year. Ascendus brings SAP, cloud, data, and AI together into one connected core, so your teams spend less time managing systems and more time moving the business.",
+      cta: { label: "Start a conversation", href: "/contact" },
+    },
+  },
   { label: "Industries", href: "/industries", mega: "grid", links: NAV_INDUSTRIES },
   { label: "Why Ascendus", href: "/why-ascendus" },
   // Insights and Careers were taken out of the header on request (2026-11-26).
