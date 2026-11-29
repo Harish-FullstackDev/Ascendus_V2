@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { FolderTree, ShieldAlert, TrendingDown, UsersRound } from "lucide-react";
+import { FolderTree, UsersRound, ShieldAlert, TrendingDown } from "lucide-react";
 import challengesImg from "@/assets/Services/MicrosoftDynamics365/why-business-central.webp";
 
 const CHALLENGES = [
@@ -36,21 +36,20 @@ export default function M365Challenges() {
                 <div className="lg:col-span-5">
                     <div className="flex flex-col gap-6 lg:sticky lg:top-28">
                         <div className="flex flex-col gap-3">
-                            <h2 className="text-2xl font-medium leading-tight text-[#2E3033] sm:text-[32px]">
-                                Where Microsoft 365 <span className="text-[#2D8EC5]">falls short</span>
+                            <p className="text-sm uppercase tracking-[0.14em] text-[#2D8EC5]">The Challenge</p>
+                            <h2 className="text-[#2E3033] text-2xl sm:text-[32px] font-medium leading-tight">
+                                Where Microsoft 365 <span className="text-[#2D8EC5]">Falls Short</span>
                             </h2>
-                            <p className="text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">
-                                Scattered documents, inconsistent collaboration, unmanaged sharing and low adoption. Most
-                                organisations recognise at least two.
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
+                                The issues we are most often asked to resolve. Most organisations recognise at least two.
                             </p>
                         </div>
                         <div className="relative hidden aspect-[16/10] w-full overflow-hidden rounded-ui-lg bg-[#565656] sm:block">
                             <Image
                                 src={challengesImg}
                                 alt="Printed reports, a tablet and a laptop spread across a desk"
-                                fill
-                                sizes="(min-width: 1024px) 40vw, 100vw"
-                                className="object-cover transition-transform duration-700 ease-out hover:scale-[1.02]"
+                                fill sizes="(min-width: 1024px) 42vw, 100vw"
+                                className="object-cover"
                             />
                         </div>
                     </div>
@@ -63,9 +62,15 @@ export default function M365Challenges() {
                             className={`group flex flex-col gap-4 border-b border-[#C9CFD6] py-8 sm:py-10 ${index % 2 === 0 ? "sm:pr-10" : "sm:border-l sm:pl-10"
                                 }`}
                         >
-                            <Icon aria-hidden strokeWidth={1.25} className="size-8 text-[#2D8EC5] transition-transform duration-300 group-hover:-translate-y-0.5 sm:size-10" />
-                            <h3 className="text-xl font-medium text-[#2E3033] sm:text-2xl">{title}</h3>
-                            <p className="text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">{desc}</p>
+                            <Icon
+                                aria-hidden="true"
+                                strokeWidth={1.5}
+                                className="size-8 text-[#B3BAC2] transition-colors duration-300 group-hover:text-[#2D8EC5]"
+                            />
+                            <div className="flex flex-col gap-2">
+                                <h3 className="text-[#2E3033] text-lg sm:text-2xl font-medium">{title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">{desc}</p>
+                            </div>
                         </li>
                     ))}
                 </ul>

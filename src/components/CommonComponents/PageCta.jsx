@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import ctaBg from "@/assets/cta-bg.webp";
 import arrowIcon from "@/assets/CommonComponents/PageCta/arrow-right-24.svg";

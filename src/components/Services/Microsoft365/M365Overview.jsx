@@ -1,28 +1,40 @@
 "use client";
 
 import Image from "next/image";
+import { m as motion } from "framer-motion";
 import overviewImg from "@/assets/Services/MicrosoftAms/why-choose-ams.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
 const FOCUS = ["Collaboration", "Security", "Information Management"];
 
+const reveal = (delay = 0) => ({
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.3 },
+    transition: { duration: 0.6, ease: "easeOut", delay },
+});
+
 // Opener: heading on the left, intro copy on the right, then one wide photo.
 export default function M365Overview() {
     return (
-        <section className="w-full bg-white px-8 py-16 sm:px-[64px] sm:py-20">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12">
-                <h2 className="text-2xl font-medium leading-tight text-[#2E3033] sm:text-[32px] lg:col-span-5">
-                    Productivity platforms work when they reflect{" "}
-                    <span className="text-[#2D8EC5]">how people work.</span>
-                </h2>
+        <section className="w-full bg-white px-8 py-10 sm:px-[64px] sm:py-[64px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+                <motion.div {...reveal()} className="lg:col-span-5 flex flex-col gap-4">
+                    <p className="text-sm uppercase tracking-[0.14em] text-[#2D8EC5]">Overview</p>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[32px] font-medium leading-tight">
+                        Productivity Platforms Work When They Reflect{" "}
+                        <span className="text-[#2D8EC5]">How People Work.</span>
+                    </h2>
+                </motion.div>
 
                 <div className="flex flex-col gap-5 lg:col-span-7 lg:pt-1">
                     <p className="text-lg font-normal leading-[1.5] text-[#2E3033] sm:text-xl">
                         Microsoft 365 gives every team the same tools, but not the same habits.
                     </p>
-                    <p className="max-w-[68ch] text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">
-                        Without agreed structure, files multiply, sharing drifts and people return to the ways they worked
-                        before. We help you put that structure in place, so the platform supports the work instead of adding
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.6]">
+                        Microsoft 365 gives every team the same tools, but not the same habits. Without agreed
+                        structure, files multiply, sharing drifts and people return to the ways they worked before.
+                        We help you put that structure in place, so the platform supports the work instead of adding
                         to it.
                     </p>
                     <ul className={`${INTRO_TAGS_CLASS} pt-2`}>
@@ -40,9 +52,13 @@ export default function M365Overview() {
                     src={overviewImg}
                     alt="Team reviewing reports and documents together around a meeting table"
                     fill
-                    sizes="100vw"
-                    className="object-cover object-[50%_40%] transition-transform duration-700 ease-out hover:scale-[1.02]"
+                    className="object-cover object-[50%_40%]"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <p className="absolute left-6 right-6 bottom-6 sm:left-10 sm:bottom-8 max-w-[560px] text-white text-base sm:text-xl font-normal leading-[1.4]">
+                    One environment for documents, conversations and meetings, organised around the way your teams
+                    already work.
+                </p>
             </div>
         </section>
     );

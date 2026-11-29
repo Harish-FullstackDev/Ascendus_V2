@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import strengthsImage from "@/assets/Solutions/BusinessTechnologyPlatform/strengths.webp";
 
 const STRENGTHS = [
@@ -27,7 +27,7 @@ export default function BtpStrengths() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="relative w-full lg:w-[46%] aspect-[4/3] lg:aspect-auto lg:min-h-[420px] shrink-0 overflow-hidden bg-[#565656] rounded-ui-lg"
                 >
-                    <Image src={strengthsImage} alt="" fill className="object-cover" />
+                    <Image src={strengthsImage} alt="" fill sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
                 </motion.div>
 
                 <div className="flex flex-col justify-center gap-8 sm:gap-10 w-full lg:flex-1 min-w-0">
@@ -38,8 +38,8 @@ export default function BtpStrengths() {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex flex-col gap-2"
                     >
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Where SAP BTP Makes <span className="text-[#2D8EC5]">the Difference</span></h2>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Where SAP BTP Makes <span className="text-[#2D8EC5]">the Difference</span></h2>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             Two strengths that sit at the heart of the platform.
                         </p>
                     </motion.div>
@@ -53,8 +53,8 @@ export default function BtpStrengths() {
                             transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 + index * 0.08 }}
                             className="flex flex-col gap-3 border-l-[3px] border-[#2d8ec5] pl-5 sm:pl-6"
                         >
-                            <h3 className="font-switzer text-[#2E3033] text-lg sm:text-2xl font-semibold">{item.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light text-pretty">{item.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-lg sm:text-2xl font-medium">{item.title}</h3>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal text-pretty">{item.desc}</p>
                         </motion.div>
                     ))}
                 </div>

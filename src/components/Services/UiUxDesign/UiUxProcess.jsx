@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { LuMousePointerClick, LuPackageCheck, LuPencilRuler, LuSearch, LuTarget } from "react-icons/lu";
 
 const STEPS = [
@@ -41,9 +41,9 @@ export default function UiUxProcess() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] text-left sm:text-center self-start sm:self-auto"
             >
-                <p className="text-[#2d8ec5] text-base sm:text-lg font-light">Our Design Process</p>
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">From Insight to <span className="text-[#2D8EC5]">Interface</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Our Design Process</p>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">From Insight to <span className="text-[#2D8EC5]">Interface</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     A user-centred, iterative path that keeps real people at the heart of every decision.
                 </p>
             </motion.div>
@@ -68,8 +68,8 @@ export default function UiUxProcess() {
                             <step.icon aria-hidden="true" strokeWidth={1.5} className="size-5" />
                         </span>
                         <div className="flex flex-col gap-1 pt-2">
-                            <h3 className="font-switzer text-[#2E3033] text-lg sm:text-xl font-semibold">{step.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light text-pretty">{step.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-lg sm:text-xl font-medium">{step.title}</h3>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal text-pretty">{step.desc}</p>
                         </div>
                     </motion.li>
                 ))}
@@ -91,8 +91,8 @@ export default function UiUxProcess() {
                         <span className="relative z-10 flex size-16 items-center justify-center bg-[#0A3A52] text-white transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105 rounded-ui-sm">
                             <step.icon aria-hidden="true" strokeWidth={1.5} className="size-8" />
                         </span>
-                        <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{step.title}</h3>
-                        <p className="text-[#55595E] text-base font-light text-balance">{step.desc}</p>
+                        <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{step.title}</h3>
+                        <p className="text-[#55595E] text-base font-normal text-balance">{step.desc}</p>
                     </motion.li>
                 ))}
             </ol>

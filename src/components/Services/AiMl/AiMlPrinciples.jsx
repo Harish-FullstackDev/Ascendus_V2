@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const PRINCIPLES = [
     "Clear business objectives and success measures for every model",
@@ -28,7 +28,7 @@ export default function AiMlPrinciples() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
-                            className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]"
+                            className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
                             <span className="text-[#2D8EC5]">Responsible AI</span> by Design
                         </motion.h2>
@@ -38,7 +38,7 @@ export default function AiMlPrinciples() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.1 }}
-                            className="text-[#55595E] text-base sm:text-lg font-light"
+                            className="text-[#55595E] text-base sm:text-lg font-normal"
                         >
                             The principles we apply to every AI &amp; ML engagement.
                         </motion.p>
@@ -59,7 +59,7 @@ export default function AiMlPrinciples() {
                     >
                         {/* pl-16 is desktop-only: it clears the vertical divider in the lg
                             three-column row. Below lg the 5 (20px) is just room for the markers. */}
-                        <ul className="list-disc marker:text-[#7f7f7f] lg:pl-16 pl-5 space-y-3 text-[#55595E] text-base sm:text-lg font-light">
+                        <ul className="list-disc marker:text-[#7f7f7f] lg:pl-16 pl-5 space-y-3 text-[#55595E] text-base sm:text-lg font-normal">
                             {PRINCIPLES.map((point) => (
                                 <li key={point} className="xl:whitespace-nowrap">{point}</li>
                             ))}

@@ -177,7 +177,7 @@ function ApplicationCard({ application, job, onWithdraw }) {
                     )}
                 </div>
 
-                <h3 className="text-2xl font-medium leading-[1.2] text-[#0e2b4b]">
+                <h2 className="text-2xl font-medium leading-[1.2] text-[#0e2b4b]">
                     {job ? (
                         <Link href={`/careers/${job.slug}/`} className="transition-colors hover:text-[#0061af]">
                             {application.position}
@@ -185,7 +185,7 @@ function ApplicationCard({ application, job, onWithdraw }) {
                     ) : (
                         application.position
                     )}
-                </h3>
+                </h2>
 
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] leading-[1.4] text-[#415773]">
                     {location && (
@@ -288,6 +288,7 @@ export default function MyApplications() {
 
     return (
         <>
+            <h1 className="sr-only">My Applications</h1>
             <div className="w-full bg-white px-6 shadow-[0px_4px_8px_rgba(0,0,0,0.06)] sm:px-[64px]">
                 <div role="tablist" className="flex items-center gap-8">
                     {TABS.map((item) => {

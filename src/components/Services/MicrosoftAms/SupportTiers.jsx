@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import serviceDeskPhoto from "@/assets/Services/MicrosoftAms/tier-service-desk.webp";
 import functionalPhoto from "@/assets/Services/MicrosoftAms/tier-functional.webp";
 import technicalPhoto from "@/assets/Services/MicrosoftAms/tier-technical.webp";
@@ -33,9 +33,9 @@ const ITEMS = [
 function CardBlock({ item }) {
     return (
         <div className="flex w-full max-w-[420px] flex-col items-center gap-6 sm:max-w-[512px] lg:max-w-none lg:flex-1 lg:basis-1/2">
-            <h3 className="font-switzer text-center text-base font-semibold text-[#2E3033] sm:text-2xl">{item.title}</h3>
+            <h3 className="font-switzer text-center text-base font-medium text-[#2E3033] sm:text-2xl">{item.title}</h3>
             <div className="relative aspect-[512/200] w-full overflow-hidden rounded-ui-lg">
-                <Image src={item.image} alt={item.title} fill className="object-cover" />
+                <Image src={item.image} alt="" fill className="object-cover" />
             </div>
         </div>
     );
@@ -45,7 +45,7 @@ function CompanionBlock({ item }) {
     return (
         <div className="flex w-full max-w-[480px] items-center gap-4 px-2 sm:gap-5 sm:px-0 lg:max-w-none lg:flex-1 lg:basis-1/2">
             <div className="w-[4px] shrink-0 self-stretch bg-[#808a99] sm:w-[8px]" />
-            <p className="w-full text-base font-light leading-[1.5] text-[#55595E] sm:text-xl lg:text-2xl">{item.companionDesc}</p>
+            <p className="w-full text-base font-normal leading-[1.5] text-[#55595E] sm:text-xl lg:text-2xl">{item.companionDesc}</p>
         </div>
     );
 }
@@ -63,10 +63,10 @@ export default function SupportTiers() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex max-w-[772px] flex-col items-center gap-2 text-center"
                 >
-                    <h2 className="text-2xl font-semibold text-[#2E3033] sm:text-[28px]">
+                    <h2 className="text-2xl font-medium text-[#2E3033] sm:text-[28px]">
                         A <span className="text-[#2D8EC5]">Tiered Support</span> Model
                     </h2>
-                    <p className="text-base font-light text-[#55595E] sm:text-lg">
+                    <p className="text-base font-normal text-[#55595E] sm:text-lg">
                         Every request lands with the right level of expertise, from first contact to root-cause fix.
                     </p>
                 </motion.div>

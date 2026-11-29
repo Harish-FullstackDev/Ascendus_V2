@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import retail from "@/assets/Services/AiMl/icons/retail.svg";
 import banking from "@/assets/Services/AiMl/icons/banking.svg";
 import manufacturing from "@/assets/Services/AiMl/icons/manufacturing.svg";
@@ -109,8 +109,8 @@ export default function AiMlIndustries() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col items-center gap-2 max-w-[780px] mx-auto text-center"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Where AI &amp; ML <span className="text-[#2D8EC5]">Create Value</span></h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Where AI &amp; ML <span className="text-[#2D8EC5]">Create Value</span></h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         Sectors where language, vision, and predictive models are put to work on everyday operations.
                     </p>
                 </motion.div>
@@ -127,9 +127,9 @@ export default function AiMlIndustries() {
                     {INDUSTRIES.map((industry) => (
                         <div key={industry.name} className="flex items-center gap-2">
                             <div className="relative shrink-0 size-8 sm:size-10">
-                                <Image src={industry.icon} alt="" fill className="object-contain" />
+                                <Image src={industry.icon} alt="" fill sizes="(min-width: 640px) 40px, 32px" className="object-contain" />
                             </div>
-                            <p className="text-[#2E3033] text-sm sm:text-lg font-light">{industry.name}</p>
+                            <p className="text-[#2E3033] text-sm sm:text-lg font-normal">{industry.name}</p>
                         </div>
                     ))}
                 </motion.div>
@@ -149,9 +149,9 @@ export default function AiMlIndustries() {
                                 className="flex items-center gap-2 shrink-0 pr-10"
                             >
                                 <div className="relative shrink-0 size-8 sm:size-10">
-                                    <Image src={industry.icon} alt="" fill className="object-contain" />
+                                    <Image src={industry.icon} alt="" fill sizes="(min-width: 640px) 40px, 32px" className="object-contain" />
                                 </div>
-                                <p className="text-[#2E3033] text-sm font-light whitespace-nowrap">{industry.name}</p>
+                                <p className="text-[#2E3033] text-sm font-normal whitespace-nowrap">{industry.name}</p>
                             </div>
                         ))}
                     </div>

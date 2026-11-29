@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const REASONS = [
     {
@@ -29,7 +29,7 @@ export default function WhyFico() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
-                            className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]"
+                            className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
                             Why Choose <span className="text-[#2D8EC5]">Finance and Controlling?</span>
                         </motion.h2>
@@ -39,7 +39,7 @@ export default function WhyFico() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.1 }}
-                            className="mb-4 text-[#55595E] text-base sm:text-lg font-light"
+                            className="mb-4 text-[#55595E] text-base sm:text-lg font-normal"
                         >
                             What SAP FICO adds to the way your finance team works.
                         </motion.p>
@@ -61,8 +61,8 @@ export default function WhyFico() {
                         <ul className="flex flex-col gap-6 lg:pl-6">
                             {REASONS.map((reason) => (
                                 <li key={reason.title} className="flex flex-col gap-1">
-                                    <h3 className="font-switzer text-[#2E3033] text-lg sm:text-xl font-semibold">{reason.title}</h3>
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light">{reason.desc}</p>
+                                    <h3 className="font-switzer text-[#2E3033] text-lg sm:text-xl font-medium">{reason.title}</h3>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal">{reason.desc}</p>
                                 </li>
                             ))}
                         </ul>

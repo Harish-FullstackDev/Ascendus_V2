@@ -15,7 +15,7 @@ export default function BlogCardGrid({ blogs, loading, onCardClick, onWriteFirst
     if (blogs.length === 0) {
         return (
             <div className="text-center py-40 border border-dashed border-neutral-200 dark:border-neutral-800 rounded-ui-lg p-8 bg-white">
-                <p className="text-[#55595E] font-light text-base sm:text-lg mb-6">
+                <p className="text-[#55595E] font-normal text-base sm:text-lg mb-6">
                     No blog posts found. Due too techenical issue
                 </p>
                 {/* <button
@@ -47,14 +47,15 @@ export default function BlogCardGrid({ blogs, loading, onCardClick, onWriteFirst
                                 <div className="h-52 overflow-hidden">
                                     <img
                                         src={blog.cover_image}
-                                        alt={blog.title}
+                                        alt=""
                                         className="w-full h-full object-cover"
                                     />
                                 </div>
 
                                 <CardItem
                                     translateZ="0"
-                                    className="mt-4 text-lg font-semibold text-[#2E3033] line-clamp-2 min-h-[56px]"
+                                    as="h2"
+                                    className="mt-4 text-lg font-medium text-[#2E3033] line-clamp-2 min-h-[56px]"
                                 >
                                     {blog.title}
                                 </CardItem>

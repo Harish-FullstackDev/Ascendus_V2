@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import SectionTitle from "@/components/CommonComponents/SectionTitle";
 
 // Content plan 3.3 item 6. No ISO, CMMI or similar certifications are named

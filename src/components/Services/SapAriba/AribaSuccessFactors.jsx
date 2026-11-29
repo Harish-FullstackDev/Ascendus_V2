@@ -1,7 +1,7 @@
 "use client";
 
 import { LuActivity, LuAward, LuBadgeCheck, LuCloud, LuHandshake, LuLayers, LuPiggyBank, LuPlug } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const ITEMS = [
     {
@@ -58,8 +58,8 @@ export default function AribaSuccessFactors() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-2 w-full lg:flex-[2] lg:sticky lg:top-28"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Our Key <span className="text-[#2D8EC5]">Success Factors</span> with SAP Ariba</h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Our Key <span className="text-[#2D8EC5]">Success Factors</span> with SAP Ariba</h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     What we bring to every SAP Ariba engagement, from the first design workshop onwards.
                 </p>
             </motion.div>
@@ -78,8 +78,8 @@ export default function AribaSuccessFactors() {
                             <item.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 text-[#1C5F85]" />
                             <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                         </div>
-                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{item.title}</h3>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">{item.desc}</p>
+                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{item.title}</h3>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>
                     </motion.div>
                 ))}
             </div>

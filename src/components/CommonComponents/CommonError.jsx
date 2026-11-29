@@ -11,14 +11,14 @@ export default function CommonError() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-white px-4 text-center font-sans antialiased">
       {/* 404 Error Code */}
-      <h1 className="text-7xl font-normal tracking-wide text-gray-400 md:text-8xl">
+      <p className="text-7xl font-normal tracking-wide text-gray-400 md:text-8xl">
         404
-      </h1>
+      </p>
 
       {/* Main Heading */}
-      <h2 className="mt-4 text-xl font-semibold text-gray-900 md:text-2xl">
+      <h1 className="mt-4 text-xl font-medium text-gray-900 md:text-2xl">
         Page Not Found
-      </h2>
+      </h1>
 
       {/* Description Text */}
       <p className="mt-4  text-sm leading-relaxed text-gray-600 md:text-base">

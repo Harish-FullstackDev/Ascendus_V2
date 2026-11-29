@@ -5,12 +5,12 @@ import Footer from "../Footer/Footer";
 
 function Paragraph({ item }) {
   if (typeof item === "string") {
-    return <p className="text-black font-light leading-[19px] mb-4">{item}</p>;
+    return <p className="text-black font-normal leading-[19px] mb-4">{item}</p>;
   }
 
   if (item.parts) {
     return (
-      <p className="text-black font-light leading-[19px] mb-4">
+      <p className="text-black font-normal leading-[19px] mb-4">
         {item.parts.map((part, index) =>
           typeof part === "string" ? (
             <React.Fragment key={index}>{part}</React.Fragment>
@@ -31,12 +31,12 @@ function Paragraph({ item }) {
   }
 
   if (item.heading) {
-    return <p className="text-black font-semibold text-base sm:text-lg leading-[19px] mb-4">{item.text}</p>;
+    return <p className="text-black font-medium text-base sm:text-lg leading-[19px] mb-4">{item.text}</p>;
   }
 
   if (item.bullets) {
     return (
-      <ul className="list-disc pl-6 space-y-2 text-black font-light mb-4">
+      <ul className="list-disc pl-6 space-y-2 text-black font-normal mb-4">
         {item.bullets.map((bullet, index) => (
           <li key={index} className="leading-[19px]">
             {bullet}
@@ -47,7 +47,7 @@ function Paragraph({ item }) {
   }
 
   if (item.href) {
-    const linkClassName = "text-black font-light leading-[19px] underline decoration-from-font mb-4 inline-block";
+    const linkClassName = "text-black font-normal leading-[19px] underline decoration-from-font mb-4 inline-block";
     return item.href.startsWith("/") ? (
       <Link href={item.href} className={linkClassName}>
         {item.text}
@@ -61,7 +61,7 @@ function Paragraph({ item }) {
 
   if (item.underline) {
     return (
-      <p className="text-black font-light leading-[19px] underline decoration-from-font mb-4">
+      <p className="text-black font-normal leading-[19px] underline decoration-from-font mb-4">
         {item.text}
       </p>
     );
@@ -78,7 +78,7 @@ function SectionBody({ data }) {
       ))}
 
       {data.bullets && (
-        <ul className="list-disc pl-6 space-y-2 text-black font-light mb-4">
+        <ul className="list-disc pl-6 space-y-2 text-black font-normal mb-4">
           {data.bullets.map((item, index) => (
             <li key={index} className="leading-[19px]">
               {item}
@@ -99,7 +99,7 @@ function SectionBody({ data }) {
               </h3>
               <a
                 href={`mailto:${officer.email}`}
-                className="text-black font-light underline decoration-from-font"
+                className="text-black font-normal underline decoration-from-font"
               >
                 {officer.email}
               </a>
@@ -175,7 +175,7 @@ export default function PrivacyPolicy() {
             className="bg-[#eaeaea] px-8 sm:px-[66px] py-[62px] lg:rounded-l-ui-lg"
           >
             <div className="flex flex-col gap-[42px] ">
-              <h1 className="text-xl font-semibold text-black">
+              <h1 className="text-xl font-medium text-black">
                 {summary.title}
               </h1>
               <div>
@@ -193,7 +193,7 @@ export default function PrivacyPolicy() {
                 key={section}
                 ref={(el) => (sectionRefs.current[section] = el)}
               >
-                <h2 className="text-xl font-semibold text-black mb-[42px]">
+                <h2 className="text-xl font-medium text-black mb-[42px]">
                   {sectionContent[section].title}
                 </h2>
                 <SectionBody data={sectionContent[section]} />

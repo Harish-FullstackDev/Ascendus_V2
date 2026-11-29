@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import gainsImage from "@/assets/Solutions/CustomerRelationshipManagement/why.webp";
 
 const GAINS = [
@@ -21,8 +21,8 @@ export default function WhyCrm() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col items-start sm:items-center gap-2 max-w-[1074px] text-left sm:text-center self-start sm:self-auto"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Why Choose <span className="text-[#2D8EC5]">Customer Relationship Management?</span></h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Why Choose <span className="text-[#2D8EC5]">Customer Relationship Management?</span></h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         What SAP CRM adds to the way you win and keep customers.
                     </p>
                 </motion.div>
@@ -49,8 +49,8 @@ export default function WhyCrm() {
                                 className="group flex flex-col gap-4 sm:gap-[23px] w-full"
                             >
                                 <div className="flex flex-col gap-3 sm:gap-5">
-                                    <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{gain.title}</h3>
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light">{gain.desc}</p>
+                                    <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{gain.title}</h3>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal">{gain.desc}</p>
                                 </div>
                                 <div className={`relative w-[139px] h-[2px] ${index === GAINS.length - 1 ? "max-sm:hidden" : ""}`}>
                                     <div className="absolute left-0 top-1/2 w-full h-px -translate-y-1/2 bg-[#3d3d4e]/40" />

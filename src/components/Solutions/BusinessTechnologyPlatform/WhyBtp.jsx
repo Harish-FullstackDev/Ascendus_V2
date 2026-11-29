@@ -1,7 +1,7 @@
 "use client";
 
 import { LuChartColumn, LuPlug, LuZap } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const REASONS = [
     {
@@ -31,7 +31,7 @@ export default function WhyBtp() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-2 max-w-[767px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Why Choose <span className="text-[#2D8EC5]">SAP Business Technology Platform?</span>
                 </h2>
             </motion.div>
@@ -54,8 +54,8 @@ export default function WhyBtp() {
                             <reason.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#1C5F85]" />
                             <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                         </div>
-                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{reason.title}</h3>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">{reason.desc}</p>
+                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{reason.title}</h3>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">{reason.desc}</p>
                     </motion.div>
                 ))}
             </div>

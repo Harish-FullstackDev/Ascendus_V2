@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import insightsCardImg1 from "@/assets/AboutUs/webp/About_Us_Blog_1.webp";
 import insightsCardImg2 from "@/assets/AboutUs/webp/About_Us_Blog_2.webp";
 import insightsCardImg3 from "@/assets/AboutUs/webp/About_Us_Blog_3.webp";
@@ -77,7 +77,7 @@ export default function FutureFocusedInsights({
                             className="flex flex-col gap-5 px-6 py-9 border-b lg:border-b-0 lg:border-r border-[#d9d9d9] last:border-0"
                         >
                             <div className="relative w-full h-[170px] sm:h-[200px]">
-                                <Image src={item.img} alt={item.text} fill className="object-cover" />
+                                <Image src={item.img} alt={item.text} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                             </div>
                             <p className="text-base font-light text-[#55595E]">{item.date}</p>
                             <h3 className="font-switzer text-base font-medium text-[#55595E]">{item.text}</h3>

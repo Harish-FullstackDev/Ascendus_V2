@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bgImage from "@/assets/Solutions/SuccessFactors/AI_Integration.webp";
 
 const SCENARIOS = [
@@ -26,8 +26,8 @@ export default function SfScenarios() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative z-10 flex flex-col items-center gap-4 text-center"
             >
-                <h2 className="text-white text-2xl sm:text-[28px] font-semibold">Where SAP SuccessFactors Fits</h2>
-                <p className="text-white text-base sm:text-lg font-light">Typical situations that lead organizations to SuccessFactors</p>
+                <h2 className="text-white text-2xl sm:text-[28px] font-medium">Where SAP SuccessFactors Fits</h2>
+                <p className="text-white text-base sm:text-lg font-normal">Typical situations that lead organizations to SuccessFactors</p>
             </motion.div>
 
             <div className="relative z-10 w-full max-w-[1152px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-6 sm:gap-y-10">

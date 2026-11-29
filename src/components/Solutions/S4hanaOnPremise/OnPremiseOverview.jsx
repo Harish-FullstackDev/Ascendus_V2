@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import overviewImage from "@/assets/Solutions/S4hanaOnPremise/overview.webp";
 
 export default function OnPremiseOverview() {
@@ -14,16 +14,16 @@ export default function OnPremiseOverview() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-4 w-full sm:flex-1"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     SAP&apos;s Next-Generation ERP,<br className="hidden lg:inline" /> Running on Your <span className="text-[#2D8EC5]">Own Infrastructure</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     S/4HANA On-Premises is a deployment option of SAP&apos;s next-generation enterprise resource
                     planning (ERP) suite. Unlock the full potential of your enterprise with SAP S/4HANA
                     On-Premises, the leading-edge ERP solution designed to elevate your business operations to new
                     heights.
                 </p>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     Seamlessly integrating cutting-edge technology with unparalleled functionality, SAP S/4HANA
                     On-Premises empowers your organization to thrive in today&apos;s dynamic business landscape.
                 </p>
@@ -38,7 +38,7 @@ export default function OnPremiseOverview() {
                 transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                 className="relative w-full sm:w-[42%] sm:max-w-[518px] aspect-[518/325] shrink-0 self-start overflow-hidden rounded-ui-md"
             >
-                <Image src={overviewImage} alt="Colleagues working together at desktop monitors in a bright office" fill className="object-cover" />
+                <Image src={overviewImage} alt="Colleagues working together at desktop monitors in a bright office" fill sizes="(min-width: 640px) 42vw, 100vw" className="object-cover" />
             </motion.div>
         </section>
     );

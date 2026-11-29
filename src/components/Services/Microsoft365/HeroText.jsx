@@ -1,13 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 
-const button =
-    "inline-flex min-h-12 items-center justify-center rounded-ui-sm px-6 py-2.5 text-center text-lg leading-snug font-normal transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]";
+// Same button style as the shared page hero (PageHeroText).
+const button = "inline-flex items-center justify-center px-6 py-2 text-lg font-normal transition-colors rounded-ui-sm";
 
-// Breadcrumb and rule, the playbook headline, its introduction and the two
-// actions. Enters once on load.
 export default function HeroText() {
     const reduce = useReducedMotion();
     return (
@@ -18,17 +16,13 @@ export default function HeroText() {
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 className="w-full max-w-[1057px]"
             >
-                <nav aria-label="Breadcrumb" className="text-sm text-white/80 sm:text-base">
-                    <Link href="/services/" className="hover:text-white">Services</Link>
-                    <span aria-hidden className="px-2 text-white/40">/</span>
-                    <span>Microsoft &amp; Cloud</span>
-                    <span aria-hidden className="px-2 text-white/40">/</span>
-                    <span aria-current="page" className="text-white">Microsoft 365</span>
-                </nav>
-                <div className="mt-3 h-px w-full bg-white/40" />
-                <h1 className="mt-6 text-[28px] font-medium capitalize leading-tight text-white sm:text-4xl lg:text-5xl">
-                    Help your teams work together with
-                    <br className="hidden sm:inline" /> better <span className="text-[#68C2F2]">structure and control.</span>
+                <p className="text-white/90 text-sm sm:text-lg lg:text-xl uppercase tracking-wide font-light">
+                    Microsoft 365
+                </p>
+                <div className="mt-3 sm:mt-1 h-px w-full bg-white/40" />
+                <h1 className="text-white text-xl sm:text-4xl lg:text-5xl font-medium capitalize mt-6 sm:mt-6 leading-tight">
+                    Help Your Teams Work Together with
+                    <br className="hidden sm:inline" /> Better Structure and Control.
                 </h1>
                 <p className="mt-6 max-w-[640px] text-base font-normal leading-relaxed text-white/90 sm:text-xl">
                     Productivity platforms create value when collaboration, information management and security reflect how

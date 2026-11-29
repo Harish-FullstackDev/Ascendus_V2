@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import outcomesPhoto from "@/assets/Services/SapSuccessFactors/outcomes.webp";
 
 const OUTCOMES = [
@@ -30,7 +30,7 @@ export default function SuccessFactorsOutcomes() {
                     <Image
                         src={outcomesPhoto}
                         alt=""
-                        fill
+                        fill sizes="(min-width: 1024px) 42vw, 100vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/45" />
@@ -38,8 +38,8 @@ export default function SuccessFactorsOutcomes() {
                     {/* Text inset as a % of the image so it stays proportionally placed as
                         the image scales between breakpoints. */}
                     <div className="absolute inset-x-8 bottom-8 flex flex-col gap-2 lg:inset-x-auto lg:bottom-[20%] lg:left-[14%] lg:right-[12%]">
-                        <h2 className="text-2xl sm:text-[28px] font-semibold text-white">What Changes for Your People</h2>
-                        <p className="text-base font-light leading-snug text-white/90 sm:text-lg">
+                        <h2 className="text-2xl sm:text-[28px] font-medium text-white">What Changes for Your People</h2>
+                        <p className="text-base font-normal leading-snug text-white/90 sm:text-lg">
                             The everyday outcomes of a well-run SuccessFactors landscape.
                         </p>
                     </div>
@@ -52,7 +52,7 @@ export default function SuccessFactorsOutcomes() {
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                     className="relative w-full lg:max-w-[800px] self-center bg-white shadow-[2px_2px_46px_rgba(0,0,0,0.15)] flex flex-col justify-center px-8 sm:px-12 py-10 sm:py-12 lg:rounded-ui-lg"
                 >
-                    <ul className="list-disc pl-5 sm:pl-6 text-base sm:text-lg font-light leading-relaxed sm:leading-[48px] text-[#55595E] space-y-3 sm:space-y-0">
+                    <ul className="list-disc pl-5 sm:pl-6 text-base sm:text-lg font-normal leading-relaxed sm:leading-[48px] text-[#55595E] space-y-3 sm:space-y-0">
                         {OUTCOMES.map((outcome) => (
                             <li key={outcome}>{outcome}</li>
                         ))}

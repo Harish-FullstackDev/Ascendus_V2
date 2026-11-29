@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const SCENARIOS = [
     {
@@ -77,8 +77,8 @@ export default function MigrationScenarios() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="text-left sm:text-center max-w-3xl mx-auto"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Migration Scenarios <span className="text-[#2D8EC5]">We Deliver</span></h2>
-                    <p className="mt-2 text-[#55595E] text-base sm:text-lg font-light">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Migration Scenarios <span className="text-[#2D8EC5]">We Deliver</span></h2>
+                    <p className="mt-2 text-[#55595E] text-base sm:text-lg font-normal">
                         Migrate, Modernize, Thrive. Wherever your landscape starts, the move is planned around your data and your processes.
                     </p>
                 </motion.div>
@@ -96,8 +96,8 @@ export default function MigrationScenarios() {
                         >
                             <CardBackground isActive />
                             <div className="relative flex min-h-[inherit] flex-col justify-center gap-2 px-[10%] py-6 text-white">
-                                <h3 className="text-xl font-semibold leading-7">{scenario.title}</h3>
-                                <p className="text-base font-light leading-6 text-white/90">{scenario.desc}</p>
+                                <h3 className="text-xl font-medium leading-7">{scenario.title}</h3>
+                                <p className="text-base font-normal leading-6 text-white/90">{scenario.desc}</p>
                             </div>
                         </motion.div>
                     ))}
@@ -124,10 +124,10 @@ export default function MigrationScenarios() {
                             >
                                 <CardBackground isActive={isActive} />
                                 <div className="absolute inset-0 flex flex-col justify-center px-[10%] text-white">
-                                    <h3 className="text-xl font-semibold leading-7">{scenario.title}</h3>
+                                    <h3 className="text-xl font-medium leading-7">{scenario.title}</h3>
                                     <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                                         <div className="overflow-hidden">
-                                            <p className="text-base font-light leading-6 pt-2">{scenario.desc}</p>
+                                            <p className="text-base font-normal leading-6 pt-2">{scenario.desc}</p>
                                         </div>
                                     </div>
                                 </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
 const CREDENTIALS = ["Data Analytics", "Certified Experts", "Actionable Insights"];
@@ -18,7 +18,7 @@ export default function WhyChoosePowerBi() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
-                            className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]"
+                            className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
                             Why Choose <span className="text-[#2D8EC5]">Power BI?</span>
                         </motion.h2>
@@ -28,7 +28,7 @@ export default function WhyChoosePowerBi() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.1 }}
-                            className="mt-2 text-[#55595E] text-base sm:text-lg font-light leading-[140%]"
+                            className="mt-2 text-[#55595E] text-base sm:text-lg font-normal leading-[140%]"
                         >
                             Simplify and enhance business intelligence.
                         </motion.p>
@@ -62,7 +62,7 @@ export default function WhyChoosePowerBi() {
                         transition={{ duration: 0.6, delay: 0.1 }}
                         className="max-lg:mt-8 max-sm:text-center"
                     >
-                        <p className="text-[#55595E] text-base sm:text-xl font-light leading-[1.5]">
+                        <p className="text-[#55595E] text-base sm:text-xl font-normal leading-[1.5]">
                             Power BI provides interactive reports, real-time analytics, and robust data connections to
                             improve decision-making and optimize business performance.
                         </p>

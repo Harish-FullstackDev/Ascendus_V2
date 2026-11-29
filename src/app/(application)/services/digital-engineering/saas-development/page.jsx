@@ -5,15 +5,24 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 // Placeholder until this page has content: kept out of the index and sitemap.
 export const metadata = {
   alternates: { canonical: "/services/digital-engineering/saas-development/" },
-  description: "SaaS Development from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+  description: "SaaS development services for building and scaling cloud software products. Full details are coming soon; book a consultation to discuss your idea.",
   openGraph: {
-    title: "SaaS Development | Ascendus",
-    description: "SaaS Development from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "SaaS Product Development Services | Ascendus",
+    description: "SaaS development services for building and scaling cloud software products. Full details are coming soon; book a consultation to discuss your idea.",
     url: "/services/digital-engineering/saas-development/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
   robots: { index: false, follow: true },
-  title: "SaaS Development",
+  title: "SaaS Product Development Services",
+  twitter: {
+    card: "summary_large_image",
+    title: "SaaS Product Development Services | Ascendus",
+    description: "SaaS development services for building and scaling cloud software products. Full details are coming soon; book a consultation to discuss your idea.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {
@@ -25,7 +34,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ServiceComingSoon category="Digital Engineering & Product Development" title="SaaS Development" />
+      <ServiceComingSoon category="Digital Engineering & Product Development" title="SaaS Development" ctaLabel="Scope a Digital Engineering Project" />
     </>
   );
 }

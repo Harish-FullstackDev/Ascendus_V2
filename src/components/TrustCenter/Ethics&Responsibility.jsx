@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { m as motion, useInView } from "framer-motion";
 
 const ResponsibilitySection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -343,7 +343,7 @@ const ResponsibilitySection = () => {
             variants={textVariants}
           >
             <motion.span className="text-blue-500 text-base sm:text-lg">✦</motion.span>
-            <p className="text-xs sm:text-sm font-medium tracking-widest uppercase">
+            <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase">
               Ethics & Responsibility
             </p>
           </motion.div>

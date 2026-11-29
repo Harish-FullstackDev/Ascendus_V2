@@ -5,12 +5,12 @@ import { sections, sectionContent } from "./cookieData";
 
 function Paragraph({ item }) {
   if (typeof item === "string") {
-    return <p className="text-black font-light leading-[19px] mb-4">{item}</p>;
+    return <p className="text-black font-normal leading-[19px] mb-4">{item}</p>;
   }
 
   if (item.parts) {
     return (
-      <p className="text-black font-light leading-[19px] mb-4">
+      <p className="text-black font-normal leading-[19px] mb-4">
         {item.parts.map((part, index) =>
           typeof part === "string" ? (
             <React.Fragment key={index}>{part}</React.Fragment>
@@ -45,16 +45,16 @@ function SectionBody({ data }) {
           <table className="w-full border-collapse border border-[#b3b3b3] text-sm">
             <thead>
               <tr className="bg-gray-50">
-                <th className="border border-[#b3b3b3] px-3 py-2 text-left font-semibold text-black">
+                <th className="border border-[#b3b3b3] px-3 py-2 text-left font-medium text-black">
                   Cookie
                 </th>
-                <th className="border border-[#b3b3b3] px-3 py-2 text-left font-semibold text-black">
+                <th className="border border-[#b3b3b3] px-3 py-2 text-left font-medium text-black">
                   Provider
                 </th>
-                <th className="border border-[#b3b3b3] px-3 py-2 text-left font-semibold text-black">
+                <th className="border border-[#b3b3b3] px-3 py-2 text-left font-medium text-black">
                   Purpose
                 </th>
-                <th className="border border-[#b3b3b3] px-3 py-2 text-left font-semibold text-black">
+                <th className="border border-[#b3b3b3] px-3 py-2 text-left font-medium text-black">
                   Duration
                 </th>
               </tr>
@@ -65,13 +65,13 @@ function SectionBody({ data }) {
                   <td className="border border-[#b3b3b3] px-3 py-2 align-top font-medium text-black">
                     {row.name}
                   </td>
-                  <td className="border border-[#b3b3b3] px-3 py-2 align-top text-black font-light">
+                  <td className="border border-[#b3b3b3] px-3 py-2 align-top text-black font-normal">
                     {row.provider}
                   </td>
-                  <td className="border border-[#b3b3b3] px-3 py-2 align-top text-black font-light">
+                  <td className="border border-[#b3b3b3] px-3 py-2 align-top text-black font-normal">
                     {row.purpose}
                   </td>
-                  <td className="border border-[#b3b3b3] px-3 py-2 align-top text-black font-light">
+                  <td className="border border-[#b3b3b3] px-3 py-2 align-top text-black font-normal">
                     {row.duration}
                   </td>
                 </tr>
@@ -84,7 +84,7 @@ function SectionBody({ data }) {
       {data.contacts && (
         <ul className="space-y-3 mb-4">
           {data.contacts.map((contact) => (
-            <li key={contact.label} className="text-black font-light leading-[19px]">
+            <li key={contact.label} className="text-black font-normal leading-[19px]">
               <span className="font-semibold">{contact.label}: </span>
               <a
                 href={contact.href}
@@ -166,7 +166,7 @@ export default function CookiePolicy() {
             className="bg-[#eaeaea] px-8 sm:px-[66px] py-[62px] lg:rounded-l-ui-lg"
           >
             <div className="flex flex-col gap-[42px] max-w-[848px]">
-              <h1 className="text-xl font-semibold text-black">{intro.title}</h1>
+              <h1 className="text-xl font-medium text-black">{intro.title}</h1>
               <div>
                 {intro.paragraphs.map((item, index) => (
                   <Paragraph key={index} item={item} />
@@ -182,7 +182,7 @@ export default function CookiePolicy() {
                 key={section}
                 ref={(el) => (sectionRefs.current[section] = el)}
               >
-                <h2 className="text-xl font-semibold text-black mb-[42px]">
+                <h2 className="text-xl font-medium text-black mb-[42px]">
                   {sectionContent[section].title}
                 </h2>
                 <SectionBody data={sectionContent[section]} />

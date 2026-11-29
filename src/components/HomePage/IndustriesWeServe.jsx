@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { m as motion, useInView, useReducedMotion } from "framer-motion";
 import bannerImg from "@/assets/HomePage/IndustriesWeServe/industries-banner.webp";
 import arrowIcon from "@/assets/HomePage/IndustriesWeServe/arrow-right-bold.svg";
 import manufacturingImg from "@/assets/HomePage/Industries/manufacturing.webp";
@@ -93,7 +93,7 @@ function IndustryCard({ item }) {
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/15 via-45% to-black/85 transition-colors duration-500 group-hover:from-black/80 group-hover:via-black/35 group-hover:to-black/90 pointer-events-none" />
             <div className="absolute inset-0 z-10 flex flex-col items-start justify-between p-6 sm:p-8">
-                <h3 className="text-white text-xl font-semibold leading-[1.4]">{item.title}</h3>
+                <h3 className="text-white text-xl font-medium leading-[1.4]">{item.title}</h3>
                 {/* Full white at regular weight over the darkened foot of the card,
                     plus a soft shadow so bright patches of photo can't wash it out. */}
                 <p className="text-white text-base sm:text-lg font-normal leading-[1.5] pt-2 [text-shadow:0_1px_8px_rgba(0,0,0,0.55)]">{item.desc}</p>
@@ -241,8 +241,8 @@ export default function IndustriesWeServe() {
                     className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,43,62,0.92)_0%,rgba(10,43,62,0.8)_45%,rgba(10,43,62,0.15)_100%)] sm:bg-[linear-gradient(to_right,rgba(10,43,62,0.94)_0px,rgba(10,43,62,0.82)_360px,rgba(10,43,62,0.35)_620px,rgba(10,43,62,0)_900px)]"
                 />
                 <div className="relative flex flex-col justify-center gap-2 px-8 py-6 sm:px-[64px] sm:py-8 sm:w-[457px] shrink-0">
-                    <h2 className="text-white text-[28px] font-semibold">Industries We Serve</h2>
-                    <p className="text-white/85 text-lg font-light">
+                    <h2 className="text-white text-[28px] font-medium">Industries We Serve</h2>
+                    <p className="text-white/85 text-lg font-normal">
                         Built for the sectors that can&apos;t afford disruption
                     </p>
                 </div>

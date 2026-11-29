@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import overviewImage from "@/assets/Solutions/S4hanaPrivateCloud/overview.webp";
 
 export default function PrivateCloudOverview() {
@@ -15,10 +15,10 @@ export default function PrivateCloudOverview() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col items-start sm:items-center gap-2 max-w-[760px] mx-auto text-left sm:text-center self-start sm:self-auto px-8"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                         The Cloud, on Infrastructure <span className="text-[#2D8EC5]">Dedicated to You</span>
                     </h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         Cloud ERP for organizations that want to keep control over their data and infrastructure.
                     </p>
                 </motion.div>
@@ -34,10 +34,10 @@ export default function PrivateCloudOverview() {
                     <div className="hidden sm:block absolute left-0 top-[73px] bottom-0 w-[9px] bg-[#1c5f85]" />
 
                     <div className="flex flex-col items-start text-left gap-5 w-full lg:flex-1 sm:pl-[54px] lg:pr-16 xl:pr-28">
-                        <h2 className="text-[#2E3033] text-xl sm:text-2xl font-semibold">
+                        <h3 className="text-[#2E3033] text-xl sm:text-2xl font-medium">
                             Discover <span className="text-[#2D8EC5]">SAP S/4HANA Private Cloud</span>
-                        </h2>
-                        <div className="text-[#55595E] text-base sm:text-lg font-light leading-relaxed flex flex-col gap-4">
+                        </h3>
+                        <div className="text-[#55595E] text-base sm:text-lg font-normal leading-relaxed flex flex-col gap-4">
                             <p>
                                 Discover the unparalleled flexibility and security of SAP S/4HANA Private Cloud, the
                                 ideal ERP solution for organizations seeking the benefits of cloud computing while

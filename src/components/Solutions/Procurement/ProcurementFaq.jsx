@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import circleIcon from "@/assets/Solutions/Procurement/accordion-toggle-circle.svg";
 
 const ITEMS = [
@@ -46,8 +46,8 @@ export default function ProcurementFaq() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full xl:w-[32%] shrink-0"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Frequently <span className="text-[#2D8EC5]">Asked Questions</span></h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light max-w-[840px] leading-[1.4]">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Frequently <span className="text-[#2D8EC5]">Asked Questions</span></h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal max-w-[840px] leading-[1.4]">
                         Common questions procurement teams ask about SAP Supply Spend Management.
                     </p>
                 </motion.div>
@@ -67,7 +67,7 @@ export default function ProcurementFaq() {
                                         {item.title}
                                     </span>
                                     <span className="relative shrink-0 size-8 sm:size-[37px] flex items-center justify-center">
-                                        <Image src={circleIcon} alt="" fill className="object-contain" />
+                                        <Image src={circleIcon} alt="" fill sizes="(min-width: 640px) 37px, 32px" className="object-contain" />
 
                                         {/* Horizontal line */}
                                         <span className="absolute w-[14px] h-[2px] bg-[#2D8EC5] rounded-full" />
@@ -95,7 +95,7 @@ export default function ProcurementFaq() {
                                             transition={{ duration: 0.35, ease: "easeInOut" }}
                                             className="overflow-hidden"
                                         >
-                                            <p className="pb-5 sm:pb-6 pr-10 sm:pr-16 text-[#55595E] text-base sm:text-lg font-light leading-[1.4]">
+                                            <p className="pb-5 sm:pb-6 pr-10 sm:pr-16 text-[#55595E] text-base sm:text-lg font-normal leading-[1.4]">
                                                 {item.desc}
                                             </p>
                                         </motion.div>

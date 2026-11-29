@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bgImage from "@/assets/Services/GrowWithSap/who-for-bg.webp";
 
 const AUDIENCES = [
@@ -26,8 +26,8 @@ export default function GrowWhoItsFor() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative z-10 flex flex-col items-center gap-4 text-center"
             >
-                <h2 className="text-white text-2xl sm:text-[28px] font-semibold">Who GROW with SAP is For</h2>
-                <p className="text-white text-base sm:text-lg font-light">
+                <h2 className="text-white text-2xl sm:text-[28px] font-medium">Who GROW with SAP is For</h2>
+                <p className="text-white text-base sm:text-lg font-normal">
                     Businesses of all sizes that want to scale on a standard cloud ERP
                 </p>
             </motion.div>

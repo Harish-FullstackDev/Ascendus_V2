@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bgImage from "@/assets/Solutions/FinanceAndControlling/Business_CTA.webp";
 
 export default function FicoStatement() {
@@ -24,8 +24,8 @@ export default function FicoStatement() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative flex flex-col gap-2 max-w-[767px]"
             >
-                <h2 className="text-white text-2xl sm:text-[28px] font-semibold">One Ledger, One Version of the Numbers</h2>
-                <p className="text-white/90 text-base sm:text-lg font-light">Why finance and controlling belong together</p>
+                <h2 className="text-white text-2xl sm:text-[28px] font-medium">One Ledger, One Version of the Numbers</h2>
+                <p className="text-white/90 text-base sm:text-lg font-normal">Why finance and controlling belong together</p>
             </motion.div>
 
             <motion.div
@@ -33,7 +33,7 @@ export default function FicoStatement() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                className="relative w-full max-w-[1152px] flex flex-col gap-6 text-white/90 text-lg sm:text-2xl font-light leading-[1.4]"
+                className="relative w-full max-w-[1152px] flex flex-col gap-6 text-white/90 text-lg sm:text-2xl font-normal leading-[1.4]"
             >
                 <p>
                     When external accounting and internal cost reporting run on separate data, every period-end turns

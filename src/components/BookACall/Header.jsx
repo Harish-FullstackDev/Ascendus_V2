@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import Navbar from "../Navbar/Navbar";
 import bookacallimg from "@/assets/bookacall/Book_a_Call_Hero.webp";
 
@@ -104,7 +104,7 @@ const Header = () => {
                 variants={titleVariants}
                 className="text-white
                      text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-5xl
-                     font-semibold tracking-wide leading-tight
+                     font-medium tracking-wide leading-tight
                      drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)]
                      max-w-4xl mx-auto mb-4 sm:mb-6"
               >
@@ -117,7 +117,7 @@ const Header = () => {
                 className="text-white/95 
                   text-base sm:text-lg md:text-xl lg:text-lg
                   max-w-3xl mx-auto leading-relaxed
-                  drop-shadow-lg font-light px-2 sm:px-0"
+                  drop-shadow-lg font-normal px-2 sm:px-0"
               >
                 If you need our help, have questions about how to use the platform or are experiencing technical difficulties, please do not hesitate to contact us.
               </motion.p>

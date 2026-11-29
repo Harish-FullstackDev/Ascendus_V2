@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import readinessCheckIcon from "@/assets/Services/SapConversionEccToS4hana/icons/readiness-check.svg";
 import simplificationIcon from "@/assets/Services/SapConversionEccToS4hana/icons/simplification-items.svg";
 import customCodeIcon from "@/assets/Services/SapConversionEccToS4hana/icons/custom-code.svg";
@@ -40,8 +40,8 @@ export default function ConversionReadiness() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-2 w-full lg:flex-1 lg:self-start"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Preparing ECC for <span className="text-[#2D8EC5]">Conversion</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Preparing ECC for <span className="text-[#2D8EC5]">Conversion</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     A system conversion succeeds or fails on preparation. These four checks tell us what has to
                     change in your ECC system before the technical conversion begins.
                 </p>
@@ -61,8 +61,8 @@ export default function ConversionReadiness() {
                             <Image src={item.icon} alt="" width={40} height={40} className="size-8 sm:size-10" />
                             <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                         </div>
-                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{item.title}</h3>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">{item.desc}</p>
+                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{item.title}</h3>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>
                     </motion.div>
                 ))}
             </div>

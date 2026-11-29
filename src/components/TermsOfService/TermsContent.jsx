@@ -5,12 +5,12 @@ import { sections, sectionContent } from "./termsData";
 
 function Paragraph({ item }) {
   if (typeof item === "string") {
-    return <p className="text-black font-light leading-[19px] mb-4">{item}</p>;
+    return <p className="text-black font-normal leading-[19px] mb-4">{item}</p>;
   }
 
   if (item.parts) {
     return (
-      <p className="text-black font-light leading-[19px] mb-4">
+      <p className="text-black font-normal leading-[19px] mb-4">
         {item.parts.map((part, index) =>
           typeof part === "string" ? (
             <React.Fragment key={index}>{part}</React.Fragment>
@@ -41,7 +41,7 @@ function SectionBody({ data }) {
       ))}
 
       {data.bullets && (
-        <ul className="list-disc pl-6 space-y-2 text-black font-light mb-4">
+        <ul className="list-disc pl-6 space-y-2 text-black font-normal mb-4">
           {data.bullets.map((item, index) => (
             <li key={index} className="leading-[19px]">
               {item}
@@ -117,7 +117,7 @@ export default function TermsContent() {
             className="bg-[#eaeaea] px-8 sm:px-[66px] py-[62px] lg:rounded-l-ui-lg"
           >
             <div className="flex flex-col gap-[42px] ">
-              <h1 className="text-xl font-semibold text-black">
+              <h1 className="text-xl font-medium text-black">
                 {summary.title}
               </h1>
               <div>
@@ -134,7 +134,7 @@ export default function TermsContent() {
                 key={section}
                 ref={(el) => (sectionRefs.current[section] = el)}
               >
-                <h2 className="text-xl font-semibold text-black mb-[42px]">
+                <h2 className="text-xl font-medium text-black mb-[42px]">
                   {sectionContent[section].title}
                 </h2>
                 <SectionBody data={sectionContent[section]} />

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import summitImage from "@/assets/Partnership/partnership_why_partner.webp";
 import checkIcon from "@/assets/Partnership/icons/check.svg";

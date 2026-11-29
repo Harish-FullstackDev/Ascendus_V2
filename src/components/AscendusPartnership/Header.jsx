@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import Navbar from "../Navbar/Navbar";
 
 const Header = () => {
@@ -118,7 +118,7 @@ const Header = () => {
                 variants={subtitleVariants}
                 className="text-white/90 text-lg md:text-lg lg:text-lg
                   max-w-3xl  mb-12
-                  drop-shadow-lg font-light"
+                  drop-shadow-lg font-normal"
               >
                 Strategic financial services designed to maximize your business's earning
                 potential. Empowering growth through innovative solutions.

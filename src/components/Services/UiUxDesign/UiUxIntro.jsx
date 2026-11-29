@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import introPhoto from "@/assets/Services/UiUxDesign/intro.jpg";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -18,12 +18,12 @@ export default function UiUxIntro() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="w-full lg:flex-1 lg:min-w-0 lg:max-w-[700px] flex flex-col gap-2"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-light">Design, Optimize, Delight.</p>
-                    <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-semibold leading-normal">
+                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Design, Optimize, Delight.</p>
+                    <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-medium leading-normal">
                         Elevate Your Brand With Intuitive, <span className="text-[#2D8EC5]">User-Centric Design</span>
                     </h2>
 
-                    <p className="pt-2 text-base sm:text-lg text-[#55595E] font-light leading-relaxed">
+                    <p className="pt-2 text-base sm:text-lg text-[#55595E] font-normal leading-relaxed">
                         UI/UX Design delivers intuitive experiences, surpassing traditional interfaces with seamless
                         interactions, enhanced usability, and visually engaging elements.
                     </p>
@@ -44,7 +44,7 @@ export default function UiUxIntro() {
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                     className="relative w-full lg:w-[467px] lg:max-w-[40%] lg:ml-auto shrink-0 aspect-[467/357] overflow-hidden rounded-ui-md"
                 >
-                    <Image src={introPhoto} alt="Designer workstation showing interface layouts" fill className="object-cover" />
+                    <Image src={introPhoto} alt="Designer workstation showing interface layouts" fill sizes="(min-width: 1024px) 467px, 100vw" className="object-cover" />
                 </motion.div>
             </div>
         </section>

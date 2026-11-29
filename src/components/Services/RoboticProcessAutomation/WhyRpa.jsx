@@ -1,5 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bgPhoto from "@/assets/Services/RoboticProcessAutomation/why-rpa-bg.webp";
 
 export default function WhyRpa() {
@@ -21,11 +21,11 @@ export default function WhyRpa() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative z-10 min-h-[300px] sm:min-h-[380px] flex flex-col justify-center gap-4 sm:gap-8 px-8 sm:px-[64px] py-10 sm:py-16"
             >
-                <h2 className="text-white text-base sm:text-2xl font-light">Why RPA?</h2>
+                <h2 className="text-white text-base sm:text-2xl font-normal">Why RPA?</h2>
                 <p className="text-white text-2xl sm:text-[36px] lg:text-[44px] font-medium leading-tight text-balance">
                     “Enhance and Evolve with Robotic Process Automation.”
                 </p>
-                <p className="text-white/90 text-base sm:text-lg font-light max-w-[760px]">
+                <p className="text-white/90 text-base sm:text-lg font-normal max-w-[760px]">
                     RPA drives efficiency, automates repetitive tasks, improves accuracy, and enables faster
                     decision-making for competitive advantage and growth.
                 </p>

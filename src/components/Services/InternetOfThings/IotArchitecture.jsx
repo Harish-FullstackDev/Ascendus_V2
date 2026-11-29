@@ -1,7 +1,7 @@
 "use client";
 
 import { LuChartColumn, LuCpu, LuLayers, LuWifi } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const LAYERS = [
     {
@@ -44,8 +44,8 @@ export default function IotArchitecture() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">How a <span className="text-[#2D8EC5]">Connected Ecosystem</span> Works</h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How a <span className="text-[#2D8EC5]">Connected Ecosystem</span> Works</h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Four layers that take a signal from a device to a decision.
                 </p>
             </motion.div>
@@ -66,8 +66,8 @@ export default function IotArchitecture() {
                                     <layer.icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#1C5F85]" />
                                 </div>
                             </div>
-                            <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{layer.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light">{layer.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{layer.title}</h3>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal">{layer.desc}</p>
                         </motion.div>
                         {index < LAYERS.length - 1 && (
                             <div className="flex items-center justify-center lg:px-3 rotate-90 lg:rotate-0">

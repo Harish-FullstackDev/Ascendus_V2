@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bgImage from "@/assets/Solutions/BusinessTechnologyPlatform/clean-core-band.webp";
 
 export default function BtpCleanCore() {
@@ -22,8 +22,8 @@ export default function BtpCleanCore() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative flex flex-col gap-2 max-w-[767px]"
             >
-                <h2 className="text-white text-2xl sm:text-[28px] font-semibold">Extend Without Disturbing the Core</h2>
-                <p className="text-white/90 text-base sm:text-lg font-light">Why extensions belong on the platform</p>
+                <h2 className="text-white text-2xl sm:text-[28px] font-medium">Extend Without Disturbing the Core</h2>
+                <p className="text-white/90 text-base sm:text-lg font-normal">Why extensions belong on the platform</p>
             </motion.div>
 
             <motion.div
@@ -31,7 +31,7 @@ export default function BtpCleanCore() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                className="relative w-full max-w-[1152px] flex flex-col gap-6 text-white/90 text-lg sm:text-2xl font-light leading-[1.4]"
+                className="relative w-full max-w-[1152px] flex flex-col gap-6 text-white/90 text-lg sm:text-2xl font-normal leading-[1.4]"
             >
                 <p>
                     Customizing SAP applications directly makes every upgrade harder. Building extensions on SAP BTP

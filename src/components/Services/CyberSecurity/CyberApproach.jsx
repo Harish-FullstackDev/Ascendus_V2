@@ -1,7 +1,7 @@
 "use client";
 
 import { LuRadar, LuRotateCcw, LuSearch, LuShield, LuSiren } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const STEPS = [
     {
@@ -41,8 +41,8 @@ export default function CyberApproach() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-center gap-2 max-w-[767px] mx-auto text-center"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Our <span className="text-[#2D8EC5]">Cybersecurity</span> Approach</h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Our <span className="text-[#2D8EC5]">Cybersecurity</span> Approach</h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Connected functions covering threat detection, response, and prevention end to end.
                 </p>
             </motion.div>
@@ -66,8 +66,8 @@ export default function CyberApproach() {
                                 <step.icon aria-hidden="true" strokeWidth={1.5} className="size-6 text-white" />
                             </div>
                             <div className="flex flex-col gap-2 min-w-0">
-                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{step.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light text-pretty lg:text-balance">{step.desc}</p>
+                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{step.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal text-pretty lg:text-balance">{step.desc}</p>
                             </div>
                         </motion.div>
                     ))}

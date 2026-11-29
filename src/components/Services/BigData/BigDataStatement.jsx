@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
 const CREDENTIALS = [
@@ -20,7 +20,7 @@ export default function BigDataStatement() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
-                            className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]"
+                            className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
                             Analyze, Adapt, <span className="text-[#2D8EC5]">Achieve</span>
                         </motion.h2>
@@ -30,7 +30,7 @@ export default function BigDataStatement() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.1 }}
-                            className="mb-4 text-[#55595E] text-base sm:text-lg font-light max-w-[560px]"
+                            className="mb-4 text-[#55595E] text-base sm:text-lg font-normal max-w-[560px]"
                         >
                             Big Data unlocks groundbreaking potential with real-time analytics, scalable processing,
                             and a cohesive data strategy to drive informed decision-making and innovation.

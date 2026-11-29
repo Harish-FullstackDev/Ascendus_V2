@@ -23,6 +23,15 @@ const nextConfig = {
   },
   devIndicators: false,
   trailingSlash: true,
+  // Smaller client bundles: import only the parts of these packages a page
+  // uses (lucide-react and react-icons are already optimised by default), and
+  // drop console.log/debug calls from production builds (errors and warnings stay).
+  experimental: {
+    optimizePackageImports: ['framer-motion', 'swiper'],
+  },
+  compiler: {
+    removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error', 'warn'] } : false,
+  },
   images: {
     // Serve AVIF first (smallest), WebP as fallback for browsers without AVIF.
     formats: ['image/avif', 'image/webp'],
@@ -38,7 +47,12 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return [
+    // trailingSlash is on, so Next's own redirect (/old -> /old/) runs before
+    // these and Next matches sources exactly: a source without a trailing
+    // slash never sees the /old/ request. withOptionalSlash() lets each source
+    // match both /old and /old/, so every old URL lands on its new page.
+    const withOptionalSlash = (r) => ({ ...r, source: `${r.source}{/}?` });
+    const permanent = [
       { source: '/contact-us', destination: '/contact/', permanent: true },
       { source: '/bookacall', destination: '/book-a-consultation/', permanent: true },
       { source: '/termsOfService', destination: '/legal/terms/', permanent: true },
@@ -84,7 +98,14 @@ const nextConfig = {
         'cyber-security': 'digital-transformation/cybersecurity',
         'internet-of-things': 'digital-transformation/iot',
       }).map(([from, to]) => ({ source: `/services/${from}`, destination: `/services/${to}/`, permanent: true })),
+    ].map(withOptionalSlash);
+    return [
+      ...permanent,
       // Applications are taken by the HRMS portal (Apply Now on each job page).
+      // Left without the optional slash on purpose: it only matches
+      // /careers/apply (which Next first sends to /careers/apply/), so it never
+      // fires, and /careers/apply/ is still a live page linked from
+      // DontSeeAMatchingRole. Decide on that page before making this match.
       { source: '/careers/apply', destination: '/careers/', permanent: false },
     ];
   },

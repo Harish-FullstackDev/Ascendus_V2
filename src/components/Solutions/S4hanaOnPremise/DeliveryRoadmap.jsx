@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { m as motion, useInView } from "framer-motion";
 import { LuArrowRightLeft, LuGauge, LuServer, LuSettings } from "react-icons/lu";
 
 const PHASES = [
@@ -59,7 +59,7 @@ function PhaseBanner({ item }) {
                 {item.points.map((point, i) => (
                     <li
                         key={point}
-                        className={`flex items-center gap-3 text-white/80 text-sm sm:text-xl lg:text-base xl:text-xl 2xl:text-2xl font-light transition-all duration-700 ease-out ${inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}
+                        className={`flex items-center gap-3 text-white/80 text-sm sm:text-xl lg:text-base xl:text-xl 2xl:text-2xl font-normal transition-all duration-700 ease-out ${inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}
                         style={{ transitionDelay: inView ? `${500 + i * 220}ms` : "0ms" }}
                     >
                         <span className="size-1.5 shrink-0 bg-[#2D8EC5]" />
@@ -79,7 +79,7 @@ function PhaseBanner({ item }) {
 function CardBlock({ item }) {
     return (
         <div className="flex w-full max-w-[420px] flex-col items-center gap-6 sm:max-w-[512px] lg:max-w-none lg:flex-1 lg:basis-1/2">
-            <h3 className="font-switzer text-left sm:text-center self-start sm:self-auto text-base font-semibold text-[#2E3033] sm:text-2xl">{item.title}</h3>
+            <h3 className="font-switzer text-left sm:text-center self-start sm:self-auto text-base font-medium text-[#2E3033] sm:text-2xl">{item.title}</h3>
             <PhaseBanner item={item} />
         </div>
     );
@@ -89,7 +89,7 @@ function CompanionBlock({ item }) {
     return (
         <div className="flex w-full max-w-[480px] items-center gap-4 px-2 sm:gap-5 sm:px-0 lg:max-w-none lg:flex-1 lg:basis-1/2">
             <div className="w-[4px] shrink-0 self-stretch bg-[#808a99] sm:w-[8px]" />
-            <p className="w-full text-base font-light leading-[1.5] text-[#55595E] sm:text-2xl">{item.desc}</p>
+            <p className="w-full text-base font-normal leading-[1.5] text-[#55595E] sm:text-2xl">{item.desc}</p>
         </div>
     );
 }
@@ -106,10 +106,10 @@ export default function DeliveryRoadmap() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex max-w-[772px] flex-col items-start sm:items-center gap-2 text-left sm:text-center self-start sm:self-auto"
                 >
-                    <h2 className="text-2xl font-semibold text-[#2E3033] sm:text-[28px]">
+                    <h2 className="text-2xl font-medium text-[#2E3033] sm:text-[28px]">
                         How We Deliver an <span className="text-[#2D8EC5]">On-Premises Deployment</span>
                     </h2>
-                    <p className="text-base font-light text-[#55595E] sm:text-lg">
+                    <p className="text-base font-normal text-[#55595E] sm:text-lg">
                         A phased path from landscape sizing to stable, supported operations.
                     </p>
                 </motion.div>

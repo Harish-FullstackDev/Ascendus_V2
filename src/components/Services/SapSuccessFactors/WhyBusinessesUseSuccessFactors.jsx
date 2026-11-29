@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import overviewImage from "@/assets/Services/SapSuccessFactors/why-businesses.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -18,7 +18,7 @@ export default function WhyBusinessesUseSuccessFactors() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col items-start sm:items-center gap-2 max-w-[860px] mx-auto text-left sm:text-center px-8"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                         Why Do Businesses Use <span className="text-[#2D8EC5]">SuccessFactors?</span>
                     </h2>
                     <ul className={`${INTRO_TAGS_CLASS} sm:justify-center pt-2`}>
@@ -42,10 +42,10 @@ export default function WhyBusinessesUseSuccessFactors() {
                     <div className="hidden sm:block absolute left-0 top-[64px] bottom-0 w-[9px] bg-[#1c5f85]" />
 
                     <div className="flex flex-col items-start text-left gap-5 w-full lg:flex-1 sm:pl-[54px] lg:pr-20">
-                        <h2 className="text-[#2E3033] text-lg sm:text-2xl font-semibold">
+                        <h3 className="text-[#2E3033] text-lg sm:text-2xl font-medium">
                             HR Strategy Aligned With <span className="text-[#2D8EC5]">Business Goals</span>
-                        </h2>
-                        <div className="text-[#55595E] text-base sm:text-lg font-light leading-relaxed flex flex-col gap-4">
+                        </h3>
+                        <div className="text-[#55595E] text-base sm:text-lg font-normal leading-relaxed flex flex-col gap-4">
                             <p>
                                 SuccessFactors is used by businesses to streamline HR processes, enhance talent
                                 management, and improve employee engagement. It helps align workforce strategies with
@@ -59,7 +59,7 @@ export default function WhyBusinessesUseSuccessFactors() {
                         </div>
                     </div>
                     <div className="relative w-full lg:w-[46%] lg:max-w-[569px] aspect-[569/300] shrink-0 bg-[#565656] rounded-ui-lg overflow-hidden">
-                        <Image src={overviewImage} alt="Colleagues working together on laptops at an office table" fill className="object-cover" />
+                        <Image src={overviewImage} alt="Colleagues working together on laptops at an office table" fill sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
                     </div>
                 </motion.div>
             </div>

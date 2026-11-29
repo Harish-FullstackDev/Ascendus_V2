@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const STEPS = [
     { title: "Record", desc: "Employees log time against projects and tasks as work happens." },
@@ -20,8 +20,8 @@ export default function TmLifecycle() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">From Timesheet to <span className="text-[#2D8EC5]">Invoice</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">From Timesheet to <span className="text-[#2D8EC5]">Invoice</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     How SAP T&amp;M connects every hour and every material to cost, billing, and reporting.
                 </p>
             </motion.div>
@@ -45,9 +45,9 @@ export default function TmLifecycle() {
                         <span className="absolute -left-12 top-0 flex size-10 items-center justify-center bg-[#1C5F85] text-white text-sm font-semibold rounded-ui-sm">
                             {index + 1}
                         </span>
-                        <h3 className="text-[#2E3033] text-lg sm:text-xl font-semibold pt-1.5">{step.title}</h3>
+                        <h3 className="text-[#2E3033] text-lg sm:text-xl font-medium pt-1.5">{step.title}</h3>
                         {/* text-pretty keeps the last line from ending on a single word. */}
-                        <p className="text-[#55595E] text-base sm:text-lg font-light text-pretty">{step.desc}</p>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal text-pretty">{step.desc}</p>
                     </motion.li>
                 ))}
             </ol>
@@ -71,13 +71,13 @@ export default function TmLifecycle() {
                         transition={{ duration: 0.45, delay: 0.2 + index * 0.12 }}
                         className="relative flex flex-col items-center text-center gap-4"
                     >
-                        <span className="relative z-10 flex size-12 items-center justify-center bg-[#1C5F85] text-white text-lg font-semibold rounded-ui-sm">
+                        <span className="relative z-10 flex size-12 items-center justify-center bg-[#1C5F85] text-white text-lg font-medium rounded-ui-sm">
                             {index + 1}
                         </span>
-                        <h3 className="text-[#2E3033] text-xl font-semibold">{step.title}</h3>
+                        <h3 className="text-[#2E3033] text-xl font-medium">{step.title}</h3>
                         {/* text-balance evens the line lengths in these narrow centred columns,
                             so no description ends on a lone word (works in all current browsers). */}
-                        <p className="text-[#55595E] text-base xl:text-lg font-light text-balance">{step.desc}</p>
+                        <p className="text-[#55595E] text-base xl:text-lg font-normal text-balance">{step.desc}</p>
                     </motion.li>
                 ))}
             </ol>

@@ -311,7 +311,7 @@ const Footer = () => {
         <div className="relative h-8 w-auto aspect-[4/1] mb-6 md:hidden">
           <Image
             src={logoSecondary}
-            alt="Ascendus Logo"
+            alt="Ascendus logo"
             fill
             style={{ objectFit: "contain", objectPosition: "left" }}
           />
@@ -326,7 +326,7 @@ const Footer = () => {
             <div key={column.heading} className="shrink-0">
               {/* A heading links out only when its section has a page of its own
                 (Industries and Services do); the rest stay plain labels. */}
-              <h2 className="text-white text-base lg:text-lg font-semibold mb-4">
+              <p className="text-white text-base lg:text-lg font-semibold mb-4">
                 {column.headingHref ? (
                   <Link href={column.headingHref} className={linkClass}>
                     {column.heading}
@@ -334,7 +334,7 @@ const Footer = () => {
                 ) : (
                   column.heading
                 )}
-              </h2>
+              </p>
 
               <ul className="space-y-2 text-sm">
                 {column.items.map((item) => (
@@ -362,8 +362,8 @@ const Footer = () => {
             <div className="relative h-9 w-40 aspect-[4/1]">
               <Image
                 src={logoSecondary}
-                alt="Ascendus Logo"
-                fill
+                alt="Ascendus logo"
+                fill sizes="160px"
                 style={{ objectFit: "contain", objectPosition: "right" }}
               />
             </div>

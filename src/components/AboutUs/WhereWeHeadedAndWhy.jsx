@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Eye, Target } from "lucide-react";
 import bandBg from "@/assets/AboutUs/vision-mission-bg.jpg";
 

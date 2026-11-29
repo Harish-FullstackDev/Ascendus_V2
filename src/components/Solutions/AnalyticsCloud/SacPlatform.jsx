@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import serviceDesignPhoto from "@/assets/Solutions/AnalyticsCloud/platform.webp";
 
 const BOXES = [
@@ -27,8 +27,8 @@ export default function SacPlatform() {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex flex-col gap-2"
                     >
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">One Platform for <span className="text-[#2D8EC5]">Analysis and Planning</span></h2>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">One Platform for <span className="text-[#2D8EC5]">Analysis and Planning</span></h2>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             Integrated business intelligence and planning, delivered from the cloud.
                         </p>
                     </motion.div>
@@ -45,8 +45,8 @@ export default function SacPlatform() {
                                 key={box.title}
                                 className="bg-white w-full sm:flex-1 lg:h-full flex flex-col items-start gap-12 lg:gap-16 px-6 py-8 rounded-ui-md"
                             >
-                                <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{box.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light">{box.desc}</p>
+                                <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{box.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal">{box.desc}</p>
                             </div>
                         ))}
                     </motion.div>

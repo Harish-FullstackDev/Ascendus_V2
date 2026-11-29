@@ -1,7 +1,7 @@
 "use client";
 
 import { LuClipboardList, LuLifeBuoy, LuPencilRuler, LuRocket, LuSearch, LuSettings } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 // Microsoft Sure Step's phases, each marked by a Lucide icon (same set and
 // treatment as the other service pages' methodology rows).
@@ -49,10 +49,10 @@ export default function SureStepApproach() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-4 w-full lg:w-[43%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                         How We Implement: <span className="text-[#2D8EC5]">Microsoft Sure Step</span>
                     </h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         Every Business Central implementation follows Microsoft&apos;s Sure Step phases, with guided
                         setup assistance at each stage so your team knows what is being configured and why.
                     </p>
@@ -76,8 +76,8 @@ export default function SureStepApproach() {
                                     <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                                 </div>
                                 <div className="flex-1 min-w-0 max-sm:w-full flex flex-col gap-2 sm:gap-3">
-                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{phase.title}</h3>
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light">{phase.desc}</p>
+                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{phase.title}</h3>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal">{phase.desc}</p>
                                 </div>
                             </div>
                             {index < PHASES.length - 1 && <div className="h-px w-full bg-[#d3dae2] max-sm:hidden" />}

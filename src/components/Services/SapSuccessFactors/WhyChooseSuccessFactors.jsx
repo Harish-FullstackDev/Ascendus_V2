@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import teamPhoto from "@/assets/Services/SapSuccessFactors/intro.webp";
 
 const BOXES = [
@@ -31,10 +31,10 @@ export default function WhyChooseSuccessFactors() {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex flex-col gap-2"
                     >
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                             Why Choose <span className="text-[#2D8EC5]">SAP SuccessFactors</span> for Your Business?
                         </h2>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             Transform and optimize your operations.
                         </p>
                     </motion.div>
@@ -54,8 +54,8 @@ export default function WhyChooseSuccessFactors() {
                                 key={box.title}
                                 className="bg-white w-full flex flex-col items-start gap-8 lg:gap-12 px-6 py-8 sm:grid sm:row-span-2 sm:grid-rows-subgrid rounded-ui-md"
                             >
-                                <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{box.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light">{box.desc}</p>
+                                <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{box.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal">{box.desc}</p>
                             </div>
                         ))}
                     </motion.div>

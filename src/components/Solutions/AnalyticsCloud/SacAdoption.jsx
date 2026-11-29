@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { LuChartColumn, LuLayers, LuPlug, LuUsers } from "react-icons/lu";
 import adoptionImage from "@/assets/Solutions/AnalyticsCloud/adoption.webp";
 
@@ -40,13 +40,13 @@ export default function SacAdoption() {
                     className="flex flex-col gap-6 w-full lg:w-[45%] shrink-0 lg:sticky lg:top-28"
                 >
                     <div className="flex flex-col gap-2">
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">How We Bring <br className="sm:hidden" />SAP Analytics Cloud <span className="text-[#2D8EC5]">to Life</span></h2>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Bring <br className="sm:hidden" />SAP Analytics Cloud <span className="text-[#2D8EC5]">to Life</span></h2>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             From the first data connection to insight shared across the organization.
                         </p>
                     </div>
                     <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#565656] rounded-ui-lg">
-                        <Image src={adoptionImage} alt="" fill className="object-cover" />
+                        <Image src={adoptionImage} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
                     </div>
                 </motion.div>
 
@@ -69,8 +69,8 @@ export default function SacAdoption() {
                                 <step.icon aria-hidden="true" strokeWidth={1.5} className="size-5 sm:size-6" />
                             </span>
                             <div className="flex flex-col gap-2 min-w-0 pt-1 sm:pt-2">
-                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{step.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light text-pretty">{step.desc}</p>
+                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{step.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal text-pretty">{step.desc}</p>
                             </div>
                         </motion.div>
                     ))}

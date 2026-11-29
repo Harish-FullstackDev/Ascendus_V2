@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import journeyBg from "@/assets/Services/MicrosoftMigration/migration-journey.webp";
 
 const STEPS = [
@@ -38,8 +38,8 @@ export default function MigrationJourney() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[841px] text-left sm:text-center self-start sm:self-auto px-8"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Our <span className="text-[#2D8EC5]">Migration Journey</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Our <span className="text-[#2D8EC5]">Migration Journey</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Five stages that move your business to Microsoft without disrupting it.
                 </p>
             </motion.div>
@@ -60,7 +60,7 @@ export default function MigrationJourney() {
                         </div>
                         <div className="flex flex-col gap-1">
                             <p className="text-[#2E3033] text-base font-semibold">{step.title}</p>
-                            <p className="text-[#55595E] text-sm font-light leading-snug">{step.desc}</p>
+                            <p className="text-[#55595E] text-sm font-normal leading-snug">{step.desc}</p>
                         </div>
                     </motion.div>
                 ))}
@@ -87,13 +87,13 @@ export default function MigrationJourney() {
                                 className={`relative flex-1 flex flex-col items-center justify-center gap-5 px-4 text-left transition-colors duration-300 ${isHovered ? "bg-[#00447A]/80 cursor-pointer" : "cursor-pointer"
                                     }`}
                             >
-                                <h2 className="text-white text-xl font-semibold w-full max-w-[240px]">{step.title}</h2>
+                                <h3 className="text-white text-xl font-medium w-full max-w-[240px]">{step.title}</h3>
                                 {isHovered && (
                                     <motion.p
                                         initial={{ opacity: 0, y: 8 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ duration: 0.3 }}
-                                        className="text-white text-lg font-light leading-snug w-full max-w-[240px]"
+                                        className="text-white text-lg font-normal leading-snug w-full max-w-[240px]"
                                     >
                                         {step.desc}
                                     </motion.p>

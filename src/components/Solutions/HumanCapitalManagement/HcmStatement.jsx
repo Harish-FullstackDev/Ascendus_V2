@@ -1,5 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import buildingPhoto from "@/assets/Solutions/HumanCapitalManagement/Intelligent_Cost_of_Inefficency.webp";
 
 export default function HcmStatement() {
@@ -20,8 +20,8 @@ export default function HcmStatement() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative z-10 flex flex-col justify-center gap-4 sm:gap-12 px-8 py-10 sm:px-[64px] sm:py-16"
             >
-                <h2 className="text-white text-base sm:text-2xl font-light">From Hire to Retire</h2>
-                <p className="text-white text-xl sm:text-[32px] font-light leading-snug max-w-[980px]">
+                <h2 className="text-white text-base sm:text-2xl font-normal">From Hire to Retire</h2>
+                <p className="text-white text-xl sm:text-[32px] font-normal leading-snug max-w-[980px]">
                     &ldquo;Every payslip, leave request, and promotion draws on the same employee record, so it has
                     to be right the first time.&rdquo;
                 </p>

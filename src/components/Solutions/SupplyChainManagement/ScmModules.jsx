@@ -90,8 +90,8 @@ export default function ScmModules() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[780px] mx-auto text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Modules of <span className="text-[#2D8EC5]">Supply Chain Management</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">Modules covering planning, warehousing, transportation, event monitoring, global trade, and end-to-end visibility.</p>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Modules of <span className="text-[#2D8EC5]">Supply Chain Management</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">Modules covering planning, warehousing, transportation, event monitoring, global trade, and end-to-end visibility.</p>
             </motion.div>
 
             <div className="flex flex-col lg:flex-row max-w-screen mx-auto lg:h-[580px] pt-10 lg:pt-16">
@@ -125,7 +125,7 @@ export default function ScmModules() {
                                         initial={{ opacity: 0, x: -8 }}
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 + i * 0.2 }}
-                                        className="flex items-center gap-3 text-white/80 text-base font-light"
+                                        className="flex items-center gap-3 text-white/80 text-base font-normal"
                                     >
                                         <span className="size-1.5 shrink-0 bg-[#2D8EC5]" />
                                         {point}
@@ -167,7 +167,7 @@ export default function ScmModules() {
                                         />
                                     )}
                                     <div className="relative flex flex-col gap-3 ">
-                                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{item.title}</h3>
+                                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{item.title}</h3>
                                         <AnimatePresence initial={false}>
                                             {isActive && (
                                                 <motion.div

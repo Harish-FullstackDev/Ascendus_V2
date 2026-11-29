@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import Image from "next/image";
 import { MdLockOutline } from "react-icons/md";
 import { LuKeyRound } from "react-icons/lu";
@@ -62,7 +62,7 @@ export default function PrivacyAndDataprotection() {
             viewport={{ once: true }}
           >
             <motion.span className="text-blue-500">✦</motion.span>
-            <p className="text-xs sm:text-sm font-medium tracking-widest uppercase">
+            <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase">
               Privacy & Data Protection
             </p>
           </motion.div>
@@ -93,7 +93,7 @@ export default function PrivacyAndDataprotection() {
             <Image
               src="/trustcenter/Data.webp"
               alt=""
-              fill
+              fill sizes="(min-width: 1024px) 57vw, 100vw"
               className="object-cover rounded-ui-lg"
               priority
             />

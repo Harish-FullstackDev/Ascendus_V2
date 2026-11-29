@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowRight, Layers, ReceiptText, Cloud, Code2, Workflow } from "lucide-react";
 
 // Five division cards in the playbook priority order (content plan 2.3 item 3),

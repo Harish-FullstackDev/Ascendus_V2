@@ -20,6 +20,8 @@ export async function generateMetadata({ params }) {
         },
         openGraph: {
             type: "article",
+            siteName: "Ascendus",
+            locale: "en_US",
             title: caseStudy.title,
             description: caseStudy.summary,
             url: `/case-studies/${slug}/`,
@@ -27,6 +29,12 @@ export async function generateMetadata({ params }) {
             images: caseStudy.cover_image
                 ? [{ url: caseStudy.cover_image, width: 1200, height: 630, alt: caseStudy.title }]
                 : [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: caseStudy.title,
+            description: caseStudy.summary,
+            images: [caseStudy.cover_image || "/og-image.png?v=4"],
         },
     };
 }
@@ -57,7 +65,16 @@ export default async function CaseStudyDetailPage({ params }) {
             {schemas.map((schema, i) => (
                 <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
             ))}
-        <InsightDetail item={caseStudy} basePath="/case-studies" backLabel="Back to Case Studies" />
+        <InsightDetail
+          item={caseStudy}
+          basePath="/case-studies"
+          backLabel="Back to Case Studies"
+          cta={{
+            title: "Facing a Similar Challenge?",
+            description: "Tell us about your situation and we will share how we approached it.",
+            buttonLabel: "Discuss a Similar Business Challenge",
+          }}
+        />
         </>
     );
 }

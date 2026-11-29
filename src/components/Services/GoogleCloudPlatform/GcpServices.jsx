@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { LuBrainCircuit, LuCodeXml, LuCpu, LuDatabase, LuNetwork, LuShieldCheck } from "react-icons/lu";
 
 const SERVICES = [
@@ -101,10 +101,10 @@ export default function GcpServices() {
                 // description keeps its 767px measure.
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[1074px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold lg:whitespace-nowrap">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium lg:whitespace-nowrap">
                     Unlocking the Power of <span className="text-[#2D8EC5]">Google Cloud Platform</span> Services at Ascendus
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light max-w-[767px]">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal max-w-[767px]">
                     The Google Cloud service families we design, deploy, and run for our clients
                 </p>
             </motion.div>
@@ -124,8 +124,8 @@ export default function GcpServices() {
                         <CardBackground isActive={false} />
                         <div className="relative flex flex-col justify-start gap-2 px-4 py-5">
                             <ServiceIcon service={service} isActive={false} className="self-start size-14 mb-2" />
-                            <h3 className="font-switzer text-white text-xl font-semibold">{service.title}</h3>
-                            <p className="text-white/85 text-sm font-light text-pretty">{service.desc}</p>
+                            <h3 className="font-switzer text-white text-xl font-medium">{service.title}</h3>
+                            <p className="text-white/85 text-sm font-normal text-pretty">{service.desc}</p>
                         </div>
                     </motion.div>
                 ))}
@@ -152,7 +152,7 @@ export default function GcpServices() {
                                 as the description row opens it takes room from that row, so
                                 the icon eases smaller instead of running into the copy. */}
                             <div className="absolute inset-0 flex flex-col px-6 pt-8 pb-6 text-left">
-                                <h3 className="font-switzer text-white text-xl sm:text-2xl font-semibold">{service.title}</h3>
+                                <h3 className="font-switzer text-white text-xl sm:text-2xl font-medium">{service.title}</h3>
                                 <div className="flex-1 min-h-0 flex justify-center items-start pt-5">
                                     <ServiceIcon service={service} isActive={isActive} className="h-full max-h-[10rem] w-auto" />
                                 </div>
@@ -160,7 +160,7 @@ export default function GcpServices() {
                                     className={`grid transition-[grid-template-rows] duration-500 ease-out ${isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                                 >
                                     <div className="overflow-hidden">
-                                        <p className="text-white/85 text-base xl:text-lg font-light pt-4 text-pretty">{service.desc}</p>
+                                        <p className="text-white/85 text-base xl:text-lg font-normal pt-4 text-pretty">{service.desc}</p>
                                     </div>
                                 </div>
                             </div>

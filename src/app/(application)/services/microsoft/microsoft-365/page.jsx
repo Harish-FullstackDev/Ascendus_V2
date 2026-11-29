@@ -5,15 +5,24 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 // Placeholder until this page has content: kept out of the index and sitemap.
 export const metadata = {
   alternates: { canonical: "/services/microsoft/microsoft-365/" },
-  description: "Microsoft 365 from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+  description: "Microsoft 365 services for productivity, collaboration and secure communication across your organisation. Full details are coming soon; book a consultation.",
   openGraph: {
-    title: "Microsoft 365 | Ascendus",
-    description: "Microsoft 365 from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "Microsoft 365 Services | Ascendus",
+    description: "Microsoft 365 services for productivity, collaboration and secure communication across your organisation. Full details are coming soon; book a consultation.",
     url: "/services/microsoft/microsoft-365/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
   robots: { index: false, follow: true },
-  title: "Microsoft 365",
+  title: "Microsoft 365 Services",
+  twitter: {
+    card: "summary_large_image",
+    title: "Microsoft 365 Services | Ascendus",
+    description: "Microsoft 365 services for productivity, collaboration and secure communication across your organisation. Full details are coming soon; book a consultation.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

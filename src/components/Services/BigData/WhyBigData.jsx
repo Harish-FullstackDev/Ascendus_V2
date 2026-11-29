@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
 // The three capabilities the old-site paragraph names, pulled out as highlights.
@@ -18,7 +18,7 @@ export default function WhyBigData() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
-                            className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]"
+                            className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
                             Why <span className="text-[#2D8EC5]">Big Data?</span>
                         </motion.h2>
@@ -27,7 +27,7 @@ export default function WhyBigData() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.1 }}
-                            className="text-[#2d8ec5] text-base sm:text-lg font-light"
+                            className="text-[#2d8ec5] text-base sm:text-lg font-normal"
                         >
                             Leverage and Evolve with Big Data.
                         </motion.p>
@@ -46,7 +46,7 @@ export default function WhyBigData() {
                         transition={{ duration: 0.6, delay: 0.1 }}
                         className="flex flex-col gap-6 max-lg:mt-6"
                     >
-                        <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                             Big Data provides transformative insights from vast datasets, enabling real-time decisions,
                             predictive analytics, and advanced business strategies. By optimizing processes, analyzing
                             market trends, and tailoring actions to customer preferences, Big Data ensures businesses

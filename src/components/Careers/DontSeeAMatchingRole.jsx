@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import teamPhoto from "@/assets/Careers/dont-see-a-matching-role.webp";
 import iconArrow from "@/assets/Careers/icons/arrow-right-16-light.svg";

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { m as motion, AnimatePresence } from "framer-motion";
 import assessmentImg from "@/assets/Services/MicrosoftAms/tier-functional.webp";
 import useCasesImg from "@/assets/Services/MicrosoftRollout/outcomes.webp";
 import accessImg from "@/assets/Services/MicrosoftAms/tier-technical.webp";
@@ -42,8 +43,8 @@ function Points({ points, dark = false }) {
     return (
         <ul className="flex flex-col gap-2">
             {points.map((point) => (
-                <li key={point} className={`flex items-start gap-3 text-base font-light leading-[1.5] ${dark ? "text-white/80" : "text-[#55595E]"}`}>
-                    <span aria-hidden className="mt-[9px] size-[6px] shrink-0 rounded-full bg-[#2D8EC5]" />
+                <li key={point} className="flex items-start gap-3 text-[#55595E] text-base font-normal leading-[1.5]">
+                    <span className="mt-[9px] h-[6px] w-[6px] shrink-0 bg-[#2D8EC5]" />
                     {point}
                 </li>
             ))}
@@ -58,6 +59,9 @@ function Points({ points, dark = false }) {
 export default function M365Capabilities() {
     const track = useRef(null);
     const [active, setActive] = useState(0);
+    const activeIndex = active;
+    const setActiveIndex = setActive;
+    const current = CAPABILITIES[active];
 
     useEffect(() => {
         let frame = 0;
@@ -104,75 +108,90 @@ export default function M365Capabilities() {
     );
 
     return (
-        <section id="m365-capabilities" className="w-full scroll-mt-[68px] bg-white">
-            {/* Phones and tablets */}
-            <div className="flex flex-col gap-10 px-8 py-16 sm:px-[64px] lg:hidden">
-                {heading}
+        <section id="m365-capabilities" className="w-full scroll-mt-24 bg-white py-10 sm:py-16 flex flex-col gap-10 sm:gap-14">
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="flex flex-col items-center gap-2 max-w-[820px] mx-auto text-center px-8 sm:px-[64px]"
+            >
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
+                    What We <span className="text-[#2D8EC5]">Deliver</span>
+                </h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.4]">
+                    Four capabilities that bring structure and control to your Microsoft 365 environment.
+                </p>
+            </motion.div>
+
+            {/* Phones */}
+            <div className="flex flex-col gap-10 px-8 lg:hidden">
                 {CAPABILITIES.map((item) => (
                     <div key={item.title} className="flex flex-col gap-4">
                         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-ui-lg bg-[#565656]">
                             <Image src={item.image} alt={item.alt} fill sizes="100vw" className="object-cover" />
                         </div>
-                        <h3 className="text-xl font-medium text-[#2E3033]">{item.title}</h3>
-                        <p className="text-base font-light leading-[1.5] text-[#55595E]">{item.desc}</p>
+                        <h3 className="text-[#2E3033] text-xl font-medium">{item.title}</h3>
+                        <p className="text-[#55595E] text-base font-normal leading-[1.5]">{item.desc}</p>
                         <Points points={item.points} />
                     </div>
                 ))}
             </div>
 
-            {/* Desktop: two screens of scroll pinned to one */}
-            <div ref={track} className="relative hidden h-[200vh] lg:block motion-reduce:h-auto">
-                <div className="sticky top-0 flex h-screen items-center px-[64px] py-16 motion-reduce:static motion-reduce:h-auto">
-                    <div className="grid w-full grid-cols-12 items-center gap-12">
-                        <div className="col-span-5 flex flex-col gap-10">
-                            {heading}
-                            <ol className="flex flex-col border-t border-[#C9CFD6]">
-                                {CAPABILITIES.map((item, index) => {
-                                    const isActive = index === active;
-                                    return (
-                                        <li key={item.title} className="border-b border-[#C9CFD6]">
-                                            <button
-                                                type="button"
-                                                onClick={() => jumpTo(index)}
-                                                aria-current={isActive ? "step" : undefined}
-                                                className="group flex w-full items-center gap-4 py-4 text-left"
-                                            >
-                                                <span
-                                                    aria-hidden
-                                                    className={`h-[2px] transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${isActive ? "w-8 bg-[#2D8EC5]" : "w-3 bg-[#C9CFD6] group-hover:w-5"}`}
-                                                />
-                                                <h3 className={`text-xl xl:text-2xl font-medium transition-colors duration-300 ${isActive ? "text-[#2E3033]" : "text-[#8A9099] group-hover:text-[#2E3033]"}`}>
-                                                    {item.title}
-                                                </h3>
-                                            </button>
-                                            <div className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-                                                <div className="overflow-hidden">
-                                                    <div className="flex flex-col gap-4 pb-6 pl-12">
-                                                        <p className="text-lg font-light leading-[1.5] text-[#2E3033]">{item.desc}</p>
-                                                        <Points points={item.points} />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    );
-                                })}
-                            </ol>
-                        </div>
+            {/* Desktop */}
+            <div className="hidden lg:flex w-full pl-[64px] items-stretch">
+                <div className="flex flex-col justify-between w-[38%] pr-10 shrink-0">
+                    {CAPABILITIES.map((item, index) => {
+                        const isActive = index === activeIndex;
+                        return (
+                            <button
+                                key={item.title}
+                                type="button"
+                                onMouseEnter={() => setActiveIndex(index)}
+                                onClick={() => setActiveIndex(index)}
+                                aria-pressed={isActive}
+                                className={`text-left w-full py-4 px-5 border-l-[3px] transition-colors ${isActive ? "border-[#2d8ec5]" : "border-[#6c6c6c]/40"}`}
+                            >
+                                <span className={`block text-sm mb-1 transition-colors ${isActive ? "text-[#2D8EC5]" : "text-[#6c6c6c]/60"}`}>
+                                    0{index + 1}
+                                </span>
+                                <h3 className={`text-xl xl:text-2xl font-medium leading-[1.3] transition-colors ${isActive ? "text-[#10161d]" : "text-[#6c6c6c]/70"}`}>
+                                    {item.title}
+                                </h3>
+                            </button>
+                        );
+                    })}
+                </div>
 
-                        <div className="relative col-span-7 aspect-[4/3] max-h-[calc(100vh-128px)] w-full overflow-hidden rounded-ui-lg bg-[#1c5f85]">
-                            {CAPABILITIES.map((item, index) => (
-                                <Image
-                                    key={item.title}
-                                    src={item.image}
-                                    alt={index === active ? item.alt : ""}
-                                    aria-hidden={index !== active}
-                                    fill
-                                    sizes="60vw"
-                                    className={`object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${index === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
-                                        }`}
-                                />
-                            ))}
-                        </div>
+                <div className="relative w-[62%] aspect-[825/600] overflow-hidden rounded-l-ui-lg bg-[#1c5f85]">
+                    <AnimatePresence initial={false}>
+                        <motion.div
+                            key={current.title}
+                            initial={{ opacity: 0, scale: 1.03 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.6, ease: "easeOut" }}
+                            className="absolute inset-0"
+                        >
+                            <Image src={current.image} alt={current.alt} fill sizes="62vw" className="object-cover" />
+                        </motion.div>
+                    </AnimatePresence>
+
+                    <div className="absolute left-[18%] right-0 bottom-0 bg-white p-8 xl:p-10 min-h-[46%]">
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={current.title}
+                                initial={{ opacity: 0, y: 12 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -12 }}
+                                transition={{ duration: 0.35, ease: "easeOut" }}
+                                className="flex flex-col gap-4"
+                            >
+                                <p className="text-[#2D8EC5] text-base">{current.title}</p>
+                                <p className="text-[#2E3033] text-lg xl:text-2xl font-normal leading-[1.4]">{current.desc}</p>
+                                <Points points={current.points} />
+                            </motion.div>
+                        </AnimatePresence>
                     </div>
                 </div>
             </div>

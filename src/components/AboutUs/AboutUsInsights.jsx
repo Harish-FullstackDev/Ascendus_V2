@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { staticBlogsData } from "@/data/blogsData";
 
@@ -65,8 +65,8 @@ export default function AboutUsInsights() {
                                     />
                                 </div>
                                 <div className="flex flex-1 flex-col gap-2 p-5">
-                                    <h3 className="text-base font-medium uppercase tracking-[0.5px] text-[#0e2b4b]">{post.category}</h3>
-                                    <p className="text-sm leading-[1.4] text-[#415773]">{post.title}</p>
+                                    <p className="text-base font-medium uppercase tracking-[0.5px] text-[#0e2b4b]">{post.category}</p>
+                                    <h3 className="text-sm leading-[1.4] text-[#415773]">{post.title}</h3>
                                     <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm text-[#0e2b4b] group-hover:text-[#0061af]">
                                         Read Article
                                         <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />

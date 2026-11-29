@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import controlImage from "@/assets/Solutions/S4hanaPrivateCloud/control.webp";
 
 const POINTS = [
@@ -26,10 +26,10 @@ export default function ControlAndDedication() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Dedicated Infrastructure, <span className="text-[#2D8EC5]">Complete Control</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     One environment, one organization: the private edition keeps your ERP isolated from other
                     tenants and governed by your own policies.
                 </p>
@@ -44,7 +44,7 @@ export default function ControlAndDedication() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="relative w-full sm:w-[38%] sm:max-w-[442px] aspect-[442/417] shrink-0 self-start overflow-hidden rounded-ui-md"
                 >
-                    <Image src={controlImage} alt="Colleagues reviewing documents together beside their laptops" fill className="object-cover" />
+                    <Image src={controlImage} alt="Colleagues reviewing documents together beside their laptops" fill sizes="(min-width: 640px) 38vw, 100vw" className="object-cover" />
                 </motion.div>
 
                 <motion.div
@@ -56,8 +56,8 @@ export default function ControlAndDedication() {
                 >
                     {POINTS.map((point) => (
                         <div key={point.title} className="flex flex-col gap-3 border-l-[3px] border-[#2d8ec5] pl-5">
-                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{point.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">{point.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{point.title}</h3>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">{point.desc}</p>
                         </div>
                     ))}
                 </motion.div>

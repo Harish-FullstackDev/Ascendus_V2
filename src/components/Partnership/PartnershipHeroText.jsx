@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 // Figma places the copy block at 202/800 of the hero frame (~25% from the top)
 // and runs the hairline rule the full width of the text column, so both are

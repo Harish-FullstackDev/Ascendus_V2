@@ -4,14 +4,23 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/sap/implementation/" },
-  description: "GROW with SAP implementation services: scale efficiently by integrating finances, operations, and customer relationships through the SAP S/4HANA ERP suite.",
+  description: "GROW with SAP implementation for growing businesses: SAP S/4HANA Cloud ERP that connects finance, operations and customer processes so you can scale.",
   openGraph: {
-    title: "GROW with SAP | Ascendus",
-    description: "GROW with SAP implementation services: scale efficiently by integrating finances, operations, and customer relationships through the SAP S/4HANA ERP suite.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "GROW with SAP Implementation Services | Ascendus",
+    description: "GROW with SAP implementation for growing businesses: SAP S/4HANA Cloud ERP that connects finance, operations and customer processes so you can scale.",
     url: "/services/sap/implementation/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "GROW with SAP",
+  title: "GROW with SAP Implementation Services",
+  twitter: {
+    card: "summary_large_image",
+    title: "GROW with SAP Implementation Services | Ascendus",
+    description: "GROW with SAP implementation for growing businesses: SAP S/4HANA Cloud ERP that connects finance, operations and customer processes so you can scale.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {
@@ -19,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/sap/implementation/")
   );
   const serviceSchema = generateServiceSchema({
-    name: metadata.title,
+    name: "GROW with SAP Implementation",
     description: metadata.description,
     url: "/services/sap/implementation/",
   });

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import PhoneTabDots, { phoneSwipeProps } from "@/components/CommonComponents/PhoneTabPager";
 import panelImage from "@/assets/Services/Azure/services-panel.webp";
 import azureLogo from "@/assets/Services/Azure/icons/microsoft-azure.svg";
@@ -41,13 +41,13 @@ function ServiceCard({ item, large }) {
     return (
         <div className="flex flex-col gap-4 sm:gap-6">
             <div className="relative h-10 w-36 shrink-0">
-                <Image src={azureLogo} alt="Microsoft Azure logo" fill className="object-contain object-left" />
+                <Image src={azureLogo} alt="Microsoft Azure logo" fill sizes="144px" className="object-contain object-left" />
             </div>
             <div className="flex flex-col gap-1">
                 <p className="text-[#2D8EC5] text-sm sm:text-base font-normal">{item.title}</p>
-                {item.note && <p className="text-[#55595E] text-sm font-light">{item.note}</p>}
+                {item.note && <p className="text-[#55595E] text-sm font-normal">{item.note}</p>}
             </div>
-            <p className={`text-[#55595E] font-light leading-[1.4] ${large ? "text-base sm:text-lg xl:text-2xl" : "text-base"}`}>
+            <p className={`text-[#55595E] font-normal leading-[1.4] ${large ? "text-base sm:text-lg xl:text-2xl" : "text-base"}`}>
                 {item.desc}
             </p>
         </div>
@@ -88,10 +88,10 @@ export default function AzureServices() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-center gap-2 max-w-[880px] text-center px-8 sm:px-[64px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Improving Business Operations at Ascendus with <span className="text-[#2D8EC5]">Azure Services</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.4]">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.4]">
                     The Azure services we design, deploy, and manage across compute, data, containers, identity, and
                     integration.
                 </p>
@@ -115,7 +115,7 @@ export default function AzureServices() {
                                 className={`text-left w-full py-[10px] px-[15px] border-l-[3px] transition-colors ${isActive ? "border-[#2d8ec5]" : "border-[#6c6c6c]/60"}`}
                             >
                                 <h3
-                                    className={`font-switzer text-base sm:text-xl xl:text-2xl font-semibold leading-[1.4] transition-colors ${isActive ? "text-[#10161d]" : "text-[#6c6c6c]/70"}`}
+                                    className={`font-switzer text-base sm:text-xl xl:text-2xl font-medium leading-[1.4] transition-colors ${isActive ? "text-[#10161d]" : "text-[#6c6c6c]/70"}`}
                                 >
                                     {item.title}
                                 </h3>
@@ -131,7 +131,7 @@ export default function AzureServices() {
                         shape with the card absolutely placed. */}
                     {/* Phones: swipe to change item; pb-12 leaves photo below the card for the dots. */}
                     <motion.div {...phoneSwipeProps(go)} className="relative bg-[#1c5f85] w-full overflow-hidden pt-[28%] pl-[10%] pr-[6%] pb-12 sm:p-0 sm:aspect-[825/587] rounded-ui-lg lg:rounded-r-none">
-                        <Image src={panelImage} alt="" fill className="object-cover" />
+                        <Image src={panelImage} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
                         {/* Every item is rendered in the same grid cell, so the card is
                             always as tall as the longest one and keeps its size when the
                             tab changes; only the visible item swaps (fade + slight rise). */}

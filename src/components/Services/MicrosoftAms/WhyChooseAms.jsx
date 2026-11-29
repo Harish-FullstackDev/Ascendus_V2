@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import amsPhoto from "@/assets/Services/MicrosoftAms/why-choose-ams.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -34,19 +34,19 @@ export default function WhyChooseAms() {
                     <Image
                         src={amsPhoto}
                         alt=""
-                        fill
+                        fill sizes="(min-width: 1024px) 42vw, 100vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/55" />
 
                     <div className="absolute inset-x-8 bottom-8 flex flex-col gap-3 sm:inset-x-[64px] sm:bottom-12 lg:left-[64px] lg:right-10">
-                        <h2 className="text-2xl sm:text-[28px] font-semibold text-white">
+                        <h2 className="text-2xl sm:text-[28px] font-medium text-white">
                             Why Choose Application &amp; Management Services?
                         </h2>
                         <p className="text-base sm:text-lg font-normal text-white">
                             Simplify and enhance application performance.
                         </p>
-                        <p className="text-base font-light leading-snug text-white/90 sm:text-lg">
+                        <p className="text-base font-normal leading-snug text-white/90 sm:text-lg">
                             Application &amp; Management Services ensure seamless operations, improved application
                             functionality, and effective resource management for business success.
                         </p>
@@ -60,10 +60,10 @@ export default function WhyChooseAms() {
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                     className="relative w-full lg:flex-1 lg:max-w-[800px] self-center bg-white shadow-[2px_2px_46px_rgba(0,0,0,0.15)] flex flex-col justify-center gap-6 px-8 sm:px-12 py-10 sm:py-12 lg:rounded-ui-lg"
                 >
-                    <h2 className="text-[#2E3033] text-xl sm:text-2xl font-semibold">
+                    <h3 className="text-[#2E3033] text-xl sm:text-2xl font-medium">
                         Reasons for Choosing <span className="text-[#2D8EC5]">AMS</span> for Your Business
-                    </h2>
-                    <ul className="list-disc pl-5 text-base sm:text-lg font-light leading-[1.5] text-[#55595E] sm:pl-6 flex flex-col gap-3">
+                    </h3>
+                    <ul className="list-disc pl-5 text-base sm:text-lg font-normal leading-[1.5] text-[#55595E] sm:pl-6 flex flex-col gap-3">
                         {REASONS.map((reason) => (
                             <li key={reason}>{reason}</li>
                         ))}

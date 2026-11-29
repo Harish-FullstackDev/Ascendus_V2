@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 const ROW_1 = [
     { title: "Efficiency & Productivity", desc: "Tailored solutions automate processes and improve efficiency, increasing productivity across teams." },
     { title: "Better User Experiences", desc: "Software built around your business needs delivers enhanced experiences for customers and employees." },
@@ -21,8 +21,8 @@ const Card = ({ title, desc, index }) => (
         transition={{ duration: 0.4, delay: index * 0.06 }}
         className="flex flex-col gap-4"
     >
-        <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{title}</h3>
-        <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.4] text-pretty">{desc}</p>
+        <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{title}</h3>
+        <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.4] text-pretty">{desc}</p>
     </motion.div>
 );
 
@@ -38,8 +38,8 @@ const PhoneItem = ({ title, desc, index }) => (
     >
         <div className="flex items-start">
             <div className="flex-1 min-w-0 flex flex-col gap-2">
-                <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{title}</h3>
-                <p className="text-[#55595E] text-base font-light leading-[1.4] text-pretty">{desc}</p>
+                <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{title}</h3>
+                <p className="text-[#55595E] text-base font-normal leading-[1.4] text-pretty">{desc}</p>
             </div>
         </div>
         <div className="h-px w-full bg-[#d3dae2]" />
@@ -85,10 +85,10 @@ export default function SoftwareInvestment() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-4 text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16 w-full"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Why Invest in <span className="text-[#2D8EC5]">Software Development</span> for Your Business?
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light max-w-[960px] text-balance">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal max-w-[960px] text-balance">
                     Custom software gives your business solutions built around its own needs, automating processes,
                     lifting productivity, and improving the experience for customers and employees. It scales and
                     adapts as market demands change, and brings better data management, security, and integration

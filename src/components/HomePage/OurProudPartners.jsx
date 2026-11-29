@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import sapLogo from "@/assets/HomePage/OurProudPartners/sap.svg";
 import microsoftLogo from "@/assets/HomePage/OurProudPartners/microsoft.svg";
 import awsLogo from "@/assets/HomePage/OurProudPartners/aws.png";
@@ -78,7 +78,7 @@ export function PartnerLogoMarquee() {
                                 <Image
                                     key={partner.name}
                                     src={partner.logo}
-                                    alt={copy === 1 ? "" : partner.name}
+                                    alt={copy === 1 ? "" : `${partner.name} logo`}
                                     width={partner.width}
                                     height={partner.height}
                                     style={{ "--logo-h": `${partner.height}px` }}
@@ -104,7 +104,7 @@ export default function OurProudPartners() {
                 className="flex flex-col items-center gap-8 w-full"
             >
                 {/* Same size, weight and accent as the FAQ heading below ("Actually Ask"). */}
-                <h2 className="text-2xl sm:text-[28px] font-semibold text-center max-w-[818px]">
+                <h2 className="text-2xl sm:text-[28px] font-medium text-center max-w-[818px]">
                     <span className="text-[#2E3033]">Our Proud </span>
                     <span className="text-[#2D8EC5]">Partners</span>
                 </h2>

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bandPhoto from "@/assets/Services/MicrosoftAms/reliability-band.webp";
 
 export default function PerformanceMeetsReliability() {
@@ -23,8 +23,8 @@ export default function PerformanceMeetsReliability() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative z-10 min-h-[300px] sm:min-h-[340px] flex flex-col justify-center gap-4 sm:gap-12 px-8 sm:px-[64px] py-10 sm:py-16"
             >
-                <h2 className="text-white text-base sm:text-2xl font-light">Where Performance Meets Reliability</h2>
-                <p className="text-white text-lg sm:text-[32px] font-light leading-snug max-w-[1240px] text-balance">
+                <h2 className="text-white text-base sm:text-2xl font-normal">Where Performance Meets Reliability</h2>
+                <p className="text-white text-lg sm:text-[32px] font-normal leading-snug max-w-[1240px] text-balance">
                     &ldquo;Applications that are monitored, maintained, and improved every month stop being a source
                     of disruption and become a platform the business can grow on.&rdquo;
                 </p>

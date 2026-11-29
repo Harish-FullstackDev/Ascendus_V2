@@ -3,15 +3,24 @@ import { generateBreadcrumbSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
+  title: "Book a Consultation",
+  description: "Book a working session with an Ascendus architect or practice lead. Choose the consultation type and tell us what your SAP, cloud or IT estate looks like now.",
   alternates: { canonical: "/book-a-consultation/" },
-  description: "Book a working session with an architect or practice lead. Choose the consultation type and tell us what your estate looks like now.",
   openGraph: {
+    type: "website",
+    siteName: "Ascendus",
+    locale: "en_US",
     title: "Book a Consultation | Ascendus",
-    description: "Book a working session with an architect or practice lead. Choose the consultation type and tell us what your estate looks like now.",
+    description: "Book a working session with an Ascendus architect or practice lead. Choose the consultation type and tell us what your SAP, cloud or IT estate looks like now.",
     url: "/book-a-consultation/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "Book a Consultation",
+  twitter: {
+    card: "summary_large_image",
+    title: "Book a Consultation | Ascendus",
+    description: "Book a working session with an Ascendus architect or practice lead. Choose the consultation type and tell us what your SAP, cloud or IT estate looks like now.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

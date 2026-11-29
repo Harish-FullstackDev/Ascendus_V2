@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import iconArrow from "@/assets/Careers/icons/arrow-right-21.svg";
 
@@ -37,7 +37,7 @@ export default function GreatTransformations() {
                     href={OPEN_ROLES_HREF}
                     className="group mt-[35px] inline-flex h-12 items-center justify-center gap-[10px] rounded-[8px] bg-[#0061af] px-7 text-base font-normal capitalize leading-[1.5] text-white transition-colors duration-300 hover:bg-[#005192]"
                 >
-                    Search Open Roles
+                    View Current Openings
                     <Image
                         src={iconArrow}
                         alt=""

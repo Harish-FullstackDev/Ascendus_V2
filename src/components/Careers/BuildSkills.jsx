@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import iconLearning from "@/assets/Careers/icons/learning-certifications-48.svg";
 import iconEnterprise from "@/assets/Careers/icons/enterprise-project-exposure-48.svg";

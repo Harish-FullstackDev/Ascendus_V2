@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import ownershipPhoto from "@/assets/Solutions/S4hanaOnPremise/ownership.webp";
 
 const BOXES = [
@@ -29,8 +29,8 @@ export default function OwnershipModel() {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex flex-col gap-2"
                     >
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">What <span className="text-[#2D8EC5]">On-Premises Ownership</span> Means</h2>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">What <span className="text-[#2D8EC5]">On-Premises Ownership</span> Means</h2>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             Running SAP S/4HANA in your own data center gives you full control of the system, and full
                             responsibility for keeping it running.
                         </p>
@@ -48,8 +48,8 @@ export default function OwnershipModel() {
                                 key={box.title}
                                 className="bg-[#f5f6f6] w-full sm:flex-1 lg:h-full flex flex-col items-start gap-12 lg:gap-16 px-6 py-8 rounded-ui-md"
                             >
-                                <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{box.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light">{box.desc}</p>
+                                <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{box.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal">{box.desc}</p>
                             </div>
                         ))}
                     </motion.div>

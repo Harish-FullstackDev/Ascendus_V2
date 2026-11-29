@@ -39,7 +39,7 @@ const page = () => {
             <ReadyToTransform
                 title="Move Your Business to Modern Platforms."
                 description="Migrate applications securely while minimizing disruption and protecting continuity."
-                buttonLabel="Get in Touch"
+                buttonLabel="Assess Your Cloud Opportunities"
             />
             <Footer />
         </div>

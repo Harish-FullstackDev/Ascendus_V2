@@ -22,6 +22,8 @@ export async function generateMetadata({ params }) {
             alternates: { canonical: `/blog/${slug}/` },
             openGraph: {
                 type: "article",
+                siteName: "Ascendus",
+                locale: "en_US",
                 title: staticBlog.title,
                 description,
                 url: `/blog/${slug}/`,
@@ -29,6 +31,12 @@ export async function generateMetadata({ params }) {
                 images: staticBlog.cover_image
                     ? [{ url: staticBlog.cover_image, width: 1200, height: 630, alt: staticBlog.title }]
                     : [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
+            },
+            twitter: {
+                card: "summary_large_image",
+                title: staticBlog.title,
+                description,
+                images: [staticBlog.cover_image || "/og-image.png?v=4"],
             },
         };
     }
@@ -57,6 +65,8 @@ export async function generateMetadata({ params }) {
         },
         openGraph: {
             type: "article",
+            siteName: "Ascendus",
+            locale: "en_US",
             title: blog.title,
             description,
             url: `/blog/${slug}/`,
@@ -64,6 +74,12 @@ export async function generateMetadata({ params }) {
             images: blog.cover_image
                 ? [{ url: blog.cover_image, width: 1200, height: 630, alt: blog.title }]
                 : [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: blog.title,
+            description,
+            images: [blog.cover_image || "/og-image.png?v=4"],
         },
     };
 }

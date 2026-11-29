@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { NAV_SERVICE_COLUMNS } from "@/components/Navbar/menuLinks";
 
 // Service of interest: every service in the navbar menu, grouped by category.
@@ -63,7 +63,7 @@ function validate(values) {
 }
 
 const fieldBase =
-    "peer w-full rounded-ui-sm border pl-11 pr-4 py-3 text-base font-light placeholder:text-[#9AA1A9] outline-none transition-[border-color,background-color,box-shadow] duration-200 hover:border-[#AEB8C3] focus:bg-white focus:border-[#2D8EC5] focus:ring-4 focus:ring-[#2D8EC5]/10";
+    "peer w-full rounded-ui-sm border pl-11 pr-4 py-3 text-base font-normal placeholder:text-[#9AA1A9] outline-none transition-[border-color,background-color,box-shadow] duration-200 hover:border-[#AEB8C3] focus:bg-white focus:border-[#2D8EC5] focus:ring-4 focus:ring-[#2D8EC5]/10";
 
 // muted: a select still showing its placeholder option.
 const fieldClass = (hasError, muted = false) =>
@@ -110,7 +110,7 @@ function Field({ id, label, error, hint, icon, top, children }) {
             {error ? (
                 <p id={`${id}-error`} className="text-sm text-[#D14343]">{error}</p>
             ) : hint ? (
-                <p className="text-sm font-light text-[#8A9099]">{hint}</p>
+                <p className="text-sm font-normal text-[#8A9099]">{hint}</p>
             ) : null}
         </div>
     );
@@ -129,7 +129,7 @@ export default function EnquiryForm() {
     const [errors, setErrors] = useState({});
     const [submitting, setSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState("");
-    const [sent, setSent] = useState(false);
+    const router = useRouter();
 
     const handleChange = (event) => {
         const { name, value, type, checked } = event.target;
@@ -157,43 +157,16 @@ export default function EnquiryForm() {
             });
             const data = await response.json().catch(() => ({}));
             if (!response.ok) throw new Error(data.error || "Something went wrong. Please try again.");
-            setSent(true);
-            setValues(INITIAL_VALUES);
+            // Keep the button disabled while the confirmation page loads.
+            router.push("/thank-you/");
         } catch (error) {
             setSubmitError(error.message);
-        } finally {
             setSubmitting(false);
         }
     };
 
     const describedBy = (name) => (errors[name] ? `${name}-error` : undefined);
 
-    if (sent) {
-        return (
-            <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                role="status"
-                className="flex flex-col items-start gap-4 py-10"
-            >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EAF4FA] text-[#2D8EC5]">
-                    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                </span>
-                <h3 className="text-[#2E3033] text-2xl font-semibold">Thank you. Your enquiry has been received.</h3>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5] max-w-[520px]">
-                    A member of our team will review the details and contact you at the email address you provided.
-                </p>
-                <button
-                    type="button"
-                    onClick={() => setSent(false)}
-                    className="text-base text-[#2D8EC5] underline underline-offset-4 hover:text-[#2479AB]"
-                >
-                    Send another enquiry
-                </button>
-            </motion.div>
-        );
-    }
 
     return (
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
@@ -262,7 +235,7 @@ export default function EnquiryForm() {
                     <input id="privacy" name="privacy" type="checkbox" checked={values.privacy} onChange={handleChange}
                         aria-invalid={!!errors.privacy} aria-describedby={describedBy("privacy")}
                         className="mt-1 h-4 w-4 shrink-0 accent-[#2D8EC5] cursor-pointer" />
-                    <span className="text-sm sm:text-base font-light leading-[1.5] text-[#55595E]">
+                    <span className="text-sm sm:text-base font-normal leading-[1.5] text-[#55595E]">
                         I have read the{" "}
                         <Link href="/legal/privacy/" target="_blank" className="text-[#2D8EC5] underline underline-offset-2 hover:text-[#2479AB]">
                             Privacy Policy

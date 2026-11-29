@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import supportIcon from "@/assets/Contact-us/icons/customer-support-32.svg";
 import serviceRequestIcon from "@/assets/Contact-us/icons/service-request.svg";

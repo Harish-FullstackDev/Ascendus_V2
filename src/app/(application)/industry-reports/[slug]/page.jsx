@@ -20,6 +20,8 @@ export async function generateMetadata({ params }) {
         },
         openGraph: {
             type: "article",
+            siteName: "Ascendus",
+            locale: "en_US",
             title: report.title,
             description: report.summary,
             url: `/industry-reports/${slug}/`,
@@ -27,6 +29,12 @@ export async function generateMetadata({ params }) {
             images: report.cover_image
                 ? [{ url: report.cover_image, width: 1200, height: 630, alt: report.title }]
                 : [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: report.title,
+            description: report.summary,
+            images: [report.cover_image || "/og-image.png?v=4"],
         },
     };
 }

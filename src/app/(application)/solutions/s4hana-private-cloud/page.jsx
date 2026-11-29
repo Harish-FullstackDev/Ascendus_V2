@@ -3,15 +3,24 @@ import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
-  alternates: { canonical: "/solutions/s4hana-private-cloud/" },
+  title: "SAP S/4HANA Private Cloud ERP",
   description: "SAP S/4HANA Private Cloud: cloud ERP in a dedicated environment, with greater control over data privacy, security and compliance, and tailored deployment.",
+  alternates: { canonical: "/solutions/s4hana-private-cloud/" },
   openGraph: {
-    title: "SAP S/4HANA Private Cloud | Ascendus",
+    type: "website",
+    siteName: "Ascendus",
+    locale: "en_US",
+    title: "SAP S/4HANA Private Cloud ERP | Ascendus",
     description: "SAP S/4HANA Private Cloud: cloud ERP in a dedicated environment, with greater control over data privacy, security and compliance, and tailored deployment.",
     url: "/solutions/s4hana-private-cloud/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "SAP S/4HANA Private Cloud",
+  twitter: {
+    card: "summary_large_image",
+    title: "SAP S/4HANA Private Cloud ERP | Ascendus",
+    description: "SAP S/4HANA Private Cloud: cloud ERP in a dedicated environment, with greater control over data privacy, security and compliance, and tailored deployment.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

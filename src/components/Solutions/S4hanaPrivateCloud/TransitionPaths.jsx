@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import usePhoneScrollHighlight from "@/components/CommonComponents/usePhoneScrollHighlight";
 
 const PATHS = [
@@ -49,8 +49,8 @@ export default function TransitionPaths() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16 px-8 sm:px-[64px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Paths to <span className="text-[#2D8EC5]">SAP S/4HANA Private Cloud</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Paths to <span className="text-[#2D8EC5]">SAP S/4HANA Private Cloud</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Whether you are starting new or moving an existing SAP system, there is a transition approach to
                     match.
                 </p>
@@ -85,8 +85,8 @@ export default function TransitionPaths() {
                             <div className="relative flex flex-col gap-4 sm:gap-6 lg:mt-12">
                                 {/* Every title reserves two lines (2 x 1.25em leading) from sm up, so the
                                     descriptions start at the same height whether a title wraps or not. */}
-                                <h3 className="font-switzer text-xl sm:text-2xl font-semibold leading-tight sm:min-h-[2.5em]">{path.title}</h3>
-                                <p className="text-base sm:text-xl font-light">{path.desc}</p>
+                                <h3 className="font-switzer text-xl sm:text-2xl font-medium leading-tight sm:min-h-[2.5em]">{path.title}</h3>
+                                <p className="text-base sm:text-xl font-normal">{path.desc}</p>
                             </div>
                         </motion.div>
                     );

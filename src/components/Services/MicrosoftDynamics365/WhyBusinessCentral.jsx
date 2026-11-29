@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import overviewImage from "@/assets/Services/MicrosoftDynamics365/why-business-central.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -21,13 +21,13 @@ export default function WhyBusinessCentral() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-4 w-full sm:flex-1 min-w-0"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Why <span className="text-[#2D8EC5]">Dynamics 365 Business Central?</span>
                 </h2>
-                <p className="text-[#2E3033] text-base sm:text-xl font-light">
+                <p className="text-[#2E3033] text-base sm:text-xl font-normal">
                     Optimize and streamline business operations.
                 </p>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     Dynamics 365 Business Central streamlines operations, integrates finances, boosts productivity,
                     and scales with business growth effectively and efficiently.
                 </p>
@@ -48,7 +48,7 @@ export default function WhyBusinessCentral() {
                 transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                 className="relative w-full sm:w-[44%] lg:w-[518px] aspect-[518/325] shrink-0 self-start overflow-hidden rounded-ui-md"
             >
-                <Image src={overviewImage} alt="Team reviewing financial charts on a tablet and printed reports" fill className="object-cover" />
+                <Image src={overviewImage} alt="Team reviewing financial charts on a tablet and printed reports" fill sizes="(min-width: 1024px) 518px, (min-width: 640px) 44vw, 100vw" className="object-cover" />
             </motion.div>
         </section>
     );

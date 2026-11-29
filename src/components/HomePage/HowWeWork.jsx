@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const STEPS = [
     {
@@ -59,7 +59,7 @@ export default function HowWeWork() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-center gap-2 max-w-[1094px] mx-auto text-center mb-10 sm:mb-14"
             >
-                <h2 className="text-[#10161d] text-[28px] font-semibold">
+                <h2 className="text-[#10161d] text-[28px] font-medium">
                     A Delivery Approach Built Around <span className="text-[#2D8EC5]">SAP</span>, Not Adapted to It
                 </h2>
             </motion.div>

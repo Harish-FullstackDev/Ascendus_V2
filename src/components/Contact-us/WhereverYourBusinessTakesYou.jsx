@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import ksaImg from "@/assets/Contact-us/contact_KSA.webp";
 import indiaImg from "@/assets/Contact-us/contact_India.webp";
@@ -56,7 +56,7 @@ function LocationCard({ location }) {
         >
             <Image
                 src={location.image}
-                alt={`Ascendus presence in ${location.name}`}
+                alt=""
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                 sizes="(max-width: 768px) 100vw, 50vw"

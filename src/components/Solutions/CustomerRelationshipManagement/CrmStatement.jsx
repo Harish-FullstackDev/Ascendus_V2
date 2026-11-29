@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bandPhoto from "@/assets/Solutions/CustomerRelationshipManagement/statement-band.webp";
 
 export default function CrmStatement() {
@@ -21,8 +21,8 @@ export default function CrmStatement() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative z-10 flex flex-col justify-center gap-4 sm:gap-12 px-8 py-10 sm:px-[64px] sm:py-16"
             >
-                <h2 className="text-white text-base sm:text-2xl font-light">One View of the Customer</h2>
-                <p className="text-white text-xl sm:text-[32px] font-light leading-snug max-w-[980px]">
+                <h2 className="text-white text-base sm:text-2xl font-normal">One View of the Customer</h2>
+                <p className="text-white text-xl sm:text-[32px] font-normal leading-snug max-w-[980px]">
                     &ldquo;When sales, marketing, and service share the same customer data as the ERP, every
                     conversation starts from the full picture.&rdquo;
                 </p>

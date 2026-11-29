@@ -11,10 +11,10 @@ export default function AuthorSection() {
                 <div className=" bg-gray-100 backdrop-blur-xl border border-white/60 shadow-lg px-8 py-10 rounded-ui-lg">
 
                     <div className="text-center mb-12">
-                        <h2 className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]">
+                        <h2 className="text-2xl sm:text-[28px] font-medium text-[#2E3033]">
                             Meet Our <span className="text-[#2D8EC5]">Authors</span>
                         </h2>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light mt-3 max-w-2xl mx-auto">
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal mt-3 max-w-2xl mx-auto">
                             Our experts share practical insights on AI, ERP, CRM,
                             cloud technologies, and digital transformation.
                         </p>
@@ -37,10 +37,10 @@ export default function AuthorSection() {
                                 </div>
 
                                 <div>
-                                    <h2 className="text-xl font-semibold text-[#2E3033]">
+                                    <h3 className="text-xl font-medium text-[#2E3033]">
                                         {author.name}
-                                    </h2>
-                                    <p className="text-base sm:text-lg text-[#2d8ec5] font-light">
+                                    </h3>
+                                    <p className="text-base sm:text-lg text-[#2d8ec5] font-normal">
                                         {author.role}
                                     </p>
                                 </div>

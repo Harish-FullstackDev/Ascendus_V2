@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import overviewPhoto from "@/assets/Services/SapMigration/overview.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -22,12 +22,12 @@ export default function MigrationOverview() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="w-full lg:flex-1 lg:min-w-0 lg:max-w-[700px] flex flex-col gap-2"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-light">Migrate and Moderate.</p>
-                    <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-semibold leading-normal">
+                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Migrate and Moderate.</p>
+                    <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-medium leading-normal">
                         Why <span className="text-[#2D8EC5]">Migration</span> in SAP?
                     </h2>
 
-                    <div className="flex flex-col gap-4 pt-2 text-base sm:text-lg text-[#55595E] font-light leading-relaxed">
+                    <div className="flex flex-col gap-4 pt-2 text-base sm:text-lg text-[#55595E] font-normal leading-relaxed">
                         <p>
                             SAP Migration streamlines operations, enhances efficiency, and ensures seamless data
                             transition to modern platforms.
@@ -55,7 +55,7 @@ export default function MigrationOverview() {
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                     className="relative w-full lg:w-[467px] lg:max-w-[40%] lg:ml-auto shrink-0 aspect-[467/357] overflow-hidden rounded-ui-md"
                 >
-                    <Image src={overviewPhoto} alt="Team analysing charts and reports during SAP migration planning" fill className="object-cover" />
+                    <Image src={overviewPhoto} alt="Team analysing charts and reports during SAP migration planning" fill sizes="(min-width: 1024px) 467px, 100vw" className="object-cover" />
                 </motion.div>
             </div>
         </section>

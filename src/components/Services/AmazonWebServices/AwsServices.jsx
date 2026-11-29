@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LuArchive, LuDatabase, LuGlobe, LuNetwork, LuServer, LuSquareFunction } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import useAutoScroll from "@/lib/useAutoScroll";
 
 const CARDS = [
@@ -108,12 +108,12 @@ export default function AwsServices() {
                     // inside that width (w-0 + min-w-full) instead of widening it.
                     className="flex flex-col gap-2 w-full lg:w-fit shrink-0 lg:pt-8"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold lg:whitespace-nowrap">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium lg:whitespace-nowrap">
                         Unlocking <span className="text-[#2D8EC5] whitespace-nowrap">Business Potential</span>
                         <br />
                         with AWS at Ascendus
                     </h2>
-                    <p className="text-[#55595E] text-base sm:text-xl font-light lg:w-0 lg:min-w-full">
+                    <p className="text-[#55595E] text-base sm:text-xl font-normal lg:w-0 lg:min-w-full">
                         The core AWS services we architect, deploy, and optimize for our clients.
                     </p>
                 </motion.div>
@@ -144,9 +144,9 @@ export default function AwsServices() {
                                 className="snap-start shrink-0 w-[260px] sm:w-[335px] min-h-[300px] sm:min-h-[380px] bg-white border border-black/[0.35] shadow-[0px_2px_4px_0px_rgba(0,0,0,0.25)] flex flex-col items-center text-center px-6 sm:px-7 py-7 sm:py-8 rounded-ui-md"
                             >
                                 <card.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 mb-5 text-[#1C5F85]" />
-                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{card.title}</h3>
-                                <p className="text-[#2D8EC5] text-sm sm:text-base font-light mt-1">{card.subtitle}</p>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light mt-5">{card.desc}</p>
+                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{card.title}</h3>
+                                <p className="text-[#2D8EC5] text-sm sm:text-base font-normal mt-1">{card.subtitle}</p>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal mt-5">{card.desc}</p>
                             </motion.div>
                         ))}
                     </motion.div>

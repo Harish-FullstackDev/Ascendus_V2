@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import dataPlatformsIcon from "@/assets/Services/GoogleCloudPlatform/icons/data-platforms.svg";
 import aiMlIcon from "@/assets/Services/GoogleCloudPlatform/icons/ai-ml.svg";
 import modernizationIcon from "@/assets/Services/GoogleCloudPlatform/icons/modernization.svg";
@@ -40,8 +40,8 @@ export default function GcpUseCases() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-2 w-full lg:flex-1 lg:self-start"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Where Google Cloud <span className="text-[#2D8EC5]">Fits Best</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Where Google Cloud <span className="text-[#2D8EC5]">Fits Best</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Typical scenarios where businesses get the most from Google Cloud&apos;s data, AI, and container
                     strengths.
                 </p>
@@ -61,8 +61,8 @@ export default function GcpUseCases() {
                             <Image src={item.icon} alt="" width={40} height={40} className="size-8 sm:size-10" />
                             <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                         </div>
-                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{item.title}</h3>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light text-pretty">{item.desc}</p>
+                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{item.title}</h3>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal text-pretty">{item.desc}</p>
                     </motion.div>
                 ))}
             </div>

@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import essentialsPhoto from "@/assets/Solutions/S4hanaPublicCloud/essentials.webp";
 
 const POINTS = [
@@ -26,10 +26,10 @@ export default function PublicCloudEssentials() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[880px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16 sm:px-[64px] lg:px-0"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Cloud ERP Built to Move at <span className="text-[#2D8EC5]">Your Pace</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Embark on a journey towards digital transformation with SAP S/4HANA Public Cloud, the agile and
                     scalable ERP solution designed to propel your business into the future. Powered by cutting-edge
                     technology and delivered through the cloud, it empowers organizations of all sizes to streamline
@@ -54,8 +54,8 @@ export default function PublicCloudEssentials() {
                                 {/* Subtle hairline between points only; the column gap spaces it evenly. */}
                                 {index > 0 && <div aria-hidden="true" className="h-px w-full bg-[#d3dae2]" />}
                                 <div className="flex flex-col gap-3 sm:gap-4">
-                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{point.title}</h3>
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light">{point.desc}</p>
+                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{point.title}</h3>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal">{point.desc}</p>
                                 </div>
                             </Fragment>
                         ))}

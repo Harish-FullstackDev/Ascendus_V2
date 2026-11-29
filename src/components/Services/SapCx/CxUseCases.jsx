@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const POINTS = [
     "One customer view across marketing, sales, commerce and service",
@@ -28,7 +28,7 @@ export default function CxUseCases() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
-                            className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]"
+                            className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
                             Where SAP CX Makes <span className="text-[#2D8EC5]">a Difference</span>
                         </motion.h2>
@@ -64,7 +64,7 @@ export default function CxUseCases() {
                             three-column row. Carried into the stacked layout it pushed the
                             list right of the centered heading. Mobile keeps just the 5 (20px)
                             the disc markers need to render inside the box. */}
-                        <ul className="list-disc marker:text-[#7f7f7f] pl-16 max-sm:pl-5 space-y-3 text-[#55595E] text-base sm:text-lg font-light">
+                        <ul className="list-disc marker:text-[#7f7f7f] pl-16 max-sm:pl-5 space-y-3 text-[#55595E] text-base sm:text-lg font-normal">
                             {POINTS.map((point) => (
                                 <li key={point} className="xl:whitespace-nowrap">{point}</li>
                             ))}

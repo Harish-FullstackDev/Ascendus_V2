@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import AnimatedStat from "@/components/CommonComponents/AnimatedStat";
 
 const STATS = [
@@ -22,7 +22,7 @@ export default function ProofInNumbers() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-center gap-10 sm:gap-16 "
             >
-                <h2 className="text-[#10161d] text-[28px] font-semibold text-center">
+                <h2 className="text-[#10161d] text-[28px] font-medium text-center">
                     Numbers Worth Having a <span className="text-[#2D8EC5]">Conversation</span> About
                 </h2>
 
@@ -48,7 +48,7 @@ export default function ProofInNumbers() {
                                         a label like "SAP Engagements Delivered" onto one line there
                                         overflowed its cell and dragged the whole page's scrollable
                                         width wider, causing a small horizontal pan on mobile. */}
-                                    <p className="text-[#4a5568] text-lg font-light xl:whitespace-nowrap">
+                                    <p className="text-[#4a5568] text-lg font-normal xl:whitespace-nowrap">
                                         {stat.label}
                                     </p>
                                 </div>

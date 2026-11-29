@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import sapFoundationIcon from "@/assets/HomePage/WhyEnterprisePartnerWithUs/icon-sap-foundation.svg";
 import fullDeliveryIcon from "@/assets/HomePage/WhyEnterprisePartnerWithUs/icon-full-delivery.svg";
 import regionalComplianceIcon from "@/assets/HomePage/WhyEnterprisePartnerWithUs/icon-regional-compliance.svg";
@@ -41,10 +41,10 @@ export default function WhyEnterprisePartnerWithUs() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[38%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <h2 className="text-[#10161d] text-[28px] font-semibold">
+                    <h2 className="text-[#10161d] text-[28px] font-medium">
                         A Partnership Built on <span className="text-[#2D8EC5]">Delivery Discipline</span>
                     </h2>
-                    <p className="text-[#4a5568] text-lg font-light">
+                    <p className="text-[#4a5568] text-lg font-normal">
                         Everything an enterprise technology estate needs, under one roof
                     </p>
                 </motion.div>
@@ -60,11 +60,11 @@ export default function WhyEnterprisePartnerWithUs() {
                         <div key={item.title} className="flex flex-col gap-8">
                             <div className="flex items-start gap-x-[clamp(1.5rem,5vw,4rem)] gap-y-2">
                                 <div className="relative size-8 sm:size-10 shrink-0">
-                                    <Image src={item.icon} alt="" fill className="object-contain" />
+                                    <Image src={item.icon} alt="" fill sizes="(min-width: 640px) 40px, 32px" className="object-contain" />
                                 </div>
                                 <div className="flex-1 min-w-0 flex flex-col gap-3">
                                     <h3 className="font-switzer text-[#10161d] text-xl sm:text-2xl font-medium">{item.title}</h3>
-                                    <p className="text-[#4a5568] text-base sm:text-lg font-light">{item.desc}</p>
+                                    <p className="text-[#4a5568] text-base sm:text-lg font-normal">{item.desc}</p>
                                 </div>
                             </div>
                             {index < ITEMS.length - 1 && <div className="h-px w-full bg-[#d3dae2]" />}

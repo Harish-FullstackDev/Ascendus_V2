@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import timeIcon from "@/assets/Services/SapTm/icons/ProcessAssessment.svg";
 import materialIcon from "@/assets/Services/SapTm/icons/TechnologyAssessment.svg";
 import costIcon from "@/assets/Services/SapTm/icons/LeanTransformation.svg";
@@ -30,11 +30,11 @@ const Card = ({ icon, title, desc, index }) => (
         className="flex flex-col gap-4"
     >
         <div className="relative size-8 sm:size-10 shrink-0">
-            <Image src={icon} alt="" fill className="object-contain" />
+            <Image src={icon} alt="" fill sizes="(min-width: 640px) 40px, 32px" className="object-contain" />
         </div>
-        <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{title}</h3>
+        <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{title}</h3>
         {/* text-pretty keeps the last line from ending on a single word. */}
-        <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.4] text-pretty">{desc}</p>
+        <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.4] text-pretty">{desc}</p>
     </motion.div>
 );
 
@@ -52,13 +52,13 @@ const PhoneItem = ({ icon, title, desc, index }) => (
             {/* Icon on a rail line, then title and description (as in CRM's How We Deliver) */}
             <div className="flex items-center gap-3">
                 <div className="relative size-8 shrink-0">
-                    <Image src={icon} alt="" fill className="object-contain" />
+                    <Image src={icon} alt="" fill sizes="32px" className="object-contain" />
                 </div>
                 <div className="h-px flex-1 bg-[#d3dae2]" />
             </div>
             <div className="flex flex-col gap-2">
-                <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{title}</h3>
-                <p className="text-[#55595E] text-base font-light leading-[1.4] text-pretty">{desc}</p>
+                <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{title}</h3>
+                <p className="text-[#55595E] text-base font-normal leading-[1.4] text-pretty">{desc}</p>
             </div>
         </div>
     </motion.div>
@@ -103,11 +103,11 @@ export default function TmKeyFactors() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16 w-full"
             >
-                <p className="text-[#2d8ec5] text-base sm:text-lg font-light">Optimize, Track, Succeed.</p>
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Optimize, Track, Succeed.</p>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Key Factors that Enhance <span className="text-[#2D8EC5]">Project Efficiency</span> at Ascendus through T&amp;M
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Six capabilities that keep every project measured, costed, and billed accurately.
                 </p>
             </motion.div>

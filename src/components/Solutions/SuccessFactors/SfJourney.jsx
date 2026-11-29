@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import prepareIcon from "@/assets/Solutions/SuccessFactors/certified.svg";
 import configureIcon from "@/assets/Solutions/SuccessFactors/predictable.svg";
 import migrateIcon from "@/assets/Solutions/SuccessFactors/end-to-end.svg";
@@ -51,8 +51,8 @@ function PhaseItem({ icon, title, desc, delay }) {
                 <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
             </div>
             <div className="flex flex-col gap-2 sm:gap-4">
-                <h3 className="font-switzer text-[#10161d] text-xl sm:text-2xl font-semibold">{title}</h3>
-                <p className="text-[#4a5568] text-base sm:text-lg font-light leading-normal">{desc}</p>
+                <h3 className="font-switzer text-[#10161d] text-xl sm:text-2xl font-medium">{title}</h3>
+                <p className="text-[#4a5568] text-base sm:text-lg font-normal leading-normal">{desc}</p>
             </div>
         </motion.div>
     );
@@ -68,8 +68,8 @@ export default function SfJourney() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-3 sm:gap-5 max-w-[818px] text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Your <span className="text-[#2D8EC5]">SuccessFactors Journey</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Your <span className="text-[#2D8EC5]">SuccessFactors Journey</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     How a SuccessFactors rollout moves from first decisions to a system that keeps improving.
                 </p>
             </motion.div>

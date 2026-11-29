@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { LuBlocks, LuCompass, LuPlug, LuShieldCheck, LuTrendingUp, LuUsers } from "react-icons/lu";
 
 const FEATURES = [
@@ -60,7 +60,7 @@ function FeaturePanel({ feature }) {
                     transition={{ duration: 0.4 }}
                     className="absolute inset-0"
                 >
-                    <p className="absolute top-10 left-10 right-10 xl:top-12 xl:left-12 text-white/85 text-2xl xl:text-[28px] font-light leading-snug max-w-[340px]">
+                    <p className="absolute top-10 left-10 right-10 xl:top-12 xl:left-12 text-white/85 text-2xl xl:text-[28px] font-normal leading-snug max-w-[340px]">
                         {feature.title}
                     </p>
                     {/* Every stroke starts fully dashed-out and draws in; 100 covers the
@@ -87,8 +87,8 @@ export default function RolloutFeatures() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-2 max-w-[767px] mb-8 sm:mb-12"
             >
-                <p className="text-[#2d8ec5] text-base sm:text-lg font-light">Plan, Deploy, Succeed.</p>
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Key Features of <span className="text-[#2D8EC5]">Microsoft Rollout</span> Services</h2>
+                <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Plan, Deploy, Succeed.</p>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Key Features of <span className="text-[#2D8EC5]">Microsoft Rollout</span> Services</h2>
             </motion.div>
 
             <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-stretch">
@@ -105,7 +105,7 @@ export default function RolloutFeatures() {
                                     className="flex w-full items-center gap-4 sm:gap-6 py-5 sm:py-6 text-left"
                                 >
                                     <span
-                                        className={`flex-1 text-lg sm:text-2xl transition-colors duration-300 ${isOpen ? "font-switzer text-[#2E3033] font-semibold" : "text-[#55595E] font-light"
+                                        className={`flex-1 text-lg sm:text-2xl transition-colors duration-300 ${isOpen ? "font-switzer text-[#2E3033] font-semibold" : "text-[#55595E] font-normal"
                                             }`}
                                     >
                                         {item.title}
@@ -113,7 +113,7 @@ export default function RolloutFeatures() {
                                     <motion.span
                                         animate={{ rotate: isOpen ? 45 : 0 }}
                                         transition={{ duration: 0.3 }}
-                                        className="text-[#2d8ec5] text-2xl font-light leading-none shrink-0"
+                                        className="text-[#2d8ec5] text-2xl font-normal leading-none shrink-0"
                                         aria-hidden="true"
                                     >
                                         +
@@ -130,7 +130,7 @@ export default function RolloutFeatures() {
                                             className="overflow-hidden"
                                         >
                                             <div className="flex flex-col gap-4 pb-6 pr-8 sm:pr-12">
-                                                <p className="text-[#55595E] text-base sm:text-lg font-light leading-relaxed">
+                                                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-relaxed">
                                                     {item.desc}
                                                 </p>
                                             </div>

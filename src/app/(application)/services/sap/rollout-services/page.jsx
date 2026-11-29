@@ -4,14 +4,23 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/sap/rollout-services/" },
-  description: "SAP Rollout services for unified system deployment across locations, optimizing processes, improving decision-making and driving operational efficiency.",
+  description: "SAP rollout services that extend your SAP template to new countries and sites, with consistent processes, local requirements and reconciled group reporting.",
   openGraph: {
-    title: "SAP Rollout | Ascendus",
-    description: "SAP Rollout services for unified system deployment across locations, optimizing processes, improving decision-making and driving operational efficiency.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "SAP Rollout Services for Multi-Site Deployments | Ascendus",
+    description: "SAP rollout services that extend your SAP template to new countries and sites, with consistent processes, local requirements and reconciled group reporting.",
     url: "/services/sap/rollout-services/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "SAP Rollout",
+  title: "SAP Rollout Services for Multi-Site Deployments",
+  twitter: {
+    card: "summary_large_image",
+    title: "SAP Rollout Services for Multi-Site Deployments | Ascendus",
+    description: "SAP rollout services that extend your SAP template to new countries and sites, with consistent processes, local requirements and reconciled group reporting.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {
@@ -19,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/sap/rollout-services/")
   );
   const serviceSchema = generateServiceSchema({
-    name: metadata.title,
+    name: "SAP Rollout Services",
     description: metadata.description,
     url: "/services/sap/rollout-services/",
   });

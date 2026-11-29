@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import imgCollaboration from "@/assets/Careers/life-collaboration-teamwork.webp";
 import imgLearning from "@/assets/Careers/life-learning-growth.webp";

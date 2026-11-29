@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import whySwitchImage from "@/assets/Services/SapConversionEccToS4hana/why-switch.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -17,7 +17,7 @@ export default function WhySwitchToS4hana() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative w-full lg:w-[38%] lg:max-w-[442px] aspect-[442/417] shrink-0 self-start overflow-hidden rounded-ui-md"
             >
-                <Image src={whySwitchImage} alt="SAP consultant reviewing an ECC conversion plan" fill className="object-cover" />
+                <Image src={whySwitchImage} alt="SAP consultant reviewing an ECC conversion plan" fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover" />
             </motion.div>
 
             {/* Heading block, then the two old-page paragraphs as body copy: the
@@ -30,10 +30,10 @@ export default function WhySwitchToS4hana() {
                 className="flex flex-col gap-8 sm:gap-10 w-full lg:flex-1"
             >
                 <div className="flex flex-col gap-2">
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                         Why Switch From ECC to <span className="text-[#2D8EC5]">S/4HANA?</span>
                     </h2>
-                    <div className="flex flex-col gap-4 text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                    <div className="flex flex-col gap-4 text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                         <p>
                             SAP ECC to S/4HANA conversion is essential for modernizing your ERP system, leveraging
                             real-time analytics, improved performance, and simplified data models.

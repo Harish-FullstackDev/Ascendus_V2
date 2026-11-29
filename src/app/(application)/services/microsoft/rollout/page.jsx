@@ -4,14 +4,23 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/microsoft/rollout/" },
-  description: "Microsoft Rollout Services by certified professionals: structured deployment planning, seamless integration and change management for a low-risk rollout.",
+  description: "Multi-site Microsoft rollouts: phased Microsoft 365 and Azure deployment, identity and security setup, data migration and user training across locations.",
   openGraph: {
-    title: "Microsoft Rollout Services | Ascendus",
-    description: "Microsoft Rollout Services by certified professionals: structured deployment planning, seamless integration and change management for a low-risk rollout.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "Microsoft 365 & Azure Rollout Services | Ascendus",
+    description: "Multi-site Microsoft rollouts: phased Microsoft 365 and Azure deployment, identity and security setup, data migration and user training across locations.",
     url: "/services/microsoft/rollout/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "Microsoft Rollout",
+  title: "Microsoft 365 & Azure Rollout Services",
+  twitter: {
+    card: "summary_large_image",
+    title: "Microsoft 365 & Azure Rollout Services | Ascendus",
+    description: "Multi-site Microsoft rollouts: phased Microsoft 365 and Azure deployment, identity and security setup, data migration and user training across locations.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {
@@ -19,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/microsoft/rollout/")
   );
   const serviceSchema = generateServiceSchema({
-    name: metadata.title,
+    name: "Microsoft Rollout Services",
     description: metadata.description,
     url: "/services/microsoft/rollout/",
   });

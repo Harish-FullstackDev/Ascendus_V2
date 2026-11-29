@@ -1,5 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bandPhoto from "@/assets/Services/SapAms/quality-band.webp";
 
 export default function AmsQualityPrinciple() {
@@ -23,8 +23,8 @@ export default function AmsQualityPrinciple() {
                 {/* Heading + subtitle use the same scale, weight and gap-2 as the
                     section headings on this page (What Our SAP AMS Covers). */}
                 <div className="flex flex-col gap-2">
-                    <h2 className="text-white text-2xl sm:text-[28px] font-semibold">Quality &amp; Assurance</h2>
-                    <p className="text-white/85 text-base sm:text-lg font-light">
+                    <h2 className="text-white text-2xl sm:text-[28px] font-medium">Quality &amp; Assurance</h2>
+                    <p className="text-white/85 text-base sm:text-lg font-normal">
                         The standard every Ascendus support ticket is held to.
                     </p>
                 </div>

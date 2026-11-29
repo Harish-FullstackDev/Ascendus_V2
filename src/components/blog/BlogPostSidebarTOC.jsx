@@ -6,9 +6,9 @@ export default function BlogPostSidebarTOC({ sections, activeSectionId, scrollTo
     return (
         <aside className="hidden lg:block lg:col-span-3">
             <div className="sticky top-28 space-y-6">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                     Table of Contents
-                </h3>
+                </p>
                 <ul className="relative border-l border-slate-300 ml-2">
                     {sections.map((sec, idx) => {
                         const targetId = `section-${idx}`;

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 export default function HowRpaTransforms() {
     return (
@@ -18,7 +18,7 @@ export default function HowRpaTransforms() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
-                            className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]"
+                            className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
                             How RPA <span className="text-[#2D8EC5]">Transforms</span> Your Business
                         </motion.h2>
@@ -28,7 +28,7 @@ export default function HowRpaTransforms() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.1 }}
-                            className="mt-2 text-[#55595E] text-base sm:text-lg font-light"
+                            className="mt-2 text-[#55595E] text-base sm:text-lg font-normal"
                         >
                             Streamlined workflows, fewer errors, and people free to focus on higher-value work.
                         </motion.p>
@@ -47,12 +47,12 @@ export default function HowRpaTransforms() {
                         transition={{ duration: 0.6, delay: 0.1 }}
                         className="flex flex-col justify-center gap-4 max-w-[620px] max-lg:mt-8 max-sm:text-center"
                     >
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             Robotic Process Automation (RPA) streamlines repetitive tasks, improves accuracy, and boosts
                             efficiency by automating workflows. It reduces operational costs, minimizes errors, and enables
                             employees to focus on higher-value activities.
                         </p>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             With scalability and seamless integration across systems, RPA enhances productivity, supports
                             digital transformation, and accelerates decision-making, making it an essential tool for
                             businesses aiming for growth and operational excellence.

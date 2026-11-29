@@ -1,7 +1,7 @@
 "use client";
 
 import { LuBrainCircuit, LuChartColumn, LuCode, LuLayers, LuPlug, LuShieldCheck } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const FEATURES = [
     {
@@ -46,8 +46,8 @@ export default function BtpFeatures() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Features of <span className="text-[#2D8EC5]">Business Technology Platform</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Features of <span className="text-[#2D8EC5]">Business Technology Platform</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The capabilities that make SAP BTP the foundation for building and running your business applications.
                 </p>
             </motion.div>
@@ -65,8 +65,8 @@ export default function BtpFeatures() {
                         {/* Accent bar grows across the top edge on hover */}
                         <div className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[#2d8ec5] transition-transform duration-500 ease-out group-hover:scale-x-100" />
                         <feature.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 text-[#1C5F85]" />
-                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{feature.title}</h3>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light text-pretty">{feature.desc}</p>
+                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{feature.title}</h3>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal text-pretty">{feature.desc}</p>
                     </motion.div>
                 ))}
             </div>

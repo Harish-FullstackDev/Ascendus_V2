@@ -148,7 +148,7 @@ function CountdownTimer() {
                     items.push(
                         <span
                             key={`${unit.key}-sep`}
-                            className={`${orbitron.className} pt-1 text-2xl font-semibold text-slate-300 md:pt-2 md:text-4xl`}
+                            className={`${orbitron.className} pt-1 text-2xl font-medium text-slate-300 md:pt-2 md:text-4xl`}
                         >
                             :
                         </span>
@@ -194,7 +194,7 @@ export default function LaunchingSoon() {
                     </h1>
 
                     <p
-                        className="animate-fade-up mt-2 text-base font-semibold text-slate-500 md:text-xl"
+                        className="animate-fade-up mt-2 text-base font-medium text-slate-500 md:text-xl"
                         style={{ animationDelay: "0.45s" }}
                     >
                         Something new is coming

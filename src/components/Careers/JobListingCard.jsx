@@ -23,11 +23,11 @@ export default function JobListingCard({ job }) {
         <article className="flex flex-col gap-4 rounded-[12px] bg-[#f7f7f7] p-6">
             <div className="flex flex-col gap-4 border-b-[0.5px] border-[#8695a7] pb-2 sm:min-h-[67px] sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-col gap-[6px] capitalize text-[#0e2b4b]">
-                    <h3 className="text-2xl font-medium leading-[1.2]">
+                    <h2 className="text-2xl font-medium leading-[1.2]">
                         <Link href={href} className="transition-colors hover:text-[#0061af]">
                             {job.title}
                         </Link>
-                    </h3>
+                    </h2>
                     {subtitle && <p className="text-base leading-[1.5]">{subtitle}</p>}
                 </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import PhoneTabDots, { phoneSwipeProps } from "@/components/CommonComponents/PhoneTabPager";
 import { LuBot, LuMessagesSquare, LuScanEye, LuTextSearch, LuThumbsUp, LuTrendingUp } from "react-icons/lu";
 
@@ -95,11 +95,11 @@ export default function AiMlServices() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-center gap-2 max-w-[1074px] text-center"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Top AI &amp; ML-Driven Services <span className="text-[#2D8EC5]">Boosting Efficiency</span> at Ascendus
                 </h2>
 
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The capability areas that turn text, images, data, and conversations into business outcomes.
                 </p>
             </motion.div>
@@ -126,7 +126,7 @@ export default function AiMlServices() {
                                 : "border-[#6c6c6c] text-[#6c6c6c] opacity-70"
                                 }`}
                         >
-                            <h3 className="font-switzer text-base sm:text-xl xl:text-2xl font-semibold">
+                            <h3 className="font-switzer text-base sm:text-xl xl:text-2xl font-medium">
                                 {tab.title}
                             </h3>
                         </button>
@@ -147,10 +147,10 @@ export default function AiMlServices() {
                         {TABS.map((tab) => (
                             <div key={tab.title} className="[grid-area:1/1] flex flex-col gap-3">
                                 <div className="flex items-center gap-2">
-                                    <span className="text-lg font-semibold">{tab.title}</span>
+                                    <span className="text-lg font-medium">{tab.title}</span>
                                     <span className="size-7 shrink-0" />
                                 </div>
-                                <p className="text-sm font-light leading-[1.5]">{tab.short}</p>
+                                <p className="text-sm font-normal leading-[1.5]">{tab.short}</p>
                             </div>
                         ))}
                     </div>
@@ -187,8 +187,8 @@ export default function AiMlServices() {
                                 transition={{ duration: 0.35, ease: "easeOut", delay: 0.15 }}
                                 className="hidden xl:flex absolute left-[55px] top-[46px] w-[58%] max-w-[462px] text-white flex-col gap-3"
                             >
-                                <h3 className="font-switzer text-xl font-semibold">{activeTab.title}</h3>
-                                <p className="text-white/90 text-lg font-light leading-relaxed">{activeTab.desc}</p>
+                                <h3 className="font-switzer text-xl font-medium">{activeTab.title}</h3>
+                                <p className="text-white/90 text-lg font-normal leading-relaxed">{activeTab.desc}</p>
                             </motion.div>
                         </AnimatePresence>
 
@@ -205,10 +205,10 @@ export default function AiMlServices() {
                                 className="sm:hidden absolute left-5 right-5 top-4 text-white flex flex-col gap-3"
                             >
                                 <div className="flex items-center gap-2">
-                                    <h3 className="font-switzer text-lg font-semibold">{activeTab.title}</h3>
+                                    <h3 className="font-switzer text-lg font-medium">{activeTab.title}</h3>
                                     <activeTab.icon aria-hidden="true" strokeWidth={1} className="size-7 shrink-0 text-white/60" />
                                 </div>
-                                <p className="text-white/90 text-sm font-light leading-[1.5]">{activeTab.short}</p>
+                                <p className="text-white/90 text-sm font-normal leading-[1.5]">{activeTab.short}</p>
                             </motion.div>
                         </AnimatePresence>
 
@@ -231,8 +231,8 @@ export default function AiMlServices() {
 
                     {/* Text (tablet / small desktop) */}
                     <div className="hidden sm:flex xl:hidden flex-col gap-2">
-                        <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{activeTab.title}</h3>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">{activeTab.desc}</p>
+                        <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{activeTab.title}</h3>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">{activeTab.desc}</p>
                     </div>
                 </div>
             </div>

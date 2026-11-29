@@ -29,10 +29,10 @@ export default function RolloutApproach() {
     return (
         <section className="w-full py-10 sm:py-0 flex flex-col items-center gap-8 sm:gap-[62px]">
             <div className="flex sm:hidden flex-col items-start sm:items-center gap-2 text-left sm:text-center self-start sm:self-auto px-8">
-                <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">
+                <h2 className="font-switzer text-[#2E3033] text-xl font-medium">
                     Our Rollout Approach
-                </h3>
-                <p className="text-[#55595E] text-sm font-light">
+                </h2>
+                <p className="text-[#55595E] text-sm font-normal">
                     Where strategy meets execution: a systematic path from planning to deployment, built to minimize risk and disruption.
                 </p>
             </div>
@@ -52,7 +52,7 @@ export default function RolloutApproach() {
                         </div>
                         <div className="flex flex-col gap-1">
                             <p className="text-[#2E3033] text-base font-semibold">{step.title}</p>
-                            <p className="text-[#55595E] text-sm font-light ">{step.desc}</p>
+                            <p className="text-[#55595E] text-sm font-normal ">{step.desc}</p>
                         </div>
                     </motion.div>
                 ))}
@@ -61,7 +61,7 @@ export default function RolloutApproach() {
                 <Image src={approachBg} alt="" fill className="object-cover" priority />
                 <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
                 <div className="absolute top-6 sm:top-10 left-1/2 -translate-x-1/2 text-center text-white z-20 px-4 sm:px-0">
-                    <h2 className="text-2xl sm:text-[28px] font-semibold">
+                    <h2 className="text-2xl sm:text-[28px] font-medium">
                         Our <span className="text-[#68C2F2]">Rollout</span> Approach
                     </h2>
 
@@ -87,7 +87,7 @@ export default function RolloutApproach() {
                                             transition={{ duration: 0.3, ease: "easeOut" }}
                                             className="absolute -top-[30px] left-1/2 z-20 flex size-[60px] -translate-x-1/2 items-center justify-center bg-white rounded-ui-sm"
                                         >
-                                            <span className="text-black text-[32px] font-light leading-none">
+                                            <span className="text-black text-[32px] font-normal leading-none">
                                                 {index + 1}
                                             </span>
                                         </motion.div>
@@ -109,7 +109,7 @@ export default function RolloutApproach() {
                                     <motion.h3
                                         layout
                                         transition={{ layout: { duration: 0.35, ease: "easeInOut" } }}
-                                        className={`font-switzer relative z-10 text-base lg:text-2xl font-semibold leading-tight transition-colors duration-500 ease-in-out ${isActive ? "text-white" : "text-black"
+                                        className={`font-switzer relative z-10 text-base lg:text-2xl font-medium leading-tight transition-colors duration-500 ease-in-out ${isActive ? "text-white" : "text-black"
                                             }`}
                                     >
                                         {step.title}
@@ -122,7 +122,7 @@ export default function RolloutApproach() {
                                                 animate={{ opacity: 1, y: 0 }}
                                                 exit={{ opacity: 0, y: -6 }}
                                                 transition={{ duration: 0.3, ease: "easeOut" }}
-                                                className="relative z-10 text-white text-lg font-light leading-snug"
+                                                className="relative z-10 text-white text-lg font-normal leading-snug"
                                             >
                                                 {step.desc}
                                             </motion.p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const POINTS = [
     "One accountable contract for software, infrastructure, and technical operations",
@@ -27,7 +27,7 @@ export default function RiseOutcomes() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
-                            className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]"
+                            className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
                             What Your <span className="text-[#2D8EC5]">Business Gains</span>
                         </motion.h2>
@@ -37,7 +37,7 @@ export default function RiseOutcomes() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.1 }}
-                            className="mb-4 text-[#55595E] text-base sm:text-lg font-light"
+                            className="mb-4 text-[#55595E] text-base sm:text-lg font-normal"
                         >
                             The practical outcomes of running SAP S/4HANA through RISE with SAP.
                         </motion.p>
@@ -58,7 +58,7 @@ export default function RiseOutcomes() {
                     >
                         {/* pl-16 clears the divider in the lg row; mobile keeps just the 20px
                             the disc markers need. */}
-                        <ul className="list-disc marker:text-[#7f7f7f] pl-16 max-lg:pl-5 space-y-3 text-[#55595E] text-base sm:text-lg font-light">
+                        <ul className="list-disc marker:text-[#7f7f7f] pl-16 max-lg:pl-5 space-y-3 text-[#55595E] text-base sm:text-lg font-normal">
                             {POINTS.map((point) => (
                                 <li key={point} className="xl:whitespace-nowrap">{point}</li>
                             ))}

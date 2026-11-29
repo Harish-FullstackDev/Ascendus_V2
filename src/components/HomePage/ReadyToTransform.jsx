@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import ctaBg from "@/assets/cta-bg.webp";
 import CalendlyModal from "@/components/CommonComponents/CommonCalendy";
@@ -46,11 +46,11 @@ export default function ReadyToTransform({
                     className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-8 sm:gap-12 px-8 sm:px-[64px] py-14 sm:py-16 lg:py-0 lg:min-h-[288px]"
                 >
                     <div className="flex flex-col gap-3 w-full sm:w-[60%]">
-                        <h2 className="text-2xl sm:text-[32px] lg:text-[40px] leading-tight font-semibold text-white">
+                        <h2 className="text-2xl sm:text-[32px] lg:text-[40px] leading-tight font-medium text-white">
                             {title}
                         </h2>
 
-                        <p className="text-base sm:text-xl font-light text-white/90">
+                        <p className="text-base sm:text-xl font-normal text-white/90">
                             {description}
                         </p>
                     </div>
@@ -58,7 +58,7 @@ export default function ReadyToTransform({
                     <button
                         type="button"
                         onClick={handleContactClick}
-                        className="shrink-0 border border-[#d0d0d0] px-6 sm:px-[24px] py-2 sm:py-[8px] text-lg font-light text-white transition-colors hover:bg-white hover:text-black rounded-ui-sm"
+                        className="shrink-0 border border-[#d0d0d0] px-6 sm:px-[24px] py-2 sm:py-[8px] text-lg font-normal text-white transition-colors hover:bg-white hover:text-black rounded-ui-sm"
                     >
                         {buttonLabel}
                     </button>

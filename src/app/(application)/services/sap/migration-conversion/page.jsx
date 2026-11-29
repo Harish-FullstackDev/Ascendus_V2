@@ -4,14 +4,23 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/sap/migration-conversion/" },
-  description: "SAP ECC to S/4HANA conversion is essential for modernizing your ERP system, leveraging real-time analytics, improved performance, and simplified data models.",
+  description: "SAP ECC to S/4HANA migration and conversion services that modernise your ERP with real-time analytics, better performance and a simplified data model.",
   openGraph: {
-    title: "SAP ECC to S/4HANA Conversion | Ascendus",
-    description: "SAP ECC to S/4HANA conversion is essential for modernizing your ERP system, leveraging real-time analytics, improved performance, and simplified data models.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "SAP ECC to S/4HANA Migration & Conversion | Ascendus",
+    description: "SAP ECC to S/4HANA migration and conversion services that modernise your ERP with real-time analytics, better performance and a simplified data model.",
     url: "/services/sap/migration-conversion/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "SAP ECC to S/4HANA Conversion",
+  title: "SAP ECC to S/4HANA Migration & Conversion",
+  twitter: {
+    card: "summary_large_image",
+    title: "SAP ECC to S/4HANA Migration & Conversion | Ascendus",
+    description: "SAP ECC to S/4HANA migration and conversion services that modernise your ERP with real-time analytics, better performance and a simplified data model.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {
@@ -19,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/sap/migration-conversion/")
   );
   const serviceSchema = generateServiceSchema({
-    name: metadata.title,
+    name: "SAP ECC to S/4HANA Conversion",
     description: metadata.description,
     url: "/services/sap/migration-conversion/",
   });

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const KEY_FEATURES = [
     "Demand Planning",
@@ -25,7 +25,7 @@ export default function ScmOverview() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
-                            className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]"
+                            className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
                             Supply <span className="text-[#2D8EC5]">Chain Management</span>
                         </motion.h2>
@@ -35,7 +35,7 @@ export default function ScmOverview() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.1 }}
-                            className="text-[#2d8ec5] text-base sm:text-lg font-light"
+                            className="text-[#2d8ec5] text-base sm:text-lg font-normal"
                         >
                             From raw material sourcing to customer delivery
                         </motion.p>
@@ -45,7 +45,7 @@ export default function ScmOverview() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.15 }}
-                            className="flex flex-col gap-4 mb-4 text-[#55595E] text-base sm:text-lg font-light"
+                            className="flex flex-col gap-4 mb-4 text-[#55595E] text-base sm:text-lg font-normal"
                         >
                             <span>
                                 SAP Supply Chain Management (SCM) is a software solution by SAP, a leading multinational
@@ -68,10 +68,10 @@ export default function ScmOverview() {
                         // (the grid is gap-0 because at lg these are side-by-side columns).
                         className="justify-self-start max-w-[467px] flex flex-col gap-4 max-sm:mt-4"
                     >
-                        <h3 className="text-[#2E3033] text-xl sm:text-2xl font-semibold font-switzer lg:pl-16">Key features include</h3>
+                        <h3 className="text-[#2E3033] text-xl sm:text-2xl font-medium font-switzer lg:pl-16">Key features include</h3>
                         {/* Drawn bullets instead of list-disc markers, so each dot starts
                             exactly where the heading's "K" starts (same lg:pl-16). */}
-                        <ul className="lg:pl-16 space-y-3 text-[#55595E] text-base sm:text-lg font-light">
+                        <ul className="lg:pl-16 space-y-3 text-[#55595E] text-base sm:text-lg font-normal">
                             {KEY_FEATURES.map((point) => (
                                 <li key={point} className="flex items-start gap-3">
                                     <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-[#7f7f7f]" />

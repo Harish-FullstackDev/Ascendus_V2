@@ -8,7 +8,7 @@ export default function MaintenancePage() {
     <main className="min-h-screen bg-white flex items-center justify-center px-6">
       <div className="max-w-4xl text-center">
         {/* Heading */}
-        <h1 className="text-3xl md:text-3xl font-semibold text-gray-900 mb-6">
+        <h1 className="text-3xl md:text-3xl font-medium text-gray-900 mb-6">
           We're sorry! The site is under maintenance right now.
         </h1>
 
@@ -31,7 +31,7 @@ export default function MaintenancePage() {
 
         {/* Social Section */}
         <div className="mt-20">
-          <h2 className="text-3xl font-semibold text-gray-900 mb-8">
+          <h2 className="text-3xl font-medium text-gray-900 mb-8">
             Follow Us!
           </h2>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import PhoneTabDots, { phoneSwipeProps } from "@/components/CommonComponents/PhoneTabPager";
 import { LuGraduationCap, LuIdCard, LuTarget, LuUserPlus } from "react-icons/lu";
 
@@ -63,8 +63,8 @@ export default function SuccessFactorsModules() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 w-full sm:w-auto max-w-[1074px] text-left sm:text-center"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">From Hire to <span className="text-[#2D8EC5]">Retire</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">From Hire to <span className="text-[#2D8EC5]">Retire</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The SAP SuccessFactors capabilities we implement, configure, and integrate.
                 </p>
             </motion.div>
@@ -90,7 +90,7 @@ export default function SuccessFactorsModules() {
                                 : "border-[#6c6c6c] text-[#6c6c6c] opacity-70"
                                 }`}
                         >
-                            <h3 className="font-switzer text-base sm:text-2xl font-semibold">{tab.label}</h3>
+                            <h3 className="font-switzer text-base sm:text-2xl font-medium">{tab.label}</h3>
                         </button>
                     ))}
                 </div>
@@ -112,10 +112,10 @@ export default function SuccessFactorsModules() {
                         {TABS.map((tab) => (
                             <div key={tab.label} className="[grid-area:1/1] flex flex-col gap-3">
                                 <div className="flex items-center gap-2">
-                                    <span className="text-lg font-semibold">{tab.label}</span>
+                                    <span className="text-lg font-medium">{tab.label}</span>
                                     <span className="size-7 shrink-0" />
                                 </div>
-                                <p className="text-sm font-light leading-[1.5]">{tab.desc}</p>
+                                <p className="text-sm font-normal leading-[1.5]">{tab.desc}</p>
                             </div>
                         ))}
                     </div>
@@ -160,10 +160,10 @@ export default function SuccessFactorsModules() {
                                 className="absolute flex left-5 right-5 top-5 sm:left-10 sm:right-10 sm:top-10 lg:left-[55px] lg:right-auto lg:top-[46px] lg:max-w-[462px] text-white flex-col gap-3"
                             >
                                 <div className="flex items-center gap-2">
-                                    <h3 className="font-switzer text-lg sm:text-xl font-semibold">{activeTab.label}</h3>
+                                    <h3 className="font-switzer text-lg sm:text-xl font-medium">{activeTab.label}</h3>
                                     <activeTab.icon aria-hidden="true" strokeWidth={1} className="sm:hidden size-7 shrink-0 text-white/60" />
                                 </div>
-                                <p className="text-white/90 text-sm sm:text-lg font-light leading-[1.5] sm:leading-relaxed">
+                                <p className="text-white/90 text-sm sm:text-lg font-normal leading-[1.5] sm:leading-relaxed">
                                     {activeTab.desc}
                                 </p>
                             </motion.div>

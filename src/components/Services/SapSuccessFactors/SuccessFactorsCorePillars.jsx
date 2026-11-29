@@ -1,7 +1,7 @@
 "use client";
 
 import { LuAward, LuBadgeCheck, LuBookOpen, LuClipboardList, LuCloud, LuFileText, LuRocket, LuUsers, LuWallet } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const ITEMS = [
     {
@@ -61,10 +61,10 @@ export default function SuccessFactorsCorePillars() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 w-full sm:w-auto max-w-[900px] text-left sm:text-center"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Our <span className="text-[#2D8EC5]">Core Pillars</span> of SuccessFactors at Ascendus
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     How we deliver SAP SuccessFactors, from the first workshop to long-term support.
                 </p>
             </motion.div>
@@ -87,8 +87,8 @@ export default function SuccessFactorsCorePillars() {
                             <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                         </div>
                         <div className="flex flex-col gap-4">
-                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{item.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light">{item.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{item.title}</h3>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>
                         </div>
                     </motion.div>
                 ))}

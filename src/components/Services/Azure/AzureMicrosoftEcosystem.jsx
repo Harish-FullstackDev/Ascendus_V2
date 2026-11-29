@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import usePhoneScrollHighlight from "@/components/CommonComponents/usePhoneScrollHighlight";
 
 const COLUMNS = [
@@ -46,8 +46,8 @@ export default function AzureMicrosoftEcosystem() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16 px-8 sm:px-[64px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Azure at the Heart of Your <span className="text-[#2D8EC5]">Microsoft Estate</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Azure at the Heart of Your <span className="text-[#2D8EC5]">Microsoft Estate</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Azure works most effectively when it is connected to the Microsoft tools your teams already use.
                 </p>
             </motion.div>
@@ -83,9 +83,9 @@ export default function AzureMicrosoftEcosystem() {
                                 {/* Every title reserves two lines (2 x 1.25em leading) from sm up,
                                     so the descriptions start at the same height in every column
                                     whether a title wraps or not. */}
-                                <h3 className="font-switzer text-xl sm:text-2xl font-semibold leading-tight sm:min-h-[2.5em]">{col.title}</h3>
+                                <h3 className="font-switzer text-xl sm:text-2xl font-medium leading-tight sm:min-h-[2.5em]">{col.title}</h3>
                                 <p
-                                    className={`text-base sm:text-lg xl:text-xl font-light transition-colors duration-300 ${isActive ? "text-white/90" : "text-[#55595E]"}`}
+                                    className={`text-base sm:text-lg xl:text-xl font-normal transition-colors duration-300 ${isActive ? "text-white/90" : "text-[#55595E]"}`}
                                 >
                                     {col.desc}
                                 </p>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import overviewImage from "@/assets/Services/RiseWithSap/intro.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -17,8 +17,8 @@ export default function RiseIntro() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-4 w-full sm:flex-1"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Simplify, Automate, <span className="text-[#2D8EC5]">Grow.</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Simplify, Automate, <span className="text-[#2D8EC5]">Grow.</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     RISE with SAP empowers businesses to transform and streamline their operations by integrating
                     and managing finances, operations, and customer relationships efficiently through the SAP
                     S/4HANA ERP suite.
@@ -41,7 +41,7 @@ export default function RiseIntro() {
                 transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                 className="relative w-full sm:w-[44%] lg:w-[518px] aspect-[518/325] shrink-0 self-start overflow-hidden rounded-ui-md"
             >
-                <Image src={overviewImage} alt="Business team reviewing performance charts at a meeting table" fill className="object-cover" />
+                <Image src={overviewImage} alt="Business team reviewing performance charts at a meeting table" fill sizes="(min-width: 1024px) 518px, (min-width: 640px) 44vw, 100vw" className="object-cover" />
             </motion.div>
         </section>
     );

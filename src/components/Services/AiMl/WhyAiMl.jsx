@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import whyPhoto from "@/assets/Services/AiMl/why-ai-ml.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -33,8 +33,8 @@ export default function WhyAiMl() {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex flex-col gap-2"
                     >
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Why <span className="text-[#2D8EC5]">AI &amp; ML?</span></h2>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">Enhance and Evolve with AI &amp; ML.</p>
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Why <span className="text-[#2D8EC5]">AI &amp; ML?</span></h2>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">Enhance and Evolve with AI &amp; ML.</p>
 
                         {/* Credentials strip from the old page, shown as chips */}
                         <ul className={`${INTRO_TAGS_CLASS} pt-4`}>
@@ -58,8 +58,8 @@ export default function WhyAiMl() {
                                 key={box.title}
                                 className="bg-white w-full sm:flex-1 flex flex-col items-start gap-6 lg:gap-10 px-6 py-8 rounded-ui-md"
                             >
-                                <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{box.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light">{box.desc}</p>
+                                <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{box.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal">{box.desc}</p>
                             </div>
                         ))}
                     </motion.div>

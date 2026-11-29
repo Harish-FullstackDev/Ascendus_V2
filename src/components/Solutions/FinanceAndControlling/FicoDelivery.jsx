@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import assessIcon from "@/assets/Solutions/FinanceAndControlling/assess.svg";
 import prioritizeIcon from "@/assets/Solutions/FinanceAndControlling/prioritize.svg";
 import executeIcon from "@/assets/Solutions/FinanceAndControlling/execute.svg";
@@ -41,8 +41,8 @@ export default function FicoDelivery() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-4 w-full lg:w-[43%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">How We Deliver <span className="text-[#2D8EC5]">SAP FICO</span></h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Deliver <span className="text-[#2D8EC5]">SAP FICO</span></h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         A finance implementation is sequenced so the structure is settled before anything is configured
                         on top of it.
                     </p>
@@ -61,13 +61,13 @@ export default function FicoDelivery() {
                                 {/* Phones: icon on a rail line, as in "How We Deliver SAP CRM". */}
                                 <div className="flex items-center gap-3 max-sm:w-full">
                                     <div className="relative size-8 sm:size-10 shrink-0">
-                                        <Image src={step.icon} alt="" fill className="object-contain" />
+                                        <Image src={step.icon} alt="" fill sizes="(min-width: 640px) 40px, 32px" className="object-contain" />
                                     </div>
                                     <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                                 </div>
                                 <div className="flex-1 min-w-0 flex flex-col gap-2 sm:gap-3">
-                                    <h3 className="font-switzer text-[#10161d] text-xl sm:text-2xl font-semibold">{step.title}</h3>
-                                    <p className="text-[#4a5568] text-base sm:text-lg font-light">{step.desc}</p>
+                                    <h3 className="font-switzer text-[#10161d] text-xl sm:text-2xl font-medium">{step.title}</h3>
+                                    <p className="text-[#4a5568] text-base sm:text-lg font-normal">{step.desc}</p>
                                 </div>
                             </div>
                             <div className={`h-px w-full bg-[#d3dae2] ${index === STEPS.length - 1 ? "hidden" : "max-sm:hidden"}`} />

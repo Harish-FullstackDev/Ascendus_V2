@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import accessIcon from "@/assets/Services/AmazonWebServices/icons/security-DataAccessControls.svg";
 import encryptionIcon from "@/assets/Services/AmazonWebServices/icons/security-DataProtection.svg";
 import networkIcon from "@/assets/Services/AmazonWebServices/icons/security-DataClassification.svg";
@@ -40,10 +40,10 @@ export default function AwsSecurity() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[900px] text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Security Built Into <span className="text-[#2D8EC5]">Every AWS Workload</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Security Built Into <span className="text-[#2D8EC5]">Every AWS Workload</span></h2>
                 {/* ~1150px of text: a 680px cap plus text-balance splits it into two
                     even lines on desktop. */}
-                <p className="text-[#55595E] text-base sm:text-lg font-light max-w-[680px] text-balance">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal max-w-[680px] text-balance">
                     Controls we design in from the first account, so security is part of the architecture rather than
                     a later remediation project.
                 </p>
@@ -64,8 +64,8 @@ export default function AwsSecurity() {
                             <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                         </div>
                         <div className="flex flex-col gap-5">
-                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{item.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light text-pretty">{item.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{item.title}</h3>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal text-pretty">{item.desc}</p>
                         </div>
                     </motion.div>
                 ))}

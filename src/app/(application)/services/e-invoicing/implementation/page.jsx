@@ -5,15 +5,24 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 // Placeholder until this page has content: kept out of the index and sitemap.
 export const metadata = {
   alternates: { canonical: "/services/e-invoicing/implementation/" },
-  description: "E-Invoicing Implementation from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+  description: "E-invoicing implementation for businesses facing mandates in Saudi Arabia and the UAE. Full details are coming soon; book a consultation to plan your rollout.",
   openGraph: {
-    title: "E-Invoicing Implementation | Ascendus",
-    description: "E-Invoicing Implementation from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "E-Invoicing Implementation Services | Ascendus",
+    description: "E-invoicing implementation for businesses facing mandates in Saudi Arabia and the UAE. Full details are coming soon; book a consultation to plan your rollout.",
     url: "/services/e-invoicing/implementation/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
   robots: { index: false, follow: true },
-  title: "E-Invoicing Implementation",
+  title: "E-Invoicing Implementation Services",
+  twitter: {
+    card: "summary_large_image",
+    title: "E-Invoicing Implementation Services | Ascendus",
+    description: "E-invoicing implementation for businesses facing mandates in Saudi Arabia and the UAE. Full details are coming soon; book a consultation to plan your rollout.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

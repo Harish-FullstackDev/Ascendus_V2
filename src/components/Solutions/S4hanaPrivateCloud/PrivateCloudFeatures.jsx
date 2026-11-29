@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import dedicatedIcon from "@/assets/Solutions/S4hanaPrivateCloud/icon-dedicated.svg";
 import securityIcon from "@/assets/Solutions/S4hanaPrivateCloud/icon-security.svg";
 import scalabilityIcon from "@/assets/Solutions/S4hanaPrivateCloud/icon-scalability.svg";
@@ -47,8 +47,8 @@ export default function PrivateCloudFeatures() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[38%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Features in <span className="text-[#2D8EC5]">S/4HANA Private Cloud</span></h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Features in <span className="text-[#2D8EC5]">S/4HANA Private Cloud</span></h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         Dedicated resources, enterprise-grade security, and deployment choices built around your
                         organization.
                     </p>
@@ -67,13 +67,13 @@ export default function PrivateCloudFeatures() {
                                 {/* Phones: icon on a rail line, as in "How We Deliver SAP CRM". */}
                                 <div className="flex items-center gap-3 max-sm:w-full">
                                     <div className="relative size-8 sm:size-10 shrink-0">
-                                        <Image src={item.icon} alt="" fill className="object-contain" />
+                                        <Image src={item.icon} alt="" fill sizes="(min-width: 640px) 40px, 32px" className="object-contain" />
                                     </div>
                                     <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                                 </div>
                                 <div className="flex-1 min-w-0 flex flex-col gap-2 sm:gap-3">
-                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{item.title}</h3>
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light">{item.desc}</p>
+                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{item.title}</h3>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>
                                 </div>
                             </div>
                             <div className={`h-px w-full bg-[#d3dae2] ${index === ITEMS.length - 1 ? "hidden" : "max-sm:hidden"}`} />

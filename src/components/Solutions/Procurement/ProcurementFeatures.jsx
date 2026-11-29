@@ -106,8 +106,8 @@ export default function ProcurementFeatures() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[780px] mx-auto text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Features of <span className="text-[#2D8EC5]">SSM Procurement</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">Select a capability to see how SAP SSM supports it.</p>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Features of <span className="text-[#2D8EC5]">SSM Procurement</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">Select a capability to see how SAP SSM supports it.</p>
             </motion.div>
 
             <div className="flex flex-col lg:flex-row max-w-screen mx-auto lg:h-[700px] pt-16 md:pt-16">
@@ -142,7 +142,7 @@ export default function ProcurementFeatures() {
                                         initial={{ opacity: 0, x: -8 }}
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 + i * 0.2 }}
-                                        className="flex items-center gap-3 text-white/80 text-base font-light"
+                                        className="flex items-center gap-3 text-white/80 text-base font-normal"
                                     >
                                         <span className="size-1.5 shrink-0 bg-[#2D8EC5]" />
                                         {point}
@@ -184,7 +184,7 @@ export default function ProcurementFeatures() {
                                         />
                                     )}
                                     <div className="relative flex flex-col gap-3 ">
-                                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{item.title}</h3>
+                                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{item.title}</h3>
                                         <AnimatePresence initial={false}>
                                             {isActive && (
                                                 <motion.div
