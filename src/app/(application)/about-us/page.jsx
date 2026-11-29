@@ -3,15 +3,24 @@ import { generateBreadcrumbSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
-  alternates: { canonical: "/about-us/" },
+  title: { absolute: "About Ascendus | Enterprise Technology Partner" },
   description: "Ascendus helps organisations modernise enterprise systems and processes, combining SAP, e-invoicing and digital engineering around clear business priorities.",
+  alternates: { canonical: "/about-us/" },
   openGraph: {
-    title: "About Ascendus | Enterprise Technology & Business Transformation",
+    type: "website",
+    siteName: "Ascendus",
+    locale: "en_US",
+    title: "About Ascendus | Enterprise Technology Partner",
     description: "Ascendus helps organisations modernise enterprise systems and processes, combining SAP, e-invoicing and digital engineering around clear business priorities.",
     url: "/about-us/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: { absolute: "About Ascendus | Enterprise Technology & Business Transformation" },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Ascendus | Enterprise Technology Partner",
+    description: "Ascendus helps organisations modernise enterprise systems and processes, combining SAP, e-invoicing and digital engineering around clear business priorities.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

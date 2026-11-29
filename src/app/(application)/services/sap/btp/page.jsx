@@ -5,15 +5,24 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 // Placeholder until this page has content: kept out of the index and sitemap.
 export const metadata = {
   alternates: { canonical: "/services/sap/btp/" },
-  description: "SAP BTP from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+  description: "SAP Business Technology Platform (BTP) services for extending and integrating your SAP landscape. Full details are coming soon; book a consultation with us.",
   openGraph: {
-    title: "SAP BTP | Ascendus",
-    description: "SAP BTP from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "SAP Business Technology Platform (BTP) | Ascendus",
+    description: "SAP Business Technology Platform (BTP) services for extending and integrating your SAP landscape. Full details are coming soon; book a consultation with us.",
     url: "/services/sap/btp/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
   robots: { index: false, follow: true },
-  title: "SAP BTP",
+  title: "SAP Business Technology Platform (BTP)",
+  twitter: {
+    card: "summary_large_image",
+    title: "SAP Business Technology Platform (BTP) | Ascendus",
+    description: "SAP Business Technology Platform (BTP) services for extending and integrating your SAP landscape. Full details are coming soon; book a consultation with us.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

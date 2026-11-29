@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const CARDS = [
     {
@@ -76,8 +76,8 @@ export default function WhatIsGrow() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 text-left sm:text-center max-w-[767px] self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">What is <span className="text-[#2D8EC5]">GROW with SAP?</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">What is <span className="text-[#2D8EC5]">GROW with SAP?</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     An SAP offering that packages cloud ERP, a technology platform, and adoption support for
                     businesses that want to scale on a standard cloud core.
                 </p>
@@ -96,8 +96,8 @@ export default function WhatIsGrow() {
                     >
                         <CardBackground isActive />
                         <div className="relative flex min-h-[inherit] flex-col justify-center gap-2 px-[10%] py-6 text-white">
-                            <h3 className="text-xl font-semibold leading-7">{card.title}</h3>
-                            <p className="text-base font-light leading-6 text-white/90">{card.desc}</p>
+                            <h3 className="text-xl font-medium leading-7">{card.title}</h3>
+                            <p className="text-base font-normal leading-6 text-white/90">{card.desc}</p>
                         </div>
                     </motion.div>
                 ))}
@@ -124,10 +124,10 @@ export default function WhatIsGrow() {
                         >
                             <CardBackground isActive={isActive} />
                             <div className="absolute inset-0 flex flex-col justify-center px-[10%] text-white">
-                                <h3 className="text-xl font-semibold leading-7">{card.title}</h3>
+                                <h3 className="text-xl font-medium leading-7">{card.title}</h3>
                                 <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                                     <div className="overflow-hidden">
-                                        <p className="text-base font-light leading-6 pt-2">{card.desc}</p>
+                                        <p className="text-base font-normal leading-6 pt-2">{card.desc}</p>
                                     </div>
                                 </div>
                             </div>

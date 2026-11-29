@@ -3,15 +3,24 @@ import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
-  alternates: { canonical: "/solutions/analytics-cloud/" },
+  title: "SAP Analytics Cloud Solution",
   description: "SAP Analytics Cloud: cloud-based business intelligence, enterprise planning and predictive analytics connecting SAP and non-SAP data for faster decisions.",
+  alternates: { canonical: "/solutions/analytics-cloud/" },
   openGraph: {
+    type: "website",
+    siteName: "Ascendus",
+    locale: "en_US",
     title: "SAP Analytics Cloud Solution | Ascendus",
     description: "SAP Analytics Cloud: cloud-based business intelligence, enterprise planning and predictive analytics connecting SAP and non-SAP data for faster decisions.",
     url: "/solutions/analytics-cloud/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "SAP Analytics Cloud Solution",
+  twitter: {
+    card: "summary_large_image",
+    title: "SAP Analytics Cloud Solution | Ascendus",
+    description: "SAP Analytics Cloud: cloud-based business intelligence, enterprise planning and predictive analytics connecting SAP and non-SAP data for faster decisions.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

@@ -1,7 +1,7 @@
 "use client";
 
 import { LuLifeBuoy, LuPencilRuler, LuPlug, LuSearch } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const STEPS = [
     {
@@ -37,8 +37,8 @@ export default function EInvoicingDelivery() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[43%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">How We Implement <span className="text-[#2D8EC5]">E-Invoicing</span></h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light text-pretty">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Implement <span className="text-[#2D8EC5]">E-Invoicing</span></h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal text-pretty">
                         A structured rollout that keeps billing running while compliance is built in.
                     </p>
                 </motion.div>
@@ -61,8 +61,8 @@ export default function EInvoicingDelivery() {
                                     <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                                 </div>
                                 <div className="flex-1 min-w-0 max-sm:w-full flex flex-col gap-2 sm:gap-3">
-                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{step.title}</h3>
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light text-pretty">{step.desc}</p>
+                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{step.title}</h3>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal text-pretty">{step.desc}</p>
                                 </div>
                             </div>
                             {index < STEPS.length - 1 && <div className="h-px w-full bg-[#d3dae2] max-sm:hidden" />}

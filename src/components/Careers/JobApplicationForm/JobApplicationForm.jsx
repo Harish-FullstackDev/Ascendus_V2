@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { CheckCircle, Loader2, AlertCircle, FileText } from "lucide-react";
 import dropdownIcon from "@/assets/Careers/icons/dropdown.svg";
 import uploadIcon from "@/assets/Careers/icons/upload.svg";
@@ -93,7 +93,7 @@ function Card({ title, description, children }) {
     return (
         <div className="bg-white border border-black/10">
             <div className="px-6 pt-6 pb-2">
-                <h3 className="text-base font-medium text-[#0a0a0a]">{title}</h3>
+                <h2 className="text-base font-medium text-[#0a0a0a]">{title}</h2>
                 {description && <p className="text-sm text-[#717182] mt-1">{description}</p>}
             </div>
             <div className="px-6 pb-6 pt-4 space-y-4">{children}</div>
@@ -321,7 +321,7 @@ export default function JobApplicationForm() {
                 <div className="w-16 h-16 bg-blue-600 text-white flex items-center justify-center mx-auto mb-6">
                     <CheckCircle className="w-9 h-9" aria-hidden="true" />
                 </div>
-                <h2 className="text-xl font-semibold text-slate-900 mb-3">Application Submitted</h2>
+                <h1 className="text-xl font-medium text-slate-900 mb-3">Application Submitted</h1>
                 <p className="text-slate-500 max-w-md mx-auto">
                     Thank you for applying. Our HR team will review your application and reach out if there&apos;s a match.
                 </p>

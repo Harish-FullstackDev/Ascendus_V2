@@ -4,14 +4,23 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/sap/s4hana-transformation/" },
-  description: "RISE with SAP implementation services: integrate and manage finances, operations, and customer relationships through the SAP S/4HANA ERP suite in the cloud.",
+  description: "RISE with SAP implementation services: move to SAP S/4HANA in the cloud and run finance, operations and customer processes on one integrated ERP platform.",
   openGraph: {
-    title: "RISE with SAP | Ascendus",
-    description: "RISE with SAP implementation services: integrate and manage finances, operations, and customer relationships through the SAP S/4HANA ERP suite in the cloud.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "RISE with SAP: S/4HANA Cloud Transformation | Ascendus",
+    description: "RISE with SAP implementation services: move to SAP S/4HANA in the cloud and run finance, operations and customer processes on one integrated ERP platform.",
     url: "/services/sap/s4hana-transformation/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "RISE with SAP",
+  title: "RISE with SAP: S/4HANA Cloud Transformation",
+  twitter: {
+    card: "summary_large_image",
+    title: "RISE with SAP: S/4HANA Cloud Transformation | Ascendus",
+    description: "RISE with SAP implementation services: move to SAP S/4HANA in the cloud and run finance, operations and customer processes on one integrated ERP platform.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {
@@ -19,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/sap/s4hana-transformation/")
   );
   const serviceSchema = generateServiceSchema({
-    name: metadata.title,
+    name: "RISE with SAP",
     description: metadata.description,
     url: "/services/sap/s4hana-transformation/",
   });

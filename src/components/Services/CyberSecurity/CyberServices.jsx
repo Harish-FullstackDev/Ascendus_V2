@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import useAutoScroll from "@/lib/useAutoScroll";
 import threatPhoto from "@/assets/Services/CyberSecurity/service-threat-detection.webp";
 import networkPhoto from "@/assets/Services/CyberSecurity/service-network.webp";
@@ -105,8 +105,8 @@ export default function CyberServices() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[340px] shrink-0 lg:pt-8"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Top Cybersecurity Services Keeping Ascendus's <span className="text-[#2D8EC5]">Data Safe</span></h2>
-                    <p className="text-[#55595E] text-xl font-light">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Top Cybersecurity Services Keeping Ascendus's <span className="text-[#2D8EC5]">Data Safe</span></h2>
+                    <p className="text-[#55595E] text-xl font-normal">
                         Layered protection across threats, networks, devices, identities, data, and recovery.
                     </p>
                 </motion.div>
@@ -142,11 +142,11 @@ export default function CyberServices() {
                                 className="snap-start shrink-0 w-[260px] sm:w-[335px] bg-white border border-black/[0.35] shadow-[0px_2px_4px_0px_rgba(0,0,0,0.25)] flex flex-col rounded-ui-md overflow-hidden"
                             >
                                 <div className="relative w-full aspect-[335/200] overflow-hidden rounded-ui-md">
-                                    <Image src={card.image} alt={card.title} fill className="object-cover" />
+                                    <Image src={card.image} alt="" fill sizes="(min-width: 640px) 335px, 260px" className="object-cover" />
                                 </div>
                                 <div className="flex flex-col gap-3 px-6 sm:px-7 py-6 sm:py-7">
-                                    <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{card.title}</h3>
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light">{card.desc}</p>
+                                    <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{card.title}</h3>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal">{card.desc}</p>
                                 </div>
                             </motion.div>
                         ))}

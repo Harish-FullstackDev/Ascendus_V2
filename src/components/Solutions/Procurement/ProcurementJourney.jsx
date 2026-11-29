@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { LuChartNoAxesCombined, LuClipboardPen, LuFilePen, LuReceipt, LuSearchCheck, LuShoppingCart } from "react-icons/lu";
 
 const STEPS = [
@@ -46,10 +46,10 @@ export default function ProcurementJourney() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[760px] mx-auto text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     The Procurement Journey, <span className="text-[#2D8EC5]">End to End</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     How SAP SSM carries each purchase from requisition to payment on a single, unified platform.
                 </p>
             </motion.div>
@@ -72,9 +72,9 @@ export default function ProcurementJourney() {
                                 <step.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#1C5F85]" />
                                 <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                             </div>
-                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{step.title}</h3>
+                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{step.title}</h3>
                         </div>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">{step.desc}</p>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">{step.desc}</p>
                     </motion.li>
                 ))}
             </ol>

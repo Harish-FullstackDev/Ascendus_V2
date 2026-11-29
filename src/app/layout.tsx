@@ -3,6 +3,7 @@ import "./font.css";
 // import ScrollToTop from "../components/ScrollToTop/ScrollToTop";
 import CookieConsent from "../components/Cookies/CookieConsent";
 import TypographyGuard from "../components/TypographyGuard";
+import MotionProvider from "../components/CommonComponents/MotionProvider";
 import ContactUsButton from "../components/Contactusbutton/contact_us_button";
 import { generateOrganizationSchema, generateWebsiteSchema } from "@/lib/seo";
 import { Metadata, Viewport } from "next";
@@ -37,13 +38,15 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  alternates: {
-    canonical: "/",
-  },
+  // No site-wide canonical or og:url: a default of "/" would be inherited by
+  // any page that forgets its own and point it at the home page. Every page
+  // (including the home page) sets alternates.canonical and openGraph.url.
+  // Icons come from the file conventions in src/app (favicon.ico, icon.png,
+  // icon.svg, apple-icon.png).
+  applicationName: "Ascendus",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/",
     siteName: "Ascendus",
     title: "Ascendus | Enterprise Technology, SAP and Managed Services",
     description: "Ascendus designs, builds and runs enterprise technology: SAP, cloud, data, AI, security and managed operations, under one team.",
@@ -108,13 +111,15 @@ export default async function RootLayout({
         />
       </head>
       <body className="antialiased selection:bg-blue-500 selection:text-white">
-        <main id="main-content" className="min-h-screen">
-          {children}
-        </main>
-        {/* <ScrollToTop /> */}
-        {/* <ContactUsButton /> */}
-        <CookieConsent />
-        <TypographyGuard />
+        <MotionProvider>
+          <main id="main-content" className="min-h-screen">
+            {children}
+          </main>
+          {/* <ScrollToTop /> */}
+          {/* <ContactUsButton /> */}
+          <CookieConsent />
+          <TypographyGuard />
+        </MotionProvider>
       </body>
     </html>
   );

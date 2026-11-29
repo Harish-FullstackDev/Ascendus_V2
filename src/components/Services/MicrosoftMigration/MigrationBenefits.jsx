@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import PhoneTabDots, { phoneSwipeProps } from "@/components/CommonComponents/PhoneTabPager";
 import { LuBlocks, LuDatabase, LuLifeBuoy, LuTrendingUp, LuUsers } from "react-icons/lu";
 
@@ -73,10 +73,10 @@ export default function MigrationBenefits() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[1074px] text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Key Benefits of <span className="text-[#2D8EC5]">ERP Migration</span> to Microsoft
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     What a well-run migration delivers, from the first data load to long after go-live.
                 </p>
             </motion.div>
@@ -103,7 +103,7 @@ export default function MigrationBenefits() {
                                 : "border-[#6c6c6c] text-[#6c6c6c] opacity-70"
                                 }`}
                         >
-                            <h3 className="font-switzer text-base sm:text-xl lg:text-2xl font-semibold">{tab.title}</h3>
+                            <h3 className="font-switzer text-base sm:text-xl lg:text-2xl font-medium">{tab.title}</h3>
                         </button>
                     ))}
                 </div>
@@ -119,10 +119,10 @@ export default function MigrationBenefits() {
                         {TABS.map((tab) => (
                             <div key={tab.title} className="[grid-area:1/1] flex flex-col gap-3">
                                 <div className="flex items-center gap-2">
-                                    <span className="text-lg font-semibold">{tab.title}</span>
+                                    <span className="text-lg font-medium">{tab.title}</span>
                                     <span className="size-7 shrink-0" />
                                 </div>
-                                <p className="text-sm font-light leading-[1.5]">{phoneDesc(tab.desc)}</p>
+                                <p className="text-sm font-normal leading-[1.5]">{phoneDesc(tab.desc)}</p>
                             </div>
                         ))}
                     </div>
@@ -169,13 +169,13 @@ export default function MigrationBenefits() {
                                 className="absolute flex left-5 right-5 top-4 sm:left-10 sm:right-10 sm:top-10 lg:left-[55px] lg:right-auto lg:top-[46px] lg:max-w-[462px] text-white flex-col gap-3"
                             >
                                 <div className="flex items-center gap-2">
-                                    <h3 className="font-switzer text-lg sm:text-xl font-semibold">{activeTab.title}</h3>
+                                    <h3 className="font-switzer text-lg sm:text-xl font-medium">{activeTab.title}</h3>
                                     <activeTab.icon aria-hidden="true" strokeWidth={1} className="sm:hidden size-7 shrink-0 text-white/60" />
                                 </div>
-                                <p className="sm:hidden text-white/90 text-sm font-light leading-[1.5]">
+                                <p className="sm:hidden text-white/90 text-sm font-normal leading-[1.5]">
                                     {phoneDesc(activeTab.desc)}
                                 </p>
-                                <p className="hidden sm:block text-white/90 text-lg font-light leading-relaxed">
+                                <p className="hidden sm:block text-white/90 text-lg font-normal leading-relaxed">
                                     {activeTab.desc}
                                 </p>
                             </motion.div>

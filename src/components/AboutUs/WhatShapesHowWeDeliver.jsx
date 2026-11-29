@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ShieldCheck, Puzzle, Plug, Cloud } from "lucide-react";
 import bandBg from "@/assets/AboutUs/how-we-build-bg.webp";
 

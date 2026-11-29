@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import financialIcon from "@/assets/Careers/icons/financial-wellbeing-48.svg";
 import healthIcon from "@/assets/Careers/icons/health-wellness-48.svg";

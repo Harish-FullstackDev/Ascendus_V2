@@ -1,7 +1,7 @@
 "use client";
 
 import { LuCompass, LuHeart, LuSprout, LuStar, LuTrendingUp } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const ITEMS = [
     {
@@ -42,10 +42,10 @@ export default function UiUxBusinessImpact() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-4 w-full lg:flex-[2] lg:sticky lg:top-28"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     How Does UI/UX Design Impact Your <span className="text-[#2D8EC5]">Business Success?</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-relaxed text-pretty">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-relaxed text-pretty">
                     UI/UX design plays a pivotal role in boosting user engagement and satisfaction. A seamless,
                     intuitive design improves user navigation, increases conversion rates, and fosters customer
                     loyalty. By creating a positive user experience, businesses can enhance brand perception, drive
@@ -64,8 +64,8 @@ export default function UiUxBusinessImpact() {
                         className={`group flex flex-col gap-4 border border-[#d3d5d8] bg-[#f5f6f6] px-6 py-7 sm:px-8 sm:py-8 transition-colors duration-300 hover:border-[#2d8ec5] hover:bg-white rounded-ui-lg ${index === ITEMS.length - 1 ? "sm:col-span-2" : ""}`}
                     >
                         <item.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#1C5F85]" />
-                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{item.title}</h3>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light text-pretty">{item.desc}</p>
+                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{item.title}</h3>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal text-pretty">{item.desc}</p>
                     </motion.div>
                 ))}
             </div>

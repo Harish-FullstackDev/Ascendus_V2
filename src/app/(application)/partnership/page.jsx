@@ -3,17 +3,24 @@ import { generateBreadcrumbSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
+  title: "Partnerships & Alliances",
+  description: "Explore the Ascendus partner ecosystem: strategic, SAP, technology and alliance partnerships, and the ways to build, sell and go to market with us.",
   alternates: { canonical: "/partnership/" },
-  description:
-    "Explore the Ascendus partner ecosystem — strategic, SAP, technology and alliance partnerships, and the ways to build, sell and go to market with us.",
   openGraph: {
-    title: "Ascendus Partnership | Stronger Together for Greater Impact",
-    description:
-      "Explore the Ascendus partner ecosystem — strategic, SAP, technology and alliance partnerships, and the ways to build, sell and go to market with us.",
+    type: "website",
+    siteName: "Ascendus",
+    locale: "en_US",
+    title: "Partnerships & Alliances | Ascendus",
+    description: "Explore the Ascendus partner ecosystem: strategic, SAP, technology and alliance partnerships, and the ways to build, sell and go to market with us.",
     url: "/partnership/",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Ascendus" }],
+    images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: { absolute: "Ascendus Partnership | Stronger Together for Greater Impact" },
+  twitter: {
+    card: "summary_large_image",
+    title: "Partnerships & Alliances | Ascendus",
+    description: "Explore the Ascendus partner ecosystem: strategic, SAP, technology and alliance partnerships, and the ways to build, sell and go to market with us.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

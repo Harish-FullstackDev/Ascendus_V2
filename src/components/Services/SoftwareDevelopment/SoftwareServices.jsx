@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import customSoftwarePhoto from "@/assets/Services/SoftwareDevelopment/custom-software.jpg";
 import webDevelopmentPhoto from "@/assets/Services/SoftwareDevelopment/web-development.jpg";
 import mobileAppsPhoto from "@/assets/Services/SoftwareDevelopment/mobile-apps.jpg";
@@ -68,8 +68,8 @@ export default function SoftwareServices() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[960px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">How Ascendus Delivers <span className="text-[#2D8EC5]">High-Quality</span> Software Development</h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How Ascendus Delivers <span className="text-[#2D8EC5]">High-Quality</span> Software Development</h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     End-to-end services, from the first strategy conversation to long-term support.
                 </p>
             </motion.div>
@@ -85,11 +85,11 @@ export default function SoftwareServices() {
                         transition={{ duration: 0.5, delay: index * 0.08 }}
                         className="relative w-full h-[220px] overflow-hidden rounded-ui-md"
                     >
-                        <Image src={service.image} alt={service.title} fill className="object-cover" />
+                        <Image src={service.image} alt="" fill sizes="(min-width: 1024px) 34vw, 50vw" className="object-cover" />
                         <div className="absolute inset-0 bg-black/60" />
                         <div className="absolute inset-0 flex flex-col justify-end gap-2 px-4 pt-5 pb-5">
-                            <h3 className="font-switzer text-white text-xl font-semibold">{service.title}</h3>
-                            <p className="text-white/85 text-sm font-light max-w-[280px] text-pretty">{service.desc}</p>
+                            <h3 className="font-switzer text-white text-xl font-medium">{service.title}</h3>
+                            <p className="text-white/85 text-sm font-normal max-w-[280px] text-pretty">{service.desc}</p>
                         </div>
                     </motion.div>
                 ))}
@@ -112,22 +112,22 @@ export default function SoftwareServices() {
                         >
                             <Image
                                 src={service.image}
-                                alt={service.title}
-                                fill
+                                alt=""
+                                fill sizes="(min-width: 1024px) 34vw, 50vw"
                                 className={`object-cover transition-transform duration-700 ease-out ${isActive ? "scale-105" : ""}`}
                             />
                             <div
                                 className={`absolute inset-0 transition-colors duration-500 ${isActive ? "bg-black/70" : "bg-black/20"}`}
                             />
                             <div className="absolute inset-0 flex items-start justify-start px-6 py-10 text-left">
-                                <h3 className="font-switzer text-white text-xl sm:text-2xl font-semibold">{service.title}</h3>
+                                <h3 className="font-switzer text-white text-xl sm:text-2xl font-medium">{service.title}</h3>
                             </div>
                             <div
                                 className={`absolute inset-x-0 bottom-0 px-6 pb-6 grid transition-[grid-template-rows] duration-500 ease-out ${isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                                     }`}
                             >
                                 <div className="overflow-hidden">
-                                    <p className="text-white/85 text-base sm:text-lg font-light pt-2 text-pretty">{service.desc}</p>
+                                    <p className="text-white/85 text-base sm:text-lg font-normal pt-2 text-pretty">{service.desc}</p>
                                 </div>
                             </div>
                         </motion.div>

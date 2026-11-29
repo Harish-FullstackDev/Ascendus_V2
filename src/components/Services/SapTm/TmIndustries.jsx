@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const CARDS = [
     { title: "Professional Services", desc: "Consulting and advisory firms billing clients for recorded hours and expenses." },
@@ -19,9 +19,9 @@ export default function TmIndustries() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] text-left sm:text-center self-start sm:self-auto sm:px-8"
             >
-                <p className="text-[#2d8ec5] text-base sm:text-lg font-light">Where T&amp;M fits best</p>
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Built for <span className="text-[#2D8EC5]">Project-Driven</span> Businesses</h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Where T&amp;M fits best</p>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Built for <span className="text-[#2D8EC5]">Project-Driven</span> Businesses</h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Organizations whose revenue depends on accurately recording and billing time and materials.
                 </p>
             </motion.div>
@@ -35,9 +35,9 @@ export default function TmIndustries() {
                         transition={{ duration: 0.4, delay: index * 0.06 }}
                         className="border border-[#a5a5a5] bg-[#f5f6f6] flex flex-col gap-4 px-6 py-8 rounded-ui-md"
                     >
-                        <h3 className="font-switzer text-[#2E3033] text-lg sm:text-xl font-semibold">{card.title}</h3>
+                        <h3 className="font-switzer text-[#2E3033] text-lg sm:text-xl font-medium">{card.title}</h3>
                         {/* text-pretty keeps the last line from ending on a single word. */}
-                        <p className="text-[#55595E] text-base font-light text-pretty">{card.desc}</p>
+                        <p className="text-[#55595E] text-base font-normal text-pretty">{card.desc}</p>
                     </motion.div>
                 ))}
             </div>
@@ -55,11 +55,11 @@ export default function TmIndustries() {
                             className="flex flex-col"
                         >
                             <div className="bg-white border border-[#a5a5a5] min-h-[121px] flex items-center justify-center text-center px-8 rounded-ui-md">
-                                <h3 className="font-switzer text-[#2E3033] text-xl  font-semibold leading-tight">{card.title}</h3>
+                                <h3 className="font-switzer text-[#2E3033] text-xl  font-medium leading-tight">{card.title}</h3>
                             </div>
                             {/* Centred, so text-balance evens the lines and no description ends
                                 on a lone word (works in all current browsers). */}
-                            <p className="text-[#55595E] justify-center text-center text-base sm:text-lg font-light p-6 text-balance">{card.desc}</p>
+                            <p className="text-[#55595E] justify-center text-center text-base sm:text-lg font-normal p-6 text-balance">{card.desc}</p>
                         </motion.div>
                     ))}
                 </div>

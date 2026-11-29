@@ -1,7 +1,7 @@
 "use client";
 
 import { LuGauge, LuLifeBuoy, LuPuzzle, LuShieldCheck, LuUsers, LuWrench } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const ITEMS = [
     {
@@ -46,10 +46,10 @@ export default function AmsCoreFeatures() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[900px] text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Exploring the <span className="text-[#2D8EC5]">Core Features</span> of Application &amp; Management Services
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Microsoft Application &amp; Management Services enable businesses to optimize processes, manage
                     resources effectively, and enhance application performance through expert solutions and
                     comprehensive support.
@@ -74,8 +74,8 @@ export default function AmsCoreFeatures() {
                             <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                         </div>
                         <div className="flex flex-col gap-4 sm:gap-5">
-                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{item.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light">{item.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{item.title}</h3>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>
                         </div>
                     </motion.div>
                 ))}

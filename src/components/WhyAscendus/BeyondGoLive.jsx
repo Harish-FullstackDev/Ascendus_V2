@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowRight, ArrowDown, RotateCcw } from "lucide-react";
 import SectionTitle from "@/components/CommonComponents/SectionTitle";
 

@@ -3,15 +3,24 @@ import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
+  title: "SAP S/4HANA On-Premise ERP",
+  description: "SAP S/4HANA On-Premise: SAP's next-generation ERP on infrastructure you control, with real-time insights, end-to-end visibility and full customisation.",
   alternates: { canonical: "/solutions/s4hana-on-premise/" },
-  description: "SAP S/4HANA On-Premises: SAP's next-generation ERP on infrastructure you control, with real-time insights, end-to-end visibility and full customization.",
   openGraph: {
-    title: "SAP S/4HANA On-Premises | Ascendus",
-    description: "SAP S/4HANA On-Premises: SAP's next-generation ERP on infrastructure you control, with real-time insights, end-to-end visibility and full customization.",
+    type: "website",
+    siteName: "Ascendus",
+    locale: "en_US",
+    title: "SAP S/4HANA On-Premise ERP | Ascendus",
+    description: "SAP S/4HANA On-Premise: SAP's next-generation ERP on infrastructure you control, with real-time insights, end-to-end visibility and full customisation.",
     url: "/solutions/s4hana-on-premise/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "SAP S/4HANA On-Premises",
+  twitter: {
+    card: "summary_large_image",
+    title: "SAP S/4HANA On-Premise ERP | Ascendus",
+    description: "SAP S/4HANA On-Premise: SAP's next-generation ERP on infrastructure you control, with real-time insights, end-to-end visibility and full customisation.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

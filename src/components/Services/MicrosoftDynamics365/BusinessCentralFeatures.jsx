@@ -1,7 +1,7 @@
 "use client";
 
 import { LuChartColumn, LuClipboardList, LuLandmark, LuPuzzle, LuShoppingCart, LuTruck } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const ROW_1 = [
     {
@@ -50,8 +50,8 @@ const Card = ({ icon: Icon, title, desc, index }) => (
         <div className="relative size-8 sm:size-10 shrink-0">
             <Icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#1C5F85]" />
         </div>
-        <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{title}</h3>
-        <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.4]">{desc}</p>
+        <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{title}</h3>
+        <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.4]">{desc}</p>
     </motion.div>
 );
 
@@ -74,8 +74,8 @@ const PhoneItem = ({ icon: Icon, title, desc, index }) => (
                 <div className="h-px flex-1 bg-[#d3dae2]" />
             </div>
             <div className="flex flex-col gap-2">
-                <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{title}</h3>
-                <p className="text-[#55595E] text-base font-light leading-[1.4] text-pretty">{desc}</p>
+                <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{title}</h3>
+                <p className="text-[#55595E] text-base font-normal leading-[1.4] text-pretty">{desc}</p>
             </div>
         </div>
     </motion.div>
@@ -125,10 +125,10 @@ export default function BusinessCentralFeatures() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Dynamics 365 <span className="text-[#2D8EC5]">Business Central</span> Features
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     One connected application for finance, sales, supply chain, projects, and reporting.
                 </p>
             </motion.div>

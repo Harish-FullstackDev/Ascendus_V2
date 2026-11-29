@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import circleIcon from "@/assets/HomePage/EnterpriseBuyerFAQ/accordion-toggle-circle.svg";
 
 // Figma's "Can you help with regional compliance requi—" cuts off mid-word with
@@ -53,11 +53,11 @@ export default function EnterpriseBuyerFAQ() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-2 w-full"
             >
-                <h2 className="text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-2xl sm:text-[28px] font-medium">
                     <span className="text-[#2E3033]">Questions Enterprise Buyers </span>
                     <span className="text-[#2D8EC5]">Actually Ask</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.4] max-w-[954px]">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.4] max-w-[954px]">
                     Straight answers on timelines, existing landscapes, compliance, and how we work alongside your
                     teams.
                 </p>
@@ -78,7 +78,7 @@ export default function EnterpriseBuyerFAQ() {
                                     {item.q}
                                 </span>
                                 <span className="relative shrink-0 size-8 sm:size-[37px] flex items-center justify-center">
-                                    <Image src={circleIcon} alt="" fill className="object-contain" />
+                                    <Image src={circleIcon} alt="" fill sizes="(min-width: 640px) 37px, 32px" className="object-contain" />
                                     <span className="absolute w-[14px] h-[2px] bg-[#2D8EC5] rounded-full" />
                                     <motion.span
                                         className="absolute w-[2px] h-[14px] bg-[#2D8EC5] rounded-full"
@@ -97,7 +97,7 @@ export default function EnterpriseBuyerFAQ() {
                                         transition={{ duration: 0.35, ease: "easeInOut" }}
                                         className="overflow-hidden"
                                     >
-                                        <p className="pb-5 sm:pb-6 pr-10 sm:pr-16 text-[#55595E] text-base sm:text-lg font-light leading-[1.4]">
+                                        <p className="pb-5 sm:pb-6 pr-10 sm:pr-16 text-[#55595E] text-base sm:text-lg font-normal leading-[1.4]">
                                             {item.a}
                                         </p>
                                     </motion.div>

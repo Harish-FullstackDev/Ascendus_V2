@@ -5,15 +5,24 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 // Placeholder until this page has content: kept out of the index and sitemap.
 export const metadata = {
   alternates: { canonical: "/services/e-invoicing/invoice-automation/" },
-  description: "Invoice Automation from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+  description: "Invoice automation to cut manual entry and speed up processing of supplier and customer invoices. Full details are coming soon; book a consultation.",
   openGraph: {
-    title: "Invoice Automation | Ascendus",
-    description: "Invoice Automation from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "Invoice Automation Services | Ascendus",
+    description: "Invoice automation to cut manual entry and speed up processing of supplier and customer invoices. Full details are coming soon; book a consultation.",
     url: "/services/e-invoicing/invoice-automation/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
   robots: { index: false, follow: true },
-  title: "Invoice Automation",
+  title: "Invoice Automation Services",
+  twitter: {
+    card: "summary_large_image",
+    title: "Invoice Automation Services | Ascendus",
+    description: "Invoice automation to cut manual entry and speed up processing of supplier and customer invoices. Full details are coming soon; book a consultation.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

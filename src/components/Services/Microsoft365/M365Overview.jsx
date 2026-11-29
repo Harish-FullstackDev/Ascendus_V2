@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import overviewImg from "@/assets/Services/MicrosoftAms/why-choose-ams.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -22,7 +22,7 @@ export default function M365Overview() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
                 <motion.div {...reveal()} className="lg:col-span-5 flex flex-col gap-4">
                     <p className="text-sm uppercase tracking-[0.14em] text-[#2D8EC5]">Overview</p>
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[32px] font-semibold leading-tight">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[32px] font-medium leading-tight">
                         Productivity Platforms Work When They Reflect{" "}
                         <span className="text-[#2D8EC5]">How People Work.</span>
                     </h2>
@@ -33,7 +33,7 @@ export default function M365Overview() {
                         Productivity platforms create value when collaboration, information management and security
                         reflect how people work.
                     </p>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.6]">
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.6]">
                         Microsoft 365 gives every team the same tools, but not the same habits. Without agreed
                         structure, files multiply, sharing drifts and people return to the ways they worked before.
                         We help you put that structure in place, so the platform supports the work instead of adding
@@ -60,7 +60,7 @@ export default function M365Overview() {
                     className="object-cover object-[50%_40%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                <p className="absolute left-6 right-6 bottom-6 sm:left-10 sm:bottom-8 max-w-[560px] text-white text-base sm:text-xl font-light leading-[1.4]">
+                <p className="absolute left-6 right-6 bottom-6 sm:left-10 sm:bottom-8 max-w-[560px] text-white text-base sm:text-xl font-normal leading-[1.4]">
                     One environment for documents, conversations and meetings, organised around the way your teams
                     already work.
                 </p>

@@ -5,15 +5,24 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 // Placeholder until this page has content: kept out of the index and sitemap.
 export const metadata = {
   alternates: { canonical: "/services/e-invoicing/sap-integration/" },
-  description: "SAP E-Invoicing Integration from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+  description: "SAP e-invoicing integration for ZATCA in Saudi Arabia and for UAE e-invoicing. Full details are coming soon; book a consultation with our SAP team.",
   openGraph: {
-    title: "SAP E-Invoicing Integration | Ascendus",
-    description: "SAP E-Invoicing Integration from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "SAP E-Invoicing Integration for ZATCA & UAE | Ascendus",
+    description: "SAP e-invoicing integration for ZATCA in Saudi Arabia and for UAE e-invoicing. Full details are coming soon; book a consultation with our SAP team.",
     url: "/services/e-invoicing/sap-integration/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
   robots: { index: false, follow: true },
-  title: "SAP E-Invoicing Integration",
+  title: "SAP E-Invoicing Integration for ZATCA & UAE",
+  twitter: {
+    card: "summary_large_image",
+    title: "SAP E-Invoicing Integration for ZATCA & UAE | Ascendus",
+    description: "SAP e-invoicing integration for ZATCA in Saudi Arabia and for UAE e-invoicing. Full details are coming soon; book a consultation with our SAP team.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

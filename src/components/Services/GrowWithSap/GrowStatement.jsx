@@ -1,5 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import statementPhoto from "@/assets/Services/GrowWithSap/statement-bg.webp";
 
 export default function GrowStatement() {
@@ -20,8 +20,8 @@ export default function GrowStatement() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative z-10 flex flex-col justify-center gap-4 sm:gap-12 px-8 sm:px-[64px] py-10"
             >
-                <h2 className="text-white text-base sm:text-2xl font-light">Built to Scale</h2>
-                <p className="text-white text-xl sm:text-[32px] font-light leading-snug max-w-[960px]">
+                <h2 className="text-white text-base sm:text-2xl font-normal">Built to Scale</h2>
+                <p className="text-white text-xl sm:text-[32px] font-normal leading-snug max-w-[960px]">
                     “Start on a clean, standard cloud core, and keep growing on it without starting over.”
                 </p>
             </motion.div>

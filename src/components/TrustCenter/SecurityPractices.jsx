@@ -1,5 +1,5 @@
 import React from 'react'
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import View from "../../assets/trustcenter/View.svg";
 import Vector from "../../assets/trustcenter/Vector.svg";
 import Security from "../../assets/trustcenter/Security.svg";
@@ -158,7 +158,7 @@ const SecurityPractices = () => {
             viewport={{ once: true }}
           >
             <span className="text-blue-500 text-base sm:text-lg">✦</span>
-              <p className="text-xs sm:text-sm font-medium tracking-widest uppercase">
+              <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase">
                 SECURITY PRACTICES
               </p>
           </motion.div>
@@ -220,7 +220,7 @@ const SecurityPractices = () => {
                 <div className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0">
                   <Image
                     src={feature.blackIcon}
-                    alt={feature.title}
+                    alt=""
                     width={64}
                     height={64}
                     className="w-full h-full object-contain"
@@ -230,7 +230,7 @@ const SecurityPractices = () => {
                 <div className="absolute inset-0 transition-opacity duration-300 opacity-0 group-hover:opacity-100">
                   <Image
                     src={feature.blueIcon}
-                    alt={feature.title}
+                    alt=""
                     width={64}
                     height={64}
                     className="w-full h-full object-contain"
@@ -240,7 +240,7 @@ const SecurityPractices = () => {
 
               {/* Content with subtle animations */}
               <motion.h3 
-                className="text-xl font-semibold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors duration-300"
+                className="text-xl font-medium text-gray-900 mb-3 group-hover:text-blue-600 transition-colors duration-300"
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

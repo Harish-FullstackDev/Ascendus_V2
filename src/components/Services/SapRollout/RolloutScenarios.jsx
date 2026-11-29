@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import newEntityIcon from "@/assets/Services/SapRollout/icons/new-entity.svg";
 import newSiteIcon from "@/assets/Services/SapRollout/icons/new-site.svg";
 import acquisitionIcon from "@/assets/Services/SapRollout/icons/acquisition.svg";
@@ -40,8 +40,8 @@ export default function RolloutScenarios() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-center gap-2 max-w-[767px] mx-auto text-center mb-14 sm:mb-16"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Typical <span className="text-[#2D8EC5]">Rollout Scenarios</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Typical <span className="text-[#2D8EC5]">Rollout Scenarios</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The situations where a rollout, rather than a fresh implementation, is the right way to grow SAP.
                 </p>
             </motion.div>
@@ -64,8 +64,8 @@ export default function RolloutScenarios() {
                             <Image src={card.icon} alt="" width={40} height={40} className="size-8 sm:size-10" />
                         </div>
                         <div className="flex flex-col flex-1 gap-4 px-6 pt-14 pb-8 sm:contents">
-                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{card.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light">{card.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{card.title}</h3>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal">{card.desc}</p>
                         </div>
                     </motion.div>
                 ))}

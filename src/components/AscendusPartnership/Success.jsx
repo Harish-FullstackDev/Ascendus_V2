@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import arrow from "../../assets/AscendusPartner/arrow.svg";
 import Image from "next/image";
 

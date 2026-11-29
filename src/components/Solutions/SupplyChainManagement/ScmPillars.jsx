@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import pillarsImage from "@/assets/Solutions/SupplyChainManagement/pillars.webp";
 
 const PILLARS = [
@@ -26,7 +26,7 @@ export default function ScmPillars() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="relative w-full lg:w-[44%] aspect-[4/3] lg:aspect-auto lg:min-h-[460px] shrink-0 overflow-hidden bg-[#565656] rounded-ui-lg"
                 >
-                    <Image src={pillarsImage} alt="Warehouse manager tracking inventory on a tablet in the aisles" fill className="object-cover" />
+                    <Image src={pillarsImage} alt="Warehouse manager tracking inventory on a tablet in the aisles" fill sizes="(min-width: 1024px) 44vw, 100vw" className="object-cover" />
                 </motion.div>
 
                 <div className="flex flex-col justify-center gap-8 sm:gap-10 w-full lg:flex-1 lg:min-w-0">
@@ -37,10 +37,10 @@ export default function ScmPillars() {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex flex-col gap-2"
                     >
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                             Connected Today, <span className="text-[#2D8EC5]">Optimized for Tomorrow</span>
                         </h2>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             The two strengths SAP SCM brings to every link in the supply chain.
                         </p>
                     </motion.div>
@@ -55,8 +55,8 @@ export default function ScmPillars() {
                             className="group flex bg-white border-l-2 border-[#2d8ec5] px-6 py-6 sm:px-8 sm:py-8 transition-shadow duration-300 hover:shadow-lg rounded-ui-lg"
                         >
                             <div className="flex flex-col gap-2 min-w-0">
-                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{pillar.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light">{pillar.desc}</p>
+                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{pillar.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal">{pillar.desc}</p>
                             </div>
                         </motion.div>
                     ))}

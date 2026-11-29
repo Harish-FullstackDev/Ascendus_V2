@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 import SectionTitle from "@/components/CommonComponents/SectionTitle";
 import hqBg from "@/assets/AboutUs/contact-ksa.webp";

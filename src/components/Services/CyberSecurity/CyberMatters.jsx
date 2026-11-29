@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import continuityIcon from "@/assets/Services/CyberSecurity/icons/continuity.svg";
 import trustIcon from "@/assets/Services/CyberSecurity/icons/trust.svg";
 import complianceIcon from "@/assets/Services/CyberSecurity/icons/compliance.svg";
@@ -41,14 +41,14 @@ export default function CyberMatters() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-4 w-full lg:w-[42%] shrink-0 lg:self-start"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                         Why <span className="text-[#2D8EC5]">Cybersecurity</span> Matters for Your Business
                     </h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                         Cybersecurity is vital for protecting sensitive business data, intellectual property, and
                         customer information from cyber threats such as hacking, data breaches, and malware.
                     </p>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                         With the increasing frequency and sophistication of cyberattacks, strong security measures
                         safeguard business continuity, build trust with customers, and ensure compliance with
                         regulations. Effective cybersecurity minimizes risks, reduces downtime, and prevents financial
@@ -68,10 +68,10 @@ export default function CyberMatters() {
                             className="group bg-white flex flex-col gap-4 px-6 py-8 transition-shadow duration-300 hover:shadow-xl rounded-ui-md"
                         >
                             <div className="relative size-8 sm:size-10 shrink-0 transition-transform duration-300 group-hover:scale-110">
-                                <Image src={pillar.icon} alt="" fill className="object-contain" />
+                                <Image src={pillar.icon} alt="" fill sizes="(min-width: 640px) 40px, 32px" className="object-contain" />
                             </div>
-                            <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{pillar.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light">{pillar.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{pillar.title}</h3>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal">{pillar.desc}</p>
                         </motion.div>
                     ))}
                 </div>

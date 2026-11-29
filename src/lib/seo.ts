@@ -29,21 +29,49 @@ const TITLE_SUFFIX_LENGTH = " | Ascendus".length;
 export const fitTitle = (title: string) =>
   title.length + TITLE_SUFFIX_LENGTH <= 60 ? title : { absolute: title };
 
+// Absolute URL for a file or remote resource (images, logos): left as given.
+const absolute = (url: string) => (url.startsWith("http") ? url : `${SITE_URL}${url}`);
+
+// Absolute URL for a page on this site, with the trailing slash the canonical
+// URLs use (trailingSlash is on), so schema URLs never point at a 308 redirect.
+// Paths ending in a file extension, or carrying a query or hash, are left alone.
+export const pageUrl = (url: string) => {
+  const full = absolute(url);
+  if (!full.startsWith(SITE_URL)) return full;
+  const path = full.slice(SITE_URL.length);
+  if (path.endsWith("/") || /[?#]/.test(path) || /\.[a-z0-9]+$/i.test(path)) return full;
+  return `${full}/`;
+};
+
+const ORG_ID = `${SITE_URL}/#organization`;
+
 export const generateOrganizationSchema = () => {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORG_ID,
     "name": "Ascendus",
-    "url": SITE_URL,
+    "url": `${SITE_URL}/`,
     "logo": `${SITE_URL}/logo.png`,
     "description": "Ascendus is a premium enterprise IT and SAP consulting firm providing digital transformation, cloud managed services, and S/4HANA migration across the UAE, Saudi Arabia, and the GCC.",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "7731 King Saud Ibn Abdulaziz Saud, 2839 Al Murabba Dist.",
-      "addressLocality": "Riyadh",
-      "postalCode": "12624",
-      "addressCountry": "SA"
-    },
+    // Riyadh: AboutUs/WhereWeWork.jsx. India: the map link in
+    // Contact-us/WhereverYourBusinessTakesYou.jsx.
+    "address": [
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "7731 King Saud Ibn Abdulaziz Saud, 2839 Al Murabba Dist.",
+        "addressLocality": "Riyadh",
+        "postalCode": "12624",
+        "addressCountry": "SA"
+      },
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "#192, Kamaraj Salai",
+        "addressLocality": "Puducherry",
+        "postalCode": "605013",
+        "addressCountry": "IN"
+      }
+    ],
     "sameAs": [
       "https://www.linkedin.com/company/ascendus-company/",
       "https://www.instagram.com/ascendus.ksa",
@@ -66,8 +94,11 @@ export const generateWebsiteSchema = () => {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
     "name": "Ascendus",
-    "url": SITE_URL
+    "url": `${SITE_URL}/`,
+    "inLanguage": "en",
+    "publisher": { "@id": ORG_ID }
   };
 };
 
@@ -82,7 +113,7 @@ export const generateBreadcrumbSchema = (crumbs: { name: string; item: string | 
       "@type": "ListItem",
       "position": index + 1,
       "name": crumb.name,
-      "item": crumb.item!.startsWith('http') ? crumb.item : `${SITE_URL}${crumb.item}`
+      "item": pageUrl(crumb.item!)
     }))
   };
 };
@@ -94,12 +125,13 @@ export const generateServiceSchema = (service: { name: string; description: stri
     "serviceType": service.category || categoryForPath(service.url) || "IT Consulting",
     "provider": {
       "@type": "Organization",
+      "@id": ORG_ID,
       "name": "Ascendus",
-      "url": SITE_URL
+      "url": `${SITE_URL}/`
     },
     "name": service.name,
     "description": service.description,
-    "url": service.url.startsWith('http') ? service.url : `${SITE_URL}${service.url}`,
+    "url": pageUrl(service.url),
     "areaServed": [
       { "@type": "Country", "name": "Saudi Arabia" },
       { "@type": "Country", "name": "United Arab Emirates" },
@@ -110,8 +142,6 @@ export const generateServiceSchema = (service: { name: string; description: stri
     ]
   };
 };
-
-const absolute = (url: string) => (url.startsWith("http") ? url : `${SITE_URL}${url}`);
 
 export const generateArticleSchema = (article: {
   title: string;
@@ -126,8 +156,8 @@ export const generateArticleSchema = (article: {
   "@type": article.type || "Article",
   "headline": article.title,
   "description": article.description,
-  "url": absolute(article.url),
-  "mainEntityOfPage": absolute(article.url),
+  "url": pageUrl(article.url),
+  "mainEntityOfPage": pageUrl(article.url),
   "image": absolute(article.image || "/og-image.png?v=4"),
   ...(article.datePublished ? { "datePublished": article.datePublished } : {}),
   "author": article.author
@@ -174,12 +204,12 @@ export const generateJobPostingSchema = (job: {
     "hiringOrganization": {
       "@type": "Organization",
       "name": "Ascendus",
-      "sameAs": SITE_URL,
+      "sameAs": `${SITE_URL}/`,
       "logo": `${SITE_URL}/logo.png`
     },
     ...(job.location ? {
       "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": job.location } }
     } : {}),
-    "url": absolute(`/careers/${job.slug}/`)
+    "url": pageUrl(`/careers/${job.slug}/`)
   };
 };

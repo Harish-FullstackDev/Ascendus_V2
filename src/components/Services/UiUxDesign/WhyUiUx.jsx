@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bgImage from "@/assets/Services/UiUxDesign/why-bg.jpg";
 
 export default function WhyUiUx() {
@@ -22,8 +22,8 @@ export default function WhyUiUx() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative flex flex-col gap-2 max-w-[767px]"
             >
-                <h2 className="text-white text-2xl sm:text-[28px] font-semibold">Why UI/UX Design?</h2>
-                <p className="text-white/90 text-base sm:text-lg font-light">Innovate and refine user experiences.</p>
+                <h2 className="text-white text-2xl sm:text-[28px] font-medium">Why UI/UX Design?</h2>
+                <p className="text-white/90 text-base sm:text-lg font-normal">Innovate and refine user experiences.</p>
             </motion.div>
 
             <motion.p
@@ -31,7 +31,7 @@ export default function WhyUiUx() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                className="relative w-full max-w-[960px] text-white/90 text-lg sm:text-2xl font-light leading-[1.4]"
+                className="relative w-full max-w-[960px] text-white/90 text-lg sm:text-2xl font-normal leading-[1.4]"
             >
                 UI/UX Design enhances user satisfaction, ensures intuitive interactions, and creates visually
                 appealing interfaces, driving engagement and product success.

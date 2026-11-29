@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import integrationIcon from "@/assets/Solutions/CustomerRelationshipManagement/icon-integration.svg";
 import comprehensiveIcon from "@/assets/Solutions/CustomerRelationshipManagement/icon-comprehensive.svg";
 
@@ -28,10 +28,10 @@ export default function CrmOverview() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-4 max-w-[1074px] mx-auto text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Customer <span className="text-[#2D8EC5]">Relationship Management</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Customer <span className="text-[#2D8EC5]">Relationship Management</span></h2>
                 {/* 1074px block (was 900) with text-balance: three long, even desktop
                     lines, so "and support." no longer sits alone on the last one. */}
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5] text-balance">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5] text-balance">
                     SAP Customer Relationship Management is a comprehensive customer relationship management software
                     solution provided by SAP SE, a leading enterprise software company. SAP CRM helps organizations
                     manage customer relationships by integrating various business processes such as sales, marketing,
@@ -53,8 +53,8 @@ export default function CrmOverview() {
                             <Image src={item.icon} alt="" width={48} height={48} className="size-8 sm:size-10" />
                         </div>
                         <div className="flex flex-col gap-2 min-w-0">
-                            <h3 className="font-switzer text-[#2E3033] text-lg sm:text-2xl font-semibold">{item.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light">{item.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-lg sm:text-2xl font-medium">{item.title}</h3>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>
                         </div>
                     </motion.div>
                 ))}

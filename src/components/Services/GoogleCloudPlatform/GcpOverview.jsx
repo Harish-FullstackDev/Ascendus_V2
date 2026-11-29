@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import overviewImage from "@/assets/Services/GoogleCloudPlatform/overview.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -18,10 +18,10 @@ export default function GcpOverview() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-4 w-full lg:flex-1"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Migrate, Innovate, Accelerate with <span className="text-[#2D8EC5]">Google Cloud Platform</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     Google Cloud Platform redefines IT with modern infrastructure, real-time insights, and
                     automated processes, enabling businesses to scale effortlessly and achieve operational
                     excellence.
@@ -42,7 +42,7 @@ export default function GcpOverview() {
                 transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                 className="relative w-full lg:w-[40%] lg:max-w-[518px] aspect-[518/325] shrink-0 self-start overflow-hidden rounded-ui-md"
             >
-                <Image src={overviewImage} alt="Team working on laptops with charts and reports on the desk" fill className="object-cover" />
+                <Image src={overviewImage} alt="Team working on laptops with charts and reports on the desk" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
             </motion.div>
         </section>
     );

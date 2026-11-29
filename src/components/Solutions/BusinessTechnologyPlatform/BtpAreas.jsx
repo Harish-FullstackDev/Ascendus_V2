@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { LuBrainCircuit, LuChartColumn, LuCodeXml, LuPlug } from "react-icons/lu";
 
 const CARDS = [
@@ -84,8 +84,8 @@ export default function BtpAreas() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-[50px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">One Platform, <span className="text-[#2D8EC5]">Core Capability</span> Areas</h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">One Platform, <span className="text-[#2D8EC5]">Core Capability</span> Areas</h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Development, integration, data, and AI brought together on a single foundation.
                 </p>
             </motion.div>
@@ -104,8 +104,8 @@ export default function BtpAreas() {
                         <CardBackground isActive />
                         <div className="relative flex flex-col justify-start gap-2 px-4 pt-5 pb-6">
                             <CardIcon card={card} isActive={false} className="self-start size-14 mb-2" />
-                            <h3 className="font-switzer text-white text-xl font-semibold">{card.title}</h3>
-                            <p className="text-white/85 text-sm font-light max-w-[280px] text-pretty">{card.desc}</p>
+                            <h3 className="font-switzer text-white text-xl font-medium">{card.title}</h3>
+                            <p className="text-white/85 text-sm font-normal max-w-[280px] text-pretty">{card.desc}</p>
                         </div>
                     </motion.div>
                 ))}
@@ -139,7 +139,7 @@ export default function BtpAreas() {
                         >
                             <CardBackground isActive={isActive} />
                             <div className="absolute inset-0 flex flex-col px-6 pt-8 pb-6 text-left">
-                                <h3 className="font-switzer text-white text-xl sm:text-2xl font-semibold">{card.title}</h3>
+                                <h3 className="font-switzer text-white text-xl sm:text-2xl font-medium">{card.title}</h3>
                                 <div className="flex-1 min-h-0 flex justify-center items-start pt-5">
                                     <CardIcon card={card} isActive={isActive} className="h-full max-h-[9rem] w-auto" />
                                 </div>
@@ -147,7 +147,7 @@ export default function BtpAreas() {
                                     className={`grid transition-[grid-template-rows] duration-500 ease-out ${isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                                 >
                                     <div className="overflow-hidden">
-                                        <p className="text-white/85 text-base lg:text-lg font-light leading-relaxed pt-4 text-pretty">{card.desc}</p>
+                                        <p className="text-white/85 text-base lg:text-lg font-normal leading-relaxed pt-4 text-pretty">{card.desc}</p>
                                     </div>
                                 </div>
                             </div>

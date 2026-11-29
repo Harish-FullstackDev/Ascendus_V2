@@ -24,7 +24,7 @@ const Bookacall = () => {
                   <Image src={msg} alt="" className="w-12 h-12 rounded-ui-sm" />
                 </div>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Email us</h3>
+              <h2 className="text-xl font-medium text-gray-900 mb-2">Email us</h2>
               <p className="text-gray-600 text-md mb-4 leading-relaxed">
                 Email us for general queries, including<br />
                 marketing and partnership opportunities.
@@ -44,7 +44,7 @@ const Bookacall = () => {
                   <Image src={call} alt="" className="w-12 h-12 rounded-ui-sm" />
                 </div>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Call us</h3>
+              <h2 className="text-xl font-medium text-gray-900 mb-2">Call us</h2>
               <p className="text-gray-600 text-md mb-4 leading-relaxed">
                 Call us to speak to a member of our team.<br />
                 We are always happy to help.
@@ -64,7 +64,7 @@ const Bookacall = () => {
                   <Image src={people} alt="" className="w-12 h-12 rounded-ui-sm" />
                 </div>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Book a call</h3>
+              <h2 className="text-xl font-medium text-gray-900 mb-2">Book a call</h2>
               <p className="text-gray-600 text-md mb-4 leading-relaxed">
                 Schedule a call with our team to discuss your needs and how we can help you.
               </p>

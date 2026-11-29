@@ -3,15 +3,24 @@ import { generateBreadcrumbSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
+  title: "Our Privacy Commitment",
+  description: "The privacy principles Ascendus follows when handling client, partner and candidate data, and how those principles are applied and enforced in practice.",
   alternates: { canonical: "/legal/privacyCommitment/" },
-  description: "The principles Ascendus follows when handling client and candidate data, and how those principles are enforced in practice.",
   openGraph: {
+    type: "website",
+    siteName: "Ascendus",
+    locale: "en_US",
     title: "Our Privacy Commitment | Ascendus",
-    description: "The principles Ascendus follows when handling client and candidate data, and how those principles are enforced in practice.",
+    description: "The privacy principles Ascendus follows when handling client, partner and candidate data, and how those principles are applied and enforced in practice.",
     url: "/legal/privacyCommitment/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "Our Privacy Commitment",
+  twitter: {
+    card: "summary_large_image",
+    title: "Our Privacy Commitment | Ascendus",
+    description: "The privacy principles Ascendus follows when handling client, partner and candidate data, and how those principles are applied and enforced in practice.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

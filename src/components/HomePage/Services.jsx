@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Cloud, CodeXml, Layers, ReceiptText } from "lucide-react";
 
 // The five service divisions, read from the navbar's Services mega menu (its
@@ -189,11 +189,11 @@ function ServiceCard({ card }) {
                         <Icon aria-hidden="true" strokeWidth={1} className="size-8 sm:size-10 text-white opacity-80" />
                     </div>
 
-                    <h3 ref={titleRef} className="svc-title text-white text-xl font-semibold leading-[1.4]">
+                    <h3 ref={titleRef} className="svc-title text-white text-xl font-medium leading-[1.4]">
                         {card.title}
                     </h3>
 
-                    <p className="svc-desc text-white/80 text-base font-light leading-[1.5]">{card.desc}</p>
+                    <p className="svc-desc text-white/80 text-base font-normal leading-[1.5]">{card.desc}</p>
 
                     <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white">
                         Explore
@@ -229,12 +229,12 @@ export default function Services() {
                     >
                         {/* Same size, weight and accent as the other home headings
                             (Our Proud Partners, Questions Enterprise Buyers Actually Ask). */}
-                        <h2 className="text-2xl sm:text-[28px] font-semibold leading-[1.4]">
+                        <h2 className="text-2xl sm:text-[28px] font-medium leading-[1.4]">
                             <span className="text-[#2E3033]">Everything an </span>
                             <span className="text-[#2D8EC5]">Enterprise Needs</span>
                             <span className="text-[#2E3033]"> to Run on Modern Technology</span>
                         </h2>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5] max-w-[600px]">
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5] max-w-[600px]">
                             A complete technology foundation that connects strategy, systems, security, data, and
                             operations to help enterprises scale with confidence.
                         </p>
@@ -245,7 +245,7 @@ export default function Services() {
                         button 45px right and its left edge lines up with "More About Us". */}
                     <Link
                         href="/services"
-                        className="self-start md:self-end shrink-0 md:-mr-[45px] btn-premium px-8 py-3 text-lg font-light text-center rounded-ui-sm"
+                        className="self-start md:self-end shrink-0 md:-mr-[45px] btn-premium px-8 py-3 text-lg font-normal text-center rounded-ui-sm"
                     >
                         Explore Our Services
                     </Link>

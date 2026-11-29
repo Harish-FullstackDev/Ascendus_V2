@@ -3,15 +3,24 @@ import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
-  alternates: { canonical: "/solutions/successfactors/" },
+  title: "SAP SuccessFactors HCM Solution",
   description: "SAP SuccessFactors cloud HCM solution: recruiting, performance and goals, learning, Employee Central, compensation, succession and workforce analytics.",
+  alternates: { canonical: "/solutions/successfactors/" },
   openGraph: {
-    title: "SAP SuccessFactors Solution | Ascendus",
+    type: "website",
+    siteName: "Ascendus",
+    locale: "en_US",
+    title: "SAP SuccessFactors HCM Solution | Ascendus",
     description: "SAP SuccessFactors cloud HCM solution: recruiting, performance and goals, learning, Employee Central, compensation, succession and workforce analytics.",
     url: "/solutions/successfactors/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "SAP SuccessFactors Solution",
+  twitter: {
+    card: "summary_large_image",
+    title: "SAP SuccessFactors HCM Solution | Ascendus",
+    description: "SAP SuccessFactors cloud HCM solution: recruiting, performance and goals, learning, Employee Central, compensation, succession and workforce analytics.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

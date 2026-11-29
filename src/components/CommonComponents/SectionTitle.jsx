@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 // Centred section heading used across the About and Why Ascendus pages: an h2
 // with one key phrase in the accent blue, and an optional light subtitle.

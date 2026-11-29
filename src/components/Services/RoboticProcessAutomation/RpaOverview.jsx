@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import overviewPhoto from "@/assets/Services/RoboticProcessAutomation/overview.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -24,11 +24,11 @@ export default function RpaOverview() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="w-full lg:flex-1 lg:min-w-0 lg:max-w-[700px] flex flex-col gap-2"
                 >
-                    <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-semibold leading-normal">
+                    <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-medium leading-normal">
                         Automation That Drives <span className="text-[#2D8EC5]">Operational Excellence</span>
                     </h2>
 
-                    <p className="text-base sm:text-lg text-[#55595E] font-light leading-relaxed">
+                    <p className="text-base sm:text-lg text-[#55595E] font-normal leading-relaxed">
                         Robotic Process Automation (RPA) delivers powerful automation with real-time data processing,
                         advanced task automation, and efficiency that drives innovation and operational excellence.
                     </p>
@@ -55,7 +55,7 @@ export default function RpaOverview() {
                     }}
                     className="relative w-full lg:w-[467px] lg:max-w-[40%] lg:ml-auto shrink-0 aspect-[467/357] overflow-hidden rounded-ui-md"
                 >
-                    <Image src={overviewPhoto} alt="Automated laboratory equipment processing samples" fill className="object-cover" />
+                    <Image src={overviewPhoto} alt="Automated laboratory equipment processing samples" fill sizes="(min-width: 1024px) 467px, 100vw" className="object-cover" />
                 </motion.div>
             </div>
         </section>

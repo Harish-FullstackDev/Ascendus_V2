@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bgImage from "@/assets/Solutions/S4hanaOnPremise/fit-band.webp";
 
 export default function WhenOnPremiseFits() {
@@ -22,8 +22,8 @@ export default function WhenOnPremiseFits() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative flex flex-col gap-2 max-w-[767px]"
             >
-                <h2 className="text-white text-2xl sm:text-[28px] font-semibold">When On-Premises Is the Right Fit</h2>
-                <p className="text-white/90 text-base sm:text-lg font-light">
+                <h2 className="text-white text-2xl sm:text-[28px] font-medium">When On-Premises Is the Right Fit</h2>
+                <p className="text-white/90 text-base sm:text-lg font-normal">
                     The deployment model should follow your constraints, not the other way around.
                 </p>
             </motion.div>
@@ -33,7 +33,7 @@ export default function WhenOnPremiseFits() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                className="relative w-full max-w-[1152px] flex flex-col gap-4 text-white/90 text-base sm:text-lg font-light leading-[1.5]"
+                className="relative w-full max-w-[1152px] flex flex-col gap-4 text-white/90 text-base sm:text-lg font-normal leading-[1.5]"
             >
                 <p>
                     On-premises suits organizations that need full control over their data, face strict residency or

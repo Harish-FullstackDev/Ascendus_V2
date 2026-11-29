@@ -4,14 +4,23 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/sap/successfactors/" },
-  description: "SAP SuccessFactors services: integrate employee data, recruitment, performance, and development to manage your workforce from hire to retire.",
+  description: "SAP SuccessFactors services that connect employee data, recruiting, performance and development, so HR can manage the whole workforce from hire to retire.",
   openGraph: {
-    title: "SAP SuccessFactors Services | Ascendus",
-    description: "SAP SuccessFactors services: integrate employee data, recruitment, performance, and development to manage your workforce from hire to retire.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "SAP SuccessFactors HCM Services | Ascendus",
+    description: "SAP SuccessFactors services that connect employee data, recruiting, performance and development, so HR can manage the whole workforce from hire to retire.",
     url: "/services/sap/successfactors/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "SAP SuccessFactors Services",
+  title: "SAP SuccessFactors HCM Services",
+  twitter: {
+    card: "summary_large_image",
+    title: "SAP SuccessFactors HCM Services | Ascendus",
+    description: "SAP SuccessFactors services that connect employee data, recruiting, performance and development, so HR can manage the whole workforce from hire to retire.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {
@@ -19,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/sap/successfactors/")
   );
   const serviceSchema = generateServiceSchema({
-    name: metadata.title,
+    name: "SAP SuccessFactors",
     description: metadata.description,
     url: "/services/sap/successfactors/",
   });

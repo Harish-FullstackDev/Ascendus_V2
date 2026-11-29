@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { m as motion, AnimatePresence, useInView } from "framer-motion";
 import { LuCalendarRange, LuChartColumn, LuPlug, LuTrendingUp, LuUsers } from "react-icons/lu";
 import circleIcon from "@/assets/Solutions/CustomerRelationshipManagement/accordion-toggle-circle.svg";
 
@@ -102,8 +102,8 @@ export default function SacFeatures() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Features of <span className="text-[#2D8EC5]">Analytics Cloud</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Features of <span className="text-[#2D8EC5]">Analytics Cloud</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The capabilities that take your data from source to decision.
                 </p>
             </motion.div>
@@ -126,10 +126,10 @@ export default function SacFeatures() {
                             >
                                 <span className="flex items-center gap-4 min-w-0">
                                     <tab.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#1C5F85]" />
-                                    <span className="font-switzer text-[#2E3033] text-lg font-semibold">{tab.label}</span>
+                                    <span className="font-switzer text-[#2E3033] text-lg font-medium">{tab.label}</span>
                                 </span>
                                 <span className="relative shrink-0 size-8 flex items-center justify-center">
-                                    <Image src={circleIcon} alt="" fill className="object-contain" />
+                                    <Image src={circleIcon} alt="" fill sizes="32px" className="object-contain" />
                                     <span className="absolute w-[14px] h-[2px] bg-[#2D8EC5] rounded-full" />
                                     {/* Vertical line rotates to turn + into − on open */}
                                     <motion.span
@@ -151,12 +151,12 @@ export default function SacFeatures() {
                                     >
                                         <div className="flex flex-col gap-4 pb-6 pr-2">
                                             <h3 className="text-[#2E3033] text-base font-medium">{tab.title}</h3>
-                                            <p className="text-[#55595E] text-base font-light leading-[1.5]">{tab.desc}</p>
+                                            <p className="text-[#55595E] text-base font-normal leading-[1.5]">{tab.desc}</p>
                                             <div className="bg-[#f3f6f9] border-l-[3px] border-[#2d8ec5] px-4 py-3 rounded-ui-md">
                                                 <p className="font-switzer text-[#2E3033] text-base font-semibold">Highlights</p>
                                                 <ul className="mt-1 flex flex-col gap-1">
                                                     {tab.points.map((point) => (
-                                                        <li key={point} className="flex items-center gap-3 text-[#55595E] text-base font-light">
+                                                        <li key={point} className="flex items-center gap-3 text-[#55595E] text-base font-normal">
                                                             <span className="size-1.5 shrink-0 bg-[#2D8EC5]" />
                                                             {point}
                                                         </li>
@@ -225,7 +225,7 @@ export default function SacFeatures() {
                                         initial={{ opacity: 0, x: -8 }}
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 + i * 0.2 }}
-                                        className="flex items-center gap-3 text-white/80 text-base sm:text-lg font-light"
+                                        className="flex items-center gap-3 text-white/80 text-base sm:text-lg font-normal"
                                     >
                                         <span className="size-1.5 shrink-0 bg-[#2D8EC5]" />
                                         {point}
@@ -250,8 +250,8 @@ export default function SacFeatures() {
                             transition={{ duration: 0.35 }}
                             className="flex flex-col gap-4"
                         >
-                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{activeTab.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light leading-relaxed">{activeTab.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{activeTab.title}</h3>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal leading-relaxed">{activeTab.desc}</p>
                         </motion.div>
                     </AnimatePresence>
                 </div>

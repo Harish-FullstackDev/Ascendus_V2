@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const POINTS = [
     "One team accountable from interface to infrastructure",
@@ -24,7 +24,7 @@ export default function WhatYouCanExpect() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
-                        className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]"
+                        className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                     >
                         What You Can <span className="text-[#2D8EC5]">Expect</span>
                     </motion.h2>
@@ -34,7 +34,7 @@ export default function WhatYouCanExpect() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-[#55595E] text-base sm:text-lg font-light"
+                        className="text-[#55595E] text-base sm:text-lg font-normal"
                     >
                         How we work on every full-stack engagement.
                     </motion.p>
@@ -52,7 +52,7 @@ export default function WhatYouCanExpect() {
                     transition={{ duration: 0.6, delay: 0.1 }}
                     className="max-lg:mt-8 max-lg:flex max-lg:justify-center"
                 >
-                    <ul className="list-disc marker:text-[#7f7f7f] pl-5 lg:pl-8 space-y-3 text-[#55595E] text-base sm:text-lg font-light max-w-[520px] xl:max-w-none">
+                    <ul className="list-disc marker:text-[#7f7f7f] pl-5 lg:pl-8 space-y-3 text-[#55595E] text-base sm:text-lg font-normal max-w-[520px] xl:max-w-none">
                         {POINTS.map((point) => (
                             <li key={point} className="xl:whitespace-nowrap">{point}</li>
                         ))}

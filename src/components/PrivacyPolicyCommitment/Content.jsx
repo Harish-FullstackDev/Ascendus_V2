@@ -6,12 +6,12 @@ const sections = [introduction, privacyPrinciples];
 
 function Paragraph({ item }) {
   if (typeof item === "string") {
-    return <p className="text-black font-light leading-[19px] mb-4">{item}</p>;
+    return <p className="text-black font-normal leading-[19px] mb-4">{item}</p>;
   }
 
   if (item.parts) {
     return (
-      <p className="text-black font-light leading-[19px] mb-4">
+      <p className="text-black font-normal leading-[19px] mb-4">
         {item.parts.map((part, index) =>
           typeof part === "string" ? (
             <React.Fragment key={index}>{part}</React.Fragment>
@@ -99,7 +99,7 @@ export default function PrivacyPolicyCommitment() {
             className="bg-[#eaeaea] px-8 sm:px-[66px] py-[62px] lg:rounded-l-ui-lg"
           >
             <div className="flex flex-col gap-[42px] ">
-              <h1 className="text-xl font-semibold text-black">
+              <h1 className="text-xl font-medium text-black">
                 {introduction.title}
               </h1>
               <div>
@@ -115,7 +115,7 @@ export default function PrivacyPolicyCommitment() {
             ref={(el) => (sectionRefs.current[privacyPrinciples.title] = el)}
             className="px-8 sm:px-[66px] py-[60px] "
           >
-            <h2 className="text-xl font-semibold text-black mb-[42px]">
+            <h2 className="text-xl font-medium text-black mb-[42px]">
               {privacyPrinciples.title}
             </h2>
             {privacyPrinciples.paragraphs.map((item, index) => (

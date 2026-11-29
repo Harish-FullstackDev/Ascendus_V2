@@ -1,7 +1,7 @@
 "use client";
 
 import { LuPencilRuler, LuRocket, LuSearch, LuSettings, LuUsers } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const PHASES = [
     {
@@ -42,8 +42,8 @@ export default function AribaMethodology() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[43%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">SAP Ariba <span className="text-[#2D8EC5]">Methodology</span></h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SAP Ariba <span className="text-[#2D8EC5]">Methodology</span></h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         Five phases that move procurement from assessment to a live, supplier-connected platform.
                     </p>
                 </motion.div>
@@ -66,8 +66,8 @@ export default function AribaMethodology() {
                                     <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                                 </div>
                                 <div className="flex-1 min-w-0 max-sm:w-full flex flex-col gap-2 sm:gap-3">
-                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{phase.title}</h3>
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light">{phase.desc}</p>
+                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{phase.title}</h3>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal">{phase.desc}</p>
                                 </div>
                             </div>
                             {index < PHASES.length - 1 && <div className="h-px w-full bg-[#E2E5EA] max-sm:hidden" />}

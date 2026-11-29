@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import overviewPhoto from "@/assets/Services/SapRollout/overview.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -33,8 +33,8 @@ export default function RolloutOverview() {
                         className="flex flex-col gap-4"
                     >
                         <div className="flex flex-col gap-2">
-                            <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Why Conduct an <span className="text-[#2D8EC5]">SAP Rollout?</span></h2>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light">
+                            <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Why Conduct an <span className="text-[#2D8EC5]">SAP Rollout?</span></h2>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal">
                                 Extending one proven SAP system to every branch, division and region.
                             </p>
                         </div>
@@ -62,8 +62,8 @@ export default function RolloutOverview() {
                                 key={box.title}
                                 className="bg-white w-full flex flex-col items-start gap-6 lg:gap-10 px-6 py-8 md:grid md:row-span-2 md:grid-rows-subgrid rounded-ui-md"
                             >
-                                <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{box.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light">{box.desc}</p>
+                                <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{box.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal">{box.desc}</p>
                             </div>
                         ))}
                     </motion.div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { LuActivity, LuCalendarCheck, LuTimer, LuUsers } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const PILLARS = [
     {
@@ -40,10 +40,10 @@ export default function TmEfficiency() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-16"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     How Can SAP T&amp;M Help Increase <span className="text-[#2D8EC5]">Project Efficiency?</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-relaxed">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-relaxed">
                     SAP T&amp;M enhances project efficiency by automating the tracking of time and materials. With
                     real-time insights, teams can proactively address potential issues, improve decision-making, and
                     ensure that projects are completed on time, within budget, and with greater accuracy.
@@ -69,7 +69,7 @@ export default function TmEfficiency() {
                             {/* Same 40px / 1.5 stroke / #1C5F85 Lucide icon as every supporting icon on the site. */}
                             <item.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#1C5F85]" />
                             <h3 className="text-[#2E3033] text-lg sm:text-xl font-medium pt-2">{item.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light">{item.desc}</p>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>
                         </div>
                     </motion.div>
                 ))}

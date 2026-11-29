@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import {
-  motion,
+  m as motion,
   useScroll,
   useTransform,
 } from "framer-motion";

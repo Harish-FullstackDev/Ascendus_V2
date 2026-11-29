@@ -1,7 +1,7 @@
 "use client";
 
 import { LuPencilRuler, LuPlug, LuRocket, LuSearch, LuTrendingUp } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const STEPS = [
     {
@@ -43,9 +43,9 @@ export default function CxMethodology() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-2 max-w-[767px] mb-10 sm:mb-[50px]"
             >
-                <p className="text-[#2d8ec5] text-base sm:text-lg font-light">Unified Customer Engagement</p>
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">SAP CX <span className="text-[#2D8EC5]">Methodology</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Unified Customer Engagement</p>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SAP CX <span className="text-[#2D8EC5]">Methodology</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Best practices for customer experience excellence, from first workshop to continuous improvement.
                 </p>
             </motion.div>
@@ -69,8 +69,8 @@ export default function CxMethodology() {
                             <step.icon aria-hidden="true" strokeWidth={1.5} className="size-6" />
                         </span>
                         <div className="flex flex-col gap-2 min-w-0">
-                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{step.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light">{step.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{step.title}</h3>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal">{step.desc}</p>
                         </div>
                     </motion.div>
                 ))}

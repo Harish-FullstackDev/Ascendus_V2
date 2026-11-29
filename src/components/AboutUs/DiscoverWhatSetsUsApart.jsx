@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import discoverImage from "@/assets/AboutUs/our_expertise.webp";
 
@@ -52,7 +52,7 @@ export default function DiscoverWhatSetsUsApart() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="relative w-full h-[280px] sm:h-[380px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-[49.75%] bg-[#5c5c5c]"
                 >
-                    <Image src={discoverImage} alt="Team collaborating on strategy and innovation" fill className="object-cover" />
+                    <Image src={discoverImage} alt="Team collaborating on strategy and innovation" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
                 </motion.div>
 
                 <div className="flex flex-col lg:contents gap-5">

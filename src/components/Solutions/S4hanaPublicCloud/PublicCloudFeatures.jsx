@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import PhoneTabDots, { phoneSwipeProps } from "@/components/CommonComponents/PhoneTabPager";
 import { LuChartColumn, LuCpu, LuRocket, LuScaling, LuUsers } from "react-icons/lu";
 
@@ -72,10 +72,10 @@ export default function PublicCloudFeatures() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[1074px] text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Features in <span className="text-[#2D8EC5]">S/4HANA Public Cloud</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The capabilities that set the public cloud edition apart.
                 </p>
             </motion.div>
@@ -100,7 +100,7 @@ export default function PublicCloudFeatures() {
                                 : "border-[#6c6c6c] text-[#6c6c6c] opacity-70"
                                 }`}
                         >
-                            <h3 className="font-switzer text-base sm:text-2xl font-semibold">{tab.title}</h3>
+                            <h3 className="font-switzer text-base sm:text-2xl font-medium">{tab.title}</h3>
                         </button>
                     ))}
                 </div>
@@ -133,10 +133,10 @@ export default function PublicCloudFeatures() {
                                     {/* Phones: the large corner icon is hidden (it ran into the long
                                         descriptions) and a small one sits right beside the title. */}
                                     <div className="flex items-center gap-2">
-                                        <h3 className="font-switzer text-white text-xl sm:text-2xl font-semibold">{activeTab.title}</h3>
+                                        <h3 className="font-switzer text-white text-xl sm:text-2xl font-medium">{activeTab.title}</h3>
                                         <activeTab.icon aria-hidden="true" strokeWidth={1} className="sm:hidden size-7 shrink-0 text-white/60" />
                                     </div>
-                                    <p className="text-white/85 text-base sm:text-lg font-light leading-relaxed text-pretty">{activeTab.desc}</p>
+                                    <p className="text-white/85 text-base sm:text-lg font-normal leading-relaxed text-pretty">{activeTab.desc}</p>
                                 </div>
                                 <div aria-hidden="true" className="absolute hidden sm:block bottom-[8%] right-[5%] h-[55%] aspect-square">
                                     <activeTab.icon

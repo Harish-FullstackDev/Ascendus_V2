@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const DRIVERS = ["Drives innovation", "Solves complex problems", "Automates processes", "Tailored to evolving needs"];
 
@@ -14,7 +14,7 @@ export default function WhySoftwareDevelopment() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
-                        className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]"
+                        className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                     >
                         Why <span className="text-[#2D8EC5]">Software Development?</span>
                     </motion.h2>
@@ -23,7 +23,7 @@ export default function WhySoftwareDevelopment() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-[#2d8ec5] text-base sm:text-lg font-light"
+                        className="text-[#2d8ec5] text-base sm:text-lg font-normal"
                     >
                         Enhance and innovate your software solutions.
                     </motion.p>
@@ -41,7 +41,7 @@ export default function WhySoftwareDevelopment() {
                     transition={{ duration: 0.6, delay: 0.1 }}
                     className="flex flex-col gap-6 max-lg:mt-8 max-lg:text-center"
                 >
-                    <p className="text-[#2E3033] text-lg sm:text-2xl font-light leading-[1.4]">
+                    <p className="text-[#2E3033] text-lg sm:text-2xl font-normal leading-[1.4]">
                         Software development drives innovation, solves complex problems, automates processes, and
                         creates tailored solutions to meet evolving business needs.
                     </p>
@@ -49,7 +49,7 @@ export default function WhySoftwareDevelopment() {
                         {DRIVERS.map((label) => (
                             <li
                                 key={label}
-                                className="border border-[#d3dae2] px-3 sm:px-4 py-1.5 text-sm sm:text-base font-light text-[#55595E] rounded-ui-sm"
+                                className="border border-[#d3dae2] px-3 sm:px-4 py-1.5 text-sm sm:text-base font-normal text-[#55595E] rounded-ui-sm"
                             >
                                 {label}
                             </li>

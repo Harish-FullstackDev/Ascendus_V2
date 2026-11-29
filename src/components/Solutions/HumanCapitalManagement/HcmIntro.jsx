@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import workforcePhoto from "@/assets/Solutions/HumanCapitalManagement/Business_Software_Scalability.webp";
 
 const BOXES = [
@@ -29,13 +29,13 @@ export default function HcmIntro() {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex flex-col gap-4"
                     >
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Human <span className="text-[#2D8EC5]">Capital Management</span></h2>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Human <span className="text-[#2D8EC5]">Capital Management</span></h2>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             Welcome to SAP HCM (Human Capital Management), your all-in-one solution for managing HR
                             processes within your organization. SAP HCM is a comprehensive suite of tools and modules
                             designed to manage the human resource processes of an organization.
                         </p>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             As part of SAP&apos;s ERP (Enterprise Resource Planning) software suite, it provides integrated
                             solutions to handle the entire lifecycle of an employee, from hiring to retirement.
                         </p>
@@ -53,8 +53,8 @@ export default function HcmIntro() {
                                 key={box.title}
                                 className="bg-white w-full sm:flex-1 lg:h-full flex flex-col items-start gap-6 lg:gap-10 px-6 py-8 rounded-ui-md"
                             >
-                                <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{box.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light">{box.desc}</p>
+                                <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{box.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal">{box.desc}</p>
                             </div>
                         ))}
                     </motion.div>

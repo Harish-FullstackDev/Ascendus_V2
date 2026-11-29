@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bgImage from "@/assets/Services/CyberSecurity/why-cyber-bg.webp";
 
 // What the old-site paragraph says cybersecurity does, pulled out as four points.
@@ -29,11 +29,11 @@ export default function WhyCyber() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-4 sm:gap-6 w-full lg:flex-[3_1_0%] lg:min-w-0"
                 >
-                    <h3 className="font-switzer text-white text-lg font-semibold">Why Cybersecurity?</h3>
-                    <p className="text-white text-xl sm:text-[32px] font-light leading-snug max-w-[860px]">
+                    <h2 className="font-switzer text-white text-lg font-medium">Why Cybersecurity?</h2>
+                    <p className="text-white text-xl sm:text-[32px] font-normal leading-snug max-w-[860px]">
                         Strengthen and Secure with Comprehensive Cybersecurity.
                     </p>
-                    <p className="text-white/90 text-base sm:text-lg font-light max-w-[760px]">
+                    <p className="text-white/90 text-base sm:text-lg font-normal max-w-[760px]">
                         Cybersecurity protects sensitive information, prevents breaches, ensures compliance, and builds
                         trust through advanced threat detection, response, and prevention strategies.
                     </p>
@@ -49,7 +49,7 @@ export default function WhyCyber() {
                     {POINTS.map((point) => (
                         <li
                             key={point}
-                            className="border-l-[3px] border-[#2d8ec5] bg-white/10 backdrop-blur-sm px-4 py-3 text-white text-base sm:text-lg font-light rounded-ui-sm"
+                            className="border-l-[3px] border-[#2d8ec5] bg-white/10 backdrop-blur-sm px-4 py-3 text-white text-base sm:text-lg font-normal rounded-ui-sm"
                         >
                             {point}
                         </li>

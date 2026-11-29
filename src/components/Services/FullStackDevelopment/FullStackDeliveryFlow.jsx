@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { LuClipboardCheck, LuCodeXml, LuPencilRuler, LuRocket, LuSearch } from "react-icons/lu";
 import flowBg from "@/assets/Services/FullStackDevelopment/delivery-flow.webp";
 
@@ -37,8 +37,8 @@ export default function FullStackDeliveryFlow() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 w-full sm:w-auto max-w-[841px] text-left sm:text-center px-8 sm:px-[64px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">How We Deliver <span className="text-[#2D8EC5]">Full-Stack Projects</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Deliver <span className="text-[#2D8EC5]">Full-Stack Projects</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     An agile flow that takes an idea from requirements to a supported, live application.
                 </p>
             </motion.div>
@@ -58,8 +58,8 @@ export default function FullStackDeliveryFlow() {
                             <step.icon aria-hidden="true" strokeWidth={1.5} className="size-5" />
                         </div>
                         <div className="flex flex-col gap-1">
-                            <h3 className="text-[#2E3033] text-base sm:text-lg font-semibold">{step.title}</h3>
-                            <p className="text-[#55595E] text-sm sm:text-base font-light leading-snug text-pretty">{step.desc}</p>
+                            <h3 className="text-[#2E3033] text-base sm:text-lg font-medium">{step.title}</h3>
+                            <p className="text-[#55595E] text-sm sm:text-base font-normal leading-snug text-pretty">{step.desc}</p>
                         </div>
                     </motion.div>
                 ))}
@@ -88,13 +88,13 @@ export default function FullStackDeliveryFlow() {
                                 className={`relative flex-1 min-w-0 flex flex-col justify-center gap-5 px-6 xl:px-10 cursor-pointer transition-colors duration-300 ${isHovered ? "bg-[#0A3A52]/80" : ""}`}
                             >
                                 <step.icon aria-hidden="true" strokeWidth={1.5} className="size-8 text-white/70" />
-                                <h3 className="font-switzer text-white text-xl xl:text-2xl font-semibold">{step.title}</h3>
+                                <h3 className="font-switzer text-white text-xl xl:text-2xl font-medium">{step.title}</h3>
                                 {isHovered && (
                                     <motion.p
                                         initial={{ opacity: 0, y: 8 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ duration: 0.3 }}
-                                        className="text-white text-base xl:text-lg font-light leading-snug text-pretty"
+                                        className="text-white text-base xl:text-lg font-normal leading-snug text-pretty"
                                     >
                                         {step.desc}
                                     </motion.p>

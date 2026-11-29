@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import assessmentImg from "@/assets/Services/MicrosoftAms/tier-functional.webp";
 import useCasesImg from "@/assets/Services/MicrosoftRollout/outcomes.webp";
 import accessImg from "@/assets/Services/MicrosoftAms/tier-technical.webp";
@@ -43,7 +43,7 @@ function Points({ points }) {
     return (
         <ul className="flex flex-col gap-2">
             {points.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-[#55595E] text-base font-light leading-[1.5]">
+                <li key={point} className="flex items-start gap-3 text-[#55595E] text-base font-normal leading-[1.5]">
                     <span className="mt-[9px] h-[6px] w-[6px] shrink-0 bg-[#2D8EC5]" />
                     {point}
                 </li>
@@ -67,10 +67,10 @@ export default function M365Capabilities() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-center gap-2 max-w-[820px] mx-auto text-center px-8 sm:px-[64px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     What We <span className="text-[#2D8EC5]">Deliver</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.4]">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.4]">
                     Four capabilities that bring structure and control to your Microsoft 365 environment.
                 </p>
             </motion.div>
@@ -82,8 +82,8 @@ export default function M365Capabilities() {
                         <div className="relative w-full aspect-[16/10] overflow-hidden rounded-ui-lg bg-[#565656]">
                             <Image src={item.image} alt={item.alt} fill className="object-cover" />
                         </div>
-                        <h3 className="text-[#2E3033] text-xl font-semibold">{item.title}</h3>
-                        <p className="text-[#55595E] text-base font-light leading-[1.5]">{item.desc}</p>
+                        <h3 className="text-[#2E3033] text-xl font-medium">{item.title}</h3>
+                        <p className="text-[#55595E] text-base font-normal leading-[1.5]">{item.desc}</p>
                         <Points points={item.points} />
                     </div>
                 ))}
@@ -106,7 +106,7 @@ export default function M365Capabilities() {
                                 <span className={`block text-sm mb-1 transition-colors ${isActive ? "text-[#2D8EC5]" : "text-[#6c6c6c]/60"}`}>
                                     0{index + 1}
                                 </span>
-                                <h3 className={`text-xl xl:text-2xl font-semibold leading-[1.3] transition-colors ${isActive ? "text-[#10161d]" : "text-[#6c6c6c]/70"}`}>
+                                <h3 className={`text-xl xl:text-2xl font-medium leading-[1.3] transition-colors ${isActive ? "text-[#10161d]" : "text-[#6c6c6c]/70"}`}>
                                     {item.title}
                                 </h3>
                             </button>
@@ -124,7 +124,7 @@ export default function M365Capabilities() {
                             transition={{ duration: 0.6, ease: "easeOut" }}
                             className="absolute inset-0"
                         >
-                            <Image src={active.image} alt={active.alt} fill className="object-cover" />
+                            <Image src={active.image} alt={active.alt} fill sizes="62vw" className="object-cover" />
                         </motion.div>
                     </AnimatePresence>
 
@@ -139,7 +139,7 @@ export default function M365Capabilities() {
                                 className="flex flex-col gap-4"
                             >
                                 <p className="text-[#2D8EC5] text-base">{active.title}</p>
-                                <p className="text-[#2E3033] text-lg xl:text-2xl font-light leading-[1.4]">{active.desc}</p>
+                                <p className="text-[#2E3033] text-lg xl:text-2xl font-normal leading-[1.4]">{active.desc}</p>
                                 <Points points={active.points} />
                             </motion.div>
                         </AnimatePresence>

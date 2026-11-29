@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import becomeIcon from "@/assets/Partnership/icons/strategic-partnerships.svg";
 import technologyIcon from "@/assets/Partnership/icons/technology-partnerships.svg";

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { ImageIcon, Plus, X } from "lucide-react";
 import SectionEditor from "@/components/blog/SectionEditor";
 

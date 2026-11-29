@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import heroRule from "@/assets/Careers/icons/hero-rule.svg";
 
@@ -18,7 +18,7 @@ export default function CareersPageHeroText() {
                 className="flex w-full max-w-[809px] flex-col gap-3"
             >
                 <div className="flex flex-col gap-2">
-                    <p className="text-sm font-medium uppercase leading-[1.2] tracking-[1.8px] text-white sm:text-[18px]">
+                    <p className="text-sm font-semibold uppercase leading-[1.2] tracking-[1.8px] text-white sm:text-[18px]">
                         Careers
                     </p>
                     <Image src={heroRule} alt="" className="h-px w-full" />

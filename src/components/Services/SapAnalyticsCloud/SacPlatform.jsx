@@ -1,7 +1,7 @@
 "use client";
 
 import { LuChartColumn, LuClipboardList, LuTrendingUp } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const PILLARS = [
     {
@@ -31,8 +31,8 @@ export default function SacPlatform() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[900px] mx-auto text-left sm:text-center"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Why <span className="text-[#2D8EC5]">SAC</span> for Business Success?</h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-relaxed">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Why <span className="text-[#2D8EC5]">SAC</span> for Business Success?</h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-relaxed">
                     SAC is an all-in-one cloud-based solution that combines business intelligence, planning, and
                     predictive analytics. By empowering data-driven decisions, SAC enhances operational
                     efficiency, improves planning, and drives business growth.
@@ -50,8 +50,8 @@ export default function SacPlatform() {
                         className="bg-white flex flex-col gap-4 px-6 py-8 sm:px-8 sm:py-10 border-t-[3px] border-[#2d8ec5] rounded-ui-md"
                     >
                         <pillar.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 text-[#1C5F85]" />
-                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{pillar.title}</h3>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">{pillar.desc}</p>
+                        <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{pillar.title}</h3>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">{pillar.desc}</p>
                     </motion.div>
                 ))}
             </div>

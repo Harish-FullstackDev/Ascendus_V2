@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import { Snackbar, Alert, CircularProgress } from '@mui/material';
+import React, { useEffect, useState } from 'react';
 import CalendlyModal from '../CommonComponents/CommonCalendy';
 
 const Form = () => {
@@ -23,7 +22,7 @@ const Form = () => {
   // Calendly Modal State
   const [showCalendly, setShowCalendly] = useState(false);
 
-  // MUI Snackbar states
+  // Toast notification state
   const [notification, setNotification] = useState({
     open: false,
     message: '',
@@ -31,12 +30,16 @@ const Form = () => {
   });
 
   // Handle notification close
-  const handleCloseNotification = (event, reason) => {
-    if (reason === 'clickaway') {
-      return;
-    }
-    setNotification({ ...notification, open: false });
+  const handleCloseNotification = () => {
+    setNotification((prev) => ({ ...prev, open: false }));
   };
+
+  // Auto-hide the toast after 6 seconds (same as the previous MUI Snackbar).
+  useEffect(() => {
+    if (!notification.open) return undefined;
+    const timer = setTimeout(handleCloseNotification, 6000);
+    return () => clearTimeout(timer);
+  }, [notification.open, notification.message]);
 
   // ✅ Validation logic
   const validateForm = () => {
@@ -398,7 +401,7 @@ const Form = () => {
                 {isSubmitting ? (
                   <>
                     <span>Submitting</span>
-                    <CircularProgress size={18} color="inherit" />
+                    <span aria-hidden className="h-[18px] w-[18px] animate-spin rounded-full border-2 border-current border-t-transparent" />
                   </>
                 ) : (
                   ' Submit'
@@ -418,22 +421,28 @@ const Form = () => {
         </form>
       </div>
 
-      {/* MUI Snackbar Notification */}
-      <Snackbar
-        open={notification.open}
-        autoHideDuration={6000}
-        onClose={handleCloseNotification}
-        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-      >
-        <Alert
-          onClose={handleCloseNotification}
-          severity={notification.severity}
-          variant="filled"
-          sx={{ width: '100%' }}
+      {/* Toast notification (top right, auto-hides after 6s) */}
+      {notification.open && (
+        <div
+          role={notification.severity === 'error' ? 'alert' : 'status'}
+          className={`fixed right-4 top-4 z-[1400] flex max-w-[calc(100vw-2rem)] items-start gap-3 rounded-ui-sm px-4 py-3 text-sm text-white shadow-lg sm:max-w-md ${{
+            success: 'bg-[#2e7d32]',
+            error: 'bg-[#d32f2f]',
+            warning: 'bg-[#ed6c02]',
+            info: 'bg-[#0288d1]',
+          }[notification.severity] || 'bg-[#0288d1]'}`}
         >
-          {notification.message}
-        </Alert>
-      </Snackbar>
+          <span className="flex-1 leading-[1.5]">{notification.message}</span>
+          <button
+            type="button"
+            onClick={handleCloseNotification}
+            aria-label="Close notification"
+            className="shrink-0 leading-none opacity-80 hover:opacity-100"
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {/* Calendly Modal Component */}
       <CalendlyModal

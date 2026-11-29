@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { CATEGORIES, INTRO } from "./servicesLandingData";
 
 // Opening band: the old site's welcome copy on the left, and a jump list of
@@ -16,10 +16,10 @@ export default function Intro() {
                 className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-16"
             >
                 <div className="flex flex-col gap-4">
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold capitalize">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium capitalize">
                         {INTRO.title} <span className="text-[#2d8ec5]">{INTRO.titleAccent}</span>
                     </h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light max-w-[720px]">{INTRO.body}</p>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal max-w-[720px]">{INTRO.body}</p>
                 </div>
 
                 {/* Dividers only between items; the first and last links drop their outer

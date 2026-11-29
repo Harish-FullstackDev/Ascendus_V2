@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import assessIcon from "@/assets/Services/AmazonWebServices/icons/path-assess.svg";
 import foundationIcon from "@/assets/Services/AmazonWebServices/icons/path-prioritize.svg";
 import migrateIcon from "@/assets/Services/AmazonWebServices/icons/path-execute.svg";
@@ -43,8 +43,8 @@ export default function AwsEngagementPath() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-4 w-full lg:w-[43%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Our Path to <span className="text-[#2D8EC5]">AWS</span></h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Our Path to <span className="text-[#2D8EC5]">AWS</span></h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         A structured sequence that gets workloads onto AWS safely, then keeps them secure, efficient, and
                         cost-effective once they are there.
                     </p>
@@ -63,13 +63,13 @@ export default function AwsEngagementPath() {
                                 {/* Mobile: icon on a rail line, then title and description (as in CRM's How We Deliver) */}
                                 <div className="flex items-center gap-3 shrink-0 max-sm:w-full">
                                     <div className="relative size-8 sm:size-10 shrink-0">
-                                        <Image src={step.icon} alt="" fill className="object-contain" />
+                                        <Image src={step.icon} alt="" fill sizes="(min-width: 640px) 40px, 32px" className="object-contain" />
                                     </div>
                                     <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                                 </div>
                                 <div className="flex-1 min-w-0 max-sm:w-full flex flex-col gap-2 sm:gap-3">
-                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{step.title}</h3>
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light">{step.desc}</p>
+                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{step.title}</h3>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal">{step.desc}</p>
                                 </div>
                             </div>
                             {index < STEPS.length - 1 && <div className="h-px w-full bg-[#d3dae2] max-sm:hidden" />}

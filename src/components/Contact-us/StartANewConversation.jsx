@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import rfpIcon from "@/assets/Contact-us/icons/rfp-proposal-32.svg";
 import expertIcon from "@/assets/Contact-us/icons/talk-to-expert-32.svg";

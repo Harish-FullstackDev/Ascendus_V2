@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import overviewPhoto from "@/assets/Services/AmazonWebServices/overview.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -33,7 +33,7 @@ export default function AwsOverview() {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex flex-col gap-2"
                     >
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Adapt, Innovate, <span className="text-[#2D8EC5]">Succeed.</span></h2>
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Adapt, Innovate, <span className="text-[#2D8EC5]">Succeed.</span></h2>
                         <ul className={`${INTRO_TAGS_CLASS} pt-2`}>
                             {CREDENTIALS.map((item) => (
                                 <li key={item} className={INTRO_TAG_CLASS}>
@@ -55,12 +55,12 @@ export default function AwsOverview() {
                                 key={box.title}
                                 className="bg-white w-full sm:flex-1 lg:h-full flex flex-col items-start gap-8 lg:gap-12 px-6 py-8 rounded-ui-md"
                             >
-                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{box.title}</h3>
+                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{box.title}</h3>
                                 <div className="flex flex-col gap-3">
                                     {box.lead && (
-                                        <p className="text-[#55595E] text-base sm:text-lg font-light">{box.lead}</p>
+                                        <p className="text-[#55595E] text-base sm:text-lg font-normal">{box.lead}</p>
                                     )}
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light">{box.desc}</p>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal">{box.desc}</p>
                                 </div>
                             </div>
                         ))}

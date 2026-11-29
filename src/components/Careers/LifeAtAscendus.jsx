@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import imgLife from "@/assets/Careers/life-at-ascendus.webp";
 import imgTeams from "@/assets/Careers/collaborative-teams.webp";
@@ -46,7 +46,7 @@ export default function LifeAtAscendus() {
             >
                 <div className="flex w-full flex-col gap-10 lg:max-w-[446px] xl:w-[446px] xl:shrink-0 xl:gap-[34px]">
                     <div className="flex flex-col gap-6">
-                        <p className="text-[14px] font-medium uppercase leading-4 tracking-[0.7px] text-[#0061af]">
+                        <p className="text-[14px] font-semibold uppercase leading-4 tracking-[0.7px] text-[#0061af]">
                             Life at Ascendus
                         </p>
 

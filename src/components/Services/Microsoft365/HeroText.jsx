@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 export default function HeroText() {
     return (
@@ -15,7 +15,7 @@ export default function HeroText() {
                     Microsoft 365
                 </p>
                 <div className="mt-3 sm:mt-1 h-px w-full bg-white/40" />
-                <h1 className="text-white text-xl sm:text-4xl lg:text-5xl font-semibold capitalize mt-6 sm:mt-6 leading-tight">
+                <h1 className="text-white text-xl sm:text-4xl lg:text-5xl font-medium capitalize mt-6 sm:mt-6 leading-tight">
                     Help Your Teams Work Together with
                     <br className="hidden sm:inline" /> Better Structure and Control.
                 </h1>

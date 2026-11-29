@@ -1,7 +1,7 @@
 "use client";
 
 import { LuArrowRightLeft, LuListChecks, LuRocket, LuSearch, LuSettings } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const STEPS = [
     {
@@ -44,8 +44,8 @@ export default function GrowMethodology() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-4 w-full lg:w-[43%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">GROW with SAP <span className="text-[#2D8EC5]">Methodology</span></h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">GROW with SAP <span className="text-[#2D8EC5]">Methodology</span></h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         A cloud-first delivery path built on SAP Activate, designed to get a standard system live
                         quickly and keep it improving.
                     </p>
@@ -69,8 +69,8 @@ export default function GrowMethodology() {
                                     <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                                 </div>
                                 <div className="flex-1 min-w-0 max-sm:w-full flex flex-col gap-2 sm:gap-3">
-                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{step.title}</h3>
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light">{step.desc}</p>
+                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{step.title}</h3>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal">{step.desc}</p>
                                 </div>
                             </div>
                             {/* Phone: no hairlines (the rail line separates steps); no line under the last step on any screen. */}

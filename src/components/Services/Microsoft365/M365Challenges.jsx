@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import challengesImg from "@/assets/Services/MicrosoftDynamics365/why-business-central.webp";
 
 const CHALLENGES = [
@@ -38,10 +38,10 @@ export default function M365Challenges() {
                     >
                         <div className="flex flex-col gap-3">
                             <p className="text-sm uppercase tracking-[0.14em] text-[#2D8EC5]">The Challenge</p>
-                            <h2 className="text-[#2E3033] text-2xl sm:text-[32px] font-semibold leading-tight">
+                            <h2 className="text-[#2E3033] text-2xl sm:text-[32px] font-medium leading-tight">
                                 Where Microsoft 365 <span className="text-[#2D8EC5]">Falls Short</span>
                             </h2>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                                 The issues we are most often asked to resolve. Most organisations recognise at least two.
                             </p>
                         </div>
@@ -49,7 +49,7 @@ export default function M365Challenges() {
                             <Image
                                 src={challengesImg}
                                 alt="Printed reports, a tablet and a laptop spread across a desk"
-                                fill
+                                fill sizes="(min-width: 1024px) 42vw, 100vw"
                                 className="object-cover"
                             />
                         </div>
@@ -70,8 +70,8 @@ export default function M365Challenges() {
                                 0{index + 1}
                             </span>
                             <div className="flex flex-col gap-2">
-                                <h3 className="text-[#2E3033] text-lg sm:text-2xl font-semibold">{item.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">{item.desc}</p>
+                                <h3 className="text-[#2E3033] text-lg sm:text-2xl font-medium">{item.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">{item.desc}</p>
                             </div>
                         </motion.li>
                     ))}

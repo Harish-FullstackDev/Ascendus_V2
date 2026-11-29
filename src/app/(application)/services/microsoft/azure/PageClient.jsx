@@ -40,7 +40,7 @@ const page = () => {
             <ReadyToTransform
                 title="Take Your Enterprise Further With Azure."
                 description="Build secure cloud solutions that adapt to evolving requirements."
-                buttonLabel="Get in Touch"
+                buttonLabel="Assess Your Cloud Opportunities"
                 bgImage={customBg}
             />
             <Footer />

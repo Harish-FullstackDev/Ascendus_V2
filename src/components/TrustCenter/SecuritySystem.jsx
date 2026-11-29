@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import Outline from "../../assets/trustcenter/outline.svg"; 
 import data from "../../assets/trustcenter/data.svg";
 import Monitoring from "../../assets/trustcenter/Monitoring.svg";
@@ -130,7 +130,7 @@ const SecuritySection = () => {
                  viewport={{ once: true }}
                >
                  <span className="text-blue-500 text-base sm:text-lg">✦</span>
-                   <p className="text-xs sm:text-sm font-medium tracking-widest uppercase">
+                   <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase">
                      Security in action
                    </p>
                </motion.div>
@@ -164,7 +164,7 @@ const SecuritySection = () => {
               src={currentData.icon}
               alt=""
               className="text-blue-600"
-              fill
+              fill sizes="(min-width: 640px) 160px, 128px"
               style={{ objectFit: "contain" }}
               key={selectedItem || "default"}
             />
@@ -372,7 +372,7 @@ const SecuritySection = () => {
               src={currentData.icon}
               alt=""
               className="text-blue-600"
-              fill
+              fill sizes="(min-width: 1024px) 192px, (min-width: 768px) 160px, (min-width: 640px) 128px, 96px"
               style={{ objectFit: "contain" }}
               key={selectedItem || "default"}
             />

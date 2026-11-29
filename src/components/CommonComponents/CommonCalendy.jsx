@@ -1,7 +1,18 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { InlineWidget } from "react-calendly";
+import dynamic from "next/dynamic";
+
+// react-calendly is loaded only when the modal first opens, so the dozens of
+// pages that include a booking CTA don't ship it in their initial bundle.
+const InlineWidget = dynamic(() => import("react-calendly").then((m) => m.InlineWidget), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-full w-full items-center justify-center">
+      <span aria-hidden className="h-8 w-8 animate-spin rounded-full border-2 border-[#0061af] border-t-transparent" />
+    </div>
+  ),
+});
 
 /**
  * Reusable Calendly Modal Component

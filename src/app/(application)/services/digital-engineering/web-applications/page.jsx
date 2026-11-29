@@ -4,14 +4,23 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/digital-engineering/web-applications/" },
-  description: "Full-stack development services: end-to-end web solutions that pair advanced front-end interfaces with robust back-end systems for performance and UX.",
+  description: "Full-stack web application development: modern front-end interfaces on robust, scalable back-end systems, built for performance and a strong user experience.",
   openGraph: {
-    title: "Full Stack Development | Ascendus",
-    description: "Full-stack development services: end-to-end web solutions that pair advanced front-end interfaces with robust back-end systems for performance and UX.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "Full-Stack Web Application Development | Ascendus",
+    description: "Full-stack web application development: modern front-end interfaces on robust, scalable back-end systems, built for performance and a strong user experience.",
     url: "/services/digital-engineering/web-applications/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "Full Stack Development",
+  title: "Full-Stack Web Application Development",
+  twitter: {
+    card: "summary_large_image",
+    title: "Full-Stack Web Application Development | Ascendus",
+    description: "Full-stack web application development: modern front-end interfaces on robust, scalable back-end systems, built for performance and a strong user experience.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {
@@ -19,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/digital-engineering/web-applications/")
   );
   const serviceSchema = generateServiceSchema({
-    name: metadata.title,
+    name: "Full-Stack Web Application Development",
     description: metadata.description,
     url: "/services/digital-engineering/web-applications/",
   });

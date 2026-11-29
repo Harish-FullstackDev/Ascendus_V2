@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 // One band per category. Bands alternate between the grey (#f3f6f9) surface
 // with white cards and the white surface with grey cards, the same pair the
@@ -19,8 +19,8 @@ function ServiceCard({ card, onGrey }) {
             {card.group && (
                 <p className="text-xs uppercase tracking-[0.18em] text-[#2d8ec5]">{card.group}</p>
             )}
-            <h3 className="text-[#2E3033] text-xl font-semibold">{card.title}</h3>
-            <p className="text-[#55595E] text-base font-light">{card.desc}</p>
+            <h3 className="text-[#2E3033] text-xl font-medium">{card.title}</h3>
+            <p className="text-[#55595E] text-base font-normal">{card.desc}</p>
             <span className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-[#2d8ec5]">
                 Explore
                 <svg viewBox="0 0 24 24" fill="none" className="size-5 transition-transform duration-300 group-hover:translate-x-1">
@@ -48,10 +48,10 @@ export default function CategoryBand({ category, index }) {
                 // starts exactly in line with the second column of cards.
                 className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-x-[29px]"
             >
-                <h2 className="text-[#2d8ec5] text-2xl sm:text-[28px] font-semibold">{category.title}</h2>
+                <h2 className="text-[#2d8ec5] text-2xl sm:text-[28px] font-medium">{category.title}</h2>
                 <div className="flex flex-col gap-4 xl:col-span-2">
                     {category.paragraphs.map((p) => (
-                        <p key={p.slice(0, 24)} className="text-[#55595E] text-base sm:text-lg font-light">{p}</p>
+                        <p key={p.slice(0, 24)} className="text-[#55595E] text-base sm:text-lg font-normal">{p}</p>
                     ))}
                 </div>
             </motion.div>

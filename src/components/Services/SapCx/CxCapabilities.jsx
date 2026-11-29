@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const STEPS = [
     {
@@ -57,10 +57,10 @@ export default function CxCapabilities() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center mb-10 sm:mb-[50px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     One Unified <span className="text-[#2D8EC5]">Customer Experience</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     SAP CX brings sales, marketing, commerce, and service together in a single solution.
                 </p>
             </motion.div>
@@ -80,8 +80,8 @@ export default function CxCapabilities() {
                     >
                         <CardBackground />
                         <div className="relative flex min-h-[inherit] flex-col justify-center gap-2 px-[10%] py-6 text-white">
-                            <h3 className="text-xl font-semibold leading-7">{step.title}</h3>
-                            <p className="text-base font-light leading-6 text-white/90">{step.desc}</p>
+                            <h3 className="text-xl font-medium leading-7">{step.title}</h3>
+                            <p className="text-base font-normal leading-6 text-white/90">{step.desc}</p>
                         </div>
                     </motion.div>
                 ))}
@@ -115,9 +115,9 @@ export default function CxCapabilities() {
                                     className={`absolute inset-0 flex flex-col justify-between gap-3 transition-[padding] duration-500 ${isActive ? "p-6" : "p-4"
                                         }`}
                                 >
-                                    <h3 className="font-switzer text-white text-xl sm:text-2xl font-semibold">{step.title}</h3>
+                                    <h3 className="font-switzer text-white text-xl sm:text-2xl font-medium">{step.title}</h3>
                                     <p
-                                        className={`text-white/85 text-lg font-light overflow-hidden transition-all duration-700 ease-out ${isActive ? "max-h-64 opacity-100 delay-250" : "max-h-0 opacity-0"
+                                        className={`text-white/85 text-lg font-normal overflow-hidden transition-all duration-700 ease-out ${isActive ? "max-h-64 opacity-100 delay-250" : "max-h-0 opacity-0"
                                             }`}
                                     >
                                         {step.desc}

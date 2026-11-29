@@ -4,14 +4,23 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/digital-transformation/data-analytics/" },
-  description: "Big Data services: data storage, integration, visualization, analytics, processing and management for real-time, data-driven business decisions.",
+  description: "Big data services covering data storage, integration, processing, analytics and visualisation, so your teams can make real-time, data-driven business decisions.",
   openGraph: {
-    title: "Big Data | Ascendus",
-    description: "Big Data services: data storage, integration, visualization, analytics, processing and management for real-time, data-driven business decisions.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "Big Data & Analytics Services | Ascendus",
+    description: "Big data services covering data storage, integration, processing, analytics and visualisation, so your teams can make real-time, data-driven business decisions.",
     url: "/services/digital-transformation/data-analytics/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "Big Data",
+  title: "Big Data & Analytics Services",
+  twitter: {
+    card: "summary_large_image",
+    title: "Big Data & Analytics Services | Ascendus",
+    description: "Big data services covering data storage, integration, processing, analytics and visualisation, so your teams can make real-time, data-driven business decisions.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {
@@ -19,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/digital-transformation/data-analytics/")
   );
   const serviceSchema = generateServiceSchema({
-    name: metadata.title,
+    name: "Big Data & Analytics",
     description: metadata.description,
     url: "/services/digital-transformation/data-analytics/",
   });

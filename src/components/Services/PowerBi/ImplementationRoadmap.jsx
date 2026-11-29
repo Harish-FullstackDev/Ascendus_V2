@@ -53,10 +53,10 @@ export default function ImplementationRoadmap() {
                 Change Management on Business Advisory. Title/subtitle repeated here
                 since the desktop pair lives inside the hidden banner block. */}
             <div className="flex lg:hidden flex-col items-start sm:items-center gap-2 text-left sm:text-center self-start sm:self-auto px-8 sm:px-[64px]">
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Our Power BI <span className="text-[#2D8EC5]">Implementation Roadmap</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Five steps from scattered spreadsheets to trusted, shared reporting
                 </p>
             </div>
@@ -76,7 +76,7 @@ export default function ImplementationRoadmap() {
                         </div>
                         <div className="flex flex-col gap-1">
                             <p className="text-[#2E3033] text-base font-semibold">{step.title}</p>
-                            <p className="text-[#55595E] text-sm font-light">{step.desc}</p>
+                            <p className="text-[#55595E] text-sm font-normal">{step.desc}</p>
                         </div>
                     </motion.div>
                 ))}
@@ -90,7 +90,7 @@ export default function ImplementationRoadmap() {
             <div className="relative hidden lg:block w-full aspect-[1280/682] min-h-[460px] overflow-hidden">
                 <Image src={roadmapBg} alt="" fill className="object-cover" />
                 <div className="absolute top-6 sm:top-10 left-1/2 -translate-x-1/2 text-center text-white z-20 px-4 sm:px-0">
-                    <h2 className="text-2xl sm:text-[28px] font-semibold">
+                    <h2 className="text-2xl sm:text-[28px] font-medium">
                         Our Power BI <span className="text-[#68C2F2]">Implementation Roadmap</span>
                     </h2>
 
@@ -121,7 +121,7 @@ export default function ImplementationRoadmap() {
                                             transition={{ duration: 0.3, ease: "easeOut" }}
                                             className="absolute -top-[30px] left-1/2 z-20 flex size-[60px] -translate-x-1/2 items-center justify-center bg-white rounded-ui-sm"
                                         >
-                                            <span className="text-black text-[32px] font-light leading-none">
+                                            <span className="text-black text-[32px] font-normal leading-none">
                                                 {index + 1}
                                             </span>
                                         </motion.div>
@@ -143,7 +143,7 @@ export default function ImplementationRoadmap() {
                                     <motion.h3
                                         layout
                                         transition={{ layout: { duration: 0.35, ease: "easeInOut" } }}
-                                        className={`font-switzer relative z-10 text-base lg:text-2xl font-semibold leading-tight transition-colors duration-500 ease-in-out ${isActive ? "text-white" : "text-black"
+                                        className={`font-switzer relative z-10 text-base lg:text-2xl font-medium leading-tight transition-colors duration-500 ease-in-out ${isActive ? "text-white" : "text-black"
                                             }`}
                                     >
                                         {step.title}
@@ -156,7 +156,7 @@ export default function ImplementationRoadmap() {
                                                 animate={{ opacity: 1, y: 0 }}
                                                 exit={{ opacity: 0, y: -6 }}
                                                 transition={{ duration: 0.3, ease: "easeOut" }}
-                                                className="relative z-10 text-white text-lg font-light leading-snug"
+                                                className="relative z-10 text-white text-lg font-normal leading-snug"
                                             >
                                                 {step.desc}
                                             </motion.p>

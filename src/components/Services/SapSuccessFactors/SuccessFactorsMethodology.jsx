@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 // No photos: every phase card shares one gradient from the site's blue ramp,
 // navy #0A2B3E at the bottom-left (under the description) to #00447A at the
@@ -61,8 +61,8 @@ export default function SuccessFactorsMethodology() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center mb-10 sm:mb-[50px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">SAP SuccessFactors <span className="text-[#2D8EC5]">Methodology</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SAP SuccessFactors <span className="text-[#2D8EC5]">Methodology</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Four phases that take your HR processes from design to a live, continuously improving system.
                 </p>
             </motion.div>
@@ -82,8 +82,8 @@ export default function SuccessFactorsMethodology() {
                     >
                         <PhaseBackground />
                         <div className="relative flex min-h-[inherit] flex-col justify-center gap-2 px-[10%] py-6 text-white">
-                            <h3 className="text-xl font-semibold leading-7">{step.title}</h3>
-                            <p className="text-base font-light leading-6 text-white/90">{step.desc}</p>
+                            <h3 className="text-xl font-medium leading-7">{step.title}</h3>
+                            <p className="text-base font-normal leading-6 text-white/90">{step.desc}</p>
                         </div>
                     </motion.div>
                 ))}
@@ -119,9 +119,9 @@ export default function SuccessFactorsMethodology() {
                                     className={`absolute inset-0 flex flex-col justify-between gap-3 transition-[padding] duration-500 ${isActive ? "p-6" : "p-4"
                                         }`}
                                 >
-                                    <h3 className="font-switzer text-white text-xl sm:text-2xl font-semibold">{step.title}</h3>
+                                    <h3 className="font-switzer text-white text-xl sm:text-2xl font-medium">{step.title}</h3>
                                     <p
-                                        className={`text-white/85 text-base lg:text-lg font-light overflow-hidden transition-all duration-700 ease-out ${isActive ? "max-h-64 opacity-100 delay-250" : "max-h-0 opacity-0"
+                                        className={`text-white/85 text-base lg:text-lg font-normal overflow-hidden transition-all duration-700 ease-out ${isActive ? "max-h-64 opacity-100 delay-250" : "max-h-0 opacity-0"
                                             }`}
                                     >
                                         {step.desc}

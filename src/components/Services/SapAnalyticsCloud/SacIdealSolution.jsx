@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 export default function SacIdealSolution() {
     return (
@@ -13,9 +13,9 @@ export default function SacIdealSolution() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[45%] shrink-0"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-light">Simplify, Analyze, Succeed.</p>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">Unlock data-driven insights to drive success.</p>
-                    <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-semibold leading-normal">
+                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Simplify, Analyze, Succeed.</p>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">Unlock data-driven insights to drive success.</p>
+                    <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-medium leading-normal">
                         Why Is SAC the <span className="text-[#2D8EC5]">Ideal Solution</span> for Data Analytics in Your Business?
                     </h2>
                 </motion.div>
@@ -25,7 +25,7 @@ export default function SacIdealSolution() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                    className="flex flex-col gap-4 w-full lg:flex-1 lg:min-w-0 text-base sm:text-lg text-[#55595E] font-light leading-relaxed"
+                    className="flex flex-col gap-4 w-full lg:flex-1 lg:min-w-0 text-base sm:text-lg text-[#55595E] font-normal leading-relaxed"
                 >
                     <p>
                         SAP Analytics Cloud (SAC) helps businesses turn data into actionable insights. By integrating

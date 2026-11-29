@@ -5,16 +5,16 @@ const sections = [securityPolicy];
 
 function Paragraph({ item }) {
   if (typeof item === "string") {
-    return <p className="text-black font-light leading-[19px] mb-4">{item}</p>;
+    return <p className="text-black font-normal leading-[19px] mb-4">{item}</p>;
   }
 
   if (item.heading) {
-    return <p className="text-black font-semibold text-base sm:text-lg leading-[19px] mb-4">{item.text}</p>;
+    return <p className="text-black font-medium text-base sm:text-lg leading-[19px] mb-4">{item.text}</p>;
   }
 
   if (item.bullets) {
     return (
-      <ul className="list-disc pl-6 space-y-2 text-black font-light mb-4">
+      <ul className="list-disc pl-6 space-y-2 text-black font-normal mb-4">
         {item.bullets.map((bullet, index) => (
           <li key={index} className="leading-[19px]">
             {bullet}
@@ -88,7 +88,7 @@ export default function SecurityPrivacyPolicy() {
             className="bg-[#eaeaea] px-8 sm:px-[66px] py-[62px] lg:rounded-l-ui-lg"
           >
             <div className="flex flex-col gap-[42px] ">
-              <h1 className="text-xl font-semibold text-black">
+              <h1 className="text-xl font-medium text-black">
                 {securityPolicy.Summary.title}
               </h1>
               <div>
@@ -103,7 +103,7 @@ export default function SecurityPrivacyPolicy() {
             ref={(el) => (sectionRefs.current[securityPolicy.title] = el)}
             className="px-8 sm:px-[66px] py-[60px]"
           >
-            <h2 className="text-xl font-semibold text-black mb-[42px]">
+            <h2 className="text-xl font-medium text-black mb-[42px]">
               {securityPolicy.title}
             </h2>
             {securityPolicy.paragraphs.map((item, index) => (

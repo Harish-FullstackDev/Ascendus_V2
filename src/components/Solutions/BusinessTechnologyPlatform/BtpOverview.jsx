@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 export default function BtpOverview() {
     return (
@@ -13,8 +13,8 @@ export default function BtpOverview() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[38%] shrink-0"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-light">SAP BTP</p>
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Business <span className="text-[#2D8EC5]">Technology Platform</span></h2>
+                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">SAP BTP</p>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Business <span className="text-[#2D8EC5]">Technology Platform</span></h2>
                 </motion.div>
 
                 <motion.div
@@ -24,11 +24,11 @@ export default function BtpOverview() {
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                     className="flex flex-col gap-4 w-full lg:flex-1 min-w-0"
                 >
-                    <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                         Experience the future of digital transformation with SAP Business Technology Platform (BTP), your
                         all-in-one solution for accelerating innovation and growth.
                     </p>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                         SAP BTP offers a seamless foundation for developing, integrating, and managing business
                         applications in the cloud, empowering organizations to thrive in the digital era.
                     </p>

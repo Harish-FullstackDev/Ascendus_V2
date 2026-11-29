@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 function Form() {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
@@ -283,7 +283,7 @@ function Form() {
               Summary & Submit
             </h2>
             <div className="bg-gray-100 p-6 rounded-ui-md shadow-inner">
-              <h3 className="font-semibold text-base text-gray-800 mb-4">
+              <h3 className="font-medium text-base text-gray-800 mb-4">
                 Review Your Information
               </h3>
               <ul className="space-y-2 text-gray-600">
@@ -380,13 +380,13 @@ function Form() {
 
                   {/* Step Content */}
                   <div className="ml-4 min-w-0 flex-1">
-                    <h3
+                    <p
                       className={`text-sm font-semibold ${
                         step.active ? "text-black" : "text-gray-700"
                       }`}
                     >
                       {step.title}
-                    </h3>
+                    </p>
                     <p className="text-sm text-gray-500 mt-1">
                       {step.subtitle}
                     </p>

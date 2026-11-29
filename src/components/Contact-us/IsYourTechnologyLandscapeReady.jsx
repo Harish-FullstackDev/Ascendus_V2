@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import sapIcon from "@/assets/Contact-us/icons/sap-landscape-48.svg";
 import erpIcon from "@/assets/Contact-us/icons/erp-transformation-48.svg";

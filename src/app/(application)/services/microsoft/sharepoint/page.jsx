@@ -5,15 +5,24 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 // Placeholder until this page has content: kept out of the index and sitemap.
 export const metadata = {
   alternates: { canonical: "/services/microsoft/sharepoint/" },
-  description: "SharePoint Solutions from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+  description: "SharePoint solutions for intranets, document management and team collaboration. Full details are coming soon; book a consultation with our team.",
   openGraph: {
-    title: "SharePoint Solutions | Ascendus",
-    description: "SharePoint Solutions from Ascendus. Full details for this service are coming soon; book a consultation to talk to our team.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "SharePoint Development & Solutions | Ascendus",
+    description: "SharePoint solutions for intranets, document management and team collaboration. Full details are coming soon; book a consultation with our team.",
     url: "/services/microsoft/sharepoint/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
   robots: { index: false, follow: true },
-  title: "SharePoint Solutions",
+  title: "SharePoint Development & Solutions",
+  twitter: {
+    card: "summary_large_image",
+    title: "SharePoint Development & Solutions | Ascendus",
+    description: "SharePoint solutions for intranets, document management and team collaboration. Full details are coming soon; book a consultation with our team.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {

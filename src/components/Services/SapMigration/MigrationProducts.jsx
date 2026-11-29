@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import dataIcon from "@/assets/Services/SapMigration/icons/data-migration.svg";
 import applicationIcon from "@/assets/Services/SapMigration/icons/application-migration.svg";
 import infrastructureIcon from "@/assets/Services/SapMigration/icons/infrastructure-migration.svg";
@@ -52,10 +52,10 @@ export default function MigrationProducts() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-14"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Ascendus&apos;s Principal Products for a <span className="text-[#2D8EC5]">Smooth Transition</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The workstreams that carry your data, applications, and people safely onto the new SAP landscape.
                 </p>
             </motion.div>
@@ -73,7 +73,7 @@ export default function MigrationProducts() {
                         <span className="absolute left-0 top-0 h-[3px] w-0 bg-[#2d8ec5] transition-all duration-500 group-hover:w-full" />
                         <Image src={item.icon} alt="" width={48} height={48} className="size-8 sm:size-10" />
                         <h3 className="text-[#2E3033] text-xl sm:text-2xl font-medium">{item.title}</h3>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">{item.desc}</p>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>
                     </motion.div>
                 ))}
             </div>

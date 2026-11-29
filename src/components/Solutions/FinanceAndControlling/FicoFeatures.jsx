@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const CORE_MODULES = [
     {
@@ -40,8 +40,8 @@ function Card({ title, desc }) {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="border border-[#d3d5d8] bg-[#E4E6E7] flex flex-col gap-3 px-6 py-7 sm:px-8 sm:py-8 h-full rounded-ui-lg"
         >
-            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{title}</h3>
-            <p className="text-[#55595E] text-base sm:text-lg font-light">{desc}</p>
+            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{title}</h3>
+            <p className="text-[#55595E] text-base sm:text-lg font-normal">{desc}</p>
         </motion.div>
     );
 }
@@ -56,8 +56,8 @@ export default function FicoFeatures() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[694px] text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Features of <span className="text-[#2D8EC5]">Finance and Controlling</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Features of <span className="text-[#2D8EC5]">Finance and Controlling</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The core modules, and the integrated capabilities that turn them into one finance function.
                 </p>
             </motion.div>

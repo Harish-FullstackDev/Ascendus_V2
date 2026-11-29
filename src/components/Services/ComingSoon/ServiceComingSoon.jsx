@@ -5,13 +5,13 @@
 // service pages open with, and points visitors to a consultation instead.
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import heroBg from "@/assets/sst-cta.webp";
 
-export default function ServiceComingSoon({ category, title }) {
+export default function ServiceComingSoon({ category, title, ctaLabel = "Book a Consultation" }) {
     return (
         <div className="min-h-screen bg-white flex flex-col font-sans">
             <Navbar />
@@ -32,10 +32,10 @@ export default function ServiceComingSoon({ category, title }) {
                         </p>
                     )}
                     <div className="mt-3 sm:mt-1 h-px w-full bg-white/40" />
-                    <h1 className="text-white text-2xl sm:text-4xl lg:text-5xl font-semibold mt-6 leading-tight">
+                    <h1 className="text-white text-2xl sm:text-4xl lg:text-5xl font-medium mt-6 leading-tight">
                         {title}
                     </h1>
-                    <p className="mt-6 max-w-[640px] text-base sm:text-xl font-light text-white/90">
+                    <p className="mt-6 max-w-[640px] text-base sm:text-xl font-normal text-white/90">
                         Full details for this service are coming soon. Talk to our team in the
                         meantime and we will walk you through how we can help.
                     </p>
@@ -44,11 +44,11 @@ export default function ServiceComingSoon({ category, title }) {
                             href="/book-a-consultation/"
                             className="border border-white bg-white px-6 py-2 text-lg font-normal text-black text-center transition-colors hover:bg-transparent hover:text-white rounded-ui-sm"
                         >
-                            Book a Consultation
+                            {ctaLabel}
                         </Link>
                         <Link
                             href="/services/"
-                            className="border border-[#d0d0d0] px-6 py-2 text-lg font-light text-white text-center transition-colors hover:bg-white hover:text-black rounded-ui-sm"
+                            className="border border-[#d0d0d0] px-6 py-2 text-lg font-normal text-white text-center transition-colors hover:bg-white hover:text-black rounded-ui-sm"
                         >
                             View All Services
                         </Link>

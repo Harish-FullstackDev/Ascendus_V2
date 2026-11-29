@@ -88,8 +88,19 @@ export const ROUTE_LABELS: Record<string, string> = {
   careers: "Careers",
   "open-positions": "Open Positions",
   apply: "Job Application",
+  "my-applications": "My Applications",
+  "saved-jobs": "Saved Jobs",
+  industries: "Industries",
+  "launching-soon": "Launching Soon",
+  under: "Under Construction",
+  notfound: "Page Not Found",
+  sample: "Sample",
+  enquiry: "Enquiry",
   blog: "Blog",
   contact: "Contact",
+  accessibility: "Accessibility Statement",
+  "thank-you": "Thank You",
+  sitemap: "Sitemap",
 };
 
 // Labels for a full path, for segments whose ROUTE_LABELS entry means

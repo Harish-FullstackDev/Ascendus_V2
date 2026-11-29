@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const STEPS = [
     {
@@ -39,8 +39,8 @@ export default function SoftwareLifecycle() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Our Software <span className="text-[#2D8EC5]">Development Lifecycle</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Our Software <span className="text-[#2D8EC5]">Development Lifecycle</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     An agile, DevOps-driven approach that takes software from idea to dependable production use.
                 </p>
             </motion.div>
@@ -75,8 +75,8 @@ export default function SoftwareLifecycle() {
                             <div
                                 className={`col-start-2 row-start-1 -mt-[19px] sm:-mt-[21px] flex flex-col gap-2 bg-white border border-[#d3d5d8] px-6 py-6 sm:px-8 rounded-ui-md ${isRight ? "lg:col-start-3" : "lg:col-start-1 lg:text-right"}`}
                             >
-                                <h2 className="text-[#2E3033] text-xl leading-[28px] sm:text-2xl sm:leading-[32px] font-semibold">{step.title}</h2>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light">{step.desc}</p>
+                                <h3 className="text-[#2E3033] text-xl leading-[28px] sm:text-2xl sm:leading-[32px] font-medium">{step.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal">{step.desc}</p>
                             </div>
                         </motion.li>
                     );

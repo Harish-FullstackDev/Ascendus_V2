@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 // Each card carries a thick top bar in its topic's colour in place of a photo:
 // deep brown for Brownfield, a lighter tan for Smart Brownfield (a selective
@@ -35,10 +35,10 @@ export default function ConversionApproaches() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[1074px] mx-auto text-left sm:text-center mb-10 sm:mb-16"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Greenfield vs Brownfield <span className="text-[#2D8EC5]">Transformation Approaches</span>
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     Some enterprises, for instance those running earlier editions of SAP software with few components
                     that can be reused on an SAP S/4HANA platform, may choose not to convert, and instead opt for a
                     &ldquo;greenfield&rdquo; implementation that requires migrating data from the old system into an
@@ -59,8 +59,8 @@ export default function ConversionApproaches() {
                     >
                         <div aria-hidden className="h-2 w-full" style={{ backgroundColor: approach.color }} />
                         <div className="flex flex-col gap-3 px-6 sm:px-7 py-6 sm:py-7">
-                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{approach.title}</h3>
-                            <p className="text-[#55595E] text-base sm:text-lg font-light">{approach.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{approach.title}</h3>
+                            <p className="text-[#55595E] text-base sm:text-lg font-normal">{approach.desc}</p>
                         </div>
                     </motion.div>
                 ))}

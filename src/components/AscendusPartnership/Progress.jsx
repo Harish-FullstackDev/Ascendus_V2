@@ -15,7 +15,7 @@ const Progress = () => {
               {/* Tax Advisory & Compliance */}
               <div className="flex items-start justify-between p-4 sm:p-6 border-b lg:mr-10 border-gray-200">
                 <div className="flex-1">
-                  <h3 className="text-base sm:text-xl font-semibold text-gray-900 mb-2">
+                  <h3 className="text-base sm:text-xl font-medium text-gray-900 mb-2">
                     Tax Advisory & Compliance
                   </h3>
                   <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
@@ -34,7 +34,7 @@ const Progress = () => {
               {/* Risk Assessment & Management */}
               <div className="flex items-start justify-between lg:mr-10 p-4 sm:p-6">
                 <div className="flex-1">
-                  <h3 className="text-base sm:text-xl font-semibold text-gray-900 mb-2">
+                  <h3 className="text-base sm:text-xl font-medium text-gray-900 mb-2">
                     Risk Assessment & Management
                   </h3>
                   <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
@@ -57,7 +57,7 @@ const Progress = () => {
             <div className="relative">
               <Image
                 src={partnership}
-                alt="Partnership illustration"
+                alt=""
                 width={300}
                 height={300}
                 className="w-full max-w-xs sm:max-w-sm rounded-ui-md"
@@ -69,10 +69,10 @@ const Progress = () => {
           {/* Mobile/Tablet: Text Third */}
           <div className="flex justify-center lg:hidden order-3 mt-4">
             <div className="text-center">
-              <h2 className="text-xl sm:text-3xl font-normal text-black mb-2 leading-tight">
+              <p className="text-xl sm:text-3xl font-normal text-black mb-2 leading-tight">
                 Your Partner<br />
                 in Progress
-              </h2> 
+              </p> 
               <p className="text-[#66CDF3] text-base sm:text-lg font-medium">Growth</p>
             </div>
           </div>
@@ -83,7 +83,7 @@ const Progress = () => {
             <div className="">
               <Image
                 src={partnership}
-                alt="Partnership illustration"
+                alt=""
                 width={350}
                 height={350}
                 className="rounded-ui-md"
@@ -92,10 +92,10 @@ const Progress = () => {
               
               {/* Text Overlay */}
               <div className="absolute top-8 right-15 text-right">
-                <h2 className="text-3xl lg:text-4xl font-normal text-black mb-2 leading-tight">
+                <p className="text-3xl lg:text-4xl font-normal text-black mb-2 leading-tight">
                   Your Partner<br />
                   <span className='mr-3'>in Progress</span>
-                </h2> 
+                </p> 
                 <p className="text-[#66CDF3] text-base sm:text-lg font-medium mr-31">Growth</p>
               </div>
             </div>

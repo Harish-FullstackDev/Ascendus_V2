@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 // Three common starting points for a move to Microsoft ERP. Hover / auto-cycle
 // reveal follows the Data & Intelligence card treatment; photos replaced by the
@@ -58,8 +58,8 @@ function CardBackground({ isActive }) {
 function IntroText() {
     return (
         <>
-            <h2 className="text-[#2E3033] text-xl sm:text-2xl font-semibold">Any ERP to <span className="text-[#2D8EC5]">Microsoft</span></h2>
-            <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.4]">
+            <h2 className="text-[#2E3033] text-xl sm:text-2xl font-medium">Any ERP to <span className="text-[#2D8EC5]">Microsoft</span></h2>
+            <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.4]">
                 Wherever your data lives today, the migration is planned around your systems, your history, and
                 your cutover window.
             </p>
@@ -111,8 +111,8 @@ export default function MigrationStartingPoints() {
                         >
                             <CardBackground isActive />
                             <div className="relative flex min-h-[inherit] flex-col justify-center gap-2 px-[10%] py-6 text-white sm:absolute sm:inset-0 sm:justify-between sm:px-4 sm:py-5">
-                                <h3 className="text-xl font-semibold leading-7">{path.title}</h3>
-                                <p className="text-base font-light leading-6 text-white/90 sm:leading-[1.4] sm:text-white/85">{path.desc}</p>
+                                <h3 className="text-xl font-medium leading-7">{path.title}</h3>
+                                <p className="text-base font-normal leading-6 text-white/90 sm:leading-[1.4] sm:text-white/85">{path.desc}</p>
                             </div>
                         </motion.div>
                     ))}
@@ -171,7 +171,7 @@ export default function MigrationStartingPoints() {
                                     }`}
                             >
                                 <div className="overflow-hidden">
-                                    <p className="text-white/85 text-base sm:text-lg font-light leading-[1.4] pt-2">{path.desc}</p>
+                                    <p className="text-white/85 text-base sm:text-lg font-normal leading-[1.4] pt-2">{path.desc}</p>
                                 </div>
                             </div>
                         </motion.div>

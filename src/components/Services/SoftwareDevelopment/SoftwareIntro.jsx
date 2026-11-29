@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import introPhoto from "@/assets/Services/SoftwareDevelopment/intro.webp";
 import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents/introTags";
 
@@ -19,7 +19,7 @@ export default function SoftwareIntro() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="relative w-full lg:w-[520px] lg:max-w-[45%] shrink-0 aspect-[4/3] overflow-hidden rounded-ui-md"
                 >
-                    <Image src={introPhoto} alt="Developer writing code on a laptop at a desk" fill className="object-cover" />
+                    <Image src={introPhoto} alt="Developer writing code on a laptop at a desk" fill sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" />
                 </motion.div>
 
                 <motion.div
@@ -29,11 +29,11 @@ export default function SoftwareIntro() {
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                     className="w-full lg:flex-1 lg:min-w-0 flex flex-col gap-2"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-light">Develop, Innovate, Excel.</p>
-                    <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-semibold leading-normal">
+                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Develop, Innovate, Excel.</p>
+                    <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-medium leading-normal">
                         Cutting-Edge <span className="text-[#2D8EC5]">Software Solutions</span> for Your Business
                     </h2>
-                    <p className="pt-2 text-base sm:text-lg text-[#55595E] font-light leading-relaxed">
+                    <p className="pt-2 text-base sm:text-lg text-[#55595E] font-normal leading-relaxed">
                         Software Development delivers cutting-edge solutions, surpassing traditional methods with
                         real-time capabilities, enhanced performance, and streamlined processes.
                     </p>

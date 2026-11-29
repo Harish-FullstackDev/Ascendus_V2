@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import overviewImage from "@/assets/Solutions/Procurement/overview.webp";
 
 export default function ProcurementOverview() {
@@ -14,12 +14,12 @@ export default function ProcurementOverview() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-4 w-full sm:flex-1"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">SSM <span className="text-[#2D8EC5]">Procurement</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SSM <span className="text-[#2D8EC5]">Procurement</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     Revolutionize your procurement journey with SAP SSM (Supply Spend Management), the ultimate ERP
                     solution engineered to revolutionize how your organization manages spending.
                 </p>
-                <p className="text-[#55595E] text-base sm:text-lg font-light leading-[1.5]">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     SAP SSM empowers businesses to soar to new heights by enhancing visibility, nurturing supplier
                     relationships, and unlocking substantial cost savings across your entire supply chain.
                 </p>
@@ -32,7 +32,7 @@ export default function ProcurementOverview() {
                 transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                 className="relative w-full sm:w-[518px] aspect-[518/325] shrink-0 self-start overflow-hidden rounded-ui-md"
             >
-                <Image src={overviewImage} alt="Warehouse worker checking a shipment against the procurement system" fill className="object-cover" />
+                <Image src={overviewImage} alt="Warehouse worker checking a shipment against the procurement system" fill sizes="(min-width: 640px) 518px, 100vw" className="object-cover" />
             </motion.div>
         </section>
     );

@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const resources = [
   {
@@ -47,7 +47,7 @@ const QuickResources = () => {
           variants={textVariants}
         >
           <motion.span className="text-blue-500 text-base sm:text-lg">✦</motion.span>
-          <p className="text-xs sm:text-xs font-medium tracking-widest uppercase">
+          <p className="text-xs sm:text-xs font-semibold tracking-widest uppercase">
             Quick resources
           </p>
         </motion.div>

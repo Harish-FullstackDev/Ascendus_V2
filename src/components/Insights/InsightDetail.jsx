@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Calendar, User, Clock, ChevronDown, Check, Mail, Link2, Download } from "lucide-react";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
+import ReadyToTransform from "@/components/Services/Azure/ReadyToTransform";
 
 const WORDS_PER_MINUTE = 200;
 
@@ -17,7 +18,8 @@ function getReadingTime(sections) {
     return Math.max(1, Math.ceil(wordCount / WORDS_PER_MINUTE));
 }
 
-export default function InsightDetail({ item, basePath, backLabel }) {
+// cta (optional): { title, description, buttonLabel } for a closing CTA band.
+export default function InsightDetail({ item, basePath, backLabel, cta }) {
     const [activeSectionId, setActiveSectionId] = useState("section-0");
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [scrollDirection, setScrollDirection] = useState("up");
@@ -170,7 +172,7 @@ export default function InsightDetail({ item, basePath, backLabel }) {
                             {item.type}
                         </span>
 
-                        <h1 className="text-[#2E3033] text-xl font-semibold">
+                        <h1 className="text-[#2E3033] text-xl font-medium">
                             {item.title}
                         </h1>
 
@@ -362,9 +364,9 @@ export default function InsightDetail({ item, basePath, backLabel }) {
                     {/* Left Sticky Sidebar (Desktop only) */}
                     <aside className="hidden lg:block lg:col-span-3">
                         <div className="sticky top-28 space-y-6">
-                            <h3 className="text-xs uppercase tracking-wider text-slate-400">
+                            <p className="text-xs uppercase tracking-wider text-slate-400">
                                 Table of Contents
-                            </h3>
+                            </p>
                             <ul className="relative border-l border-slate-300 ml-2">
                                 {sections.map((sec, idx) => {
                                     const targetId = `section-${idx}`;
@@ -415,11 +417,11 @@ export default function InsightDetail({ item, basePath, backLabel }) {
                             <section key={idx} className="space-y-4 border-b border-slate-100 pb-8 last:border-none last:pb-0">
                                 <h2
                                     id={`section-${idx}`}
-                                    className="text-[#2E3033] text-xl font-semibold  pt-2"
+                                    className="text-[#2E3033] text-xl font-medium  pt-2"
                                 >
                                     {sec.heading}
                                 </h2>
-                                <div className="text-[#55595E] text-base md:text-lg leading-relaxed whitespace-pre-wrap font-light">
+                                <div className="text-[#55595E] text-base md:text-lg leading-relaxed whitespace-pre-wrap font-normal">
                                     {sec.content}
                                 </div>
 
@@ -458,7 +460,7 @@ export default function InsightDetail({ item, basePath, backLabel }) {
                                     <p className="text-xs font-normal tracking-wide text-[#55595E]">
                                         Author
                                     </p>
-                                    <p className="font-light text-[#2E3033]">
+                                    <p className="font-normal text-[#2E3033]">
                                         {item.author}
                                     </p>
                                 </div>
@@ -472,7 +474,7 @@ export default function InsightDetail({ item, basePath, backLabel }) {
                                     <p className="text-xs font-normal tracking-wide text-[#55595E]">
                                         Published
                                     </p>
-                                    <p className="font-light text-[#2E3033]">
+                                    <p className="font-normal text-[#2E3033]">
                                         {new Date(item.publish_date).toLocaleDateString("en-US", {
                                             year: "numeric",
                                             month: "long",
@@ -487,10 +489,10 @@ export default function InsightDetail({ item, basePath, backLabel }) {
                                     <Clock className="w-6 h-6" />
                                 </div>
                                 <div>
-                                    <h2 className="text-xs font-normal tracking-wide text-[#55595E]">
+                                    <p className="text-xs font-normal tracking-wide text-[#55595E]">
                                         Read Time
-                                    </h2>
-                                    <p className="font-light text-[#2E3033]">
+                                    </p>
+                                    <p className="font-normal text-[#2E3033]">
                                         {readingTime} min read
                                     </p>
                                 </div>
@@ -500,6 +502,7 @@ export default function InsightDetail({ item, basePath, backLabel }) {
                 </div>
 
             </main>
+            {cta && <ReadyToTransform {...cta} />}
             <Footer />
         </div>
     );

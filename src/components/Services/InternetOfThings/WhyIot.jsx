@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const POINTS = [
     "Optimized processes",
@@ -24,7 +24,7 @@ export default function WhyIot() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
-                            className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]"
+                            className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
                             Why <span className="text-[#2D8EC5]">Internet of Things (IoT)?</span>
                         </motion.h2>
@@ -34,7 +34,7 @@ export default function WhyIot() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.1 }}
-                            className="text-[#2d8ec5] text-base sm:text-lg font-light"
+                            className="text-[#2d8ec5] text-base sm:text-lg font-normal"
                         >
                             Integrate and Innovate with IoT for Unparalleled Efficiency.
                         </motion.p>
@@ -44,7 +44,7 @@ export default function WhyIot() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.15 }}
-                            className="flex flex-col gap-4 mb-4 text-[#55595E] text-base sm:text-lg font-light"
+                            className="flex flex-col gap-4 mb-4 text-[#55595E] text-base sm:text-lg font-normal"
                         >
                             <span>
                                 IoT empowers businesses with connected ecosystems that enhance operational efficiency,
@@ -71,8 +71,8 @@ export default function WhyIot() {
                         // (the grid is gap-0 because at lg these are side-by-side columns).
                         className="justify-self-start max-w-[467px] flex flex-col gap-4 max-sm:mt-4 max-sm:justify-self-center"
                     >
-                        <h3 className="text-[#2E3033] text-xl font-semibold lg:pl-16">Benefits of IoT for Your Business</h3>
-                        <ul className="list-disc list-inside marker:text-[#7f7f7f] lg:pl-16 space-y-3 text-[#55595E] text-base sm:text-lg font-light">
+                        <h3 className="text-[#2E3033] text-xl font-medium lg:pl-16">Benefits of IoT for Your Business</h3>
+                        <ul className="list-disc list-inside marker:text-[#7f7f7f] lg:pl-16 space-y-3 text-[#55595E] text-base sm:text-lg font-normal">
                             {POINTS.map((point) => (
                                 <li key={point}>{point}</li>
                             ))}

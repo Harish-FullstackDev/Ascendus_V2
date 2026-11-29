@@ -27,12 +27,26 @@ export default function PhoneTabDots({ labels, active, onSelect, className = "bo
     );
 }
 
-// Props for the panel's motion.div: a horizontal swipe of 40px or more moves to
+// Props for the panel element: a horizontal swipe of 40px or more moves to
 // the next (left) or previous (right) tab; vertical page scrolling still works.
+// Plain touch events (not framer-motion's onPanEnd) so the panel works with the
+// lightweight LazyMotion feature set, which has no pan/drag gestures. The touch
+// start point is kept on the element itself, so no extra state is needed.
 export function phoneSwipeProps(go) {
     return {
-        onPanEnd: (_, info) => {
-            const { x, y } = info.offset;
+        onTouchStart: (event) => {
+            const touch = event.touches[0];
+            event.currentTarget.dataset.swipeX = String(touch.clientX);
+            event.currentTarget.dataset.swipeY = String(touch.clientY);
+        },
+        onTouchEnd: (event) => {
+            const el = event.currentTarget;
+            if (el.dataset.swipeX === undefined) return;
+            const touch = event.changedTouches[0];
+            const x = touch.clientX - Number(el.dataset.swipeX);
+            const y = touch.clientY - Number(el.dataset.swipeY);
+            delete el.dataset.swipeX;
+            delete el.dataset.swipeY;
             if (Math.abs(x) < 40 || Math.abs(x) < Math.abs(y)) return;
             go(x < 0 ? 1 : -1);
         },

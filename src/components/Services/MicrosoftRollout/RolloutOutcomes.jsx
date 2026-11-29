@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import outcomesPhoto from "@/assets/Services/MicrosoftRollout/outcomes.webp";
 
 const OUTCOMES = [
@@ -23,7 +23,7 @@ export default function RolloutOutcomes() {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex flex-col gap-2"
                     >
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">What a <span className="text-[#2D8EC5]">Well-Run Rollout</span> Delivers</h2>
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">What a <span className="text-[#2D8EC5]">Well-Run Rollout</span> Delivers</h2>
                     </motion.div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
@@ -36,8 +36,8 @@ export default function RolloutOutcomes() {
                                 transition={{ duration: 0.4, delay: index * 0.08 }}
                                 className="flex flex-col gap-2 bg-[#f3f6f9] p-6 border-l-[3px] border-[#2d8ec5] rounded-ui-md"
                             >
-                                <h3 className="text-[#2E3033] text-lg sm:text-xl font-semibold">{item.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light">{item.desc}</p>
+                                <h3 className="text-[#2E3033] text-lg sm:text-xl font-medium">{item.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>
                             </motion.div>
                         ))}
                     </div>
@@ -50,7 +50,7 @@ export default function RolloutOutcomes() {
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                     className="relative w-full lg:w-[42%] shrink-0 aspect-square overflow-hidden rounded-ui-lg"
                 >
-                    <Image src={outcomesPhoto} alt="Consultants reviewing rollout results with a client over a laptop" fill className="object-cover" />
+                    <Image src={outcomesPhoto} alt="Consultants reviewing rollout results with a client over a laptop" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
                 </motion.div>
             </div>
         </section>

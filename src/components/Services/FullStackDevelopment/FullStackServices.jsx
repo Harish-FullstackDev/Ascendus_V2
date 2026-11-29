@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import PhoneTabDots, { phoneSwipeProps } from "@/components/CommonComponents/PhoneTabPager";
 
 import webDevelopmentPhoto from "@/assets/Services/FullStackDevelopment/web-development.webp";
@@ -71,10 +71,10 @@ export default function FullStackServices() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[1074px] text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Key Benefits of Ascendus&apos;s <span className="text-[#2D8EC5]">Full-Stack Development</span> Services
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Six disciplines covered by one team, from the interface to the server it runs on.
                 </p>
             </motion.div>
@@ -98,7 +98,7 @@ export default function FullStackServices() {
                                 : "border-[#6c6c6c] text-[#6c6c6c] opacity-70"
                                 }`}
                         >
-                            <h3 className="font-switzer text-base sm:text-xl xl:text-2xl font-semibold">{tab.title}</h3>
+                            <h3 className="font-switzer text-base sm:text-xl xl:text-2xl font-medium">{tab.title}</h3>
                         </button>
                     ))}
                 </div>
@@ -109,8 +109,8 @@ export default function FullStackServices() {
                     <div aria-hidden="true" className="sm:hidden invisible grid px-5 pt-28 pb-[60px]">
                         {TABS.map((tab) => (
                             <div key={tab.title} className="[grid-area:1/1] flex flex-col gap-2">
-                                <span className="text-lg font-semibold">{tab.title}</span>
-                                <p className="text-sm font-light leading-relaxed">{tab.desc}</p>
+                                <span className="text-lg font-medium">{tab.title}</span>
+                                <p className="text-sm font-normal leading-relaxed">{tab.desc}</p>
                             </div>
                         ))}
                     </div>
@@ -120,7 +120,7 @@ export default function FullStackServices() {
                             <Image
                                 key={index}
                                 src={tab.img}
-                                alt={index === active ? tab.title : ""}
+                                alt=""
                                 fill
                                 className={`object-cover transition-opacity duration-700 ease-in-out ${index === active ? "opacity-100" : "opacity-0"}`}
                                 priority={index === 0}
@@ -136,8 +136,8 @@ export default function FullStackServices() {
                                 transition={{ duration: 0.35, ease: "easeOut", delay: 0.15 }}
                                 className="absolute left-5 right-5 bottom-[60px] sm:left-[7%] sm:right-auto sm:bottom-[10%] sm:max-w-[462px] text-white flex flex-col gap-2 sm:gap-3"
                             >
-                                <h3 className="font-switzer text-lg sm:text-xl font-semibold">{activeTab.title}</h3>
-                                <p className="text-white/90 text-sm sm:text-lg font-light leading-relaxed">{activeTab.desc}</p>
+                                <h3 className="font-switzer text-lg sm:text-xl font-medium">{activeTab.title}</h3>
+                                <p className="text-white/90 text-sm sm:text-lg font-normal leading-relaxed">{activeTab.desc}</p>
                             </motion.div>
                             </AnimatePresence>
                         </div>

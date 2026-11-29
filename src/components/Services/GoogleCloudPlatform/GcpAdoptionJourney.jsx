@@ -52,8 +52,8 @@ export default function GcpAdoptionJourney() {
             {/* Below lg: stacked numbered cards. The five-column strip needs the
                 full desktop width to keep its copy readable. */}
             <div className="flex lg:hidden flex-col items-start sm:items-center gap-2 text-left sm:text-center self-start sm:self-auto px-8 sm:px-[64px]">
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">How We Take You to <span className="text-[#2D8EC5]">Google Cloud</span></h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">{SUBHEADING}</p>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Take You to <span className="text-[#2D8EC5]">Google Cloud</span></h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">{SUBHEADING}</p>
             </div>
 
             <div className="flex lg:hidden w-full flex-col gap-3 px-8 sm:px-[64px]">
@@ -70,8 +70,8 @@ export default function GcpAdoptionJourney() {
                             {index + 1}
                         </div>
                         <div className="flex flex-col gap-1">
-                            <h3 className="text-[#2E3033] text-base sm:text-lg font-semibold">{step.title}</h3>
-                            <p className="text-[#55595E] text-sm sm:text-base font-light">{step.desc}</p>
+                            <h3 className="text-[#2E3033] text-base sm:text-lg font-medium">{step.title}</h3>
+                            <p className="text-[#55595E] text-sm sm:text-base font-normal">{step.desc}</p>
                         </div>
                     </motion.div>
                 ))}
@@ -83,8 +83,8 @@ export default function GcpAdoptionJourney() {
             <div className="relative hidden lg:block w-full aspect-[1280/682] overflow-hidden">
                 <Image src={journeyBg} alt="" fill className="object-cover" />
                 <div className="absolute top-10 inset-x-0 text-center text-white z-20 px-16">
-                    <h2 className="text-[28px] font-semibold">{HEADING}</h2>
-                    <p className="mt-2 mx-auto max-w-3xl text-lg font-light">{SUBHEADING}</p>
+                    <h2 className="text-[28px] font-medium">{HEADING}</h2>
+                    <p className="mt-2 mx-auto max-w-3xl text-lg font-normal">{SUBHEADING}</p>
                 </div>
 
                 <div
@@ -106,7 +106,7 @@ export default function GcpAdoptionJourney() {
                                             transition={{ duration: 0.3, ease: "easeOut" }}
                                             className="absolute -top-[30px] left-1/2 z-20 flex size-[60px] -translate-x-1/2 items-center justify-center bg-white rounded-ui-sm"
                                         >
-                                            <span className="text-black text-[32px] font-light leading-none">
+                                            <span className="text-black text-[32px] font-normal leading-none">
                                                 {index + 1}
                                             </span>
                                         </motion.div>
@@ -127,7 +127,7 @@ export default function GcpAdoptionJourney() {
                                     <motion.h3
                                         layout
                                         transition={{ layout: { duration: 0.35, ease: "easeInOut" } }}
-                                        className={`font-switzer relative z-10 text-xl xl:text-2xl font-semibold leading-tight transition-colors duration-500 ease-in-out ${isActive ? "text-white" : "text-black"}`}
+                                        className={`font-switzer relative z-10 text-xl xl:text-2xl font-medium leading-tight transition-colors duration-500 ease-in-out ${isActive ? "text-white" : "text-black"}`}
                                     >
                                         {step.title}
                                     </motion.h3>
@@ -139,7 +139,7 @@ export default function GcpAdoptionJourney() {
                                                 animate={{ opacity: 1, y: 0 }}
                                                 exit={{ opacity: 0, y: -6 }}
                                                 transition={{ duration: 0.3, ease: "easeOut" }}
-                                                className="relative z-10 text-white text-sm xl:text-lg font-light leading-snug"
+                                                className="relative z-10 text-white text-sm xl:text-lg font-normal leading-snug"
                                             >
                                                 {step.desc}
                                             </motion.p>

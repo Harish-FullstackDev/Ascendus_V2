@@ -4,14 +4,23 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/digital-transformation/iot/" },
-  description: "Internet of Things (IoT) services: smart device management, real-time analytics, predictive maintenance, automation, asset tracking and health monitoring.",
+  description: "IoT solutions for smart device management, real-time analytics, predictive maintenance, automation and asset tracking, connecting operations to live insight.",
   openGraph: {
-    title: "Internet of Things | Ascendus",
-    description: "Internet of Things (IoT) services: smart device management, real-time analytics, predictive maintenance, automation, asset tracking and health monitoring.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "Internet of Things (IoT) Solutions | Ascendus",
+    description: "IoT solutions for smart device management, real-time analytics, predictive maintenance, automation and asset tracking, connecting operations to live insight.",
     url: "/services/digital-transformation/iot/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "Internet of Things",
+  title: "Internet of Things (IoT) Solutions",
+  twitter: {
+    card: "summary_large_image",
+    title: "Internet of Things (IoT) Solutions | Ascendus",
+    description: "IoT solutions for smart device management, real-time analytics, predictive maintenance, automation and asset tracking, connecting operations to live insight.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {
@@ -19,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/digital-transformation/iot/")
   );
   const serviceSchema = generateServiceSchema({
-    name: metadata.title,
+    name: "Internet of Things (IoT)",
     description: metadata.description,
     url: "/services/digital-transformation/iot/",
   });

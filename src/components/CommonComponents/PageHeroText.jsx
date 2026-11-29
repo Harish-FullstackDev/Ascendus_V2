@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 // Hero copy for the About and Why Ascendus pages: eyebrow, rule, H1, then a
 // sub-paragraph and buttons. The phone hero is only 340px tall, so below sm the

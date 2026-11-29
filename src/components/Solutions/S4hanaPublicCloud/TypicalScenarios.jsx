@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bgImage from "@/assets/Solutions/S4hanaPublicCloud/scenarios-bg.png";
 
 const SCENARIOS = [
@@ -26,8 +26,8 @@ export default function TypicalScenarios() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative z-10 flex flex-col items-center gap-4 text-center"
             >
-                <h2 className="text-white text-2xl sm:text-[28px] font-semibold">Where Public Cloud Fits Best</h2>
-                <p className="text-white text-base sm:text-lg font-light">
+                <h2 className="text-white text-2xl sm:text-[28px] font-medium">Where Public Cloud Fits Best</h2>
+                <p className="text-white text-base sm:text-lg font-normal">
                     Situations in which organizations most often choose SAP S/4HANA Public Cloud
                 </p>
             </motion.div>

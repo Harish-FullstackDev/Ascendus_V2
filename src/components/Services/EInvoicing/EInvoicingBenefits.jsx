@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import benefitsPhoto from "@/assets/Services/EInvoicing/benefits.webp";
 
 const BENEFITS = [
@@ -29,7 +29,7 @@ export default function EInvoicingBenefits() {
                     <Image
                         src={benefitsPhoto}
                         alt=""
-                        fill
+                        fill sizes="(min-width: 1024px) 42vw, 100vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/50" />
@@ -37,10 +37,10 @@ export default function EInvoicingBenefits() {
                     {/* Text sits in the image's lower-left, inset as a % of the image itself
                         so it stays proportionally placed as the image scales. */}
                     <div className="absolute inset-x-8 bottom-8 flex flex-col gap-2 sm:inset-x-[64px] lg:inset-x-auto lg:bottom-[18%] lg:left-[14%] lg:right-[12%]">
-                        <h2 className="text-2xl sm:text-[28px] font-semibold text-white">
+                        <h2 className="text-2xl sm:text-[28px] font-medium text-white">
                             How E-Invoicing Benefits Your Business
                         </h2>
-                        <p className="text-base font-light leading-snug text-white/90 sm:text-lg text-pretty">
+                        <p className="text-base font-normal leading-snug text-white/90 sm:text-lg text-pretty">
                             E-invoicing simplifies billing by digitizing the entire invoicing process.
                         </p>
                     </div>
@@ -54,7 +54,7 @@ export default function EInvoicingBenefits() {
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                     className="relative w-full lg:max-w-[800px] self-center lg:min-h-[480px] bg-white shadow-[2px_2px_46px_rgba(0,0,0,0.15)] flex flex-col justify-center px-8 sm:px-12 py-10 sm:py-12 lg:rounded-ui-lg"
                 >
-                    <ul className="list-disc pl-5 sm:pl-6 space-y-4 text-base sm:text-lg font-light leading-relaxed text-[#55595E]">
+                    <ul className="list-disc pl-5 sm:pl-6 space-y-4 text-base sm:text-lg font-normal leading-relaxed text-[#55595E]">
                         {BENEFITS.map((benefit) => (
                             <li key={benefit} className="text-pretty">{benefit}</li>
                         ))}

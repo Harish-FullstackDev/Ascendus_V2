@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 export default function HeroText() {
     return (
@@ -16,7 +16,7 @@ export default function HeroText() {
                     Blog
                 </h1>
                 <div className="mt-3 sm:mt-4 h-px w-full bg-white/40" />
-                <p className="text-white/90 text-xs sm:text-lg lg:text-xl  tracking-wide font-light">
+                <p className="text-white/90 text-xs sm:text-lg lg:text-xl  tracking-wide font-normal">
                     Ideas That Shape The Future Of Digital Enterprise Growth.
                 </p>
             </motion.div>

@@ -4,14 +4,23 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/microsoft/aws/" },
-  description: "Amazon Web Services from certified solutions architects: EC2, S3, RDS, Lambda, VPC and CloudFront, designed for scalability, security and cost efficiency.",
+  description: "Amazon Web Services consulting from certified solutions architects: EC2, S3, RDS, Lambda, VPC and CloudFront, designed for scale, security and cost efficiency.",
   openGraph: {
-    title: "Amazon Web Services | Ascendus",
-    description: "Amazon Web Services from certified solutions architects: EC2, S3, RDS, Lambda, VPC and CloudFront, designed for scalability, security and cost efficiency.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Ascendus",
+    title: "AWS Cloud Services & Consulting | Ascendus",
+    description: "Amazon Web Services consulting from certified solutions architects: EC2, S3, RDS, Lambda, VPC and CloudFront, designed for scale, security and cost efficiency.",
     url: "/services/microsoft/aws/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "Amazon Web Services",
+  title: "AWS Cloud Services & Consulting",
+  twitter: {
+    card: "summary_large_image",
+    title: "AWS Cloud Services & Consulting | Ascendus",
+    description: "Amazon Web Services consulting from certified solutions architects: EC2, S3, RDS, Lambda, VPC and CloudFront, designed for scale, security and cost efficiency.",
+    images: ["/og-image.png?v=4"],
+  },
 };
 
 export default function Page() {
@@ -19,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/microsoft/aws/")
   );
   const serviceSchema = generateServiceSchema({
-    name: metadata.title,
+    name: "Amazon Web Services (AWS)",
     description: metadata.description,
     url: "/services/microsoft/aws/",
   });

@@ -1,7 +1,7 @@
 "use client";
 
 import { LuBrainCircuit, LuDatabase, LuLightbulb, LuMaximize2 } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const OUTCOMES = [
     {
@@ -36,8 +36,8 @@ export default function BigDataOutcomes() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-2 max-w-[767px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">What <span className="text-[#2D8EC5]">Big Data</span> Delivers</h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">What <span className="text-[#2D8EC5]">Big Data</span> Delivers</h2>
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The outcomes a well-built Big Data platform gives your teams every day.
                 </p>
             </motion.div>
@@ -55,8 +55,8 @@ export default function BigDataOutcomes() {
                         <div className="relative size-8 sm:size-10 shrink-0 transition-transform duration-300 group-hover:-translate-y-1">
                             <item.icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#1C5F85]" />
                         </div>
-                        <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{item.title}</h3>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">{item.desc}</p>
+                        <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{item.title}</h3>
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>
                     </motion.div>
                 ))}
             </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 
 // A self-check built from the six services: each question maps to the control that answers it.
 const ITEMS = [
@@ -48,9 +48,9 @@ export default function CyberAssessment() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[36%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-light">Security Self-Assessment</p>
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Where Does Your <span className="text-[#2D8EC5]">Security</span> Stand?</h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Security Self-Assessment</p>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Where Does Your <span className="text-[#2D8EC5]">Security</span> Stand?</h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         The questions every business should be able to answer, and how each gap is closed.
                     </p>
                 </motion.div>
@@ -66,7 +66,7 @@ export default function CyberAssessment() {
                                     className="flex w-full items-center justify-between gap-4 py-5 sm:py-6 text-left"
                                     aria-expanded={isOpen}
                                 >
-                                    <span className="min-w-0 font-switzer text-[#2E3033] text-lg sm:text-xl font-semibold">{item.title}</span>
+                                    <span className="min-w-0 font-switzer text-[#2E3033] text-lg sm:text-xl font-medium">{item.title}</span>
                                     <span className="relative shrink-0 size-8 rounded-full border border-[#2D8EC5] flex items-center justify-center">
                                         <span className="absolute w-[12px] h-[2px] bg-[#2D8EC5] rounded-full" />
                                         <motion.span
@@ -86,7 +86,7 @@ export default function CyberAssessment() {
                                             transition={{ duration: 0.35, ease: "easeInOut" }}
                                             className="overflow-hidden"
                                         >
-                                            <p className="pb-5 sm:pb-6 pr-10 text-[#55595E] text-base sm:text-lg font-light leading-[1.4]">
+                                            <p className="pb-5 sm:pb-6 pr-10 text-[#55595E] text-base sm:text-lg font-normal leading-[1.4]">
                                                 {item.desc}
                                             </p>
                                         </motion.div>

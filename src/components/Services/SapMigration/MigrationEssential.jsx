@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import gainsImage from "@/assets/Services/SapMigration/outcomes.webp";
 
 const GAINS = [
@@ -25,8 +25,8 @@ export default function MigrationEssential() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col items-start sm:items-center gap-2 max-w-[1074px] text-left sm:text-center self-start sm:self-auto"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">What Makes Migrating to SAP <span className="text-[#2D8EC5]">Essential</span> for Your Business?</h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">What Makes Migrating to SAP <span className="text-[#2D8EC5]">Essential</span> for Your Business?</h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         SAP migration enables businesses to upgrade to modern, scalable platforms like SAP S/4HANA, ensuring improved performance, enhanced data management, and real-time analytics. It supports innovation by integrating advanced technologies, reduces system complexity, and provides a foundation for digital transformation, empowering businesses to stay competitive and achieve long-term growth with streamlined processes.
                     </p>
                 </motion.div>
@@ -56,8 +56,8 @@ export default function MigrationEssential() {
                                 className="group flex flex-col gap-4 sm:gap-[23px] w-full"
                             >
                                 <div className="flex flex-col gap-3 sm:gap-5">
-                                    <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{gain.title}</h3>
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light">{gain.desc}</p>
+                                    <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{gain.title}</h3>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal">{gain.desc}</p>
                                 </div>
                                 <div className="relative w-[139px] h-[2px]">
                                     <div className="absolute left-0 top-1/2 w-full h-px -translate-y-1/2 bg-[#3d3d4e]/40" />

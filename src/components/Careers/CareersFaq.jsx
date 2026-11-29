@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 
 // Figma (602:2376) draws three questions in the left column and four in the
 // right; the left column gets a fourth so both columns balance. The first four
@@ -135,7 +135,7 @@ export default function CareersFaq() {
                 className="flex w-full flex-col gap-6"
             >
                 <div className="flex flex-col gap-3">
-                    <p className="text-[14px] font-medium uppercase leading-4 tracking-[0.7px] text-[#0061af]">
+                    <p className="text-[14px] font-semibold uppercase leading-4 tracking-[0.7px] text-[#0061af]">
                         Frequently Asked Questions
                     </p>
                     <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-medium leading-[1.2] text-[#0f172a]">

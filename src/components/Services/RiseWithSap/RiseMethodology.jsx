@@ -1,7 +1,7 @@
 "use client";
 
 import { LuActivity, LuClipboardList, LuCompass, LuRocket, LuSearch, LuWrench } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const PHASES = [
     {
@@ -47,8 +47,8 @@ export default function RiseMethodology() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[43%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">RISE with SAP <span className="text-[#2D8EC5]">Methodology</span></h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">RISE with SAP <span className="text-[#2D8EC5]">Methodology</span></h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         A phased path aligned with SAP Activate, from the first assessment through to life after
                         go-live.
                     </p>
@@ -69,8 +69,8 @@ export default function RiseMethodology() {
                                 <phase.icon aria-hidden="true" strokeWidth={1.5} className="size-8 shrink-0 text-[#1C5F85]" />
                                 <div className="h-px flex-1 bg-[#d3dae2]" />
                             </div>
-                            <h3 className="font-switzer text-[#2E3033] text-xl font-semibold mt-3">{phase.title}</h3>
-                            <p className="text-[#55595E] text-base font-light mt-2 text-pretty">{phase.desc}</p>
+                            <h3 className="font-switzer text-[#2E3033] text-xl font-medium mt-3">{phase.title}</h3>
+                            <p className="text-[#55595E] text-base font-normal mt-2 text-pretty">{phase.desc}</p>
                         </div>
                         <div className="hidden sm:flex flex-col gap-[18px]">
                             <div className="flex items-start gap-x-[clamp(1.5rem,5vw,4rem)] gap-y-2">
@@ -78,8 +78,8 @@ export default function RiseMethodology() {
                                     <phase.icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#1C5F85]" />
                                 </div>
                                 <div className="flex-1 min-w-0 flex flex-col gap-2 sm:gap-3">
-                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{phase.title}</h3>
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light">{phase.desc}</p>
+                                    <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{phase.title}</h3>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal">{phase.desc}</p>
                                 </div>
                             </div>
                             {index < PHASES.length - 1 && <div className="h-px w-full bg-[#E2E5EA]" />}

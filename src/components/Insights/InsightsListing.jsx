@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState, useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m as motion, useScroll, useTransform } from "framer-motion";
 
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -101,7 +101,7 @@ export default function InsightsListing({
           </div>
         ) : filteredItems.length === 0 ? (
           <div className="text-center py-40 border border-dashed border-neutral-200 rounded-ui-lg p-8 bg-white">
-            <p className="text-[#55595E] font-light text-base sm:text-lg">{emptyStateText}</p>
+            <p className="text-[#55595E] font-normal text-base sm:text-lg">{emptyStateText}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 ">
@@ -129,7 +129,7 @@ export default function InsightsListing({
                         <img
                           src={item.cover_image}
                           className="h-60 w-full object-cover group-hover/card:shadow-xl rounded-ui-md"
-                          alt={item.title}
+                          alt=""
                         />
 
                         {/* <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#2d8ec5]/90 text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
@@ -139,7 +139,8 @@ export default function InsightsListing({
 
                       <CardItem
                         translateZ="0"
-                        className="text-lg font-semibold text-[#2E3033] mt-4 line-clamp-2"
+                        as="h2"
+                        className="text-lg font-medium text-[#2E3033] mt-4 line-clamp-2"
                       >
                         {item.title}
                       </CardItem>
@@ -151,7 +152,7 @@ export default function InsightsListing({
                       </CardItem>
                       <CardItem
                         translateZ="0"
-                        className="text-sm font-light text-[#55595E] line-clamp-2"
+                        className="text-sm font-normal text-[#55595E] line-clamp-2"
                       >
                         {item.summary}
                       </CardItem>

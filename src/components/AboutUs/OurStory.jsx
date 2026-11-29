@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { m as motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 // Content plan 2.3 item 2: a small blue uppercase label, then the story
 // left-aligned in title case. The label is the section's h2 so the page outline

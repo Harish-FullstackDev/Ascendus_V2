@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { m as motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 // Each word carries its own highlight flag so the two accent phrases
 // ("deep SAP expertise" / "cloud, data, AI, and digital solutions") land on
@@ -80,7 +80,7 @@ function Word({ word, index, wordsRevealed }) {
     return (
         <motion.span
             style={{ opacity, color }}
-            className={word.highlight ? "font-medium" : "font-light"}
+            className={word.highlight ? "font-medium" : "font-normal"}
         >
             {word.text}
         </motion.span>
@@ -117,7 +117,7 @@ export default function TechnologyPartner() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: 0.6, ease: "easeOut" }}
-                        className="text-[#10161D] text-[28px] font-semibold leading-[1.4]"
+                        className="text-[#10161D] text-[28px] font-medium leading-[1.4]"
                     >
                         A Technology Partner Built for Enterprise Complexity
                     </motion.h2>
@@ -149,11 +149,11 @@ export default function TechnologyPartner() {
                         to the right, vertically centered against that whole text block. */}
                     <div className="flex flex-col gap-2 max-w-[640px]">
                         {/* Same size, weight and accent as the other home headings. */}
-                        <h3 className="font-switzer text-xl sm:text-[28px] font-semibold leading-[1.4]">
+                        <h3 className="font-switzer text-xl sm:text-[28px] font-medium leading-[1.4]">
                             <span className="text-[#2E3033]">Built for </span>
                             <span className="text-[#2D8EC5]">Enterprise Execution</span>
                         </h3>
-                        <p className="capitalize text-[#4a5568] text-lg font-light leading-[1.6] tracking-[0.18px]">
+                        <p className="capitalize text-[#4a5568] text-lg font-normal leading-[1.6] tracking-[0.18px]">
                             We bring SAP, cloud, data, AI, and digital solutions together to help businesses
                             simplify operations, stay compliant, and scale with confidence.
                         </p>
@@ -161,7 +161,7 @@ export default function TechnologyPartner() {
 
                     <Link
                         href="/about-us"
-                        className="self-start sm:self-center shrink-0 btn-premium px-8 py-3 text-lg font-light text-center rounded-ui-sm"
+                        className="self-start sm:self-center shrink-0 btn-premium px-8 py-3 text-lg font-normal text-center rounded-ui-sm"
                     >
                         More About Us
                     </Link>

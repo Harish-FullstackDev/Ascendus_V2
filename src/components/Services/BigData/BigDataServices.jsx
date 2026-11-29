@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import usePhoneScrollHighlight from "@/components/CommonComponents/usePhoneScrollHighlight";
 
 const COLUMNS = [
@@ -39,10 +39,10 @@ export default function BigDataServices() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[960px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16 px-8 sm:px-[64px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Unlocking the Power of Core <span className="text-[#2D8EC5]">Big Data</span> Services at Ascendus
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Six service areas, each built on proven platforms, covering the full journey of your data.
                 </p>
             </motion.div>
@@ -72,11 +72,11 @@ export default function BigDataServices() {
                                 <div className="absolute inset-0 bg-[#0A3A52]" />
                             </div>
                             <div className="relative flex flex-col gap-8 sm:gap-12">
-                                <h2 className="text-2xl sm:text-[28px] font-semibold">
+                                <h3 className="text-2xl sm:text-[28px] font-medium">
                                     {col.title}
-                                </h2>
+                                </h3>
 
-                                <div className="flex flex-col gap-2 text-base sm:text-lg font-light">
+                                <div className="flex flex-col gap-2 text-base sm:text-lg font-normal">
                                     {col.items.map((item) => (
                                         <p key={item}>{item}</p>
                                     ))}

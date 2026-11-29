@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import capabilitiesImage from "@/assets/Solutions/S4hanaOnPremise/capabilities.webp";
 
 const CAPABILITIES = [
@@ -40,8 +40,8 @@ export default function TransformativeCapabilities() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col items-start sm:items-center gap-2 max-w-[1074px] text-left sm:text-center self-start sm:self-auto"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Transformative <span className="text-[#2D8EC5]">Capabilities</span></h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Transformative <span className="text-[#2D8EC5]">Capabilities</span></h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         What SAP S/4HANA On-Premises brings to finance, supply chain, sales, and service operations.
                     </p>
                 </motion.div>
@@ -75,8 +75,8 @@ export default function TransformativeCapabilities() {
                                 className="group flex flex-col gap-4 w-full"
                             >
                                 <div className="flex flex-col gap-3">
-                                    <h3 className="font-switzer text-[#2E3033] text-xl font-semibold">{item.title}</h3>
-                                    <p className="text-[#55595E] text-base sm:text-lg font-light">{item.desc}</p>
+                                    <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{item.title}</h3>
+                                    <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>
                                 </div>
                                 <div className="relative w-[139px] h-[2px]">
                                     {/* Base line */}

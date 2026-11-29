@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bgImage from "@/assets/Services/SapCx/why-cx-bg.webp";
 
 const OUTCOMES = ["Unified customer data", "Automated workflows", "Personalized marketing & support"];
@@ -24,11 +24,11 @@ export default function WhyCx() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[38%] shrink-0"
                 >
-                    <h2 className="text-white text-2xl sm:text-[28px] font-semibold">Why SAP CX for Business Success?</h2>
+                    <h2 className="text-white text-2xl sm:text-[28px] font-medium">Why SAP CX for Business Success?</h2>
                     <div className="mt-4 h-px w-16 bg-[#2d8ec5]" />
                     <ul className="flex flex-col gap-3 pt-6">
                         {OUTCOMES.map((item) => (
-                            <li key={item} className="flex items-center gap-3 text-white/90 text-base sm:text-lg font-light">
+                            <li key={item} className="flex items-center gap-3 text-white/90 text-base sm:text-lg font-normal">
                                 <span className="size-2 shrink-0 bg-[#2d8ec5]" />
                                 {item}
                             </li>
@@ -41,7 +41,7 @@ export default function WhyCx() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                    className="w-full lg:flex-1 lg:min-w-0 text-white/90 text-lg sm:text-2xl font-light leading-[1.4]"
+                    className="w-full lg:flex-1 lg:min-w-0 text-white/90 text-lg sm:text-2xl font-normal leading-[1.4]"
                 >
                     SAP CX empowers businesses to build deeper connections with customers by unifying data,
                     automating workflows, and providing tools for personalized marketing and support. This

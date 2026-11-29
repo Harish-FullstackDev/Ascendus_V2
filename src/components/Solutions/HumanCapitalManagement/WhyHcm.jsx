@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import officePhoto from "@/assets/Solutions/HumanCapitalManagement/AI_Intelligent_Assistants.webp";
 
 const REASONS = [
@@ -37,16 +37,16 @@ export default function WhyHcm() {
                     <Image
                         src={officePhoto}
                         alt=""
-                        fill
+                        fill sizes="(min-width: 1024px) 44vw, 100vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/45" />
 
                     <div className="absolute inset-x-8 bottom-8 flex flex-col gap-2 sm:inset-x-[64px] lg:inset-x-auto lg:bottom-[24%] lg:left-[16%] lg:right-[12%]">
-                        <h2 className="text-2xl sm:text-[28px] font-semibold text-white">
+                        <h2 className="text-2xl sm:text-[28px] font-medium text-white">
                             Why Choose Human Capital Management?
                         </h2>
-                        <p className="text-base font-light leading-snug text-white/90 sm:text-lg">
+                        <p className="text-base font-normal leading-snug text-white/90 sm:text-lg">
                             One HR platform for the whole employee lifecycle.
                         </p>
                     </div>
@@ -64,8 +64,8 @@ export default function WhyHcm() {
                             {/* Subtle hairline between reasons only; the panel gap spaces it evenly. */}
                             {index > 0 && <div aria-hidden="true" className="h-px w-full bg-[#d3dae2]" />}
                             <div className="flex flex-col gap-2">
-                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{reason.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light">{reason.desc}</p>
+                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{reason.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal">{reason.desc}</p>
                             </div>
                         </Fragment>
                     ))}

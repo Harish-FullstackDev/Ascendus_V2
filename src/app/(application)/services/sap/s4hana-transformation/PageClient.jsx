@@ -41,7 +41,7 @@ const page = () => {
             <ReadyToTransform
                 title="Ready to Transform Your Enterprise?"
                 description="Modernize your ERP landscape with expert guidance and seamless implementation."
-                buttonLabel="Get in Touch"
+                buttonLabel="Plan Your SAP S/4HANA Roadmap"
             />
             <Footer />
         </div>

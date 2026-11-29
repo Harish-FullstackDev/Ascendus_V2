@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import circleIcon from "@/assets/Services/SapAnalyticsCloud/accordion-toggle-circle.svg";
 import factorsPhoto from "@/assets/Services/SapAnalyticsCloud/success-factors.webp";
 
@@ -60,15 +60,15 @@ export default function SacSuccessFactors() {
                     className="flex flex-col gap-6 w-full lg:w-[40%] shrink-0 lg:sticky lg:top-28"
                 >
                     <div className="flex flex-col gap-2">
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                             Our Key <span className="text-[#2D8EC5]">Success Factors</span> with SAC
                         </h2>
-                        <p className="text-[#55595E] text-base sm:text-lg font-light">
+                        <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             The strengths behind every SAP Analytics Cloud engagement we deliver.
                         </p>
                     </div>
                     <div className="relative w-full aspect-[912/480] overflow-hidden rounded-ui-lg">
-                        <Image src={factorsPhoto} alt="Consultant presenting SAP Analytics Cloud dashboards to colleagues" fill className="object-cover" />
+                        <Image src={factorsPhoto} alt="Consultant presenting SAP Analytics Cloud dashboards to colleagues" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
                     </div>
                 </motion.div>
 
@@ -86,9 +86,9 @@ export default function SacSuccessFactors() {
                                     className="flex w-full items-center justify-between gap-4 py-5 sm:py-6 text-left"
                                     aria-expanded={isOpen}
                                 >
-                                    <span className="min-w-0 font-switzer text-[#2E3033] text-lg sm:text-2xl font-semibold">{item.title}</span>
+                                    <span className="min-w-0 font-switzer text-[#2E3033] text-lg sm:text-2xl font-medium">{item.title}</span>
                                     <span className="relative shrink-0 size-8 sm:size-[37px] flex items-center justify-center">
-                                        <Image src={circleIcon} alt="" fill className="object-contain" />
+                                        <Image src={circleIcon} alt="" fill sizes="(min-width: 640px) 37px, 32px" className="object-contain" />
                                         <span className="absolute w-[14px] h-[2px] bg-[#2D8EC5] rounded-full" />
                                         <motion.span
                                             className="absolute w-[2px] h-[14px] bg-[#2D8EC5] rounded-full"
@@ -108,7 +108,7 @@ export default function SacSuccessFactors() {
                                             transition={{ duration: 0.35, ease: "easeInOut" }}
                                             className="overflow-hidden"
                                         >
-                                            <p className="pb-5 sm:pb-6 pr-10 sm:pr-16 text-[#55595E] text-base sm:text-lg font-light leading-[1.4]">
+                                            <p className="pb-5 sm:pb-6 pr-10 sm:pr-16 text-[#55595E] text-base sm:text-lg font-normal leading-[1.4]">
                                                 {item.desc}
                                             </p>
                                         </motion.div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import approachImg from "@/assets/Services/MicrosoftAms/tier-improvement.webp";
 
 // Solution story: one assessment, then three areas planned from it.
@@ -44,11 +44,11 @@ export default function M365Approach() {
                 >
                     <div className="lg:col-span-5 flex flex-col gap-3">
                         <p className="text-sm uppercase tracking-[0.14em] text-[#68C2F2]">Our Approach</p>
-                        <h2 className="text-white text-2xl sm:text-[32px] font-semibold leading-tight">
+                        <h2 className="text-white text-2xl sm:text-[32px] font-medium leading-tight">
                             Understand First. Then Plan for the Long Term.
                         </h2>
                     </div>
-                    <p className="lg:col-span-7 lg:pt-9 text-white/80 text-base sm:text-xl font-light leading-[1.5]">
+                    <p className="lg:col-span-7 lg:pt-9 text-white/80 text-base sm:text-xl font-normal leading-[1.5]">
                         We assess collaboration needs and plan adoption, information management and administration
                         practices, so the environment keeps working well long after go-live.
                     </p>
@@ -68,8 +68,8 @@ export default function M365Approach() {
                                 <span className="text-white/50">0{index + 1}</span>
                                 {step.label}
                             </p>
-                            <h3 className="text-white text-lg sm:text-xl font-semibold">{step.title}</h3>
-                            <p className="text-white/70 text-base font-light leading-[1.5]">{step.desc}</p>
+                            <h3 className="text-white text-lg sm:text-xl font-medium">{step.title}</h3>
+                            <p className="text-white/70 text-base font-normal leading-[1.5]">{step.desc}</p>
                         </motion.li>
                     ))}
                 </ol>

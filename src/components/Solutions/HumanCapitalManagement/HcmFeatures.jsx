@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LuBanknote, LuChartColumn, LuClock, LuScale, LuStar, LuUserCog, LuUserPlus, LuUsers } from "react-icons/lu";
-import { motion, useInView } from "framer-motion";
+import { m as motion, useInView } from "framer-motion";
 
 const CARDS = [
     {
@@ -134,8 +134,8 @@ export default function HcmFeatures() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[340px] shrink-0 lg:pt-8"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">Features of <span className="text-[#2D8EC5]">Human Capital Management</span></h2>
-                    <p className="text-[#55595E] text-base sm:text-lg font-light">
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Features of <span className="text-[#2D8EC5]">Human Capital Management</span></h2>
+                    <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         The capabilities that cover the employee lifecycle, from the first job posting to the last
                         payslip.
                     </p>
@@ -173,8 +173,8 @@ export default function HcmFeatures() {
                                 className="snap-start shrink-0 w-[260px] sm:w-[335px] min-h-[280px] sm:min-h-[360px] bg-white border border-black/[0.35] shadow-[0px_2px_4px_0px_rgba(0,0,0,0.25)] flex flex-col items-center text-center px-6 sm:px-7 py-7 sm:py-8 rounded-ui-md"
                             >
                                 <card.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 mb-5 text-[#1C5F85]" />
-                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-semibold">{card.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-light mt-5">{card.desc}</p>
+                                <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{card.title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal mt-5">{card.desc}</p>
                             </motion.div>
                         ))}
                     </motion.div>

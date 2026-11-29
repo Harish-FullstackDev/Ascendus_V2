@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import bandPhoto from "@/assets/Solutions/S4hanaPublicCloud/statement-band.webp";
 
 export default function FitToStandardStatement() {
@@ -22,8 +22,8 @@ export default function FitToStandardStatement() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative z-10 min-h-[300px] sm:min-h-[340px] flex flex-col justify-center gap-4 sm:gap-10 px-8 sm:px-[64px] py-10"
             >
-                <h2 className="text-white text-base sm:text-2xl font-light">Fit to Standard</h2>
-                <p className="text-white text-xl sm:text-[32px] font-light leading-snug max-w-[980px]">
+                <h2 className="text-white text-base sm:text-2xl font-normal">Fit to Standard</h2>
+                <p className="text-white text-xl sm:text-[32px] font-normal leading-snug max-w-[980px]">
                     Public cloud ERP pays off when the business adopts SAP&apos;s best-practice processes first, and
                     extends only where it creates real differentiation.
                 </p>

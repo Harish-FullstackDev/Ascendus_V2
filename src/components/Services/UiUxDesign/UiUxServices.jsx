@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import userResearchPhoto from "@/assets/Services/UiUxDesign/user-research.jpg";
 import wireframingPhoto from "@/assets/Services/UiUxDesign/wireframing.jpg";
 import prototypingPhoto from "@/assets/Services/UiUxDesign/prototyping.jpg";
@@ -65,10 +65,10 @@ export default function UiUxServices() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[841px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-[50px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-semibold">
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
                     Transforming User Experiences With <span className="text-[#2D8EC5]">UI/UX Design</span> Services at Ascendus
                 </h2>
-                <p className="text-[#55595E] text-base sm:text-lg font-light">
+                <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The disciplines that take an idea from user insight to a polished, tested interface.
                 </p>
             </motion.div>
@@ -84,11 +84,11 @@ export default function UiUxServices() {
                         transition={{ duration: 0.5, delay: index * 0.06 }}
                         className="relative w-full min-h-[200px] overflow-hidden rounded-ui-md"
                     >
-                        <Image src={card.image} alt="" fill className="object-cover" />
+                        <Image src={card.image} alt="" fill sizes="(min-width: 1024px) 34vw, 50vw" className="object-cover" />
                         <div className="absolute inset-0 bg-black/60" />
                         <div className="relative flex flex-col justify-end gap-2 min-h-[inherit] px-5 pt-5 pb-6">
-                            <h3 className="text-white text-xl font-semibold">{card.title}</h3>
-                            <p className="text-white/85 text-sm font-light max-w-[300px]">{card.desc}</p>
+                            <h3 className="text-white text-xl font-medium">{card.title}</h3>
+                            <p className="text-white/85 text-sm font-normal max-w-[300px]">{card.desc}</p>
                         </div>
                     </motion.div>
                 ))}
@@ -122,19 +122,19 @@ export default function UiUxServices() {
                             <Image
                                 src={card.image}
                                 alt=""
-                                fill
+                                fill sizes="(min-width: 1024px) 34vw, 50vw"
                                 className={`object-cover transition-transform duration-700 ease-out ${isActive ? "scale-105" : ""}`}
                             />
                             <div
                                 className={`absolute inset-0 transition-colors duration-500 ${isActive ? "bg-[#00447A]/80" : "bg-black/35"}`}
                             />
                             <div className="absolute inset-x-0 bottom-0 px-6 pb-6 flex flex-col">
-                                <h3 className="text-white text-xl lg:text-2xl font-semibold">{card.title}</h3>
+                                <h3 className="text-white text-xl lg:text-2xl font-medium">{card.title}</h3>
                                 <div
                                     className={`grid transition-[grid-template-rows] duration-500 ease-out ${isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                                 >
                                     <div className="overflow-hidden">
-                                        <p className="text-white/90 text-base lg:text-lg font-light leading-relaxed pt-2">{card.desc}</p>
+                                        <p className="text-white/90 text-base lg:text-lg font-normal leading-relaxed pt-2">{card.desc}</p>
                                     </div>
                                 </div>
                             </div>

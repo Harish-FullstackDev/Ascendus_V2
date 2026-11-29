@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
@@ -32,10 +32,10 @@ const page = () => {
                 >
                     <p className="text-white/90 text-sm sm:text-lg uppercase tracking-wide font-light">Enquiry</p>
                     <div className="mt-3 h-px w-full max-w-[640px] bg-white/40" />
-                    <h1 className="mt-6 text-white text-[28px] sm:text-4xl lg:text-5xl font-semibold leading-tight">
+                    <h1 className="mt-6 text-white text-[28px] sm:text-4xl lg:text-5xl font-medium leading-tight">
                         Tell Us About Your Business Challenge.
                     </h1>
-                    <p className="mt-4 text-white/80 text-base sm:text-xl font-light leading-[1.5] max-w-[640px]">
+                    <p className="mt-4 text-white/80 text-base sm:text-xl font-normal leading-[1.5] max-w-[640px]">
                         Share a few details and the right specialist from our team will get back to you.
                     </p>
                 </motion.div>
@@ -50,8 +50,8 @@ const page = () => {
                         transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
                         className="lg:col-span-8 rounded-ui-lg bg-white p-6 sm:p-10 shadow-[0_6px_30px_rgba(0,0,0,0.06)]"
                     >
-                        <h2 className="text-[#2E3033] text-xl sm:text-2xl font-semibold">Enquiry Form</h2>
-                        <p className="mt-1 mb-8 text-[#55595E] text-base font-light">
+                        <h2 className="text-[#2E3033] text-xl sm:text-2xl font-medium">Enquiry Form</h2>
+                        <p className="mt-1 mb-8 text-[#55595E] text-base font-normal">
                             Fields marked <span className="text-[#D14343]">*</span> are required.
                         </p>
                         <EnquiryForm />
@@ -64,11 +64,11 @@ const page = () => {
                         className="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-6"
                     >
                         <div className="relative w-full aspect-[16/10] overflow-hidden rounded-ui-lg bg-[#565656]">
-                            <Image src={sideImg} alt="Ascendus team in a meeting room" fill className="object-cover" />
+                            <Image src={sideImg} alt="Ascendus team in a meeting room" fill sizes="(min-width: 1024px) 34vw, 100vw" className="object-cover" />
                         </div>
 
                         <div className="rounded-ui-lg bg-white p-6 sm:p-8 shadow-[0_6px_30px_rgba(0,0,0,0.06)]">
-                            <h3 className="text-[#2E3033] text-lg font-semibold">What Happens Next</h3>
+                            <h3 className="text-[#2E3033] text-lg font-medium">What Happens Next</h3>
                             <ol className="mt-5 flex flex-col">
                                 {NEXT_STEPS.map((step, i) => (
                                     <li key={step.title} className="relative grid grid-cols-[32px_1fr] gap-3 pb-6 last:pb-0">
@@ -80,7 +80,7 @@ const page = () => {
                                         </span>
                                         <div className="flex flex-col gap-1 pt-1">
                                             <p className="text-[#2E3033] text-base font-normal">{step.title}</p>
-                                            <p className="text-[#55595E] text-sm font-light leading-[1.5]">{step.desc}</p>
+                                            <p className="text-[#55595E] text-sm font-normal leading-[1.5]">{step.desc}</p>
                                         </div>
                                     </li>
                                 ))}
@@ -88,8 +88,8 @@ const page = () => {
                         </div>
 
                         <div className="rounded-ui-lg bg-[#10161d] p-6 sm:p-8 text-white">
-                            <h3 className="text-lg font-semibold">Prefer to Talk Directly?</h3>
-                            <div className="mt-4 flex flex-col gap-2 text-base font-light">
+                            <h3 className="text-lg font-medium">Prefer to Talk Directly?</h3>
+                            <div className="mt-4 flex flex-col gap-2 text-base font-normal">
                                 <a href="mailto:info@ascendus.sa" className="text-white/85 hover:text-white">info@ascendus.sa</a>
                                 <a href="tel:+966573956334" className="text-white/85 hover:text-white">+966 573956334</a>
                             </div>
