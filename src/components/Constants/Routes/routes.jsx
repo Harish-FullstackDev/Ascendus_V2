@@ -25,8 +25,13 @@ export const validRoutes = [
 // "/careers/" itself, but their slug can't be listed literally above.
 // Every /services/* and /solutions/* page opens on the same dark hero, so
 // they share the dark navbar theme too.
+// Sample review pages under /sample/services/ open on the same dark hero as
+// the real service pages.
+const isDarkHeroSample = (pathname) => pathname.startsWith("/sample/services/");
+
 export const isValidRoute = (pathname) =>
   validRoutes.includes(pathname) ||
+  isDarkHeroSample(pathname) ||
   pathname.startsWith("/careers/") ||
   pathname.startsWith("/services/") ||
   pathname.startsWith("/solutions/");

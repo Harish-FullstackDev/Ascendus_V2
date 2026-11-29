@@ -1,0 +1,15 @@
+/* SAP BTP sample: current running along the BTP connectors in the clean-core
+   diagram, one short dash travelling each line on a 3s loop. */
+.btp-current {
+  stroke-dashoffset: 126;
+  animation: btp-current 3s linear infinite;
+  opacity: 0.85;
+}
+
+@keyframes btp-current {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btp-current { display: none; }
+}
