@@ -107,7 +107,7 @@ function Hairline({ className, delay }) {
 // Leaving reverses it faster: summary away first, the icon back last.
 // Touch screens and reduced motion get the plain stack (icon, title, summary)
 // with nothing hidden.
-const CARD_MOTION = `
+export const CARD_MOTION = `
 .svc-icon { margin-bottom: 24px; }
 .svc-title { margin-top: auto; }
 .svc-desc { margin-top: 12px; }
@@ -143,7 +143,7 @@ const CARD_MOTION = `
 }
 `;
 
-function ServiceCard({ card }) {
+export function ServiceCard({ card }) {
     const Icon = card.icon;
     const contentRef = useRef(null);
     const titleRef = useRef(null);

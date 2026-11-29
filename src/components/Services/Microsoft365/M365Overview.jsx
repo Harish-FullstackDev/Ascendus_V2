@@ -7,15 +7,7 @@ import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents
 
 const FOCUS = ["Collaboration", "Security", "Information Management"];
 
-const reveal = (delay = 0) => ({
-    initial: { opacity: 0, y: 20 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.3 },
-    transition: { duration: 0.6, ease: "easeOut", delay },
-});
-
-// Editorial opener: heading on the left, intro copy on the right, then a wide
-// photo with a caption-style note pinned to its lower edge.
+// Opener: heading on the left, intro copy on the right, then one wide photo.
 export default function M365Overview() {
     return (
         <section className="w-full bg-white px-8 py-10 sm:px-[64px] sm:py-[64px]">
@@ -28,10 +20,9 @@ export default function M365Overview() {
                     </h2>
                 </motion.div>
 
-                <motion.div {...reveal(0.1)} className="lg:col-span-7 flex flex-col gap-5 lg:pt-9">
-                    <p className="text-[#2E3033] text-lg sm:text-xl font-normal leading-[1.5]">
-                        Productivity platforms create value when collaboration, information management and security
-                        reflect how people work.
+                <div className="flex flex-col gap-5 lg:col-span-7 lg:pt-1">
+                    <p className="text-lg font-normal leading-[1.5] text-[#2E3033] sm:text-xl">
+                        Microsoft 365 gives every team the same tools, but not the same habits.
                     </p>
                     <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.6]">
                         Microsoft 365 gives every team the same tools, but not the same habits. Without agreed
@@ -46,13 +37,10 @@ export default function M365Overview() {
                             </li>
                         ))}
                     </ul>
-                </motion.div>
+                </div>
             </div>
 
-            <motion.div
-                {...reveal(0.1)}
-                className="relative mt-10 sm:mt-14 w-full aspect-[4/3] sm:aspect-[1312/480] overflow-hidden rounded-ui-lg bg-[#565656]"
-            >
+            <div className="relative mt-12 aspect-[4/3] w-full overflow-hidden rounded-ui-lg bg-[#565656] sm:mt-16 sm:aspect-[1312/520]">
                 <Image
                     src={overviewImg}
                     alt="Team reviewing reports and documents together around a meeting table"

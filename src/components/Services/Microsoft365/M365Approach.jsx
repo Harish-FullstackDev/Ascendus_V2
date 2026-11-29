@@ -4,11 +4,12 @@ import Image from "next/image";
 import { m as motion } from "framer-motion";
 import approachImg from "@/assets/Services/MicrosoftAms/tier-improvement.webp";
 
-// Solution story: one assessment, then three areas planned from it.
+// Solution story: one assessment, then three areas planned from it. The order
+// matters (assess first), so the steps keep their numbers.
 const STEPS = [
     {
         label: "Assess",
-        title: "Collaboration Needs",
+        title: "Collaboration needs",
         desc: "How your teams share, store and protect information today, and where that gets in the way.",
     },
     {
@@ -18,7 +19,7 @@ const STEPS = [
     },
     {
         label: "Plan",
-        title: "Information Management",
+        title: "Information management",
         desc: "Where content lives, how it is organised and how long it is kept.",
     },
     {
@@ -30,9 +31,9 @@ const STEPS = [
 
 export default function M365Approach() {
     return (
-        <section className="relative w-full overflow-hidden bg-[#10161d]">
-            <Image src={approachImg} alt="" fill className="object-cover object-center" />
-            <div className="absolute inset-0 bg-[#10161d]/80" />
+        <section className="relative w-full overflow-hidden bg-[#00223D]">
+            <Image src={approachImg} alt="" fill sizes="100vw" className="object-cover object-center opacity-25" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#00223D] via-[#00223D]/90 to-[#00223D]/70" />
 
             <div className="relative px-8 py-12 sm:px-[64px] sm:py-20 flex flex-col gap-12 sm:gap-16">
                 <motion.div
