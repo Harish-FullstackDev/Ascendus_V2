@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 
@@ -92,12 +92,15 @@ export function MarketBand() {
 
 /* ----------------------------------------------------- delivery route -- */
 
-// Playbook section 9 (Delivery Approach) applied to a BTP engagement: eight
-// stops on one route in three phases. The route draws in once; selecting a
-// stop (hover, focus or tap) shows what happens there.
+// Playbook section 9 (Delivery Approach) applied to a BTP engagement, laid
+// out like a project plan: one panel, three phase columns side by side, each
+// with its own heading and its numbered stops. The six things agreed before
+// any build starts sit along the panel's foot.
 const PHASES = [
     {
         name: "Plan",
+        line: "Decide what to build, and where it belongs.",
+        tone: "bg-white",
         stops: [
             { name: "Discovery", text: "Business objectives, the current landscape and the process problems worth solving." },
             { name: "Roadmap", text: "Which use cases go first, what they depend on and how success will be judged." },
@@ -106,6 +109,8 @@ const PHASES = [
     },
     {
         name: "Build",
+        line: "Make it, prove it, and move it into production.",
+        tone: "bg-[#F8FAFC]",
         stops: [
             { name: "Implementation", text: "Building against agreed milestones and acceptance criteria." },
             { name: "Testing", text: "Functional, integration and user testing before anything reaches production." },
@@ -114,22 +119,18 @@ const PHASES = [
     },
     {
         name: "Run",
+        line: "Make it stick, and keep it working.",
+        tone: "bg-[#F3F6F9]",
         stops: [
             { name: "Adoption", text: "Users trained on the new way of working, with guidance for each role." },
             { name: "Support", text: "Support after go-live, so the extension keeps working as SAP changes." },
         ],
     },
 ];
-const STOPS = PHASES.flatMap((phase) => phase.stops.map((stop) => ({ ...stop, phase: phase.name })));
 const AGREED = ["Objectives", "Scope", "Roles", "Dependencies", "Acceptance criteria", "Governance"];
 
 export function DeliveryRoute() {
-    const [active, setActive] = useState(0);
-    const ref = useRef(null);
-    const inView = useInView(ref, { once: true, amount: 0.4 });
-    const reduce = useReducedMotion();
-    const drawn = inView || reduce;
-    const current = STOPS[active];
+    let number = 0;
 
     return (
         <section className={`w-full bg-white ${pad} py-16 sm:py-20`}>
@@ -139,146 +140,58 @@ export function DeliveryRoute() {
                         How an SAP BTP <span className="text-[#2D8EC5]">engagement runs</span>
                     </h2>
                     <p className="max-w-[560px] text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">
-                        A structured route from business challenge to business change: discovery, roadmap, architecture,
-                        implementation, testing, cutover, adoption and support.
+                        A structured route from business challenge to business change, in three phases and eight steps.
                     </p>
                 </div>
 
-                {/* Desktop route */}
-                <div ref={ref} className="hidden flex-col gap-10 lg:flex">
-                    <div className="relative">
-                        {/* Phase labels over their stretch of the route */}
-                        <div className="grid grid-cols-8 pb-5">
-                            {PHASES.map((phase) => (
-                                <div key={phase.name} style={{ gridColumn: `span ${phase.stops.length}` }} className="flex items-center gap-3 pr-6">
-                                    <span className="text-sm font-medium text-[#1C5F85]">{phase.name}</span>
-                                    <span aria-hidden className="h-px flex-1 bg-[#D3DAE2]" />
+                <div className="overflow-hidden rounded-ui-lg border border-[#D3DAE2]">
+                    <ol className="grid grid-cols-1 lg:grid-cols-[3fr_3fr_2fr]">
+                        {PHASES.map((phase, phaseIndex) => (
+                            <li
+                                key={phase.name}
+                                className={`flex flex-col ${phase.tone} ${phaseIndex > 0 ? "border-t border-[#D3DAE2] lg:border-l lg:border-t-0" : ""}`}
+                            >
+                                <div className="flex flex-col gap-1.5 px-6 pb-5 pt-7 sm:px-8 sm:pt-8">
+                                    <h3 className="text-2xl font-semibold text-[#2E3033]">{phase.name}</h3>
+                                    <p className="text-base font-light text-[#55595E]">{phase.line}</p>
                                 </div>
-                            ))}
-                        </div>
 
-                        {/* The route: grey track, blue line drawing in, blue up to the selected stop */}
-                        <div className="relative h-4">
-                            <span aria-hidden className="absolute left-[6.25%] right-[6.25%] top-1/2 h-[2px] -translate-y-1/2 bg-[#E2E7EC]" />
-                            <motion.span
-                                aria-hidden
-                                className="absolute left-[6.25%] top-1/2 h-[2px] -translate-y-1/2 origin-left bg-[#C9DFEE]"
-                                style={{ width: "87.5%" }}
-                                initial={false}
-                                animate={{ scaleX: drawn ? 1 : 0 }}
-                                transition={{ duration: reduce ? 0 : 1.4, ease }}
-                            />
-                            <span
-                                aria-hidden
-                                className="absolute left-[6.25%] top-1/2 h-[2px] -translate-y-1/2 bg-[#2D8EC5] transition-[width] duration-500 ease-out"
-                                style={{ width: `${(active / (STOPS.length - 1)) * 87.5}%` }}
-                            />
-                            <ol className="absolute inset-0 grid grid-cols-8">
-                                {STOPS.map((stop, i) => {
-                                    const reached = i <= active;
-                                    return (
-                                        <li key={stop.name} className="flex justify-center">
-                                            <motion.button
-                                                type="button"
-                                                onMouseEnter={() => setActive(i)}
-                                                onFocus={() => setActive(i)}
-                                                onClick={() => setActive(i)}
-                                                aria-pressed={i === active}
-                                                aria-label={stop.name}
-                                                initial={false}
-                                                animate={{ scale: drawn ? 1 : 0 }}
-                                                transition={{ duration: 0.4, ease, delay: drawn && !reduce ? 0.2 + i * 0.12 : 0 }}
-                                                className={`relative grid size-4 place-items-center rounded-full border-2 bg-white transition-colors duration-300 ${reached ? "border-[#2D8EC5]" : "border-[#C9CFD6]"}`}
-                                            >
-                                                {i === active && <span className="absolute -inset-2 rounded-full border border-[#2D8EC5]/40" />}
-                                                {reached && <span className="size-1.5 rounded-full bg-[#2D8EC5]" />}
-                                            </motion.button>
-                                        </li>
-                                    );
-                                })}
-                            </ol>
-                        </div>
-
-                        {/* Stop names */}
-                        <div className="grid grid-cols-8 pt-4">
-                            {STOPS.map((stop, i) => (
-                                <button
-                                    key={stop.name}
-                                    type="button"
-                                    tabIndex={-1}
-                                    onMouseEnter={() => setActive(i)}
-                                    onClick={() => setActive(i)}
-                                    className={`px-1 text-center text-base transition-colors duration-300 ${i === active ? "font-medium text-[#0061AF]" : i < active ? "text-[#2E3033]" : "text-[#8A9099] hover:text-[#2E3033]"}`}
-                                >
-                                    {stop.name}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* What happens at the selected stop */}
-                    <div className="grid grid-cols-12 items-start gap-16">
-                        <motion.div
-                            key={current.name}
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4, ease }}
-                            className="col-span-7 flex flex-col gap-2"
-                        >
-                            <p className="text-sm text-[#55595E]">
-                                {current.phase}, stop {active + 1} of {STOPS.length}
-                            </p>
-                            <h3 className="text-2xl font-semibold text-[#2E3033]">{current.name}</h3>
-                            <p className="max-w-[560px] text-lg font-light leading-[1.6] text-[#55595E]">{current.text}</p>
-                        </motion.div>
-                        <AgreedCard className="col-span-5" />
-                    </div>
-                </div>
-
-                {/* Phones and tablets: the route runs down the page */}
-                <div className="flex flex-col gap-10 lg:hidden">
-                    <ol className="relative flex flex-col">
-                        <span aria-hidden className="absolute bottom-3 left-[7px] top-3 w-[2px] bg-[#C9DFEE]" />
-                        {PHASES.map((phase) => (
-                            <li key={phase.name} className="flex flex-col">
-                                <p className="relative pb-3 pl-9 text-sm font-medium text-[#1C5F85]">{phase.name}</p>
-                                <ol className="flex flex-col">
-                                    {phase.stops.map((stop) => (
-                                        <li key={stop.name} className="relative flex flex-col gap-1 pb-6 pl-9">
-                                            <span aria-hidden className="absolute left-0 top-1 grid size-4 place-items-center rounded-full border-2 border-[#2D8EC5] bg-white">
-                                                <span className="size-1.5 rounded-full bg-[#2D8EC5]" />
-                                            </span>
-                                            <h3 className="text-lg font-medium text-[#2E3033]">{stop.name}</h3>
-                                            <p className="text-base font-light leading-[1.5] text-[#55595E]">{stop.text}</p>
-                                        </li>
-                                    ))}
+                                <ol className="flex flex-col px-6 pb-4 sm:px-8 sm:pb-6">
+                                    {phase.stops.map((stop) => {
+                                        number += 1;
+                                        return (
+                                            <li key={stop.name} className="group grid grid-cols-[36px_1fr] gap-3 border-t border-[#E2E7EC] py-5">
+                                                <span className="pt-0.5 text-base tabular-nums text-[#2D8EC5]">
+                                                    {String(number).padStart(2, "0")}
+                                                </span>
+                                                <div className="flex flex-col gap-1">
+                                                    <h4 className="text-lg font-medium text-[#2E3033] transition-colors duration-300 group-hover:text-[#0061AF]">
+                                                        {stop.name}
+                                                    </h4>
+                                                    <p className="text-base font-light leading-[1.5] text-[#55595E]">{stop.text}</p>
+                                                </div>
+                                            </li>
+                                        );
+                                    })}
                                 </ol>
                             </li>
                         ))}
                     </ol>
-                    <AgreedCard />
+
+                    {/* Agreed before any build starts */}
+                    <div className="flex flex-col gap-4 border-t border-[#D3DAE2] bg-white px-6 py-6 sm:px-8 lg:flex-row lg:items-center lg:gap-10">
+                        <p className="shrink-0 text-lg font-medium text-[#2E3033]">Agreed before any build starts</p>
+                        <ul className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:flex lg:flex-1 lg:flex-wrap lg:justify-between">
+                            {AGREED.map((item) => (
+                                <li key={item} className="flex items-center gap-2.5 text-base text-[#2E3033]">
+                                    <Check aria-hidden strokeWidth={2} className="size-4 shrink-0 text-[#1C5F85]" />
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
-    );
-}
-
-// "Agreed before any build starts": the six things the playbook says are
-// established before delivery.
-function AgreedCard({ className = "" }) {
-    return (
-        <div className={`rounded-ui-lg border border-[#D3DAE2] bg-[#F8FAFC] p-6 sm:p-7 ${className}`}>
-            <p className="text-lg font-medium text-[#2E3033]">Agreed before any build starts</p>
-            <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
-                {AGREED.map((item) => (
-                    <li key={item} className="flex items-center gap-3 text-base text-[#2E3033]">
-                        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#ECF2F9] text-[#1C5F85]">
-                            <Check strokeWidth={2.25} className="size-3.5" />
-                        </span>
-                        {item}
-                    </li>
-                ))}
-            </ul>
-        </div>
     );
 }

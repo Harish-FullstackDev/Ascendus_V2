@@ -1,12 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { CircleCheck, Compass, Layers, MapPin, Puzzle, Route, ShieldCheck } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import amsIcon from "@/assets/Contact-us/icons/customer-support-32.svg";
 import tmIcon from "@/assets/Contact-us/icons/schedule-meeting-32.svg";
 import teamIcon from "@/assets/Contact-us/icons/experienced-teams-48.svg";
 import governanceImg from "@/assets/Services/SapAnalyticsCloud/success-factors.webp";
-import riyadhImg from "@/assets/Services/MicrosoftRollout/hero.webp";
 
 const pad = "px-8 sm:px-[64px]";
 
@@ -129,52 +128,6 @@ export function Governance() {
                         ))}
                     </ul>
                 </div>
-            </div>
-        </section>
-    );
-}
-
-/* ------------------------------------------------------- why ascendus -- */
-
-// Playbook section 8 and the homepage's Why Ascendus list. The site's rare
-// fixed-photo section: Riyadh at night stays still behind a white panel as
-// the page scrolls past it.
-const REASONS = [
-    { icon: Compass, name: "Business-led discovery", text: "We begin with the business challenge, then choose the technology." },
-    { icon: Layers, name: "Enterprise application expertise", text: "SAP-led experience across the enterprise landscape." },
-    { icon: Puzzle, name: "Integrated capabilities", text: "SAP, e-invoicing, Microsoft and cloud, and digital engineering under one partner." },
-    { icon: Route, name: "Structured delivery", text: "Objectives, roles and acceptance criteria agreed before work starts." },
-    { icon: MapPin, name: "Regional understanding", text: "Headquartered in Riyadh, working across Saudi Arabia and the GCC." },
-    { icon: ShieldCheck, name: "Long-term support", text: "We stay after go-live, as the business and its systems change." },
-];
-
-export function WhyAscendus() {
-    return (
-        <section
-            className={`relative w-full bg-[#0A2B3E] bg-cover bg-center ${pad} py-16 sm:py-24 md:bg-fixed`}
-            style={{ backgroundImage: `url(${riyadhImg.src})` }}
-        >
-            <div aria-hidden className="absolute inset-0 bg-[#0A2B3E]/35" />
-            <div className="relative grid grid-cols-1 gap-10 rounded-ui-lg bg-white p-6 shadow-[0px_20px_48px_-16px_rgba(0,0,0,0.45)] sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-14">
-                <div className="flex flex-col gap-3 lg:col-span-4">
-                    <h2 className="text-2xl font-semibold leading-tight text-[#2E3033] sm:text-[28px]">
-                        Business outcomes <span className="text-[#2D8EC5]">before technology selection</span>
-                    </h2>
-                    <p className="text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">
-                        A partner that looks beyond software, to the processes, people and decisions that keep SAP useful
-                        to the business.
-                    </p>
-                </div>
-
-                <ul className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
-                    {REASONS.map(({ icon: Icon, name, text }) => (
-                        <li key={name} className="flex flex-col gap-3">
-                            <Icon aria-hidden strokeWidth={1.5} className="size-8 text-[#1C5F85]" />
-                            <h3 className="text-lg font-medium text-[#2E3033]">{name}</h3>
-                            <p className="text-base font-light leading-[1.5] text-[#55595E]">{text}</p>
-                        </li>
-                    ))}
-                </ul>
             </div>
         </section>
     );
