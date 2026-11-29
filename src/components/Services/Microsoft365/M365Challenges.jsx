@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { m as motion } from "framer-motion";
+import { FolderTree, UsersRound, ShieldAlert, TrendingDown } from "lucide-react";
 import challengesImg from "@/assets/Services/MicrosoftDynamics365/why-business-central.webp";
 
 const CHALLENGES = [
@@ -62,14 +62,16 @@ export default function M365Challenges() {
                             className={`group flex flex-col gap-4 border-b border-[#C9CFD6] py-8 sm:py-10 ${index % 2 === 0 ? "sm:pr-10" : "sm:border-l sm:pl-10"
                                 }`}
                         >
-                            <span className="text-[28px] sm:text-[44px] font-light leading-none text-[#B3BAC2] transition-colors duration-300 group-hover:text-[#2D8EC5]">
-                                0{index + 1}
-                            </span>
+                            <Icon
+                                aria-hidden="true"
+                                strokeWidth={1.5}
+                                className="size-8 text-[#B3BAC2] transition-colors duration-300 group-hover:text-[#2D8EC5]"
+                            />
                             <div className="flex flex-col gap-2">
-                                <h3 className="text-[#2E3033] text-lg sm:text-2xl font-medium">{item.title}</h3>
-                                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">{item.desc}</p>
+                                <h3 className="text-[#2E3033] text-lg sm:text-2xl font-medium">{title}</h3>
+                                <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">{desc}</p>
                             </div>
-                        </motion.li>
+                        </li>
                     ))}
                 </ul>
             </div>

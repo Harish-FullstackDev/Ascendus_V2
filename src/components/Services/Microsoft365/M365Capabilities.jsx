@@ -59,6 +59,9 @@ function Points({ points, dark = false }) {
 export default function M365Capabilities() {
     const track = useRef(null);
     const [active, setActive] = useState(0);
+    const activeIndex = active;
+    const setActiveIndex = setActive;
+    const current = CAPABILITIES[active];
 
     useEffect(() => {
         let frame = 0;
@@ -105,7 +108,7 @@ export default function M365Capabilities() {
     );
 
     return (
-        <section className="w-full bg-white py-10 sm:py-16 flex flex-col gap-10 sm:gap-14">
+        <section id="m365-capabilities" className="w-full scroll-mt-24 bg-white py-10 sm:py-16 flex flex-col gap-10 sm:gap-14">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -163,30 +166,30 @@ export default function M365Capabilities() {
                 <div className="relative w-[62%] aspect-[825/600] overflow-hidden rounded-l-ui-lg bg-[#1c5f85]">
                     <AnimatePresence initial={false}>
                         <motion.div
-                            key={active.title}
+                            key={current.title}
                             initial={{ opacity: 0, scale: 1.03 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.6, ease: "easeOut" }}
                             className="absolute inset-0"
                         >
-                            <Image src={active.image} alt={active.alt} fill sizes="62vw" className="object-cover" />
+                            <Image src={current.image} alt={current.alt} fill sizes="62vw" className="object-cover" />
                         </motion.div>
                     </AnimatePresence>
 
                     <div className="absolute left-[18%] right-0 bottom-0 bg-white p-8 xl:p-10 min-h-[46%]">
                         <AnimatePresence mode="wait">
                             <motion.div
-                                key={active.title}
+                                key={current.title}
                                 initial={{ opacity: 0, y: 12 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -12 }}
                                 transition={{ duration: 0.35, ease: "easeOut" }}
                                 className="flex flex-col gap-4"
                             >
-                                <p className="text-[#2D8EC5] text-base">{active.title}</p>
-                                <p className="text-[#2E3033] text-lg xl:text-2xl font-normal leading-[1.4]">{active.desc}</p>
-                                <Points points={active.points} />
+                                <p className="text-[#2D8EC5] text-base">{current.title}</p>
+                                <p className="text-[#2E3033] text-lg xl:text-2xl font-normal leading-[1.4]">{current.desc}</p>
+                                <Points points={current.points} />
                             </motion.div>
                         </AnimatePresence>
                     </div>

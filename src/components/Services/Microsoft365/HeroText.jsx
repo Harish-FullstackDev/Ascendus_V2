@@ -1,6 +1,10 @@
 "use client";
 
-import { m as motion } from "framer-motion";
+import Link from "next/link";
+import { m as motion, useReducedMotion } from "framer-motion";
+
+// Same button style as the shared page hero (PageHeroText).
+const button = "inline-flex items-center justify-center px-6 py-2 text-lg font-normal transition-colors rounded-ui-sm";
 
 export default function HeroText() {
     const reduce = useReducedMotion();

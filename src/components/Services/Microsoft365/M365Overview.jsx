@@ -7,6 +7,13 @@ import { INTRO_TAGS_CLASS, INTRO_TAG_CLASS } from "@/components/CommonComponents
 
 const FOCUS = ["Collaboration", "Security", "Information Management"];
 
+const reveal = (delay = 0) => ({
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.3 },
+    transition: { duration: 0.6, ease: "easeOut", delay },
+});
+
 // Opener: heading on the left, intro copy on the right, then one wide photo.
 export default function M365Overview() {
     return (
@@ -52,7 +59,7 @@ export default function M365Overview() {
                     One environment for documents, conversations and meetings, organised around the way your teams
                     already work.
                 </p>
-            </motion.div>
+            </div>
         </section>
     );
 }
