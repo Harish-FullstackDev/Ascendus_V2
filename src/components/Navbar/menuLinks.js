@@ -174,7 +174,14 @@ const slug = (text) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-const service = (name, href) => ({ name, href });
+const service = (name, href, extra) => ({ name, href, ...extra });
+
+// Pages that still exist (sitemap, footer, enquiry form) but the navbar
+// panel no longer lists, per the Figma update of 2026-11-30.
+const notInMenu = { inMenu: false };
+
+// The links a navbar group shows, in menu order.
+export const navMenuItems = (group) => group.items.filter((item) => item.inMenu !== false);
 
 // Services groups (kept in their old column nesting because the footer and
 // the home page Services cards read them with .flat()). Each group href is
@@ -226,8 +233,8 @@ export const NAV_SERVICE_COLUMNS = [
         service("Microsoft Azure", "/services/microsoft/azure"),
         service("Microsoft 365", "/services/microsoft/microsoft-365"),
         service("Power BI & Analytics", "/services/microsoft/power-bi-analytics"),
-        service("Power Platform", "/services/microsoft/power-platform"),
-        service("SharePoint Solutions", "/services/microsoft/sharepoint"),
+        service("Power Platform", "/services/microsoft/power-platform", notInMenu),
+        service("SharePoint Solutions", "/services/microsoft/sharepoint", notInMenu),
         service("Cloud Migration & Management", "/services/microsoft/cloud-migration"),
         service("Microsoft Security", "/services/microsoft/security"),
       ],
@@ -238,10 +245,13 @@ export const NAV_SERVICE_COLUMNS = [
       name: "Digital Engineering & Product Development",
       menuLabel: "Digital Engineering",
       href: "/services/digital-engineering",
+      // Figma lays these out row by row across two columns (SAP fills
+      // down seven rows first).
+      menuFlow: "rows",
       items: [
         service("Custom Software Development", "/services/digital-engineering/custom-software"),
         service("Enterprise Application Development", "/services/digital-engineering/enterprise-applications"),
-        service("Product Engineering", "/services/digital-engineering/product-engineering"),
+        service("Product Engineering", "/services/digital-engineering/product-engineering", notInMenu),
         service("SaaS Development", "/services/digital-engineering/saas-development"),
         service("Web Application Development", "/services/digital-engineering/web-applications"),
         service("Mobile Application Development", "/services/digital-engineering/mobile-applications"),
@@ -257,6 +267,7 @@ export const NAV_SERVICE_COLUMNS = [
       name: "Digital Transformation & Managed Services",
       menuLabel: "Digital Transformation",
       href: "/services/digital-transformation",
+      menuFlow: "rows",
       items: [
         service("Business Process Optimisation", "/services/digital-transformation/business-process-optimisation"),
         service("Enterprise Technology Advisory", "/services/digital-transformation/technology-advisory"),
@@ -264,7 +275,7 @@ export const NAV_SERVICE_COLUMNS = [
         service("AI & Intelligent Automation", "/services/digital-transformation/ai-automation"),
         service("Cybersecurity Solutions", "/services/digital-transformation/cybersecurity"),
         service("IT Infrastructure Management", "/services/digital-transformation/infrastructure-management"),
-        service("Managed IT Services", "/services/digital-transformation/managed-it-services"),
+        service("Managed IT Services", "/services/digital-transformation/managed-it-services", notInMenu),
         service("Application Support Services", "/services/digital-transformation/application-support"),
         service("Enterprise Website Development", "/services/digital-transformation/website-development"),
         service("E-Commerce Development", "/services/digital-transformation/ecommerce-development"),
@@ -298,7 +309,7 @@ export const NAV_LINKS = [
     columns: NAV_SERVICE_COLUMNS,
     intro: {
       title: "Complexity to Clarity",
-      text: "Enterprise landscapes grow more complex every year. Ascendus brings SAP, cloud, data, and AI together into one connected core, so your teams spend less time managing systems and more time moving the business.",
+      text: "Enterprise landscapes grow more complex every year. Ascendus connects SAP, cloud, data, and AI into one core, freeing teams to focus less on systems and more on business growth.",
       cta: { label: "Start a conversation", href: "/contact" },
     },
   },

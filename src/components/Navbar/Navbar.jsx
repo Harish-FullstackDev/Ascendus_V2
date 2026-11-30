@@ -10,7 +10,7 @@ import logoOnLight from "../../assets/Navbar/Ascendus_Primary_Logo.png";
 import chevronDown from "../../assets/Navbar/chevron-down.svg";
 import { isValidRoute } from "../Constants/Routes/routes";
 import CalendlyModal from "../CommonComponents/CommonCalendy";
-import { NAV_LINKS, navMegaLinks } from "./menuLinks";
+import { NAV_LINKS, navMegaLinks, navMenuItems } from "./menuLinks";
 
 const trimSlash = (path) => (path && path.length > 1 ? path.replace(/\/+$/, "") : path || "/");
 
@@ -201,28 +201,31 @@ const Navbar = () => {
     setOpenMobileMenu(null);
   };
 
-  // Colours per navbar state. Dark (over a hero) is the Figma state; light is
-  // the scrolled / light-page state, where the link-on-dark blue would be too
-  // pale, so the accent becomes Ascendus blue.
+  // Colours per navbar state. Dark (over a hero) and light (scrolled / light
+  // page) both follow Figma. Light: navy #0E2B4B text, the open/current item
+  // and its underline go Ascendus blue together, intro title in the same blue.
+  // Dark: text and underline go #68C2F2 together (underline is bg-current).
   const tone = isNavbarLight
     ? {
-      text: "text-[#2E3033]",
-      accent: "text-[#0061AF] border-[#0061AF]",
+      text: "text-[#0E2B4B]",
+      accent: "text-[#0061AF]",
       accentText: "text-[#0061AF]",
-      hoverAccent: "hover:text-[#0061AF] hover:border-[#0061AF]",
-      panel: "bg-white/95 text-[#2E3033]",
+      hoverAccent: "hover:text-[#0061AF]",
+      panel: "bg-white/80 text-[#0E2B4B]",
+      introTitle: "text-[#0061AF]",
       subLink: "text-[#4B5563] hover:text-[#0061AF]",
       groupLink: "hover:text-[#0061AF]",
-      divider: "bg-[#D0D7DE]",
+      divider: "bg-[#3D5066]",
       categoryIdle: "hover:bg-[#F3F6F9]",
       serviceLink: "hover:text-[#0061AF]",
     }
     : {
       text: "text-white",
-      accent: "text-[#68C2F2] border-[#68C2F2]",
+      accent: "text-[#68C2F2]",
       accentText: "text-[#68C2F2]",
-      hoverAccent: "hover:text-[#68C2F2] hover:border-[#68C2F2]",
+      hoverAccent: "hover:text-[#68C2F2]",
       panel: "bg-black/70 text-white",
+      introTitle: "",
       subLink: "text-[#D5E2F2] hover:text-[#68C2F2]",
       groupLink: "hover:text-[#68C2F2]",
       divider: "bg-[#3D5066]",
@@ -230,10 +233,22 @@ const Navbar = () => {
       serviceLink: "hover:text-[#68C2F2]",
     };
 
-  // Each top-level item: 6px padding, 18px Medium, and a 2px bottom rule that
-  // shows in the accent colour when the item is current, open or hovered.
+  // Each top-level item: 6px padding, 18px Medium, and a 2px underline in the
+  // text's own colour that draws in from the left (as on the SST site) on
+  // hover and stays drawn while the item is current or open. Every item is a
+  // fixed 38px (Figma's Services box) so the plain links, whose text alone is
+  // 21.6px tall, don't land the line on a fractional pixel, where it rendered
+  // thinner than under the chevron items. The line grows by width, not
+  // scale-x: a running transform blurs it across an extra pixel row. No colour
+  // transition: the colour switches the moment the line starts drawing.
   const navItemClass = (isAccent) =>
-    `flex items-center gap-[6px] p-[6px] border-b-2 whitespace-nowrap transition-colors duration-300 ${isAccent ? tone.accent : `border-transparent ${tone.text} ${tone.hoverAccent}`
+    `relative flex items-center gap-[6px] h-[38px] px-[6px] whitespace-nowrap after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-current after:transition-[width] after:duration-300 after:content-[''] ${isAccent ? `after:w-full ${tone.accent}` : `after:w-0 hover:after:w-full ${tone.text} ${tone.hoverAccent}`
+    }`;
+
+  // Services and Industries page links: a plain 1px underline (no draw-in) in the link's own
+  // colour, on hover/focus and on the current page; colour and line switch together.
+  const serviceLinkClass = (isHere) =>
+    `whitespace-nowrap text-[16px] font-semibold leading-[1.4] decoration-1 underline-offset-4 ${isHere ? `underline ${tone.accentText}` : `hover:underline focus-visible:underline ${tone.serviceLink}`
     }`;
 
   const megaLinkProps = (href) => ({
@@ -260,12 +275,12 @@ const Navbar = () => {
         </Link>
 
         <div className="flex gap-[24px] min-[1440px]:gap-[40px]">
-          {/* Intro: 360px in Figma; gives way first on narrower desktops (the
+          {/* Intro: 320px in Figma; gives way first on narrower desktops (the
               40px gaps also tighten to 24 below 1440) and
               drops out below xl, where the menu needs the whole row. */}
-          <div className="hidden xl:flex flex-col gap-[48px] basis-[360px] min-w-[220px]">
+          <div className="hidden xl:flex flex-col gap-[48px] basis-[320px] min-w-[220px]">
             <div className="flex flex-col gap-[12px]">
-              <p className="text-[32px] font-medium leading-[1.2] capitalize">{intro.title}</p>
+              <p className={`text-[32px] font-medium leading-[1.2] capitalize ${tone.introTitle}`}>{intro.title}</p>
               <p className="text-[14px] font-normal leading-[1.6]">{intro.text}</p>
             </div>
             <Link
@@ -303,14 +318,18 @@ const Navbar = () => {
 
             <span aria-hidden="true" className={`w-px shrink-0 self-stretch ${tone.divider}`} />
 
-            {/* Pages: fill down seven rows, then start a second column; the
-                columns spread to the panel edge as in Figma. */}
-            <ul className="flex-1 grid grid-flow-col grid-rows-[repeat(7,auto)] justify-between content-start gap-x-[24px] gap-y-[24px] py-[8px]">
-              {group.items.map((item) => (
+            {/* Pages, two columns 68px apart (after the first column's widest
+                link, not pushed out to the logo edge). SAP fills down seven
+                rows first; groups marked menuFlow "rows" fill across. */}
+            <ul
+              className={`flex-1 grid justify-start content-start gap-x-[68px] gap-y-[24px] py-[8px] ${group.menuFlow === "rows" ? "grid-cols-[repeat(2,auto)]" : "grid-flow-col grid-rows-[repeat(7,auto)]"
+                }`}
+            >
+              {navMenuItems(group).map((item) => (
                 <li key={item.href}>
                   <Link
                     {...megaLinkProps(item.href)}
-                    className={`whitespace-nowrap text-[16px] font-semibold leading-[1.4] transition-colors ${isUnder(pathname, item.href) ? tone.accentText : tone.serviceLink}`}
+                    className={serviceLinkClass(isUnder(pathname, item.href))}
                   >
                     {item.name}
                   </Link>
@@ -342,7 +361,7 @@ const Navbar = () => {
           <li key={link.href}>
             <Link
               {...megaLinkProps(link.href)}
-              className={`text-[16px] font-semibold leading-[1.4] transition-colors ${isUnder(pathname, link.href) ? tone.accentText : tone.serviceLink}`}
+              className={serviceLinkClass(isUnder(pathname, link.href))}
             >
               {link.name}
             </Link>
@@ -371,7 +390,7 @@ const Navbar = () => {
                 background, so bar and panel read as one surface. */}
             <div
               className={`absolute inset-0 -z-10 backdrop-blur-[12px] transition-colors duration-300 ease-in-out ${openMegaMenu
-                ? isNavbarLight ? "bg-white/95" : "bg-black/70"
+                ? isNavbarLight ? "bg-white/80" : "bg-black/70"
                 : isNavbarLight ? "bg-white/80 shadow-md" : "bg-black/10"
                 }`}
             />
@@ -379,9 +398,8 @@ const Navbar = () => {
             {/* Not positioned: the mega panels anchor to the full-width row. */}
             <ul className="flex items-center gap-3 xl:gap-6 text-[16px] xl:text-[18px] font-medium leading-[1.2]">
               {NAV_LINKS.map((entry) => {
-                // While a mega menu is open only its trigger is lit (as in Figma),
-                // so the current page's highlight steps aside until it closes.
-                const isActive = isEntryActive(entry, pathname) && !openMegaMenu;
+                // The current page stays lit while a mega menu is open too.
+                const isActive = isEntryActive(entry, pathname);
 
                 if (!entry.mega) {
                   return (
@@ -560,7 +578,7 @@ const Navbar = () => {
                               </button>
                               {isGroupOpen && (
                                 <ul className="pl-4 pb-2 text-[15px]">
-                                  {group.items.map((item) => (
+                                  {navMenuItems(group).map((item) => (
                                     <li key={item.href}>
                                       <Link href={item.href} onClick={closeMenu} aria-current={isUnder(pathname, item.href) ? "page" : undefined} className={subLinkClass(item.href)}>
                                         {item.name}
