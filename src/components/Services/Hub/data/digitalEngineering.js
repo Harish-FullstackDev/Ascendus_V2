@@ -2,8 +2,8 @@
 // (/services/digital-engineering/). Copy follows the Ascendus content
 // playbook (sections 43-53) and the website blueprint.
 
-import heroImg from "@/assets/Services/FullStackDevelopment/hero.webp";
-import approachImg from "@/assets/Services/FullStackDevelopment/overview.webp";
+import heroImg from "@/assets/Services/WebApplications/hero.webp";
+import approachImg from "@/assets/Services/WebApplications/methodology.webp";
 
 export const CTA = "Scope a Digital Engineering Project";
 
