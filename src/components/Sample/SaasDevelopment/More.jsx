@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { KeyRound, Play, RotateCcw, ScrollText, ShieldCheck } from "lucide-react";
-import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "../DigitalEngineering/Common";
+import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import buildPhoto from "@/assets/Services/SapTm/hero.webp";
 import teamPhoto from "@/assets/Careers/collaborative-teams.webp";
 

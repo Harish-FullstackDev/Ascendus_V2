@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Minus, Plus } from "lucide-react";
 
 // Shared pieces for the Digital Engineering sample pages (same family as the
 // Custom Software sample): section padding, heading with its blue phrase, the
@@ -100,4 +102,74 @@ export function Tag({ tone = "blue", children, className = "" }) {
         amber: "bg-[#FDF3E3] text-[#8A5300]",
     };
     return <span className={`inline-block whitespace-nowrap rounded-[4px] px-2 py-0.5 text-xs font-medium ${tones[tone]} ${className}`}>{children}</span>;
+}
+
+// ---------------------------------------------------------------------------
+// Template slots shared by every service page: related services and FAQ.
+// ---------------------------------------------------------------------------
+
+// Props: `items` ({ name, text, href }), `title` + `accent`, `lead`, `bg`.
+// Case studies are added here once approved; none are invented.
+export function RelatedServices({ items, title = "Related ", accent = "services", lead, bg = "bg-[#F3F6F9]" }) {
+    return (
+        <section className={`${section} ${bg}`}>
+            <div className="flex flex-col gap-10">
+                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                    <Heading accent={accent} className="max-w-[560px]">{title}</Heading>
+                    {lead && <Lead className="max-w-[540px]">{lead}</Lead>}
+                </div>
+                <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {items.map((s) => (
+                        <li key={s.href}>
+                            <Link
+                                href={s.href}
+                                className="group flex h-full flex-col gap-3 rounded-ui-md border border-[#D3DAE2] bg-white p-5 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#2D8EC5] hover:shadow-[0px_10px_28px_rgba(10,58,82,0.10)]"
+                            >
+                                <span className="flex items-start justify-between gap-4">
+                                    <span className="text-lg font-medium leading-snug text-[#2E3033] transition-colors group-hover:text-[#0061AF]">{s.name}</span>
+                                    <ArrowUpRight aria-hidden strokeWidth={1.75} className="size-5 shrink-0 text-[#2D8EC5] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                                </span>
+                                <span className="text-base font-light leading-[1.5] text-[#55595E]">{s.text}</span>
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </section>
+    );
+}
+
+// Props: `items` ({ q, a }), `bg`.
+export function Faq({ items, bg = "bg-white" }) {
+    const [open, setOpen] = useState(0);
+    return (
+        <section className={`${section} ${bg}`}>
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+                <div className="flex flex-col gap-3 lg:col-span-4">
+                    <Heading accent="questions">Frequently asked </Heading>
+                    <Lead>Something else on your mind? Ask it in the consultation.</Lead>
+                </div>
+                <ul className="flex flex-col border-t border-[#C9CFD6] lg:col-span-8">
+                    {items.map((f, i) => {
+                        const isOpen = open === i;
+                        return (
+                            <li key={f.q} className="border-b border-[#C9CFD6]">
+                                <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)} className="group flex min-h-14 w-full items-center justify-between gap-6 py-4 text-left">
+                                    <span className={`text-lg font-medium transition-colors sm:text-xl ${isOpen ? "text-[#0061AF]" : "text-[#2E3033] group-hover:text-[#0061AF]"}`}>{f.q}</span>
+                                    <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-[6px] border border-[#2D8EC5] text-[#2D8EC5] transition-colors group-hover:bg-[#2D8EC5] group-hover:text-white">
+                                        {isOpen ? <Minus className="size-4" /> : <Plus className="size-4" />}
+                                    </span>
+                                </button>
+                                <div className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                                    <p className="overflow-hidden pr-14 text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">
+                                        <span className="block pb-6">{f.a}</span>
+                                    </p>
+                                </div>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </div>
+        </section>
+    );
 }

@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import StickyHero from "@/components/CommonComponents/StickyHero";
 import PageCta from "@/components/CommonComponents/PageCta";
-import { HeroBackground, HeroText } from "@/components/Sample/DigitalEngineering/Common";
+import { HeroBackground, HeroText } from "@/components/Services/DigitalEngineering/Common";
 import { AfterLaunch, Discovery, MvpCut, Tenancy } from "@/components/Sample/SaasDevelopment/Sections";
 import { Capabilities, Releases, Roadmap, TenantConsole } from "@/components/Sample/SaasDevelopment/More";
 import heroBg from "@/assets/Services/GrowWithSap/who-for-bg.webp";

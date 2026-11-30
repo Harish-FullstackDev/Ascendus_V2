@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Bell, Camera, Check, ClipboardList, FileText, Keyboard, MapPin, PenLine, QrCode, Truck, Inbox, Smartphone, Server, WifiOff, RefreshCw } from "lucide-react";
-import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "../DigitalEngineering/Common";
+import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import techPhoto from "@/assets/Solutions/HumanCapitalManagement/AI_Intelligent_Assistants.webp";
 import supplierPhoto from "@/assets/Services/RoboticProcessAutomation/use-case-supply-chain.webp";
 import customerPhoto from "@/assets/Services/EInvoicing/why-e-invoicing-bg.webp";

@@ -61,7 +61,11 @@ const STATIC_SECTIONS: { priority: number; changeFrequency: 'weekly' | 'monthly'
       // Digital engineering
       '/services/digital-engineering/custom-software',
       '/services/digital-engineering/web-applications',
+      '/services/digital-engineering/enterprise-applications',
       '/services/digital-engineering/ui-ux-design',
+      '/services/digital-engineering/quality-engineering',
+      '/services/digital-engineering/api-integration',
+      '/services/digital-engineering/application-modernisation',
       // Digital transformation
       '/services/digital-transformation/ai-automation',
       '/services/digital-transformation/data-analytics',

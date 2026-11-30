@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import StickyHero from "@/components/CommonComponents/StickyHero";
 import PageCta from "@/components/CommonComponents/PageCta";
-import { HeroBackground, HeroText } from "@/components/Sample/DigitalEngineering/Common";
+import { HeroBackground, HeroText } from "@/components/Services/DigitalEngineering/Common";
 import { FieldGap, JobFlow, PlatformChoice, UserContext } from "@/components/Sample/MobileApplications/Sections";
 import { Capabilities, FieldUx, OfflineSync, TestRelease } from "@/components/Sample/MobileApplications/More";
 import "@/components/Sample/MobileApplications/mobile-applications.css";

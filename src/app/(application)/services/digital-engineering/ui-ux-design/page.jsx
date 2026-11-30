@@ -4,21 +4,21 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/digital-engineering/ui-ux-design/" },
-  description: "UI/UX design services covering user research, wireframing, prototyping, visual design and usability testing for intuitive enterprise and customer-facing apps.",
+  description: "Enterprise software can reflect system complexity rather than the user's actual task. Research, journey mapping, information architecture, wireframes, design systems and usability review.",
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Ascendus",
-    title: "UI/UX Design Services in Saudi Arabia & UAE | Ascendus",
-    description: "UI/UX design services covering user research, wireframing, prototyping, visual design and usability testing for intuitive enterprise and customer-facing apps.",
+    title: "UI UX Design Services for Enterprise Applications | Ascendus",
+    description: "Enterprise software can reflect system complexity rather than the user's actual task. Research, journey mapping, information architecture, wireframes, design systems and usability review.",
     url: "/services/digital-engineering/ui-ux-design/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "UI/UX Design Services in Saudi Arabia & UAE",
+  title: "UI UX Design Services for Enterprise Applications",
   twitter: {
     card: "summary_large_image",
-    title: "UI/UX Design Services in Saudi Arabia & UAE | Ascendus",
-    description: "UI/UX design services covering user research, wireframing, prototyping, visual design and usability testing for intuitive enterprise and customer-facing apps.",
+    title: "UI UX Design Services for Enterprise Applications | Ascendus",
+    description: "Enterprise software can reflect system complexity rather than the user's actual task. Research, journey mapping, information architecture, wireframes, design systems and usability review.",
     images: ["/og-image.png?v=4"],
   },
 };
