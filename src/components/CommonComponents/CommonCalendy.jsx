@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import dynamic from "next/dynamic";
+import { track } from "@/lib/analytics";
 
 // react-calendly is loaded only when the modal first opens, so the dozens of
 // pages that include a booking CTA don't ship it in their initial bundle.
@@ -37,6 +38,10 @@ export default function CalendlyModal({
 }) {
   useEffect(() => {
     if (isOpen) {
+      // Every "book a call" CTA opens this modal, so opening it counts as a
+      // consultation click. The completed booking is tracked separately
+      // (meeting_booking, in components/Analytics/Analytics.jsx).
+      track("consultation_click", { cta_type: "calendly_modal" });
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';

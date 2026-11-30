@@ -5,6 +5,7 @@ import CookieConsent from "../components/Cookies/CookieConsent";
 import TypographyGuard from "../components/TypographyGuard";
 import MotionProvider from "../components/CommonComponents/MotionProvider";
 import ContactUsButton from "../components/Contactusbutton/contact_us_button";
+import Analytics from "../components/Analytics/Analytics";
 import { generateOrganizationSchema, generateWebsiteSchema } from "@/lib/seo";
 import { Metadata, Viewport } from "next";
 import { SITE_URL } from "@/lib/siteUrl";
@@ -118,6 +119,7 @@ export default async function RootLayout({
           {/* <ScrollToTop /> */}
           {/* <ContactUsButton /> */}
           <CookieConsent />
+          <Analytics />
           <TypographyGuard />
         </MotionProvider>
       </body>

@@ -25,6 +25,28 @@ function splitFullName(fullName) {
   return { firstName: parts[0], lastName: parts.slice(1).join(' ') };
 }
 
+// Attribution the form sends from src/lib/analytics.js. Only these keys are
+// kept, as short strings, so the stored JSON stays small and predictable.
+const ATTRIBUTION_KEYS = ['landing_page', 'referrer', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
+
+function cleanAttribution(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const key of ATTRIBUTION_KEYS) {
+    if (typeof raw[key] === 'string' && raw[key].trim()) out[key] = raw[key].trim().slice(0, 300);
+  }
+  return out;
+}
+
+// SAP / E-Invoicing / general, matching leadTypeFor() in src/lib/analytics.js,
+// so CRM reports and GA4 lead events use the same split.
+function leadTypeFor(text) {
+  const name = text.toLowerCase();
+  if (name.includes('invoic') || name.includes('zatca')) return 'einvoicing';
+  if (name.includes('sap') || name.includes('s/4hana') || name.includes('successfactors') || name.includes('ariba')) return 'sap';
+  return 'general';
+}
+
 // POST /api/contact-us — capture a general enquiry from the /contact-us/ page.
 // Writes the same `leads` + `inquiries` pair as /api/contact, but with the
 // contact-us field set (job title, area of interest, attachment name) rather
@@ -34,7 +56,7 @@ export async function POST(req) {
     const body = await req.json();
 
     const fields = {};
-    for (const key of [...REQUIRED_FIELDS, 'attachmentName']) {
+    for (const key of [...REQUIRED_FIELDS, 'attachmentName', 'serviceCategory']) {
       const value = body[key];
       fields[key] = typeof value === 'string' ? value.trim() : '';
     }
@@ -93,6 +115,9 @@ export async function POST(req) {
         company: fields.company,
         country: fields.country,
         job_title: fields.jobTitle,
+        service_category: fields.serviceCategory || null,
+        lead_type: leadTypeFor(`${fields.serviceCategory} ${fields.areaOfInterest}`),
+        ...cleanAttribution(body.attribution),
       },
     });
 

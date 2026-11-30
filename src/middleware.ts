@@ -16,7 +16,7 @@ import { NextResponse, type NextRequest } from "next/server";
 //
 // Third parties allowed: Supabase (website + HRMS projects, data), Calendly
 // (booking widget), YouTube (video modal), Google Maps (contact map),
-// LinkedIn (post embeds). img-src allows any https image (Unsplash, CMS images).
+// LinkedIn (post embeds), Google Analytics (after consent). img-src allows any https image (Unsplash, CMS images).
 const isDev = process.env.NODE_ENV !== "production";
 
 function buildCsp(nonce: string) {
@@ -24,14 +24,15 @@ function buildCsp(nonce: string) {
     "default-src 'self'",
     // 'self' and the Calendly host are fallbacks for browsers without
     // 'strict-dynamic' support; modern browsers rely on the nonce.
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://assets.calendly.com${isDev ? " 'unsafe-eval'" : ""}`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://assets.calendly.com https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
     // Emotion/MUI inject <style> tags and framer-motion sets style attributes,
     // so inline styles stay allowed.
     "style-src 'self' 'unsafe-inline' https://assets.calendly.com",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
     "media-src 'self' blob:",
-    `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://calendly.com https://*.calendly.com${isDev ? " ws:" : ""}`,
+    // Google Analytics 4 sends hits to these hosts (loaded only after cookie consent).
+    `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://calendly.com https://*.calendly.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com${isDev ? " ws:" : ""}`,
     "frame-src https://calendly.com https://*.calendly.com https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com https://www.linkedin.com",
     "object-src 'none'",
     "base-uri 'self'",
