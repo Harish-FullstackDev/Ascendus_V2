@@ -1,32 +1,38 @@
-import ServiceComingSoon from "@/components/Services/ComingSoon/ServiceComingSoon";
-import { generateBreadcrumbSchema } from "@/lib/seo";
+import PageClient from "./PageClient";
+import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
-// Placeholder until this page has content: kept out of the index and sitemap.
+const description =
+  "Microsoft 365 consulting in Saudi Arabia and the UAE: environment assessment, Teams and SharePoint use cases, access and governance, and adoption planning.";
+
 export const metadata = {
   alternates: { canonical: "/services/microsoft/microsoft-365/" },
-  description: "Microsoft 365 services for productivity, collaboration and secure communication across your organisation. Full details are coming soon; book a consultation.",
+  description,
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Ascendus",
-    title: "Microsoft 365 Services | Ascendus",
-    description: "Microsoft 365 services for productivity, collaboration and secure communication across your organisation. Full details are coming soon; book a consultation.",
+    title: "Microsoft 365 Consulting Services | Ascendus",
+    description,
     url: "/services/microsoft/microsoft-365/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  robots: { index: false, follow: true },
-  title: "Microsoft 365 Services",
+  title: "Microsoft 365 Consulting Services",
   twitter: {
     card: "summary_large_image",
-    title: "Microsoft 365 Services | Ascendus",
-    description: "Microsoft 365 services for productivity, collaboration and secure communication across your organisation. Full details are coming soon; book a consultation.",
+    title: "Microsoft 365 Consulting Services | Ascendus",
+    description,
     images: ["/og-image.png?v=4"],
   },
 };
 
 export default function Page() {
   const breadcrumbSchema = generateBreadcrumbSchema(buildBreadcrumbItems("/services/microsoft/microsoft-365/"));
+  const serviceSchema = generateServiceSchema({
+    name: "Microsoft 365 Consulting",
+    description,
+    url: "/services/microsoft/microsoft-365/",
+  });
 
   return (
     <>
@@ -34,7 +40,11 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ServiceComingSoon category="Microsoft & Cloud Solutions" title="Microsoft 365" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <PageClient />
     </>
   );
 }

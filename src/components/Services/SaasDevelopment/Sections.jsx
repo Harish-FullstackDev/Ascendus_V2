@@ -6,7 +6,7 @@ import { AlertTriangle, ArrowDown, ArrowUp, Check, FileSearch, GitBranch, Layers
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "../DigitalEngineering/Common";
 import discoveryPhoto from "@/assets/Services/MicrosoftAms/why-choose-ams.webp";
 
-// SaaS Development sample (playbook section 47). One example product runs down
+// SaaS Development page (playbook section 47). One example product runs down
 // the page: a supplier onboarding platform sold to procurement teams, where
 // every customer company is a tenant.
 

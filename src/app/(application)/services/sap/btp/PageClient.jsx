@@ -4,9 +4,9 @@ import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import StickyHero from "@/components/CommonComponents/StickyHero";
 import PageCta from "@/components/CommonComponents/PageCta";
-import { Capabilities, CleanCore, HeroBackground, HeroText, Matrix, Statement } from "@/components/Sample/SapBtp/Sections";
-import { DeliveryRoute, MarketBand } from "@/components/Sample/SapBtp/More";
-import "@/components/Sample/SapBtp/sap-btp.css";
+import { Capabilities, CleanCore, HeroBackground, HeroText, Matrix, Statement } from "@/components/Services/SapBtp/Sections";
+import { DeliveryRoute, MarketBand } from "@/components/Services/SapBtp/More";
+import "@/components/Services/SapBtp/sap-btp.css";
 
 // Middle sections alternate white / #F3F6F9; only the hero, CTA and footer
 // are dark.

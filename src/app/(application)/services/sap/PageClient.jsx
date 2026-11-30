@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import StickyHero from "@/components/CommonComponents/StickyHero";
 import PageCta from "@/components/CommonComponents/PageCta";
-import { Chapters, HeroBackground, HeroText, Landscape, Problems } from "@/components/Sample/SapOverview/Sections";
+import { Chapters, HeroBackground, HeroText, Landscape, Problems } from "@/components/Services/SapOverview/Sections";
 
 // Middle sections alternate white / #F3F6F9; only the hero, CTA and footer
 // are dark.
@@ -20,7 +20,7 @@ export default function PageClient() {
             <PageCta
                 title="Discuss Your SAP Requirements."
                 description="Tell us what needs to improve, from one support backlog to a full S/4HANA programme. We will help frame the next step."
-                ctaLabel="Book a Consultation"
+                ctaLabel="Discuss Your SAP Requirements"
                 href="/contact/"
             />
             <Footer />

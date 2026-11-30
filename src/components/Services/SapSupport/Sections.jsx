@@ -8,7 +8,7 @@ import { BookOpenText, BookX, Bug, ClipboardCheck, ListChecks, Repeat, ScanSearc
 import heroBg from "@/assets/Services/MicrosoftMigration/why-migrate-band.webp";
 import problemsImg from "@/assets/Services/SapAms/hero.webp";
 
-// SAP Support & Maintenance sample. Copy follows playbook section 18.
+// SAP Support & Maintenance page. Copy follows playbook section 18.
 
 const pad = "px-8 sm:px-[64px]";
 const ease = [0.16, 1, 0.3, 1];
@@ -38,7 +38,7 @@ export function HeroText() {
                 <nav aria-label="Breadcrumb" className="text-sm text-white/80 sm:text-base">
                     <Link href="/services/" className="hover:text-white">Services</Link>
                     <span aria-hidden className="px-2 text-white/40">/</span>
-                    <Link href="/sample/services/sap/" className="hover:text-white">SAP</Link>
+                    <Link href="/services/sap/" className="hover:text-white">SAP</Link>
                     <span aria-hidden className="px-2 text-white/40">/</span>
                     <span aria-current="page" className="text-white">Support &amp; Maintenance</span>
                 </nav>

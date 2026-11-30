@@ -1,4 +1,4 @@
-/* SAP BTP sample: current running along the BTP connectors in the clean-core
+/* SAP BTP page: current running along the BTP connectors in the clean-core
    diagram, one short dash travelling each line on a 3s loop. */
 .btp-current {
   stroke-dashoffset: 126;

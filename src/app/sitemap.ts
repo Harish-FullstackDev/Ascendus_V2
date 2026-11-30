@@ -10,7 +10,7 @@ import { SITE_URL } from '@/lib/siteUrl';
 // slash; one is added below to match the canonical URLs (trailingSlash is on).
 //
 // Keep noindex pages OUT of this list: service pages that still render
-// ServiceComingSoon (including the /services/sap, /microsoft,
+// ServiceComingSoon (including the /microsoft,
 // /digital-engineering and /digital-transformation hubs), /sample/*,
 // /thank-you, /launching-soon, /under, /notfound, /sst-errors and the
 // /careers apply / my-applications / saved-jobs pages. When a placeholder
@@ -39,6 +39,9 @@ const STATIC_SECTIONS: { priority: number; changeFrequency: 'weekly' | 'monthly'
     paths: [
       '/services',
       // SAP
+      '/services/sap',
+      '/services/sap/btp',
+      '/services/sap/support-maintenance',
       '/services/sap/s4hana-transformation',
       '/services/sap/implementation',
       '/services/sap/migration-conversion',
@@ -50,6 +53,7 @@ const STATIC_SECTIONS: { priority: number; changeFrequency: 'weekly' | 'monthly'
       '/services/sap/analytics-reporting',
       '/services/sap/time-and-material',
       // Microsoft & cloud
+      '/services/microsoft/microsoft-365',
       '/services/microsoft/azure',
       '/services/microsoft/dynamics-365',
       '/services/microsoft/power-bi-analytics',
@@ -60,6 +64,8 @@ const STATIC_SECTIONS: { priority: number; changeFrequency: 'weekly' | 'monthly'
       '/services/microsoft/google-cloud',
       // Digital engineering
       '/services/digital-engineering/custom-software',
+      '/services/digital-engineering/mobile-applications',
+      '/services/digital-engineering/saas-development',
       '/services/digital-engineering/web-applications',
       '/services/digital-engineering/ui-ux-design',
       // Digital transformation

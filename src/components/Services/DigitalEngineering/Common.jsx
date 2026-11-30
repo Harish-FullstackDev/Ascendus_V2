@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 
-// Shared pieces for the Digital Engineering sample pages (same family as the
-// Custom Software sample): section padding, heading with its blue phrase, the
+// Shared pieces for the Digital Engineering service pages (same family as the
+// Custom Software page): section padding, heading with its blue phrase, the
 // light lead paragraph, the sticky-hero background and hero copy.
 
 export const pad = "px-8 sm:px-[64px]";
