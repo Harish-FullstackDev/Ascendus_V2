@@ -5,8 +5,8 @@ import Footer from "@/components/Footer/Footer";
 import StickyHero from "@/components/CommonComponents/StickyHero";
 import PageCta from "@/components/CommonComponents/PageCta";
 import { HeroBackground, HeroText } from "@/components/Services/DigitalEngineering/Common";
-import { AfterLaunch, Discovery, MvpCut, Tenancy } from "@/components/Sample/SaasDevelopment/Sections";
-import { Capabilities, Releases, Roadmap, TenantConsole } from "@/components/Sample/SaasDevelopment/More";
+import { AfterLaunch, Discovery, MvpCut, Tenancy } from "@/components/Services/SaasDevelopment/Sections";
+import { Capabilities, Releases, Roadmap, TenantConsole } from "@/components/Services/SaasDevelopment/More";
 import heroBg from "@/assets/Services/GrowWithSap/who-for-bg.webp";
 
 // One example product runs down the page: a supplier onboarding platform sold
@@ -40,7 +40,7 @@ export default function PageClient() {
             <PageCta
                 title="Explore Your SaaS Product Idea."
                 description="Bring the idea and who it is for. We will help you find the smallest version worth building and the foundations it needs."
-                ctaLabel="Book a Consultation"
+                ctaLabel="Scope a Digital Engineering Project"
                 href="/contact/"
             />
             <Footer />

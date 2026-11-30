@@ -98,6 +98,8 @@ const nextConfig = {
         'cyber-security': 'digital-transformation/cybersecurity',
         'internet-of-things': 'digital-transformation/iot',
       }).map(([from, to]) => ({ source: `/services/${from}`, destination: `/services/${to}/`, permanent: true })),
+      // Sample review pages, now live at the same path without /sample.
+      { source: '/sample/services/:path*', destination: '/services/:path*/', permanent: true },
     ].map(withOptionalSlash);
     return [
       ...permanent,

@@ -9,7 +9,7 @@ import supplierPhoto from "@/assets/Services/RoboticProcessAutomation/use-case-s
 import customerPhoto from "@/assets/Services/EInvoicing/why-e-invoicing-bg.webp";
 import employeePhoto from "@/assets/Services/MicrosoftAms/hero.webp";
 
-// Mobile Application Development sample (playbook section 49). One example job
+// Mobile Application Development page (playbook section 49). One example job
 // runs down the page: a technician's chiller service visit, from paper job
 // sheet to an app connected to the maintenance system.
 

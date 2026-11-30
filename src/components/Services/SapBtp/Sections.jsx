@@ -38,7 +38,7 @@ export function HeroText() {
                 <nav aria-label="Breadcrumb" className="text-sm sm:text-base text-white/80">
                     <Link href="/services/" className="hover:text-white">Services</Link>
                     <span aria-hidden className="px-2 text-white/40">/</span>
-                    <Link href="/sample/services/sap/" className="hover:text-white">SAP</Link>
+                    <Link href="/services/sap/" className="hover:text-white">SAP</Link>
                     <span aria-hidden className="px-2 text-white/40">/</span>
                     <span aria-current="page" className="text-white">SAP BTP</span>
                 </nav>

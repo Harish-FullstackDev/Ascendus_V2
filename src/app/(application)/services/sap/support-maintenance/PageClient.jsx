@@ -4,10 +4,10 @@ import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import StickyHero from "@/components/CommonComponents/StickyHero";
 import PageCta from "@/components/CommonComponents/PageCta";
-import { Coverage, HeroBackground, HeroText, Problems } from "@/components/Sample/SapSupport/Sections";
-import { EngagementModels, Governance } from "@/components/Sample/SapSupport/More";
-import Process from "@/components/Sample/SapSupport/Process";
-import { Statement } from "@/components/Sample/SapBtp/Sections";
+import { Coverage, HeroBackground, HeroText, Problems } from "@/components/Services/SapSupport/Sections";
+import { EngagementModels, Governance } from "@/components/Services/SapSupport/More";
+import Process from "@/components/Services/SapSupport/Process";
+import { Statement } from "@/components/Services/SapBtp/Sections";
 
 // Middle sections alternate white / #F3F6F9; only the hero, CTA and footer
 // are dark.
@@ -29,7 +29,7 @@ export default function PageClient() {
             <PageCta
                 title="Talk to an SAP Support Specialist."
                 description="Tell us what keeps coming back in your SAP environment, and we will show you where structure will help first."
-                ctaLabel="Book a Consultation"
+                ctaLabel="Discuss Your SAP Support Requirements"
                 href="/contact/"
             />
             <Footer />

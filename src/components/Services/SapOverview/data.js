@@ -1,4 +1,4 @@
-// SAP & Enterprise Applications sample page. Every line of copy comes from the
+// SAP & Enterprise Applications service page. Every line of copy comes from the
 // Ascendus content playbook (sections 13-26); nothing here claims more.
 
 import assessImg from "@/assets/Services/SapMigration/overview.webp";
@@ -13,9 +13,9 @@ export const SERVICES = {
   implementation: S("SAP Implementation", "/services/sap/implementation/"),
   migration: S("SAP Migration & System Conversion", "/services/sap/migration-conversion/"),
   ams: S("SAP Application Management Services", "/services/sap/application-management/"),
-  support: S("SAP Support & Maintenance", "/sample/services/sap/support-maintenance/"),
+  support: S("SAP Support & Maintenance", "/services/sap/support-maintenance/"),
   rollout: S("SAP Rollout Services", "/services/sap/rollout-services/"),
-  btp: S("SAP BTP", "/sample/services/sap/btp/"),
+  btp: S("SAP BTP", "/services/sap/btp/"),
   integration: S("SAP Integration", "/services/sap/integration/"),
   ariba: S("SAP Ariba", "/services/sap/ariba/"),
   successfactors: S("SAP SuccessFactors", "/services/sap/successfactors/"),

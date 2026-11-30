@@ -1,4 +1,4 @@
-/* Mobile sample: one small packet travelling the API link while there is
+/* Mobile page: one small packet travelling the API link while there is
    signal (down on phones, across from lg). */
 .ms-pulse { animation: ms-pulse-y 1.6s linear infinite; }
 @media (min-width: 1024px) { .ms-pulse { animation-name: ms-pulse-x; } }

@@ -7,7 +7,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { FileSpreadsheet, Keyboard, Mail, MoveHorizontal, RefreshCw } from "lucide-react";
 import heroBg from "@/assets/Services/SoftwareDevelopment/hero.webp";
 
-// Custom Software Development sample. The page follows one example the whole
+// Custom Software Development page. The page follows one example the whole
 // way down: a purchase request process that has outgrown its tools. Copy is
 // from playbook section 44, with sections 9 to 11 for delivery and governance.
 
