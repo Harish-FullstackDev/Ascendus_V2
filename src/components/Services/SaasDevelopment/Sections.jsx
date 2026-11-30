@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertTriangle, ArrowDown, ArrowUp, Check, FileSearch, GitBranch, Layers } from "lucide-react";
-import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "../DigitalEngineering/Common";
+import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import discoveryPhoto from "@/assets/Services/MicrosoftAms/why-choose-ams.webp";
 
 // SaaS Development page (playbook section 47). One example product runs down

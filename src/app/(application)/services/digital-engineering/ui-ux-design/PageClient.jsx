@@ -2,48 +2,51 @@
 
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
+import StickyHero from "@/components/CommonComponents/StickyHero";
+import PageCta from "@/components/CommonComponents/PageCta";
+import { Faq, HeroBackground, HeroText, RelatedServices } from "@/components/Services/DigitalEngineering/Common";
+import { Approach, Challenges, Offerings, Outcomes } from "@/components/Services/UiUxDesign/Sections";
+import { FAQ, Industries, Methodology, Platforms, RELATED } from "@/components/Services/UiUxDesign/More";
+import heroBg from "@/assets/Services/UiUxDesign/hero.webp";
 
-import Hero from "@/components/Services/UiUxDesign/Hero";
-import HeroText from "@/components/Services/UiUxDesign/HeroText";
-import UiUxIntro from "@/components/Services/UiUxDesign/UiUxIntro";
-import WhyUiUx from "@/components/Services/UiUxDesign/WhyUiUx";
-import UiUxBusinessImpact from "@/components/Services/UiUxDesign/UiUxBusinessImpact";
-import UiUxServices from "@/components/Services/UiUxDesign/UiUxServices";
-import UiUxProcess from "@/components/Services/UiUxDesign/UiUxProcess";
-import UiUxFaq from "@/components/Services/UiUxDesign/UiUxFaq";
-import ReadyToTransform from "@/components/Services/UiUxDesign/ReadyToTransform";
-
-const page = () => {
+// UI/UX Design (playbook section 51), on the standard service page template:
+// challenges, solution and capabilities, offerings, outcomes, platforms,
+// industries, methodology, related services, FAQ, consultation CTA. One
+// example runs through it: a manager approving a supplier invoice.
+export default function PageClient() {
     return (
-        <div className="min-h-screen bg-white flex flex-col font-sans">
+        <div className="flex min-h-screen flex-col bg-white font-switzer">
             <Navbar />
-
-            <div className="relative -mt-[64px] lg:-mt-[68px] h-[680px] sm:h-[200vh]">
-                <div className="sticky top-0 h-[340px] sm:h-screen z-0">
-                    <Hero />
-                </div>
-
-                <div className="absolute inset-x-0 top-0 h-[340px] sm:h-screen z-[5]">
-                    <HeroText />
-                </div>
-            </div>
-            <div className="relative z-10 -mt-[340px] sm:-mt-[100vh] bg-white">
-                <UiUxIntro />
-                <WhyUiUx />
-                <UiUxBusinessImpact />
-                <UiUxServices />
-                <UiUxProcess />
-                <UiUxFaq />
-            </div>
-
-            <ReadyToTransform
-                title="Design Experiences People Love."
-                description="Create intuitive digital experiences that improve usability and engagement."
-                buttonLabel="Scope a Digital Engineering Project"
+            <StickyHero
+                background={<HeroBackground src={heroBg} position="object-[50%_60%]" />}
+                overlay={
+                    <HeroText
+                        crumb="UI/UX Design"
+                        title="Make complex digital workflows "
+                        accent="easier to use"
+                        intro="Enterprise software can reflect system complexity rather than the user's actual task. We start from the people and the process, then shape the screens around them."
+                        primary={{ label: "Improve your application experience", href: "/contact/" }}
+                        secondary={{ label: "See how we design", href: "#approach" }}
+                    />
+                }
+            >
+                <Challenges />
+                <Approach />
+                <Offerings />
+                <Outcomes />
+                <Platforms />
+                <Industries />
+                <Methodology />
+                <RelatedServices items={RELATED} lead="Design is usually the first step. These services take it into a working product." />
+                <Faq items={FAQ} />
+            </StickyHero>
+            <PageCta
+                title="Improve Your Application Experience."
+                description="Show us the screen people avoid. We will show you where the time goes and what to change first."
+                ctaLabel="Book a Consultation"
+                href="/contact/"
             />
             <Footer />
         </div>
     );
-};
-
-export default page;
+}

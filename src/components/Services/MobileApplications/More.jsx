@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Camera, Check, Minus, Plus, Wifi, WifiOff } from "lucide-react";
-import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "../DigitalEngineering/Common";
+import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import uxPhoto from "@/assets/Solutions/Procurement/strategic-sourcing.webp";
 import teamPhoto from "@/assets/Services/EInvoicing/benefits.webp";
 
