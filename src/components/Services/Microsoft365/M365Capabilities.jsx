@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { m as motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import assessmentImg from "@/assets/Services/MicrosoftAms/tier-functional.webp";
 import useCasesImg from "@/assets/Services/MicrosoftRollout/outcomes.webp";
 import accessImg from "@/assets/Services/MicrosoftAms/tier-technical.webp";
@@ -52,27 +52,36 @@ function Points({ points, dark = false }) {
     );
 }
 
+const COUNT = CAPABILITIES.length;
+
 // The dealt moment (pinned chapters): on desktop the section holds on screen
 // while the page scrolls through it; the four capabilities open one at a time
-// on the left and the photo on the right crossfades to each one. Clicking a
-// title jumps straight to it. Phones and reduced motion get a plain list.
+// on the left (each title's rule fills as its chapter is read) and the photo on
+// the right crossfades to each one. Clicking a title scrolls to its chapter.
+// Phones get a plain list. Reduced motion keeps the layout without the pin:
+// titles switch the chapter on click.
 export default function M365Capabilities() {
     const track = useRef(null);
-    const [active, setActive] = useState(0);
-    const activeIndex = active;
-    const setActiveIndex = setActive;
+    const reduceMotion = useReducedMotion();
+    // Scroll progress through the pinned track, 0 to COUNT (chapter index plus
+    // how far through that chapter the reader is).
+    const [progress, setProgress] = useState(0);
+    const active = Math.min(COUNT - 1, Math.floor(progress));
     const current = CAPABILITIES[active];
 
     useEffect(() => {
+        if (reduceMotion) return undefined;
         let frame = 0;
         const update = () => {
             frame = 0;
             const node = track.current;
-            if (!node) return;
+            // offsetParent is null while the desktop block is hidden (phones).
+            if (!node || !node.offsetParent) return;
             const rect = node.getBoundingClientRect();
             const travel = Math.max(1, rect.height - window.innerHeight);
-            const progress = Math.min(0.999, Math.max(0, -rect.top / travel));
-            setActive(Math.floor(progress * CAPABILITIES.length));
+            const ratio = Math.min(0.9999, Math.max(0, -rect.top / travel));
+            // Round to 1/100 of a chapter so small scrolls don't re-render.
+            setProgress(Math.round(ratio * COUNT * 100) / 100);
         };
         const onScroll = () => {
             if (!frame) frame = requestAnimationFrame(update);
@@ -85,27 +94,21 @@ export default function M365Capabilities() {
             window.removeEventListener("resize", onScroll);
             cancelAnimationFrame(frame);
         };
-    }, []);
+    }, [reduceMotion]);
 
-    // Scroll the page to the point where chapter `index` is open.
+    // Scroll the page to the point where chapter `index` is open, a little past
+    // its start so the rule shows it has begun.
     const jumpTo = (index) => {
+        if (reduceMotion) {
+            setProgress(index);
+            return;
+        }
         const node = track.current;
         if (!node) return;
         const travel = node.offsetHeight - window.innerHeight;
-        const top = node.getBoundingClientRect().top + window.scrollY + (travel * (index + 0.5)) / CAPABILITIES.length;
+        const top = node.getBoundingClientRect().top + window.scrollY + (travel * (index + 0.1)) / COUNT;
         window.scrollTo({ top, behavior: "smooth" });
     };
-
-    const heading = (
-        <div className="flex flex-col gap-2">
-            <h2 className="text-2xl font-medium text-[#2E3033] sm:text-[32px] leading-tight">
-                What we <span className="text-[#2D8EC5]">deliver</span>
-            </h2>
-            <p className="text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">
-                Four capabilities that bring structure and control to your Microsoft 365 environment.
-            </p>
-        </div>
-    );
 
     return (
         <section id="m365-capabilities" className="w-full scroll-mt-24 bg-white py-10 sm:py-16 flex flex-col gap-10 sm:gap-14">
@@ -138,20 +141,36 @@ export default function M365Capabilities() {
                 ))}
             </div>
 
-            {/* Desktop */}
-            <div className="hidden lg:flex w-full pl-[64px] items-stretch">
+            {/* Desktop: the tall track gives the scroll distance; the inner
+                block sticks to the viewport while the track passes. */}
+            <div
+                ref={track}
+                className="hidden lg:block relative"
+                style={reduceMotion ? undefined : { height: `${100 + COUNT * 70}vh` }}
+            >
+            <div className={`${reduceMotion ? "" : "sticky top-0 h-screen"} flex items-center`}>
+            <div className="flex w-full pl-[64px] items-stretch">
                 <div className="flex flex-col justify-between w-[38%] pr-10 shrink-0">
                     {CAPABILITIES.map((item, index) => {
-                        const isActive = index === activeIndex;
+                        const isActive = index === active;
+                        // How much of this chapter has been read, 0 to 1.
+                        const fill = reduceMotion
+                            ? (isActive ? 1 : 0)
+                            : Math.min(1, Math.max(0, progress - index));
                         return (
                             <button
                                 key={item.title}
                                 type="button"
-                                onMouseEnter={() => setActiveIndex(index)}
-                                onClick={() => setActiveIndex(index)}
-                                aria-pressed={isActive}
-                                className={`text-left w-full py-4 px-5 border-l-[3px] transition-colors ${isActive ? "border-[#2d8ec5]" : "border-[#6c6c6c]/40"}`}
+                                onClick={() => jumpTo(index)}
+                                aria-current={isActive ? "step" : undefined}
+                                className="relative text-left w-full py-4 px-5"
                             >
+                                <span aria-hidden className="absolute left-0 top-0 h-full w-[3px] bg-[#6c6c6c]/25" />
+                                <span
+                                    aria-hidden
+                                    className="absolute left-0 top-0 h-full w-[3px] origin-top bg-[#2d8ec5]"
+                                    style={{ transform: `scaleY(${fill})` }}
+                                />
                                 <span className={`block text-sm mb-1 transition-colors ${isActive ? "text-[#2D8EC5]" : "text-[#6c6c6c]/60"}`}>
                                     0{index + 1}
                                 </span>
@@ -163,7 +182,7 @@ export default function M365Capabilities() {
                     })}
                 </div>
 
-                <div className="relative w-[62%] aspect-[825/600] overflow-hidden rounded-l-ui-lg bg-[#1c5f85]">
+                <div className="relative w-[62%] aspect-[825/600] max-h-[calc(100vh-128px)] overflow-hidden rounded-l-ui-lg bg-[#1c5f85]">
                     <AnimatePresence initial={false}>
                         <motion.div
                             key={current.title}
@@ -194,6 +213,8 @@ export default function M365Capabilities() {
                         </AnimatePresence>
                     </div>
                 </div>
+            </div>
+            </div>
             </div>
         </section>
     );

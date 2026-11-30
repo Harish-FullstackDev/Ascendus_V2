@@ -1,0 +1,10 @@
+{
+ "page": null,
+ "dir": "d:\\Projects\\Ascendus_V2",
+ "kind": "service",
+ "start": "2026-11-29T08:16:09.506Z",
+ "by": "start.mjs",
+ "url": "http://localhost:5000/sample/services/sap/",
+ "category": "SAP consulting services",
+ "primary": "Discuss your SAP requirements"
+}

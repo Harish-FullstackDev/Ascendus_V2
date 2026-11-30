@@ -1,0 +1,2603 @@
+{
+ "start": "2026-11-29T08:16:09.506Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-29T08:33:28.597Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "block",
+   "reason": "a build is active in d:\\Projects\\Ascendus_V2, but no page was found in d:\\Projects\\Ascendus_V2, so nothing was checked. If you are stopping to ask the user some",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T08:40:31.160Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 61,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T08:49:08.177Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 60,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T08:56:02.066Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 59,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T08:56:54.199Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
+  },
+  {
+   "at": "2026-11-29T09:35:56.038Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T09:45:42.049Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T10:04:49.845Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T10:38:07.023Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T10:51:48.588Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T11:19:34.201Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T12:11:03.676Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T12:16:50.598Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "d:\\Projects\\Ascendus_V2",
+  "kind": "service",
+  "start": "2026-11-29T08:16:09.506Z",
+  "by": "start.mjs",
+  "url": "http://localhost:5000/sample/services/sap/",
+  "category": "SAP consulting services",
+  "primary": "Discuss your SAP requirements"
+ },
+ "setupTold": true,
+ "session": "bd1d7868-2a71-49ea-80db-84a5b7e33044",
+ "at": "2026-11-29T08:56:02.067Z",
+ "manual": true,
+ "roundKey": "608f0e9bc2477b88:71ca56c5",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "608f0e9bc2477b88",
+ "page": "http://localhost:5000/sample/services/sap/",
+ "found": {
+  "fails": [
+   {
+    "check": "empty-visual",
+    "where": "div.sap-ea.flex > footer.relative.bg-neutral-900 > div.relative.overflow-hidden > img.absolute.inset-x-0 \"ASCENDUS.91fef765.svg\"",
+    "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it",
+    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-visual"
+    ],
+    "wheres": [
+     "div.sap-ea.flex > footer.relative.bg-neutral-900 > div.relative.overflow-hidden > img.absolute.inset-x-0 \"ASCENDUS.91fef765.svg\""
+    ]
+   },
+   {
+    "check": "hero-fill",
+    "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(1) \"Transform your enterprise with SAP.\"",
+    "msg": "the next section shows on the first screen: it starts at 125px on a 900px screen (the hero ends at 68px)",
+    "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-fill"
+    ],
+    "wheres": [
+     "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(1) \"Transform your enterprise with SAP.\""
+    ]
+   },
+   {
+    "check": "flush",
+    "where": "div.grid.grid-cols-1 > div.overflow-hidden > div.sap-develop.relative > img.object-cover \"img: Riyadh at night, the city's main ro\"",
+    "msg": "its first line sits 0px under the top edge of section.w-full:nth-of-type(3), where the ground changes",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "flush"
+    ],
+    "wheres": [
+     "div.grid.grid-cols-1 > div.overflow-hidden > div.sap-develop.relative > img.object-cover \"img: Riyadh at night, the city's main ro\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section.w-full:nth-of-type(3) > div.grid.grid-cols-1 > div.overflow-hidden > div.sap-develop.relative",
+    "msg": "starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img.object-cover",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section.w-full:nth-of-type(3) > div.grid.grid-cols-1 > div.overflow-hidden > div.sap-develop.relative"
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "main#main-content > div.sap-ea.flex > footer.relative.bg-neutral-900 \"Industries Manufacturing Retail & Distri\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on a.transition-colors.duration-200",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "main#main-content > div.sap-ea.flex > footer.relative.bg-neutral-900 \"Industries Manufacturing Retail & Distri\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(1) \"Transform your enterprise with SAP.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(1) \"Transform your enterprise with SAP.\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full.border-t \"Where an ageing ERP holds the business b\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full.border-t \"Where an ageing ERP holds the business b\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#sap-services \"Thirteen SAP services, one accountable t\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#sap-services \"Thirteen SAP services, one accountable t\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(5) \"Discuss your SAP requirements.\"",
+    "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(5) \"Discuss your SAP requirements.\""
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(one screen)",
+    "msg": "3 button styles on one screen: square, fill #7d0c14 (\"Discuss your SAP requirements\"); soft, outline #6a7282 (\"Reject All\"); soft, fill #155dfc (\"Accept All\"); the odd one out: \"Accept All\"",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(one screen)"
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(the page)",
+    "msg": "4 button styles on the page: square, fill #7d0c14 x1 (\"Discuss your SAP requirements\"); soft, outline #6a7282 x1 (\"Reject All\"); soft, fill #155dfc x1 (\"Accept All\"); square, fill #e2e2e2 x1 (\"Start the conversation\")",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "cta",
+    "where": "main#main-content > div.sap-ea.flex > div.w-full",
+    "msg": "the hero has no button (the nav's does not count)",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "main#main-content > div.sap-ea.flex > div.w-full"
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.grid.flex-1 > ul.grid.grid-cols-1 > li.flex.flex-col:nth-of-type(1) > h3.font-normal \"An ageing ERP\"",
+    "msg": "\"An ageing ERP\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Costly customisations\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.grid.flex-1 > ul.grid.grid-cols-1 > li.flex.flex-col:nth-of-type(1) > h3.font-normal \"An ageing ERP\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "main.flex.flex-col > section.w-full:nth-of-type(5) > div.mx-auto.w-full > h2.font-normal \"Discuss your SAP requirements.\"",
+    "msg": "h2 headings in 3 sizes, 51.8px (\"From the first assessmen\") to 84px (x1.62)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "main.flex.flex-col > section.w-full:nth-of-type(5) > div.mx-auto.w-full > h2.font-normal \"Discuss your SAP requirements.\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.grid.flex-1 > ul.grid.grid-cols-1 > li.flex.flex-col > h3.font-normal \"Complex integrations\"",
+    "msg": "h3 headings in 2 sizes, 15px (\"Digital core\") to 28px (x1.87)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "div.grid.flex-1 > ul.grid.grid-cols-1 > li.flex.flex-col > h3.font-normal \"Complex integrations\""
+    ]
+   },
+   {
+    "check": "stagger",
+    "where": "main.flex.flex-col > section.w-full.border-t > div.mx-auto.w-full > ol.flex.flex-col \"Experience Extensions Integration Comple\"",
+    "msg": "6 rows start at 2 different left offsets (+0, +0, +84, +84, +84, +84px)",
+    "fix": "start every row of the list on one left edge",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "stagger"
+    ],
+    "wheres": [
+     "main.flex.flex-col > section.w-full.border-t > div.mx-auto.w-full > ol.flex.flex-col \"Experience Extensions Integration Comple\""
+    ]
+   },
+   {
+    "check": "stagger",
+    "where": "div.relative.z-10 > div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 \"Regional Office 7731 King Saud Ibn Abdul\"",
+    "msg": "3 rows start at 3 different left offsets (+0, +158, +151px)",
+    "fix": "start every row of the list on one left edge",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "stagger"
+    ],
+    "wheres": [
+     "div.relative.z-10 > div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 \"Regional Office 7731 King Saud Ibn Abdul\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div:nth-of-type(2) > div.relative.flex > ol.relative.mt-4 > span.pointer-events-none.absolute:nth-of-type(1)",
+    "msg": "left edge at 744px, 24px off a common edge of its section at 768px (6 elements, like span.sap-hatch.block); 2 more in this section off the grid too (span.pointer-events-none.absolute:nth-of-type(2) at 744px, span.sap-hatch.block at 780px)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div:nth-of-type(2) > div.relative.flex > ol.relative.mt-4 > span.pointer-events-none.absolute:nth-of-type(1)"
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "section#sap-services > div.mx-auto.w-full > div.grid.grid-cols-1:nth-of-type(1) > p \"Read it like a map legend: each service \"",
+    "msg": "left edge at 736px, 4px off a common edge of its section at 740px (3 elements, like h3.border-b.pb-3)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "section#sap-services > div.mx-auto.w-full > div.grid.grid-cols-1:nth-of-type(1) > p \"Read it like a map legend: each service \""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "a.group.flex > span.flex.items-start > span.flex.items-start > span.sap-link \"SAP Implementation\"",
+    "msg": "body text over a effect reads at 1.6:1 at its worst tenth (needs 4.5:1) (and 2 more like it: \"SAP Integration\", \"SAP SuccessFactors\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "a.group.flex > span.flex.items-start > span.flex.items-start > span.sap-link \"SAP Implementation\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "span.flex.flex-col > span.grid.duration-300 > span.overflow-hidden > span.block.pt-1:nth-of-type(1) \"Sales, service, commerce and fulfilment\"",
+    "msg": "a caption, label or muted line in #a25b60 on #e2e2e2 reads 3.84:1 (needs 4.5:1); 5 like it, like \"Applications and workf\", \"Finance, procurement, \", \"Procurement, people, s\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "span.flex.flex-col > span.grid.duration-300 > span.overflow-hidden > span.block.pt-1:nth-of-type(1) \"Sales, service, commerce and fulfilment\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "section.w-full.border-t > div.mx-auto.w-full > div.grid.grid-cols-1 > p \"Six problems we are asked about most, pl\"",
+    "msg": "body text in #8d2e35 on #e2e2e2 reads 6.28:1 (needs 7:1); 2 like it, like \"Read it like a map leg\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "section.w-full.border-t > div.mx-auto.w-full > div.grid.grid-cols-1 > p \"Six problems we are asked about most, pl\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.flex.flex-col > ol.flex.flex-col > li.grid.gap-4:nth-of-type(1) > span:nth-of-type(2) \"We assess the SAP landscape: processes, \"",
+    "msg": "body text in #8b2c33 on #d6d6d6 reads 5.75:1 (needs 7:1); 3 like it, like \"We define a transforma\", \"We support the environ\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.flex.flex-col > ol.flex.flex-col > li.grid.gap-4:nth-of-type(1) > span:nth-of-type(2) \"We assess the SAP landscape: processes, \""
+    ]
+   },
+   {
+    "check": "hole",
+    "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full.border-t \"Where an ageing ERP holds the business b\"",
+    "msg": "an empty hole 611x559px inside the section (62% of the screen's height), with content above and below it",
+    "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hole"
+    ],
+    "wheres": [
+     "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full.border-t \"Where an ageing ERP holds the business b\""
+    ]
+   },
+   {
+    "check": "photo-upscale",
+    "where": "div.grid.grid-cols-1 > div.overflow-hidden > div.sap-develop.relative > img.object-cover \"img: Riyadh at night, the city's main ro\"",
+    "msg": ": 792x528 shown at 840x900, blown up 1.70x",
+    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "photo-upscale"
+    ],
+    "wheres": [
+     "div.grid.grid-cols-1 > div.overflow-hidden > div.sap-develop.relative > img.object-cover \"img: Riyadh at night, the city's main ro\""
+    ]
+   },
+   {
+    "check": "street-number",
+    "where": "script[type=\"application/ld+json\"] \"7731 King Saud Ibn Abdulaziz Saud, 2839 \"",
+    "msg": "a streetAddress with a house number in the JSON-LD: \"7731 King Saud Ibn Abdulaziz Saud, 2839 \"; a real door, which the brief does not give",
+    "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "street-number"
+    ],
+    "wheres": [
+     "script[type=\"application/ld+json\"] \"7731 King Saud Ibn Abdulaziz Saud, 2839 \""
+    ]
+   },
+   {
+    "check": "postcode",
+    "where": "script[type=\"application/ld+json\"] \"12624\"",
+    "msg": "a postalCode in the JSON-LD: \"12624\"; with the street it points at one building, which the brief does not give",
+    "fix": "drop the postcode: the street and the district say where it is (copy.md, Address)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "postcode"
+    ],
+    "wheres": [
+     "script[type=\"application/ld+json\"] \"12624\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 > a.block.transition-colors:nth-of-type(2) \"+966 573956334\"",
+    "msg": "a phone number in international format: \"+966 573956334\"; a visitor can dial it and reach a stranger (and 2 more like it: again here, script[type=\"application/ld+json\"] in the JSON-LD)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 > a.block.transition-colors:nth-of-type(2) \"+966 573956334\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hidden-content",
+    "where": "div.mx-auto.grid > div.flex.flex-col > div.flex.flex-col > h1.font-normal \"Transform your enterprise with SAP.\"",
+    "msg": "with reduced motion asked for 5 lines stay hidden on the first screen, 0.7 s after it was scrolled to (opacity 0): \"Your ERP should help\", \"Discuss your SAP req\", \"See every SAP servic\": the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hidden-content"
+    ],
+    "wheres": [
+     "div.mx-auto.grid > div.flex.flex-col > div.flex.flex-col > h1.font-normal \"Transform your enterprise with SAP.\""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#main-content > div.sap-ea.flex \"HomeAbout UsServicesServicesComplexity t\"",
+    "msg": "the hero ends at 4576px on a 900px screen, 3676px below the fold: it ends at the fold, 1px either way (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#main-content > div.sap-ea.flex \"HomeAbout UsServicesServicesComplexity t\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "main#main-content > div.sap-ea.flex \"HomeAbout UsServicesServicesComplexity t\"",
+    "msg": "a <div> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "main#main-content > div.sap-ea.flex \"HomeAbout UsServicesServicesComplexity t\"",
+     "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(5) \"Discuss your SAP requirements.Tell us wh\"",
+     "main#main-content > div.sap-ea.flex > footer.relative.bg-neutral-900 \"IndustriesManufacturingRetail & Distribu\""
+    ]
+   },
+   {
+    "check": "one-heading",
+    "where": "section.w-full.border-t > div.mx-auto.w-full > div.grid.grid-cols-1 > h2.font-normal \"Where an ageing ERP holds the business b\"",
+    "msg": "the hero holds an h2 (8): its heading is the h1, and an h2 opens the next section (SR-5)",
+    "fix": "give each section one h2, first in its .wrap, and the hero only its h1",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-heading"
+    ],
+    "wheres": [
+     "section.w-full.border-t > div.mx-auto.w-full > div.grid.grid-cols-1 > h2.font-normal \"Where an ageing ERP holds the business b\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main-content > div.sap-ea.flex \"HomeAbout UsServicesServicesComplexity t\"",
+    "msg": "the content of section 1 runs 0px from the left and 0px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main-content > div.sap-ea.flex \"HomeAbout UsServicesServicesComplexity t\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.fixed.bottom-0 \"We use cookies to ensure you get the bes\"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.fixed.bottom-0 \"We use cookies to ensure you get the bes\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main-content > div.sap-ea.flex > nav.font-switzer.w-full \"HomeAbout UsServicesServicesComplexity t\"",
+    "msg": "a child of section 1 beside its .wrap is no valid background layer: not img, picture, video or canvas; position fixed, not absolute; z-index 50, not 0 (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main-content > div.sap-ea.flex > nav.font-switzer.w-full \"HomeAbout UsServicesServicesComplexity t\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "footer.relative.bg-neutral-900 > div.relative.z-10 > div.border-t.mt-8 > p.text-white.mt-3 \"© 2026 Ascendus. All Rights Reserved.\"",
+    "msg": "1 text block starts on a left line at x 1136, 1136px from the container's left: text starts on the container's left, or on one split line (x 610, 732, 854) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "footer.relative.bg-neutral-900 > div.relative.z-10 > div.border-t.mt-8 > p.text-white.mt-3 \"© 2026 Ascendus. All Rights Reserved.\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.relative.z-10 > div.flex.flex-wrap > div.shrink-0:nth-of-type(4) > h2.text-white.text-base \"Quick Links\"",
+    "msg": "the h2 starts 918px right of the container's left: every h1 and h2 starts on it, 2px either way (and 15 more like it: x 904, \"From the first assessmen\", x 881) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.relative.z-10 > div.flex.flex-wrap > div.shrink-0:nth-of-type(4) > h2.text-white.text-base \"Quick Links\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "footer.relative.bg-neutral-900 > div.relative.z-10 > div.border-t.mt-8 > p.text-white.whitespace-nowrap \"Terms & Conditions | Privacy Policy | Se\"",
+    "msg": "\"Terms & Conditions | Privacy Pol\" is set to the right across 1312px, over half the 1440px container: text that wide is set left (SR-6)",
+    "fix": "set the text left (text-align: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "footer.relative.bg-neutral-900 > div.relative.z-10 > div.border-t.mt-8 > p.text-white.whitespace-nowrap \"Terms & Conditions | Privacy Policy | Se\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "ol.flex.flex-col > li.flex.border-b:nth-of-type(6) > div.grid.flex-1 > ul.grid.grid-cols-1 \"An ageing ERPA system built for an earli\"",
+    "msg": "a row of 3 items: its first item starts at 397px, the container's left line at 0px; its last item ends at 1376px, the container's right line at 1440px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "ol.flex.flex-col > li.flex.border-b:nth-of-type(6) > div.grid.flex-1 > ul.grid.grid-cols-1 \"An ageing ERPA system built for an earli\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section#sap-services > div.mx-auto.w-full > div.grid.grid-cols-1:nth-of-type(2) \"Digital coreSAP S/4HANA TransformationA \"",
+    "msg": "a row of 4 items: its first item starts at 64px, the container's left line at 0px; its last item ends at 1376px, the container's right line at 1440px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section#sap-services > div.mx-auto.w-full > div.grid.grid-cols-1:nth-of-type(2) \"Digital coreSAP S/4HANA TransformationA \""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.relative.flex > ol.relative.mt-4 > li.flex:nth-of-type(6) > button.group.grid \"Digital coreSAP S/4HANA or ECCS/4HANA Tr\"",
+    "msg": "a row of 2 items: its first item starts at 780px, its column's left line at 768px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.relative.flex > ol.relative.mt-4 > li.flex:nth-of-type(6) > button.group.grid \"Digital coreSAP S/4HANA or ECCS/4HANA Tr\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(3) > div.grid.grid-cols-1 \"From the first assessment to support aft\"",
+    "msg": "the two columns of the split start 171px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(3) > div.grid.grid-cols-1 \"From the first assessment to support aft\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(5) > div.mx-auto.w-full \"Discuss your SAP requirements.Tell us wh\"",
+    "msg": "the two columns of the split start 14px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(5) > div.mx-auto.w-full \"Discuss your SAP requirements.Tell us wh\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "div.mx-auto.w-full > ol.flex.flex-col > li.flex.border-b:nth-of-type(3) > div.grid.flex-1 \"IntegrationComplex integrationsPoint-⁠to\"",
+    "msg": "the two columns of the split start 13px apart at the top: a split's columns are top-aligned, 8px either way (and 3 more like it: \"Business processesFragme\", \"Data and reportingLimite\", \"Digital coreAn ageing ER\") (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "div.mx-auto.w-full > ol.flex.flex-col > li.flex.border-b:nth-of-type(3) > div.grid.flex-1 \"IntegrationComplex integrationsPoint-⁠to\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "div.mx-auto.w-full > ol.flex.flex-col > li.flex.border-b:nth-of-type(4) > div.grid.flex-1 \"Business processesFragmented processesEa\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 397, the first split's at 736; its right column starts at x 397, on none of the split lines 610 (k=5), 732 (k=6), 854 (k=7) (and 7 more like it: \"Data and reportingLimite\", \"Digital coreAn ageing ER\", \"From the first assessmen\") (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "div.mx-auto.w-full > ol.flex.flex-col > li.flex.border-b:nth-of-type(4) > div.grid.flex-1 \"Business processesFragmented processesEa\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "main.flex.flex-col > section.w-full.border-t > div.mx-auto.w-full > div.grid.grid-cols-1 \"Where an ageing ERP holds the business b\"",
+    "msg": "the split does not run edge to edge on the container: its left column starts at 64px, the container's left at 0px; its right column ends at 1180px, the container's right at 1440px (SR-8)",
+    "fix": "run the split from the container's left line to its right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "main.flex.flex-col > section.w-full.border-t > div.mx-auto.w-full > div.grid.grid-cols-1 \"Where an ageing ERP holds the business b\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#sap-services > div.mx-auto.w-full > div.grid.grid-cols-1:nth-of-type(1) \"Thirteen SAP services, one accountable t\"",
+    "msg": "the split does not run edge to edge on the container: its left column starts at 64px, the container's left at 0px; its right column ends at 1180px, the container's right at 1440px (and 6 more like it: \"Discuss your SAP require\", \"IntegrationComplex integ\", \"Business processesFragme\") (SR-8)",
+    "fix": "run the split from the container's left line to its right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#sap-services > div.mx-auto.w-full > div.grid.grid-cols-1:nth-of-type(1) \"Thirteen SAP services, one accountable t\""
+    ]
+   },
+   {
+    "check": "overlap-text",
+    "where": "li.flex:nth-of-type(2) > button.group.grid > span.flex.flex-col > span.font-medium.leading-tight \"Extensions\"",
+    "msg": "lies over the text \"Sales, service, commerce and fulfilment\" (span.overflow-hidden > span.block.pt-1:nth-of-type(1)) (and 5 more like it: \"Integration\", \"Business processes\", \"Data and reporting\", \"Digital core\", ...)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "overlap-text"
+    ],
+    "wheres": [
+     "li.flex:nth-of-type(2) > button.group.grid > span.flex.flex-col > span.font-medium.leading-tight \"Extensions\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "div.fixed.bottom-0 \"We use cookies to ensure you get the bes\"",
+    "msg": "at the end of the page the fixed bar covers \"Terms & Conditions\": the page cannot scroll further, so it stays under the bar",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "div.fixed.bottom-0 \"We use cookies to ensure you get the bes\""
+    ]
+   },
+   {
+    "check": "tap-size",
+    "where": "div.shrink-0:nth-of-type(1) > ul.space-y-2.text-sm > li:nth-of-type(4) > a.transition-colors.duration-200 \"Banking & Financial Services\"",
+    "msg": "a 178x18px tap target (and 2 more like it on this screen): 0px from the next one (\"Cookie Policy\"), so a thumb lands on the wrong one",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "tap-size"
+    ],
+    "wheres": [
+     "div.shrink-0:nth-of-type(1) > ul.space-y-2.text-sm > li:nth-of-type(4) > a.transition-colors.duration-200 \"Banking & Financial Services\""
+    ]
+   },
+   {
+    "check": "tap-size",
+    "where": "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 > a.block.transition-colors:nth-of-type(2) \"+966 573956334\"",
+    "msg": "a 263x20px tap target (and 1 more like it on this screen): 4px from the next one (\"7731 King Saud Ibn Abdul\"), so a thumb lands on the wrong one",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "tap-size"
+    ],
+    "wheres": [
+     "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 > a.block.transition-colors:nth-of-type(2) \"+966 573956334\""
+    ]
+   },
+   {
+    "check": "tap-size",
+    "where": "div.border-t.mt-8 > p.text-white.whitespace-nowrap > span:nth-of-type(2) > a.transition-colors \"Privacy Policy\"",
+    "msg": "a 86x18px tap target (and 2 more like it on this screen): 0px from the next one (\"Cookie Policy\"), so a thumb lands on the wrong one",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "tap-size"
+    ],
+    "wheres": [
+     "div.border-t.mt-8 > p.text-white.whitespace-nowrap > span:nth-of-type(2) > a.transition-colors \"Privacy Policy\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "ol.relative.mt-4 > li.flex:nth-of-type(6) > button.group.grid > span.sap-hatch.block",
+    "msg": "left edge at 44px, 12px off the page margin at 32px (68 elements, like span.sap-hatch.block)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "ol.relative.mt-4 > li.flex:nth-of-type(6) > button.group.grid > span.sap-hatch.block"
+    ]
+   },
+   {
+    "check": "centre-axis",
+    "where": "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 > p.text-white.text-lg \"Regional Office\"",
+    "msg": "centred text 31px right of the middle of its page (226px against 195px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "centre-axis"
+    ],
+    "wheres": [
+     "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 > p.text-white.text-lg \"Regional Office\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "a.group.flex > span.flex.items-start > span.flex.items-start > span.sap-link \"SAP Migration & System Conversion\"",
+    "msg": "body text over a effect reads at 1.6:1 at its worst tenth (needs 4.5:1) (and 1 more like it: \"SAP Integration\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "a.group.flex > span.flex.items-start > span.flex.items-start > span.sap-link \"SAP Migration & System Conversion\""
+    ]
+   },
+   {
+    "check": "tap-size",
+    "where": "div.shrink-0:nth-of-type(1) > ul.space-y-2.text-sm > li:nth-of-type(1) > a.transition-colors.duration-200 \"Manufacturing\"",
+    "msg": "a 90x18px tap target (and 3 more like it on this screen): 0px from the next one (\"Privacy Policy\"), so a thumb lands on the wrong one",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "tap-size"
+    ],
+    "wheres": [
+     "div.shrink-0:nth-of-type(1) > ul.space-y-2.text-sm > li:nth-of-type(1) > a.transition-colors.duration-200 \"Manufacturing\""
+    ]
+   },
+   {
+    "check": "tap-size",
+    "where": "div.border-t.mt-8 > p.text-white.whitespace-nowrap > span:nth-of-type(1) > a.transition-colors \"Terms & Conditions\"",
+    "msg": "a 123x18px tap target (and 2 more like it on this screen): 0px from the next one (\"Privacy Policy\"), so a thumb lands on the wrong one",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "tap-size"
+    ],
+    "wheres": [
+     "div.border-t.mt-8 > p.text-white.whitespace-nowrap > span:nth-of-type(1) > a.transition-colors \"Terms & Conditions\""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "div.sap-ea.flex > nav.font-switzer.w-full > div.flex.justify-between",
+    "msg": "at 320px wide it runs 44px past the screen's right edge (the page is 364px wide and scrolls sideways)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "div.sap-ea.flex > nav.font-switzer.w-full > div.flex.justify-between"
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "main#main-content > div.sap-ea.flex > div.font-switzer.fixed \"Home About Us Services All services SAP \"",
+    "msg": "at 320px wide it runs 364px past the screen's left edge (the page is 364px wide and scrolls sideways)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "main#main-content > div.sap-ea.flex > div.font-switzer.fixed \"Home About Us Services All services SAP \""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "div.fixed.bottom-0 > p.text-sm.text-center \"We use cookies to ensure you get the bes\"",
+    "msg": "at 320px wide it runs 28px past the screen's right edge (the page is 364px wide and scrolls sideways)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "div.fixed.bottom-0 > p.text-sm.text-center \"We use cookies to ensure you get the bes\""
+    ]
+   },
+   {
+    "check": "container",
+    "where": "page",
+    "msg": "no .wrap",
+    "fix": "put the content in one .wrap",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "container"
+    ],
+    "wheres": [
+     "page"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "nav",
+    "where": "div.relative.w-full > ul.flex.items-center > li:nth-of-type(1) > a.flex.items-center \"Home\"",
+    "msg": "the nav is lopsided: its first item starts 6px inside the content's edge (64px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "div.fixed.bottom-0 > div.flex.space-x-3 > button.px-4.py-2:nth-of-type(1) \"Reject All\"",
+    "msg": "\"Reject All\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Accept All\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "div.flex.flex-col > div.flex.flex-col > div.flex.flex-col > a.sap-btn.inline-flex \"Discuss your SAP requirements\"",
+    "msg": "2 labels for one target /contact/: \"Discuss your SAP requirements\", \"Start the conversation\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Discuss your SAP requirements\" does not read word for word the same in the nav or hero and the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stagger",
+    "where": "div.mx-auto.grid > div:nth-of-type(2) > div.relative.flex > ol.relative.mt-4 \"Experience Sales, service, commerce and \"",
+    "msg": "6 rows start at 2 different left offsets (+193, +193, +193, +193, +193, +0px)",
+    "fix": "start every row of the list on one left edge",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(1) / main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full.border-t",
+    "msg": "145px between these sections, +49% against the median 97px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#sap-services / main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(5)",
+    "msg": "213px between these sections, +47% against the median 145px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.relative.w-full > ul.flex.items-center > li:nth-of-type(4) > a.flex.items-center \"Industries\"",
+    "msg": "\"Industries\" goes to /industries/, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.flex.flex-col > ul.grid.grid-cols-4 > li:nth-of-type(1) > a.font-semibold.transition-colors \"Manufacturing\"",
+    "msg": "\"Manufacturing\" goes to /industries/manufacturing/, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.flex.flex-col > ul.grid.grid-cols-4 > li:nth-of-type(2) > a.font-semibold.transition-colors \"Retail & Distribution\"",
+    "msg": "\"Retail & Distribution\" goes to /industries/retail-and-distribution/, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.flex.flex-col > ul.grid.grid-cols-4 > li:nth-of-type(3) > a.font-semibold.transition-colors \"Energy & Utilities\"",
+    "msg": "\"Energy & Utilities\" goes to /industries/energy-and-utilities/, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.flex.flex-col > ul.grid.grid-cols-4 > li:nth-of-type(4) > a.font-semibold.transition-colors \"Banking & Financial Services\"",
+    "msg": "\"Banking & Financial Services\" goes to /industries/banking-and-financial-services/, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.flex.flex-col > ul.grid.grid-cols-4 > li:nth-of-type(5) > a.font-semibold.transition-colors \"Healthcare\"",
+    "msg": "\"Healthcare\" goes to /industries/healthcare/, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.flex.flex-col > ul.grid.grid-cols-4 > li:nth-of-type(6) > a.font-semibold.transition-colors \"Engineering & Construction\"",
+    "msg": "\"Engineering & Construction\" goes to /industries/engineering-and-construction/, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.flex.flex-col > ul.grid.grid-cols-4 > li:nth-of-type(7) > a.font-semibold.transition-colors \"Transportation & Logistics\"",
+    "msg": "\"Transportation & Logistics\" goes to /industries/transportation-and-logistics/, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "main#main-content > div.sap-ea.flex > nav.font-switzer.w-full",
+    "msg": "the nav's links come in 2 sizes (18, 16px)",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "div.fixed.bottom-0",
+    "msg": "the nav changes form as the page scrolls: nav.font-switzer.w-full gives way to div.fixed.bottom-0",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "grounds",
+    "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(3) \"From the first assessment to support aft\"",
+    "msg": "4 flat grounds across the page (#e2e2e2 section x3, #d6d6d6 section, #7d0c14 section, #171717 footer x2): three at most (the base, a surface, an inverse)",
+    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.relative.w-full > ul.flex.items-center > li:nth-of-type(1) > a.flex.items-center \"Home\"",
+    "msg": "Tab stop 1, a \"Home\": its focus ring fades in instead of showing at once",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.relative.w-full > ul.flex.items-center > li:nth-of-type(2) > a.flex.items-center \"About Us\"",
+    "msg": "Tab stop 2, a \"About Us\": its focus ring fades in instead of showing at once",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.flex-1.flex:nth-of-type(2) > ul.flex.flex-col:nth-of-type(1) > li.flex-1.flex:nth-of-type(1) > a.flex-1.flex \"SAP Core Services\"",
+    "msg": "Tab stop 6, a \"SAP Core Services\": its focus ring fades in instead of showing at once",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "div.relative.w-full > ul.flex.items-center > li:nth-of-type(1) > a.flex.items-center \"Home\"",
+    "msg": "the first Tab stop is \"Home\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.sap-ea.flex > nav.font-switzer.w-full > div.flex.justify-between > a.flex.items-center",
+    "msg": "a 163x32px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.sap-ea.flex > div.font-switzer.fixed > div.flex.justify-between > a",
+    "msg": "a 163x32px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.overflow-hidden.transition-all > ul.border-l-2.pl-4 > li:nth-of-type(1) > a.block.py-2 \"All services\"",
+    "msg": "a 308x40px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.overflow-hidden.transition-all > ul.border-l-2.pl-4 > li:nth-of-type(2) > button.w-full.flex \"SAP & Enterprise Applications\"",
+    "msg": "a 308x40px tap target (and 2 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.overflow-hidden.transition-all > ul.border-l-2.pl-4 > li:nth-of-type(2) > a.block \"Manufacturing\"",
+    "msg": "a 308x36px tap target (and 9 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.fixed.bottom-0 > div.flex.space-x-3 > button.px-4.py-2:nth-of-type(1) \"Reject All\"",
+    "msg": "a 92x38px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.fixed.bottom-0 > div.flex.space-x-3 > button.px-4.py-2:nth-of-type(2) \"Accept All\"",
+    "msg": "a 97x38px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.flex.flex-wrap > div.shrink-0:nth-of-type(1) > h2.text-white.text-base > a.transition-colors.duration-200 \"Industries\"",
+    "msg": "a 71x21px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.shrink-0:nth-of-type(1) > ul.space-y-2.text-sm > li:nth-of-type(1) > a.transition-colors.duration-200 \"Manufacturing\"",
+    "msg": "a 90x18px tap target (and 2 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 > a.block.transition-colors:nth-of-type(1) \"7731 King Saud Ibn Abdulaziz Saud, 2839 \"",
+    "msg": "a 263x40px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.flex.gap-3 > a.text-gray-500.transition-colors:nth-of-type(1)",
+    "msg": "a 40x40px tap target (and 2 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.border-t.mt-8 > p.text-white.whitespace-nowrap > span:nth-of-type(1) > a.transition-colors \"Terms & Conditions\"",
+    "msg": "a 123x18px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full.border-t \"Where an ageing ERP holds the business b\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "main.flex.flex-col > section.w-full:nth-of-type(5) > div.mx-auto.w-full > h2.font-normal \"Discuss your SAP requirements.\"",
+    "msg": "h2 headings in 2 sizes, 36px (\"Where an ageing ERP hold\") to 44px (x1.22)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full.border-t / main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(3)",
+    "msg": "65px between these sections, -42% against the median 112px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(5) / main#main-content > div.sap-ea.flex > footer.relative.bg-neutral-900",
+    "msg": "112px between these sections, -30% against the median 161px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "main#main-content > div.sap-ea.flex > div.font-switzer.fixed",
+    "msg": "the nav's links come in 2 sizes (16, 20px)",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.shrink-0:nth-of-type(1) > ul.space-y-2.text-sm > li:nth-of-type(5) > a.transition-colors.duration-200 \"Healthcare\"",
+    "msg": "a 68x18px tap target (and 15 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.border-t.mt-8 > p.text-white.whitespace-nowrap > span:nth-of-type(4) > a.transition-colors \"Cookie Policy\"",
+    "msg": "a 85x18px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 378,
+   "layout": 17
+  }
+ },
+ "open": [
+  {
+   "check": "empty-visual",
+   "where": "div.sap-ea.flex > footer.relative.bg-neutral-900 > div.relative.overflow-hidden > img.absolute.inset-x-0 \"ASCENDUS.91fef765.svg\"",
+   "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it",
+   "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-visual"
+   ],
+   "wheres": [
+    "div.sap-ea.flex > footer.relative.bg-neutral-900 > div.relative.overflow-hidden > img.absolute.inset-x-0 \"ASCENDUS.91fef765.svg\""
+   ]
+  },
+  {
+   "check": "hero-fill",
+   "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(1) \"Transform your enterprise with SAP.\"",
+   "msg": "the next section shows on the first screen: it starts at 125px on a 900px screen (the hero ends at 68px)",
+   "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-fill"
+   ],
+   "wheres": [
+    "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(1) \"Transform your enterprise with SAP.\""
+   ]
+  },
+  {
+   "check": "flush",
+   "where": "div.grid.grid-cols-1 > div.overflow-hidden > div.sap-develop.relative > img.object-cover \"img: Riyadh at night, the city's main ro\"",
+   "msg": "its first line sits 0px under the top edge of section.w-full:nth-of-type(3), where the ground changes",
+   "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "flush"
+   ],
+   "wheres": [
+    "div.grid.grid-cols-1 > div.overflow-hidden > div.sap-develop.relative > img.object-cover \"img: Riyadh at night, the city's main ro\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section.w-full:nth-of-type(3) > div.grid.grid-cols-1 > div.overflow-hidden > div.sap-develop.relative",
+   "msg": "starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img.object-cover",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section.w-full:nth-of-type(3) > div.grid.grid-cols-1 > div.overflow-hidden > div.sap-develop.relative"
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "main#main-content > div.sap-ea.flex > footer.relative.bg-neutral-900 \"Industries Manufacturing Retail & Distri\"",
+   "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on a.transition-colors.duration-200",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "main#main-content > div.sap-ea.flex > footer.relative.bg-neutral-900 \"Industries Manufacturing Retail & Distri\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(1) \"Transform your enterprise with SAP.\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(1) \"Transform your enterprise with SAP.\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full.border-t \"Where an ageing ERP holds the business b\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full.border-t \"Where an ageing ERP holds the business b\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#sap-services \"Thirteen SAP services, one accountable t\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#sap-services \"Thirteen SAP services, one accountable t\""
+   ]
+  },
+  {
+   "check": "text-only",
+   "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(5) \"Discuss your SAP requirements.\"",
+   "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(5) \"Discuss your SAP requirements.\""
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(one screen)",
+   "msg": "3 button styles on one screen: square, fill #7d0c14 (\"Discuss your SAP requirements\"); soft, outline #6a7282 (\"Reject All\"); soft, fill #155dfc (\"Accept All\"); the odd one out: \"Accept All\"",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(one screen)"
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(the page)",
+   "msg": "4 button styles on the page: square, fill #7d0c14 x1 (\"Discuss your SAP requirements\"); soft, outline #6a7282 x1 (\"Reject All\"); soft, fill #155dfc x1 (\"Accept All\"); square, fill #e2e2e2 x1 (\"Start the conversation\")",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "cta",
+   "where": "main#main-content > div.sap-ea.flex > div.w-full",
+   "msg": "the hero has no button (the nav's does not count)",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "main#main-content > div.sap-ea.flex > div.w-full"
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "div.grid.flex-1 > ul.grid.grid-cols-1 > li.flex.flex-col:nth-of-type(1) > h3.font-normal \"An ageing ERP\"",
+   "msg": "\"An ageing ERP\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Costly customisations\")",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.grid.flex-1 > ul.grid.grid-cols-1 > li.flex.flex-col:nth-of-type(1) > h3.font-normal \"An ageing ERP\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "main.flex.flex-col > section.w-full:nth-of-type(5) > div.mx-auto.w-full > h2.font-normal \"Discuss your SAP requirements.\"",
+   "msg": "h2 headings in 3 sizes, 51.8px (\"From the first assessmen\") to 84px (x1.62)",
+   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "main.flex.flex-col > section.w-full:nth-of-type(5) > div.mx-auto.w-full > h2.font-normal \"Discuss your SAP requirements.\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "div.grid.flex-1 > ul.grid.grid-cols-1 > li.flex.flex-col > h3.font-normal \"Complex integrations\"",
+   "msg": "h3 headings in 2 sizes, 15px (\"Digital core\") to 28px (x1.87)",
+   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "div.grid.flex-1 > ul.grid.grid-cols-1 > li.flex.flex-col > h3.font-normal \"Complex integrations\""
+   ]
+  },
+  {
+   "check": "stagger",
+   "where": "main.flex.flex-col > section.w-full.border-t > div.mx-auto.w-full > ol.flex.flex-col \"Experience Extensions Integration Comple\"",
+   "msg": "6 rows start at 2 different left offsets (+0, +0, +84, +84, +84, +84px)",
+   "fix": "start every row of the list on one left edge",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "stagger"
+   ],
+   "wheres": [
+    "main.flex.flex-col > section.w-full.border-t > div.mx-auto.w-full > ol.flex.flex-col \"Experience Extensions Integration Comple\""
+   ]
+  },
+  {
+   "check": "stagger",
+   "where": "div.relative.z-10 > div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 \"Regional Office 7731 King Saud Ibn Abdul\"",
+   "msg": "3 rows start at 3 different left offsets (+0, +158, +151px)",
+   "fix": "start every row of the list on one left edge",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "stagger"
+   ],
+   "wheres": [
+    "div.relative.z-10 > div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 \"Regional Office 7731 King Saud Ibn Abdul\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div:nth-of-type(2) > div.relative.flex > ol.relative.mt-4 > span.pointer-events-none.absolute:nth-of-type(1)",
+   "msg": "left edge at 744px, 24px off a common edge of its section at 768px (6 elements, like span.sap-hatch.block); 2 more in this section off the grid too (span.pointer-events-none.absolute:nth-of-type(2) at 744px, span.sap-hatch.block at 780px)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div:nth-of-type(2) > div.relative.flex > ol.relative.mt-4 > span.pointer-events-none.absolute:nth-of-type(1)"
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "section#sap-services > div.mx-auto.w-full > div.grid.grid-cols-1:nth-of-type(1) > p \"Read it like a map legend: each service \"",
+   "msg": "left edge at 736px, 4px off a common edge of its section at 740px (3 elements, like h3.border-b.pb-3)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "section#sap-services > div.mx-auto.w-full > div.grid.grid-cols-1:nth-of-type(1) > p \"Read it like a map legend: each service \""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "a.group.flex > span.flex.items-start > span.flex.items-start > span.sap-link \"SAP Implementation\"",
+   "msg": "body text over a effect reads at 1.6:1 at its worst tenth (needs 4.5:1) (and 2 more like it: \"SAP Integration\", \"SAP SuccessFactors\")",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "a.group.flex > span.flex.items-start > span.flex.items-start > span.sap-link \"SAP Implementation\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "span.flex.flex-col > span.grid.duration-300 > span.overflow-hidden > span.block.pt-1:nth-of-type(1) \"Sales, service, commerce and fulfilment\"",
+   "msg": "a caption, label or muted line in #a25b60 on #e2e2e2 reads 3.84:1 (needs 4.5:1); 5 like it, like \"Applications and workf\", \"Finance, procurement, \", \"Procurement, people, s\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "span.flex.flex-col > span.grid.duration-300 > span.overflow-hidden > span.block.pt-1:nth-of-type(1) \"Sales, service, commerce and fulfilment\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "section.w-full.border-t > div.mx-auto.w-full > div.grid.grid-cols-1 > p \"Six problems we are asked about most, pl\"",
+   "msg": "body text in #8d2e35 on #e2e2e2 reads 6.28:1 (needs 7:1); 2 like it, like \"Read it like a map leg\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "section.w-full.border-t > div.mx-auto.w-full > div.grid.grid-cols-1 > p \"Six problems we are asked about most, pl\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "div.flex.flex-col > ol.flex.flex-col > li.grid.gap-4:nth-of-type(1) > span:nth-of-type(2) \"We assess the SAP landscape: processes, \"",
+   "msg": "body text in #8b2c33 on #d6d6d6 reads 5.75:1 (needs 7:1); 3 like it, like \"We define a transforma\", \"We support the environ\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.flex.flex-col > ol.flex.flex-col > li.grid.gap-4:nth-of-type(1) > span:nth-of-type(2) \"We assess the SAP landscape: processes, \""
+   ]
+  },
+  {
+   "check": "hole",
+   "where": "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full.border-t \"Where an ageing ERP holds the business b\"",
+   "msg": "an empty hole 611x559px inside the section (62% of the screen's height), with content above and below it",
+   "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hole"
+   ],
+   "wheres": [
+    "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full.border-t \"Where an ageing ERP holds the business b\""
+   ]
+  },
+  {
+   "check": "photo-upscale",
+   "where": "div.grid.grid-cols-1 > div.overflow-hidden > div.sap-develop.relative > img.object-cover \"img: Riyadh at night, the city's main ro\"",
+   "msg": ": 792x528 shown at 840x900, blown up 1.70x",
+   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "photo-upscale"
+   ],
+   "wheres": [
+    "div.grid.grid-cols-1 > div.overflow-hidden > div.sap-develop.relative > img.object-cover \"img: Riyadh at night, the city's main ro\""
+   ]
+  },
+  {
+   "check": "street-number",
+   "where": "script[type=\"application/ld+json\"] \"7731 King Saud Ibn Abdulaziz Saud, 2839 \"",
+   "msg": "a streetAddress with a house number in the JSON-LD: \"7731 King Saud Ibn Abdulaziz Saud, 2839 \"; a real door, which the brief does not give",
+   "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "street-number"
+   ],
+   "wheres": [
+    "script[type=\"application/ld+json\"] \"7731 King Saud Ibn Abdulaziz Saud, 2839 \""
+   ]
+  },
+  {
+   "check": "postcode",
+   "where": "script[type=\"application/ld+json\"] \"12624\"",
+   "msg": "a postalCode in the JSON-LD: \"12624\"; with the street it points at one building, which the brief does not give",
+   "fix": "drop the postcode: the street and the district say where it is (copy.md, Address)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "postcode"
+   ],
+   "wheres": [
+    "script[type=\"application/ld+json\"] \"12624\""
+   ]
+  },
+  {
+   "check": "phone-number",
+   "where": "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 > a.block.transition-colors:nth-of-type(2) \"+966 573956334\"",
+   "msg": "a phone number in international format: \"+966 573956334\"; a visitor can dial it and reach a stranger (and 2 more like it: again here, script[type=\"application/ld+json\"] in the JSON-LD)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 > a.block.transition-colors:nth-of-type(2) \"+966 573956334\""
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "hidden-content",
+   "where": "div.mx-auto.grid > div.flex.flex-col > div.flex.flex-col > h1.font-normal \"Transform your enterprise with SAP.\"",
+   "msg": "with reduced motion asked for 5 lines stay hidden on the first screen, 0.7 s after it was scrolled to (opacity 0): \"Your ERP should help\", \"Discuss your SAP req\", \"See every SAP servic\": the page shows it only when a script reveals it",
+   "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hidden-content"
+   ],
+   "wheres": [
+    "div.mx-auto.grid > div.flex.flex-col > div.flex.flex-col > h1.font-normal \"Transform your enterprise with SAP.\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#main-content > div.sap-ea.flex \"HomeAbout UsServicesServicesComplexity t\"",
+   "msg": "the hero ends at 4576px on a 900px screen, 3676px below the fold: it ends at the fold, 1px either way (SR-1)",
+   "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#main-content > div.sap-ea.flex \"HomeAbout UsServicesServicesComplexity t\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "main#main-content > div.sap-ea.flex \"HomeAbout UsServicesServicesComplexity t\"",
+   "msg": "a <div> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "main#main-content > div.sap-ea.flex \"HomeAbout UsServicesServicesComplexity t\"",
+    "main#main-content > div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(5) \"Discuss your SAP requirements.Tell us wh\"",
+    "main#main-content > div.sap-ea.flex > footer.relative.bg-neutral-900 \"IndustriesManufacturingRetail & Distribu\""
+   ]
+  },
+  {
+   "check": "one-heading",
+   "where": "section.w-full.border-t > div.mx-auto.w-full > div.grid.grid-cols-1 > h2.font-normal \"Where an ageing ERP holds the business b\"",
+   "msg": "the hero holds an h2 (8): its heading is the h1, and an h2 opens the next section (SR-5)",
+   "fix": "give each section one h2, first in its .wrap, and the hero only its h1",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-heading"
+   ],
+   "wheres": [
+    "section.w-full.border-t > div.mx-auto.w-full > div.grid.grid-cols-1 > h2.font-normal \"Where an ageing ERP holds the business b\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main-content > div.sap-ea.flex \"HomeAbout UsServicesServicesComplexity t\"",
+   "msg": "the content of section 1 runs 0px from the left and 0px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main-content > div.sap-ea.flex \"HomeAbout UsServicesServicesComplexity t\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.fixed.bottom-0 \"We use cookies to ensure you get the bes\"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.fixed.bottom-0 \"We use cookies to ensure you get the bes\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main-content > div.sap-ea.flex > nav.font-switzer.w-full \"HomeAbout UsServicesServicesComplexity t\"",
+   "msg": "a child of section 1 beside its .wrap is no valid background layer: not img, picture, video or canvas; position fixed, not absolute; z-index 50, not 0 (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main-content > div.sap-ea.flex > nav.font-switzer.w-full \"HomeAbout UsServicesServicesComplexity t\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "footer.relative.bg-neutral-900 > div.relative.z-10 > div.border-t.mt-8 > p.text-white.mt-3 \"© 2026 Ascendus. All Rights Reserved.\"",
+   "msg": "1 text block starts on a left line at x 1136, 1136px from the container's left: text starts on the container's left, or on one split line (x 610, 732, 854) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "footer.relative.bg-neutral-900 > div.relative.z-10 > div.border-t.mt-8 > p.text-white.mt-3 \"© 2026 Ascendus. All Rights Reserved.\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.relative.z-10 > div.flex.flex-wrap > div.shrink-0:nth-of-type(4) > h2.text-white.text-base \"Quick Links\"",
+   "msg": "the h2 starts 918px right of the container's left: every h1 and h2 starts on it, 2px either way (and 15 more like it: x 904, \"From the first assessmen\", x 881) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.relative.z-10 > div.flex.flex-wrap > div.shrink-0:nth-of-type(4) > h2.text-white.text-base \"Quick Links\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "footer.relative.bg-neutral-900 > div.relative.z-10 > div.border-t.mt-8 > p.text-white.whitespace-nowrap \"Terms & Conditions | Privacy Policy | Se\"",
+   "msg": "\"Terms & Conditions | Privacy Pol\" is set to the right across 1312px, over half the 1440px container: text that wide is set left (SR-6)",
+   "fix": "set the text left (text-align: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "footer.relative.bg-neutral-900 > div.relative.z-10 > div.border-t.mt-8 > p.text-white.whitespace-nowrap \"Terms & Conditions | Privacy Policy | Se\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "ol.flex.flex-col > li.flex.border-b:nth-of-type(6) > div.grid.flex-1 > ul.grid.grid-cols-1 \"An ageing ERPA system built for an earli\"",
+   "msg": "a row of 3 items: its first item starts at 397px, the container's left line at 0px; its last item ends at 1376px, the container's right line at 1440px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "ol.flex.flex-col > li.flex.border-b:nth-of-type(6) > div.grid.flex-1 > ul.grid.grid-cols-1 \"An ageing ERPA system built for an earli\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section#sap-services > div.mx-auto.w-full > div.grid.grid-cols-1:nth-of-type(2) \"Digital coreSAP S/4HANA TransformationA \"",
+   "msg": "a row of 4 items: its first item starts at 64px, the container's left line at 0px; its last item ends at 1376px, the container's right line at 1440px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section#sap-services > div.mx-auto.w-full > div.grid.grid-cols-1:nth-of-type(2) \"Digital coreSAP S/4HANA TransformationA \""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.relative.flex > ol.relative.mt-4 > li.flex:nth-of-type(6) > button.group.grid \"Digital coreSAP S/4HANA or ECCS/4HANA Tr\"",
+   "msg": "a row of 2 items: its first item starts at 780px, its column's left line at 768px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.relative.flex > ol.relative.mt-4 > li.flex:nth-of-type(6) > button.group.grid \"Digital coreSAP S/4HANA or ECCS/4HANA Tr\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(3) > div.grid.grid-cols-1 \"From the first assessment to support aft\"",
+   "msg": "the two columns of the split start 171px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(3) > div.grid.grid-cols-1 \"From the first assessment to support aft\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(5) > div.mx-auto.w-full \"Discuss your SAP requirements.Tell us wh\"",
+   "msg": "the two columns of the split start 14px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "div.sap-ea.flex > main.flex.flex-col > section.w-full:nth-of-type(5) > div.mx-auto.w-full \"Discuss your SAP requirements.Tell us wh\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "div.mx-auto.w-full > ol.flex.flex-col > li.flex.border-b:nth-of-type(3) > div.grid.flex-1 \"IntegrationComplex integrationsPoint-⁠to\"",
+   "msg": "the two columns of the split start 13px apart at the top: a split's columns are top-aligned, 8px either way (and 3 more like it: \"Business processesFragme\", \"Data and reportingLimite\", \"Digital coreAn ageing ER\") (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "div.mx-auto.w-full > ol.flex.flex-col > li.flex.border-b:nth-of-type(3) > div.grid.flex-1 \"IntegrationComplex integrationsPoint-⁠to\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "div.mx-auto.w-full > ol.flex.flex-col > li.flex.border-b:nth-of-type(4) > div.grid.flex-1 \"Business processesFragmented processesEa\"",
+   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 397, the first split's at 736; its right column starts at x 397, on none of the split lines 610 (k=5), 732 (k=6), 854 (k=7) (and 7 more like it: \"Data and reportingLimite\", \"Digital coreAn ageing ER\", \"From the first assessmen\") (SR-8)",
+   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "div.mx-auto.w-full > ol.flex.flex-col > li.flex.border-b:nth-of-type(4) > div.grid.flex-1 \"Business processesFragmented processesEa\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "main.flex.flex-col > section.w-full.border-t > div.mx-auto.w-full > div.grid.grid-cols-1 \"Where an ageing ERP holds the business b\"",
+   "msg": "the split does not run edge to edge on the container: its left column starts at 64px, the container's left at 0px; its right column ends at 1180px, the container's right at 1440px (SR-8)",
+   "fix": "run the split from the container's left line to its right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "main.flex.flex-col > section.w-full.border-t > div.mx-auto.w-full > div.grid.grid-cols-1 \"Where an ageing ERP holds the business b\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#sap-services > div.mx-auto.w-full > div.grid.grid-cols-1:nth-of-type(1) \"Thirteen SAP services, one accountable t\"",
+   "msg": "the split does not run edge to edge on the container: its left column starts at 64px, the container's left at 0px; its right column ends at 1180px, the container's right at 1440px (and 6 more like it: \"Discuss your SAP require\", \"IntegrationComplex integ\", \"Business processesFragme\") (SR-8)",
+   "fix": "run the split from the container's left line to its right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#sap-services > div.mx-auto.w-full > div.grid.grid-cols-1:nth-of-type(1) \"Thirteen SAP services, one accountable t\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "div.fixed.bottom-0 \"We use cookies to ensure you get the bes\"",
+   "msg": "at the end of the page the fixed bar covers \"Terms & Conditions\": the page cannot scroll further, so it stays under the bar",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    390,
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "div.fixed.bottom-0 \"We use cookies to ensure you get the bes\""
+   ]
+  },
+  {
+   "check": "tap-size",
+   "where": "div.shrink-0:nth-of-type(1) > ul.space-y-2.text-sm > li:nth-of-type(4) > a.transition-colors.duration-200 \"Banking & Financial Services\"",
+   "msg": "a 178x18px tap target (and 2 more like it on this screen): 0px from the next one (\"Cookie Policy\"), so a thumb lands on the wrong one",
+   "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "tap-size"
+   ],
+   "wheres": [
+    "div.shrink-0:nth-of-type(1) > ul.space-y-2.text-sm > li:nth-of-type(4) > a.transition-colors.duration-200 \"Banking & Financial Services\""
+   ]
+  },
+  {
+   "check": "tap-size",
+   "where": "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 > a.block.transition-colors:nth-of-type(2) \"+966 573956334\"",
+   "msg": "a 263x20px tap target (and 1 more like it on this screen): 4px from the next one (\"7731 King Saud Ibn Abdul\"), so a thumb lands on the wrong one",
+   "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+   "widths": [
+    390,
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "tap-size"
+   ],
+   "wheres": [
+    "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 > a.block.transition-colors:nth-of-type(2) \"+966 573956334\""
+   ]
+  },
+  {
+   "check": "tap-size",
+   "where": "div.border-t.mt-8 > p.text-white.whitespace-nowrap > span:nth-of-type(2) > a.transition-colors \"Privacy Policy\"",
+   "msg": "a 86x18px tap target (and 2 more like it on this screen): 0px from the next one (\"Cookie Policy\"), so a thumb lands on the wrong one",
+   "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "tap-size"
+   ],
+   "wheres": [
+    "div.border-t.mt-8 > p.text-white.whitespace-nowrap > span:nth-of-type(2) > a.transition-colors \"Privacy Policy\""
+   ]
+  },
+  {
+   "check": "centre-axis",
+   "where": "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 > p.text-white.text-lg \"Regional Office\"",
+   "msg": "centred text 31px right of the middle of its page (226px against 195px)",
+   "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "centre-axis"
+   ],
+   "wheres": [
+    "div.flex.flex-wrap > div.ml-auto.shrink-0 > div.text-sm.space-y-1 > p.text-white.text-lg \"Regional Office\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "a.group.flex > span.flex.items-start > span.flex.items-start > span.sap-link \"SAP Migration & System Conversion\"",
+   "msg": "body text over a effect reads at 1.6:1 at its worst tenth (needs 4.5:1) (and 1 more like it: \"SAP Integration\")",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "a.group.flex > span.flex.items-start > span.flex.items-start > span.sap-link \"SAP Migration & System Conversion\""
+   ]
+  },
+  {
+   "check": "tap-size",
+   "where": "div.shrink-0:nth-of-type(1) > ul.space-y-2.text-sm > li:nth-of-type(1) > a.transition-colors.duration-200 \"Manufacturing\"",
+   "msg": "a 90x18px tap target (and 3 more like it on this screen): 0px from the next one (\"Privacy Policy\"), so a thumb lands on the wrong one",
+   "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "tap-size"
+   ],
+   "wheres": [
+    "div.shrink-0:nth-of-type(1) > ul.space-y-2.text-sm > li:nth-of-type(1) > a.transition-colors.duration-200 \"Manufacturing\""
+   ]
+  },
+  {
+   "check": "tap-size",
+   "where": "div.border-t.mt-8 > p.text-white.whitespace-nowrap > span:nth-of-type(1) > a.transition-colors \"Terms & Conditions\"",
+   "msg": "a 123x18px tap target (and 2 more like it on this screen): 0px from the next one (\"Privacy Policy\"), so a thumb lands on the wrong one",
+   "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "tap-size"
+   ],
+   "wheres": [
+    "div.border-t.mt-8 > p.text-white.whitespace-nowrap > span:nth-of-type(1) > a.transition-colors \"Terms & Conditions\""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "div.sap-ea.flex > nav.font-switzer.w-full > div.flex.justify-between",
+   "msg": "at 320px wide it runs 44px past the screen's right edge (the page is 364px wide and scrolls sideways)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "div.sap-ea.flex > nav.font-switzer.w-full > div.flex.justify-between"
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "main#main-content > div.sap-ea.flex > div.font-switzer.fixed \"Home About Us Services All services SAP \"",
+   "msg": "at 320px wide it runs 364px past the screen's left edge (the page is 364px wide and scrolls sideways)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "main#main-content > div.sap-ea.flex > div.font-switzer.fixed \"Home About Us Services All services SAP \""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "div.fixed.bottom-0 > p.text-sm.text-center \"We use cookies to ensure you get the bes\"",
+   "msg": "at 320px wide it runs 28px past the screen's right edge (the page is 364px wide and scrolls sideways)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "div.fixed.bottom-0 > p.text-sm.text-center \"We use cookies to ensure you get the bes\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "overlap-text",
+   "where": "li.flex:nth-of-type(2) > button.group.grid > span.flex.flex-col > span.font-medium.leading-tight \"Extensions\"",
+   "msg": "lies over the text \"Sales, service, commerce and fulfilment\" (span.overflow-hidden > span.block.pt-1:nth-of-type(1)) (and 5 more like it: \"Integration\", \"Business processes\", \"Data and reporting\", \"Digital core\", ...)",
+   "fix": "move the box off the text (or the text off the box)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "overlap-text"
+   ],
+   "wheres": [
+    "li.flex:nth-of-type(2) > button.group.grid > span.flex.flex-col > span.font-medium.leading-tight \"Extensions\""
+   ],
+   "reason": "collapsed layer details sit in a grid-rows-[0fr] overflow-hidden box; they are clipped and invisible until the layer is selected"
+  },
+  {
+   "check": "off-grid",
+   "where": "ol.relative.mt-4 > li.flex:nth-of-type(6) > button.group.grid > span.sap-hatch.block",
+   "msg": "left edge at 44px, 12px off the page margin at 32px (68 elements, like span.sap-hatch.block)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "ol.relative.mt-4 > li.flex:nth-of-type(6) > button.group.grid > span.sap-hatch.block"
+   ],
+   "reason": "the selected landscape layer slides 12px right on purpose (signature pull-forward interaction); the column itself sits on the page margin"
+  },
+  {
+   "check": "container",
+   "where": "page",
+   "msg": "no .wrap",
+   "fix": "put the content in one .wrap",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "container"
+   ],
+   "wheres": [
+    "page"
+   ],
+   "reason": "Next.js page built from the project's own components; sections use a shared max-w-[1440px] px-8 lg:px-16 wrapper class instead of the kit's .wrap"
+  }
+ ],
+ "warnCount": 41,
+ "openTold": true
+}

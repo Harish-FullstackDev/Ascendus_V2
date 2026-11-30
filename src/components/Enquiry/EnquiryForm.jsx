@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { NAV_SERVICE_COLUMNS } from "@/components/Navbar/menuLinks";
+import { getAttribution, trackEnquirySubmit } from "@/lib/analytics";
 
 // Service of interest: every service in the navbar menu, grouped by category.
 const SERVICE_GROUPS = NAV_SERVICE_COLUMNS.flat().map((group) => ({
@@ -149,14 +150,25 @@ export default function EnquiryForm() {
         setSubmitting(true);
         setSubmitError("");
         try {
-            const { privacy, ...payload } = values;
+            const { privacy, ...fields } = values;
+            const serviceCategory =
+                SERVICE_GROUPS.find((group) => group.items.includes(fields.areaOfInterest))?.name || "";
             const response = await fetch("/api/contact-us", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload),
+                // Attribution (landing page, referrer, UTM tags) is stored on
+                // the lead so qualified opportunities can be traced to source.
+                body: JSON.stringify({ ...fields, serviceCategory, attribution: getAttribution() }),
             });
             const data = await response.json().catch(() => ({}));
             if (!response.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+            trackEnquirySubmit({
+                form: "enquiry",
+                service: fields.areaOfInterest,
+                serviceCategory,
+                country: fields.country,
+                leadId: data.data?.id,
+            });
             // Keep the button disabled while the confirmation page loads.
             router.push("/thank-you/");
         } catch (error) {
@@ -169,7 +181,7 @@ export default function EnquiryForm() {
 
 
     return (
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+        <form onSubmit={handleSubmit} noValidate data-form="enquiry" className="flex flex-col gap-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <Field id="fullName" label="Full name" icon="user" error={errors.fullName}>
                     <input id="fullName" name="fullName" type="text" autoComplete="name" placeholder="e.g. Sarah Al-Harbi" value={values.fullName} onChange={handleChange}

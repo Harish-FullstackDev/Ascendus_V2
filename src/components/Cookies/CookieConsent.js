@@ -40,13 +40,9 @@ export default function CookieConsent() {
     // for logging or server-side cookie setup (see API route example below).
     // sendConsentToServer(accepted);
 
-    // 💡 IMPORTANT: If accepted, you can now load scripts that use cookies (e.g., Google Analytics)
-    if (accepted) {
-      console.log("Cookies accepted. Safe to load tracking scripts.");
-      // Example: loadTrackingScripts();
-    } else {
-       console.log("Cookies rejected. Only essential functionality allowed.");
-    }
+    // Tell the Analytics component, which loads Google Analytics only after
+    // cookies are accepted.
+    window.dispatchEvent(new CustomEvent('asc:cookie-consent', { detail: accepted ? 'accepted' : 'rejected' }));
   };
 
   if (!showBanner) {
