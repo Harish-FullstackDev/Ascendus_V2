@@ -1,40 +1,60 @@
-import ServiceComingSoon from "@/components/Services/ComingSoon/ServiceComingSoon";
-import { generateBreadcrumbSchema } from "@/lib/seo";
+import PageClient from "./PageClient";
+import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
+import { hub } from "@/components/Services/Hub/data/digitalTransformation";
 
-// Placeholder until this page has content: kept out of the index and sitemap.
+const description =
+  "Process optimisation, technology advisory, data, AI, cybersecurity, infrastructure and managed services, tied to a roadmap your leadership can act on.";
+
 export const metadata = {
   alternates: { canonical: "/services/digital-transformation/" },
-  description: "Digital transformation and managed IT services from Ascendus for Saudi Arabia and the UAE. A full overview is coming soon; book a consultation today.",
+  description,
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Ascendus",
     title: "Digital Transformation & Managed Services | Ascendus",
-    description: "Digital transformation and managed IT services from Ascendus for Saudi Arabia and the UAE. A full overview is coming soon; book a consultation today.",
+    description,
     url: "/services/digital-transformation/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  robots: { index: false, follow: true },
   title: "Digital Transformation & Managed Services",
   twitter: {
     card: "summary_large_image",
     title: "Digital Transformation & Managed Services | Ascendus",
-    description: "Digital transformation and managed IT services from Ascendus for Saudi Arabia and the UAE. A full overview is coming soon; book a consultation today.",
+    description,
     images: ["/og-image.png?v=4"],
   },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: hub.faq.items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
 export default function Page() {
   const breadcrumbSchema = generateBreadcrumbSchema(buildBreadcrumbItems("/services/digital-transformation/"));
+  const serviceSchema = generateServiceSchema({
+    name: "Digital Transformation & Managed Services",
+    description,
+    url: "/services/digital-transformation/",
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <ServiceComingSoon category="Digital Transformation & Managed Services" title="Digital Transformation" />
+      {[breadcrumbSchema, serviceSchema, faqSchema].map((schema) => (
+        <script
+          key={schema["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
+      <PageClient />
     </>
   );
 }

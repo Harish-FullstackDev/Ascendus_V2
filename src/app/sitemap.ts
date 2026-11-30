@@ -10,8 +10,7 @@ import { SITE_URL } from '@/lib/siteUrl';
 // slash; one is added below to match the canonical URLs (trailingSlash is on).
 //
 // Keep noindex pages OUT of this list: service pages that still render
-// ServiceComingSoon (including the /microsoft,
-// /digital-engineering and /digital-transformation hubs), /sample/*,
+// ServiceComingSoon, /sample/*,
 // /thank-you, /launching-soon, /under, /notfound, /sst-errors and the
 // /careers apply / my-applications / saved-jobs pages. When a placeholder
 // service page gets real content, add it here.
@@ -53,6 +52,7 @@ const STATIC_SECTIONS: { priority: number; changeFrequency: 'weekly' | 'monthly'
       '/services/sap/analytics-reporting',
       '/services/sap/time-and-material',
       // Microsoft & cloud
+      '/services/microsoft',
       '/services/microsoft/microsoft-365',
       '/services/microsoft/azure',
       '/services/microsoft/dynamics-365',
@@ -63,12 +63,14 @@ const STATIC_SECTIONS: { priority: number; changeFrequency: 'weekly' | 'monthly'
       '/services/microsoft/aws',
       '/services/microsoft/google-cloud',
       // Digital engineering
+      '/services/digital-engineering',
       '/services/digital-engineering/custom-software',
       '/services/digital-engineering/mobile-applications',
       '/services/digital-engineering/saas-development',
       '/services/digital-engineering/web-applications',
       '/services/digital-engineering/ui-ux-design',
       // Digital transformation
+      '/services/digital-transformation',
       '/services/digital-transformation/ai-automation',
       '/services/digital-transformation/data-analytics',
       '/services/digital-transformation/cybersecurity',

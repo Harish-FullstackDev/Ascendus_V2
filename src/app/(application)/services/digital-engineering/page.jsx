@@ -1,40 +1,60 @@
-import ServiceComingSoon from "@/components/Services/ComingSoon/ServiceComingSoon";
-import { generateBreadcrumbSchema } from "@/lib/seo";
+import PageClient from "./PageClient";
+import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
+import { hub } from "@/components/Services/Hub/data/digitalEngineering";
 
-// Placeholder until this page has content: kept out of the index and sitemap.
+const description =
+  "Custom software, enterprise, web and mobile applications, SaaS, APIs, UI/UX, modernisation and testing, built around your users, processes and systems.";
+
 export const metadata = {
   alternates: { canonical: "/services/digital-engineering/" },
-  description: "Digital engineering and product development from Ascendus: software, web, mobile and SaaS engineering. A full overview is coming soon; talk to our team.",
+  description,
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Ascendus",
-    title: "Digital Engineering & Product Development | Ascendus",
-    description: "Digital engineering and product development from Ascendus: software, web, mobile and SaaS engineering. A full overview is coming soon; talk to our team.",
+    title: "Digital Engineering & Software Development | Ascendus",
+    description,
     url: "/services/digital-engineering/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  robots: { index: false, follow: true },
-  title: "Digital Engineering & Product Development",
+  title: "Digital Engineering & Software Development",
   twitter: {
     card: "summary_large_image",
-    title: "Digital Engineering & Product Development | Ascendus",
-    description: "Digital engineering and product development from Ascendus: software, web, mobile and SaaS engineering. A full overview is coming soon; talk to our team.",
+    title: "Digital Engineering & Software Development | Ascendus",
+    description,
     images: ["/og-image.png?v=4"],
   },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: hub.faq.items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
 export default function Page() {
   const breadcrumbSchema = generateBreadcrumbSchema(buildBreadcrumbItems("/services/digital-engineering/"));
+  const serviceSchema = generateServiceSchema({
+    name: "Digital Engineering & Product Development",
+    description,
+    url: "/services/digital-engineering/",
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <ServiceComingSoon category="Digital Engineering & Product Development" title="Digital Engineering" ctaLabel="Scope a Digital Engineering Project" />
+      {[breadcrumbSchema, serviceSchema, faqSchema].map((schema) => (
+        <script
+          key={schema["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
+      <PageClient />
     </>
   );
 }
