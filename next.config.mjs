@@ -100,6 +100,11 @@ const nextConfig = {
       }).map(([from, to]) => ({ source: `/services/${from}`, destination: `/services/${to}/`, permanent: true })),
       // Sample review pages, now live at the same path without /sample.
       { source: '/sample/services/:path*', destination: '/services/:path*/', permanent: true },
+      // Services withdrawn from the offer; send their old URLs to the category.
+      { source: '/services/microsoft/power-platform', destination: '/services/microsoft/', permanent: true },
+      { source: '/services/microsoft/sharepoint', destination: '/services/microsoft/', permanent: true },
+      { source: '/services/digital-engineering/product-engineering', destination: '/services/digital-engineering/', permanent: true },
+      { source: '/services/digital-transformation/managed-it-services', destination: '/services/digital-transformation/', permanent: true },
     ].map(withOptionalSlash);
     return [
       ...permanent,

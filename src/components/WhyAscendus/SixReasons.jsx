@@ -27,7 +27,7 @@ const REASONS = [
     },
     {
         title: "Microsoft and cloud",
-        text: "Azure, Microsoft 365, Power BI and Power Platform, shaped around your security and operating model.",
+        text: "Azure, Microsoft 365, Power BI and cloud migration, shaped around your security and operating model.",
         href: "/services/microsoft",
     },
     {

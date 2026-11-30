@@ -305,7 +305,7 @@ export const RELATED = {
     title: { text: "Related services and ", accent: "case studies" },
     services: [
         { name: "E-Invoicing & Tax Technology", href: "/services/e-invoicing/", text: "SAP billing, tax data and interfaces ready for ZATCA and UAE e-invoicing." },
-        { name: "Microsoft & Cloud Solutions", href: "/services/microsoft/", text: "Azure and AWS hosting for SAP, plus Power BI and Power Platform around it." },
+        { name: "Microsoft & Cloud Solutions", href: "/services/microsoft/", text: "Azure and AWS hosting for SAP, plus Power BI reporting around it." },
         { name: "Digital Engineering", href: "/services/digital-engineering/", text: "Custom apps, portals and APIs where SAP is the system of record." },
         { name: "Digital Transformation", href: "/services/digital-transformation/", text: "Process optimisation, data and managed services around the ERP." },
     ],

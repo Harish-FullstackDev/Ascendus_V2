@@ -4,7 +4,7 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 import { hub } from "@/components/Services/Hub/data/digitalTransformation";
 
 const description =
-  "Process optimisation, technology advisory, data, AI, cybersecurity, infrastructure and managed services, tied to a roadmap your leadership can act on.";
+  "Process optimisation, technology advisory, data, AI, cybersecurity, infrastructure and application support, tied to a roadmap your leadership can act on.";
 
 export const metadata = {
   alternates: { canonical: "/services/digital-transformation/" },

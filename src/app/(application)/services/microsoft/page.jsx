@@ -4,7 +4,7 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 import { hub } from "@/components/Services/Hub/data/microsoft";
 
 const description =
-  "Microsoft and cloud services in Saudi Arabia and the UAE: Azure, Microsoft 365, Power BI, Power Platform, SharePoint, cloud migration and security.";
+  "Microsoft and cloud services in Saudi Arabia and the UAE: Azure, Microsoft 365, Power BI, cloud migration and security, planned around how teams work.";
 
 export const metadata = {
   alternates: { canonical: "/services/microsoft/" },

@@ -24,13 +24,13 @@ const DIVISIONS = [
     {
         icon: Cloud,
         title: "Microsoft & Cloud",
-        description: "Azure, Microsoft 365, Power BI and Power Platform.",
+        description: "Azure, Microsoft 365, Power BI and cloud migration.",
         href: "/services/microsoft",
     },
     {
         icon: Code2,
         title: "Digital Engineering & Product Development",
-        description: "Custom software, enterprise applications and product engineering.",
+        description: "Custom software, enterprise applications and SaaS products.",
         href: "/services/digital-engineering",
     },
     {

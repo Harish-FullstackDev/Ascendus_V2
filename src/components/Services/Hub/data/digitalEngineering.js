@@ -17,7 +17,7 @@ export const hub = {
         intro:
             "When off-the-shelf platforms do not fit the process, organisations need software that connects people, data and operations. We start with the users and the workflow, then build.",
         primary: { label: CTA, href: "/contact/" },
-        secondary: { label: "See the ten engineering services", href: "#services" },
+        secondary: { label: "See the nine engineering services", href: "#services" },
     },
 
     challenges: {
@@ -89,8 +89,8 @@ export const hub = {
     },
 
     offerings: {
-        title: { text: "Ten digital engineering services, ", accent: "from idea to support" },
-        lead: "Start with what you need to build, connect or modernise. All ten are laid out along a product's life.",
+        title: { text: "Nine digital engineering services, ", accent: "from idea to support" },
+        lead: "Start with what you need to build, connect or modernise. All nine are laid out along a product's life.",
         items: [
             {
                 name: "Custom Software Development",
@@ -105,13 +105,6 @@ export const hub = {
                 summary: "Enterprise applications must fit systems, user roles, security and business processes.",
                 problems: ["Manual hand-offs", "Fragmented data", "Inconsistent access", "Limited automation"],
                 capabilities: ["Portals", "Role-based applications", "APIs", "Data interfaces", "Architecture", "Maintenance"],
-            },
-            {
-                name: "Product Engineering",
-                href: "/services/digital-engineering/product-engineering/",
-                summary: "Product development requires problem validation, feature prioritisation, user journeys and an architecture that can evolve.",
-                problems: ["Unvalidated requirements", "Unclear roadmaps", "Technical debt", "Usability issues"],
-                capabilities: ["Product discovery", "MVP", "Architecture", "UI/UX", "QA", "DevOps"],
             },
             {
                 name: "SaaS Development",
@@ -219,7 +212,7 @@ export const hub = {
         title: { text: "Related services and ", accent: "case studies" },
         services: [
             { name: "SAP & Enterprise Applications", href: "/services/sap/", text: "SAP BTP extensions and integrations where the ERP is the system of record." },
-            { name: "Microsoft & Cloud Solutions", href: "/services/microsoft/", text: "Power Platform, Azure and cloud hosting for the applications we build." },
+            { name: "Microsoft & Cloud Solutions", href: "/services/microsoft/", text: "Azure and cloud hosting for the applications we build." },
             { name: "Digital Transformation", href: "/services/digital-transformation/", text: "Process optimisation, data and application support around the software." },
         ],
         caseSlugs: [],
@@ -268,14 +261,14 @@ export const problemServices = {
     "Manual workarounds": [DE("custom-software"), DE("enterprise-applications"), DE("ui-ux-design")],
     "Disconnected applications": [DE("api-integration"), DE("enterprise-applications")],
     "Ageing software": [DE("application-modernisation"), DE("quality-engineering")],
-    "Slow releases": [DE("quality-engineering"), DE("product-engineering"), DE("saas-development")],
+    "Slow releases": [DE("quality-engineering"), DE("saas-development")],
     "Poor user experience": [DE("ui-ux-design"), DE("web-applications"), DE("mobile-applications")],
     "Fragile integrations": [DE("api-integration"), DE("quality-engineering")],
 };
 
-// The ten services by where they sit in a product's life.
+// The nine services by where they sit in a product's life.
 export const lifecycle = [
-    { name: "Shape", text: "Decide what to build and for whom.", hrefs: [DE("ui-ux-design"), DE("product-engineering")] },
+    { name: "Shape", text: "Decide what to build and for whom.", hrefs: [DE("ui-ux-design")] },
     { name: "Build", text: "Software designed around users and workflows.", hrefs: [DE("custom-software"), DE("enterprise-applications"), DE("saas-development"), DE("web-applications"), DE("mobile-applications")] },
     { name: "Connect", text: "Data entered once and shared.", hrefs: [DE("api-integration")] },
     { name: "Renew", text: "Move ageing software forward safely.", hrefs: [DE("application-modernisation")] },

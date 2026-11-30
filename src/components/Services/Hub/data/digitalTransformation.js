@@ -47,7 +47,7 @@ export const hub = {
             "Data and analytics",
             "AI and intelligent automation",
             "Cybersecurity",
-            "Infrastructure and managed IT",
+            "Infrastructure management",
             "Application support",
             "Web and e-commerce",
         ],
@@ -67,7 +67,6 @@ export const hub = {
                 text: "Make daily operations reliable and secure, so change does not add risk.",
                 signs: ["Recurring incidents are tracked to a cause", "Security posture is known", "Support has clear ownership"],
                 services: [
-                    { name: "Managed IT", href: "/services/digital-transformation/managed-it-services/" },
                     { name: "Infrastructure", href: "/services/digital-transformation/infrastructure-management/" },
                     { name: "Application Support", href: "/services/digital-transformation/application-support/" },
                     { name: "Cybersecurity", href: "/services/digital-transformation/cybersecurity/" },
@@ -99,7 +98,7 @@ export const hub = {
     },
 
     offerings: {
-        title: { text: "Ten transformation and managed services, ", accent: "one roadmap" },
+        title: { text: "Nine transformation and managed services, ", accent: "one roadmap" },
         lead: "Start with the process to improve, the decision to make, or the operation to stabilise. Each service is listed in full below.",
         items: [
             {
@@ -143,13 +142,6 @@ export const hub = {
                 summary: "Infrastructure affects productivity, availability and business application performance.",
                 problems: ["Unplanned downtime", "Ageing infrastructure", "Network fragmentation", "Capacity and backup gaps"],
                 capabilities: ["Infrastructure review", "Network and cloud assessment", "Monitoring", "Backup and recovery", "Capacity planning"],
-            },
-            {
-                name: "Managed IT Services",
-                href: "/services/digital-transformation/managed-it-services/",
-                summary: "Technology operations can become difficult to manage alongside transformation projects.",
-                problems: ["Reactive support", "Unclear ownership", "Recurring incidents", "Limited reporting"],
-                capabilities: ["Incident and request management", "Monitoring", "Service reporting", "Escalation design"],
             },
             {
                 name: "Application Support Services",
@@ -253,8 +245,8 @@ export const hub = {
                 a: "Start with a measurable process problem. We identify practical use cases, assess data readiness, integration and governance, and define controlled automation or AI with human oversight.",
             },
             {
-                q: "Can you run our IT or application support?",
-                a: "We define systems, service hours, locations, escalation and reporting before agreeing a managed support model. What we take on depends on capability and availability, and is agreed contractually.",
+                q: "Can you support our business applications?",
+                a: "We define support scope, ownership, prioritisation, escalation and service reporting for the agreed application landscape. What we take on depends on capability and availability, and is agreed contractually.",
             },
             {
                 q: "Do you provide penetration testing or security certifications?",

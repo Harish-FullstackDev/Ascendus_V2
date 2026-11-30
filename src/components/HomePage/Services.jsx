@@ -46,7 +46,7 @@ const DETAILS = {
     },
     "/services/microsoft": {
         icon: Cloud,
-        desc: "Azure, Microsoft 365, Power BI, Power Platform, SharePoint, cloud migration and security.",
+        desc: "Azure, Microsoft 365, Power BI, cloud migration and security.",
     },
     "/services/digital-engineering": {
         icon: CodeXml,

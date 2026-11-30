@@ -8,7 +8,7 @@ import { staticCaseStudiesData } from "@/data/caseStudiesData";
 import { Faq, Related } from "@/components/Services/Hub/Sections";
 import { FAQ, RELATED } from "@/components/Services/SapOverview/data";
 import { Catalogue, HeroBackground, HeroText, Lifecycle, Problems } from "@/components/Services/SapOverview/Sections";
-import { Benefits, DeliveryRoute, Industries, Platforms } from "@/components/Services/SapOverview/More";
+import { Benefits, DeliveryRoute, Industries /* , Platforms */ } from "@/components/Services/SapOverview/More";
 
 const cases = RELATED.caseSlugs
     .map((slug) => staticCaseStudiesData.find((study) => study.slug === slug))
@@ -24,7 +24,8 @@ const SECTIONS = [
     (bg) => <Lifecycle key="lifecycle" bg={bg} />,
     (bg) => <Catalogue key="catalogue" bg={bg} />,
     (bg) => <Benefits key="benefits" bg={bg} />,
-    (bg) => <Platforms key="platforms" bg={bg} />,
+    // Hidden for now: "SAP technologies and platforms, layer by layer".
+    // (bg) => <Platforms key="platforms" bg={bg} />,
     (bg) => <Industries key="industries" bg={bg} />,
     (bg) => <DeliveryRoute key="route" bg={bg} />,
     (bg) => <Related key="related" bg={bg} {...RELATED} cases={cases} />,
