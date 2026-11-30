@@ -255,3 +255,32 @@ export const hub = {
         description: "Tell us what needs to improve, from one team's collaboration to a full cloud move. We will help frame the next step.",
     },
 };
+
+// Page-specific additions used by the refreshed overview sections.
+import manufacturing from "@/assets/HomePage/Industries/manufacturing.webp";
+import retail from "@/assets/HomePage/Industries/retail_consumer.webp";
+import banking from "@/assets/HomePage/Industries/banking_financial_services.webp";
+import construction from "@/assets/HomePage/Industries/engineering_construction.webp";
+import government from "@/assets/HomePage/Industries/government_public_sector.webp";
+import education from "@/assets/HomePage/Industries/education_research.webp";
+
+// Challenges as symptoms on the environment map: each points at the layers
+// (by index, top first) where the problem usually starts.
+export const symptoms = [
+    { label: "Underused tools", layers: [0, 1], text: "Licences paid for across Microsoft 365 and Azure while teams keep working the old way. Usually a collaboration and workflow design problem, not a licensing one." },
+    { label: "Disconnected data", layers: [2], text: "Reports built from exports and spreadsheets that never quite agree. The fix starts with shared measures and governed data sources." },
+    { label: "Manual approvals", layers: [1], text: "Requests and sign-offs that move by email, with no record of where each one stands. Power Platform routes them and keeps the trail." },
+    { label: "Inconsistent collaboration", layers: [0], text: "Documents spread across drives, email and sites, with unclear ownership and sharing. Information structure comes before migration." },
+    { label: "Cloud cost", layers: [3], text: "Cloud spend that grows faster than anyone can explain, with no owner per workload. Each workload needs an owner, a cost view and monitoring." },
+    { label: "Security concerns", layers: [0, 1, 2, 3], frame: true, text: "Access, devices and sharing settings never reviewed after the first rollout. Security applies to every layer, so it frames the whole environment." },
+];
+
+const IMAGES = {
+    Manufacturing: manufacturing,
+    "Retail and distribution": retail,
+    "Banking and financial services": banking,
+    "Engineering and construction": construction,
+    "Government and public sector": government,
+    Education: education,
+};
+export const industryPhotos = hub.industries.items.map((item) => ({ ...item, image: IMAGES[item.name] }));

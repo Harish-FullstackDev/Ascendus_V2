@@ -90,7 +90,7 @@ export const hub = {
 
     offerings: {
         title: { text: "Ten digital engineering services, ", accent: "from idea to support" },
-        lead: "Start with what you need to build, connect or modernise. Select a service to see what it covers.",
+        lead: "Start with what you need to build, connect or modernise. All ten are laid out along a product's life.",
         items: [
             {
                 name: "Custom Software Development",
@@ -259,3 +259,25 @@ export const hub = {
         description: "Bring the process or product idea and who it is for. We will help you find the first release worth building.",
     },
 };
+
+// Page-specific additions used by the refreshed overview sections.
+const DE = (slug) => `/services/digital-engineering/${slug}/`;
+
+// Each challenge lists the services that answer it.
+export const problemServices = {
+    "Manual workarounds": [DE("custom-software"), DE("enterprise-applications"), DE("ui-ux-design")],
+    "Disconnected applications": [DE("api-integration"), DE("enterprise-applications")],
+    "Ageing software": [DE("application-modernisation"), DE("quality-engineering")],
+    "Slow releases": [DE("quality-engineering"), DE("product-engineering"), DE("saas-development")],
+    "Poor user experience": [DE("ui-ux-design"), DE("web-applications"), DE("mobile-applications")],
+    "Fragile integrations": [DE("api-integration"), DE("quality-engineering")],
+};
+
+// The ten services by where they sit in a product's life.
+export const lifecycle = [
+    { name: "Shape", text: "Decide what to build and for whom.", hrefs: [DE("ui-ux-design"), DE("product-engineering")] },
+    { name: "Build", text: "Software designed around users and workflows.", hrefs: [DE("custom-software"), DE("enterprise-applications"), DE("saas-development"), DE("web-applications"), DE("mobile-applications")] },
+    { name: "Connect", text: "Data entered once and shared.", hrefs: [DE("api-integration")] },
+    { name: "Renew", text: "Move ageing software forward safely.", hrefs: [DE("application-modernisation")] },
+    { name: "Assure", text: "Releases you can trust.", hrefs: [DE("quality-engineering")] },
+];

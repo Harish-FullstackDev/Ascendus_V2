@@ -100,7 +100,7 @@ export const hub = {
 
     offerings: {
         title: { text: "Ten transformation and managed services, ", accent: "one roadmap" },
-        lead: "Start with the process to improve, the decision to make, or the operation to stabilise. Select a service to see what it covers.",
+        lead: "Start with the process to improve, the decision to make, or the operation to stabilise. Each service is listed in full below.",
         items: [
             {
                 name: "Business Process Optimisation",
@@ -272,3 +272,21 @@ export const hub = {
         description: "Tell us what needs to improve and what has been tried. We will help shape a roadmap your leadership can act on.",
     },
 };
+
+// Page-specific additions used by the refreshed overview sections.
+import manufacturing from "@/assets/HomePage/Industries/manufacturing.webp";
+import retail from "@/assets/HomePage/Industries/retail_consumer.webp";
+import banking from "@/assets/HomePage/Industries/banking_financial_services.webp";
+import energy from "@/assets/HomePage/Industries/energy_utilities.webp";
+import government from "@/assets/HomePage/Industries/government_public_sector.webp";
+import telecom from "@/assets/HomePage/Industries/technology.webp";
+
+const IMAGES = {
+    Manufacturing: manufacturing,
+    "Retail and distribution": retail,
+    "Banking and financial services": banking,
+    "Energy and utilities": energy,
+    "Government and public sector": government,
+    Telecommunications: telecom,
+};
+export const industryPhotos = hub.industries.items.map((item) => ({ ...item, image: IMAGES[item.name] }));

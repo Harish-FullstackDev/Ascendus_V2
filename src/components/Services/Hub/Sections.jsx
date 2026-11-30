@@ -17,7 +17,7 @@ import { ICONS } from "./icons";
 // Every section renders finished at rest (no scroll-in reveals). Each one
 // takes a `bg` class so the page can alternate the two light grounds.
 
-export const pad = "px-6 sm:px-[64px]";
+export const pad = "px-8 sm:px-[64px]";
 const sectionY = "py-16 sm:py-20";
 const ease = [0.16, 1, 0.3, 1];
 

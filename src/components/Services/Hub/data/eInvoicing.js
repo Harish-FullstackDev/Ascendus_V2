@@ -89,7 +89,7 @@ export const hub = {
     offerings: {
         title: { text: "Seven e-invoicing services, ", accent: "from readiness to support" },
         lead:
-            "Start with the country requirement, the system that creates your invoices, or the stage your programme has reached. Select a service to see what it covers.",
+            "Start with the country requirement, the system that creates your invoices, or the stage your programme has reached. Every service is listed below, grouped by where you start.",
         items: [
             {
                 name: "Saudi Arabia – ZATCA E-Invoicing",
@@ -305,4 +305,38 @@ export const hub = {
         title: "Request an E-Invoicing Readiness Discussion.",
         description: "Tell us your entities, systems and timeline. We will help you see what is in scope and what to do first.",
     },
+};
+
+// Page-specific additions used by the refreshed overview sections.
+const EI = (slug) => `/services/e-invoicing/${slug}/`;
+
+// Challenges as a self-check: each problem lists the services that address it.
+export const symptomServices = {
+    "Unclear readiness": [EI("saudi-arabia"), EI("uae"), EI("implementation")],
+    "Disconnected billing and ERP": [EI("erp-integration"), EI("sap-integration")],
+    "Manual corrections": [EI("invoice-automation"), EI("erp-integration")],
+    "Incomplete master data": [EI("sap-integration"), EI("erp-integration"), EI("implementation")],
+    "Uncertain regulatory scope": [EI("saudi-arabia"), EI("uae")],
+    "Rejections with no owner": [EI("support-maintenance"), EI("invoice-automation")],
+};
+
+// The seven services, grouped by where a buyer starts.
+export const serviceGroups = [
+    { name: "Start from your country", question: "Which mandate applies to you?", hrefs: [EI("saudi-arabia"), EI("uae")] },
+    { name: "Start from your system", question: "Which system creates your invoices?", hrefs: [EI("sap-integration"), EI("erp-integration")] },
+    { name: "Start from your stage", question: "Where is your programme today?", hrefs: [EI("invoice-automation"), EI("implementation"), EI("support-maintenance")] },
+];
+
+// Industries against the invoice patterns that shape the work.
+export const industryMatrix = {
+    columns: ["High volumes", "Simplified invoices", "Credit and debit notes", "Milestone billing", "Several currencies", "Billing outside the ERP"],
+    marks: {
+        Manufacturing: [true, false, true, false, true, false],
+        "Retail and distribution": [true, true, true, false, false, false],
+        "Engineering and construction": [false, false, true, true, false, false],
+        "Transportation and logistics": [true, false, true, false, true, true],
+        Healthcare: [true, false, false, false, false, true],
+        "Energy and utilities": [true, false, false, false, false, true],
+    },
+    caption: "Typical patterns we plan for in each sector, not a statement about any client. Your own invoice types are confirmed during discovery.",
 };

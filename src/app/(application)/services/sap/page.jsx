@@ -1,6 +1,7 @@
 import PageClient from "./PageClient";
 import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
+import { FAQ } from "@/components/Services/SapOverview/data";
 
 const description =
   "SAP consulting in Saudi Arabia and the UAE: planning, S/4HANA implementation, migration, integration, application management, support and optimisation.";
@@ -26,6 +27,16 @@ export const metadata = {
   },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
 export default function Page() {
   const breadcrumbSchema = generateBreadcrumbSchema(buildBreadcrumbItems("/services/sap/"));
   const serviceSchema = generateServiceSchema({
@@ -43,6 +54,10 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <PageClient />
     </>

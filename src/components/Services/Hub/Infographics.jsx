@@ -177,13 +177,39 @@ const LAYER_TONES = [
 
 // A Microsoft environment as four layers, from the people who use it down to
 // the platform it runs on, inside a security frame that touches every layer.
-function EnvironmentMap({ title, lead, layers, frame, caption, bg }) {
+// `symptoms` ({ label, text, layers: [index], frame? }) adds a row of
+// problems above the map: choosing one shows where in the stack it starts.
+function EnvironmentMap({ title, lead, layers, frame, symptoms = [], caption, bg }) {
+    const [sel, setSel] = useState(null);
+    const symptom = sel === null ? null : symptoms[sel];
+    const lit = (i) => symptom === null || symptom.layers.includes(i);
     return (
         <section className={sectionClass(bg)}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <Header title={title} lead={lead} />
+                {symptoms.length > 0 && (
+                    <div className="flex flex-col gap-4">
+                        <p className="text-base font-medium text-[#2E3033]">Start from the problem you see</p>
+                        <div className="flex flex-wrap gap-2">
+                            {symptoms.map((sym, i) => (
+                                <button
+                                    key={sym.label}
+                                    type="button"
+                                    aria-pressed={sel === i}
+                                    onClick={() => setSel(sel === i ? null : i)}
+                                    className={`inline-flex min-h-11 items-center rounded-ui-sm border px-4 text-base transition-colors duration-300 ${sel === i ? "border-[#0061AF] bg-[#0061AF] text-white" : "border-[#C9CFD6] bg-white text-[#2E3033] hover:border-[#2D8EC5]"}`}
+                                >
+                                    {sym.label}
+                                </button>
+                            ))}
+                        </div>
+                        <p className="min-h-[3.2em] max-w-[860px] text-base font-light leading-[1.6] text-[#55595E]" aria-live="polite">
+                            {symptom ? symptom.text : "Choose a problem to see which layer of the environment it usually starts in."}
+                        </p>
+                    </div>
+                )}
                 <figure className="flex flex-col gap-4">
-                    <div className="rounded-ui-lg border-2 border-[#0061AF] bg-white p-3 sm:p-4">
+                    <div className={`rounded-ui-lg border-2 bg-white p-3 transition-[border-color,box-shadow] duration-300 sm:p-4 ${symptom?.frame ? "border-[#2D8EC5] shadow-[0_0_0_4px_rgba(45,142,197,0.25)]" : "border-[#0061AF]"}`}>
                         <div className="flex flex-col gap-1 px-2 pb-4 pt-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-3">
                             <Link href={frame.href} className="text-base font-medium text-[#0061AF] hover:text-[#00223D] sm:text-lg">
                                 {frame.name}
@@ -196,7 +222,7 @@ function EnvironmentMap({ title, lead, layers, frame, caption, bg }) {
                                 return (
                                     <li
                                         key={layer.name}
-                                        className="grid grid-cols-1 gap-4 rounded-ui-md p-5 sm:p-6 md:grid-cols-12 md:items-center md:gap-8"
+                                        className={`grid grid-cols-1 gap-4 rounded-ui-md p-5 transition-[opacity,box-shadow] duration-300 sm:p-6 md:grid-cols-12 md:items-center md:gap-8 ${lit(index) ? "opacity-100" : "opacity-35"} ${symptom && lit(index) ? "ring-2 ring-[#2D8EC5] ring-offset-2" : ""}`}
                                         style={{ backgroundColor: tone.bg, color: tone.text }}
                                     >
                                         <div className="flex flex-col gap-1 md:col-span-5">
@@ -223,11 +249,27 @@ function EnvironmentMap({ title, lead, layers, frame, caption, bg }) {
 
 /* ---------------------------------------------- build, buy or extend -- */
 
-function Question({ text }) {
+function Question({ text, value, onAnswer, disabled }) {
     return (
-        <div className="flex items-start gap-3 rounded-ui-md border border-[#C9CFD6] bg-white p-5">
-            <CircleHelp aria-hidden strokeWidth={1.5} className="mt-0.5 size-6 shrink-0 text-[#0061AF]" />
-            <p className="text-base font-medium leading-[1.4] text-[#2E3033] sm:text-lg">{text}</p>
+        <div className={`flex flex-col gap-4 rounded-ui-md border bg-white p-5 transition-[border-color,opacity] duration-300 ${disabled ? "border-[#E2E7EC] opacity-40" : "border-[#C9CFD6]"}`}>
+            <div className="flex items-start gap-3">
+                <CircleHelp aria-hidden strokeWidth={1.5} className="mt-0.5 size-6 shrink-0 text-[#0061AF]" />
+                <p className="text-base font-medium leading-[1.4] text-[#2E3033] sm:text-lg">{text}</p>
+            </div>
+            <div className="flex gap-2">
+                {["yes", "no"].map((v) => (
+                    <button
+                        key={v}
+                        type="button"
+                        disabled={disabled}
+                        aria-pressed={value === v}
+                        onClick={() => onAnswer(v)}
+                        className={`min-h-10 flex-1 rounded-ui-sm border text-base capitalize transition-colors duration-300 ${value === v ? "border-[#0061AF] bg-[#0061AF] text-white" : "border-[#C9CFD6] bg-white text-[#2E3033] hover:border-[#2D8EC5]"}`}
+                    >
+                        {v}
+                    </button>
+                ))}
+            </div>
         </div>
     );
 }
@@ -241,9 +283,9 @@ function Answer({ label }) {
     );
 }
 
-function Outcome({ outcome, emphasis = false }) {
+function Outcome({ outcome, emphasis = false, state = "idle" }) {
     return (
-        <div className={`flex h-full flex-col gap-4 rounded-ui-md p-5 sm:p-6 ${emphasis ? "bg-[#00223D] text-white" : "border border-[#C9CFD6] bg-white text-[#2E3033]"}`}>
+        <div className={`flex h-full flex-col gap-4 rounded-ui-md p-5 transition-[opacity,box-shadow,transform] duration-500 sm:p-6 ${state === "off" ? "opacity-35" : ""} ${state === "on" ? "-translate-y-1 shadow-[0_16px_36px_-16px_rgba(0,34,61,0.45)] ring-2 ring-[#2D8EC5] ring-offset-2" : ""} ${emphasis ? "bg-[#00223D] text-white" : "border border-[#C9CFD6] bg-white text-[#2E3033]"}`}>
             <div className="flex items-center gap-3">
                 <CircleCheck aria-hidden strokeWidth={1.75} className={`size-6 shrink-0 ${emphasis ? "text-[#68C2F2]" : "text-[#1C7A4A]"}`} />
                 <h3 className="text-xl font-medium">{outcome.name}</h3>
@@ -262,19 +304,30 @@ function Outcome({ outcome, emphasis = false }) {
 // across three columns; on phones it reads top to bottom.
 function DecisionFlow({ title, lead, start, questions, outcomes, caption, bg }) {
     const [buy, extend, build] = outcomes;
+    const [q1, setQ1] = useState(null);
+    const [q2, setQ2] = useState(null);
+    const pick = q1 === "yes" ? 0 : q1 === "no" && q2 === "yes" ? 1 : q1 === "no" && q2 === "no" ? 2 : null;
+    const stateOf = (i) => (pick === null ? (q1 === "no" && i === 0 ? "off" : "idle") : pick === i ? "on" : "off");
     return (
         <section className={sectionClass(bg)}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <Header title={title} lead={lead} />
                 <figure className="flex flex-col gap-6">
                     <div className="rounded-ui-lg border border-[#C9CFD6] bg-[#F7FAFC] p-5 sm:p-8">
-                        <p className="mb-6 inline-flex items-center gap-2 rounded-ui-sm bg-[#00223D] px-4 py-2 text-base text-white">{start}</p>
+                        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                            <p className="inline-flex items-center gap-2 rounded-ui-sm bg-[#00223D] px-4 py-2 text-base text-white">{start}</p>
+                            {q1 !== null && (
+                                <button type="button" onClick={() => { setQ1(null); setQ2(null); }} className="inline-flex min-h-10 items-center text-sm font-medium text-[#0061AF] hover:text-[#00223D]">
+                                    Start again
+                                </button>
+                            )}
+                        </div>
                         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
                             {/* Column 1: first question, its "yes" outcome */}
                             <div className="flex flex-col gap-4">
-                                <Question text={questions[0]} />
+                                <Question text={questions[0]} value={q1} onAnswer={(v) => { setQ1(v); setQ2(null); }} />
                                 <Answer label="Yes" />
-                                <Outcome outcome={buy} />
+                                <Outcome outcome={buy} state={stateOf(0)} />
                             </div>
                             {/* Column 2: "no" leads to the second question */}
                             <div className="flex flex-col gap-4">
@@ -283,9 +336,9 @@ function DecisionFlow({ title, lead, start, questions, outcomes, caption, bg }) 
                                     <ArrowDown aria-hidden strokeWidth={2} className="size-4 text-[#0061AF] lg:hidden" />
                                     If not
                                 </p>
-                                <Question text={questions[1]} />
+                                <Question text={questions[1]} value={q2} onAnswer={setQ2} disabled={q1 === "yes"} />
                                 <Answer label="Yes" />
-                                <Outcome outcome={extend} />
+                                <Outcome outcome={extend} state={stateOf(1)} />
                             </div>
                             {/* Column 3: "no" again leads to a build */}
                             <div className="flex flex-col gap-4">
@@ -298,7 +351,7 @@ function DecisionFlow({ title, lead, start, questions, outcomes, caption, bg }) 
                                     <p className="text-base leading-[1.4] text-[#55595E] sm:text-lg">{questions[2]}</p>
                                 </div>
                                 <Answer label="Then" />
-                                <Outcome outcome={build} emphasis />
+                                <Outcome outcome={build} emphasis state={stateOf(2)} />
                             </div>
                         </div>
                     </div>
@@ -319,11 +372,31 @@ const STEP_TONES = [
 
 // Three horizons as a rising staircase: each step stands on the one before
 // it. Phones get the steps stacked in order.
+const HERE_LABELS = ["Foundation in place", "Focus now", "Builds on this"];
+
 function Horizons({ title, lead, steps, axis, caption, bg }) {
+    const [here, setHere] = useState(null);
+    const badge = (i) => (here === null ? null : HERE_LABELS[i < here ? 0 : i === here ? 1 : 2]);
     return (
         <section className={sectionClass(bg)}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <Header title={title} lead={lead} />
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                    <p className="text-base font-medium text-[#2E3033]">Where is your organisation today?</p>
+                    <div className="flex flex-wrap gap-2">
+                        {steps.map((step, i) => (
+                            <button
+                                key={step.name}
+                                type="button"
+                                aria-pressed={here === i}
+                                onClick={() => setHere(here === i ? null : i)}
+                                className={`inline-flex min-h-11 items-center rounded-ui-sm border px-4 text-base transition-colors duration-300 ${here === i ? "border-[#0061AF] bg-[#0061AF] text-white" : "border-[#C9CFD6] bg-white text-[#2E3033] hover:border-[#2D8EC5]"}`}
+                            >
+                                Ready to {step.name.toLowerCase()}
+                            </button>
+                        ))}
+                    </div>
+                </div>
                 <figure className="flex flex-col gap-4">
                     <ol className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-3 lg:items-end">
                         {steps.map((step, index) => {
@@ -331,9 +404,15 @@ function Horizons({ title, lead, steps, axis, caption, bg }) {
                             return (
                                 <li
                                     key={step.name}
-                                    className={`flex flex-col gap-4 rounded-ui-lg p-6 sm:p-8 ${tone.offset}`}
+                                    className={`flex flex-col gap-4 rounded-ui-lg p-6 transition-[box-shadow,transform] duration-500 sm:p-8 ${tone.offset} ${here === index ? "-translate-y-1.5 ring-2 ring-[#2D8EC5] ring-offset-4" : ""}`}
                                     style={{ backgroundColor: tone.bg, color: tone.text }}
                                 >
+                                    {badge(index) && (
+                                        <span className={`inline-flex items-center gap-1.5 self-start rounded-[4px] px-2.5 py-1 text-sm font-medium ${index === 2 ? "bg-white/15 text-white" : "bg-white text-[#00223D]"}`}>
+                                            {index < here && <CircleCheck aria-hidden strokeWidth={2} className="size-4 text-[#1C7A4A]" />}
+                                            {badge(index)}
+                                        </span>
+                                    )}
                                     <div className="flex items-baseline justify-between gap-4">
                                         <h3 className="text-2xl font-medium">{step.name}</h3>
                                         <span className="text-sm" style={{ color: tone.sub }}>{step.when}</span>

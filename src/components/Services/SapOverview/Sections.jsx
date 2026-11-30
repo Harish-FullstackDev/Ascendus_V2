@@ -1,15 +1,84 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Code, FileSpreadsheet, Hourglass, Inbox, Network, Shuffle } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+    ArrowRight,
+    ArrowRightLeft,
+    BarChart3,
+    Blocks,
+    Check,
+    Code,
+    FileSpreadsheet,
+    Globe2,
+    HardHat,
+    HeartHandshake,
+    Hourglass,
+    Inbox,
+    LifeBuoy,
+    Network,
+    RefreshCcw,
+    Settings2,
+    ShoppingCart,
+    Shuffle,
+    Users,
+    Wrench,
+} from "lucide-react";
 import heroBg from "@/assets/Services/RiseWithSap/hero.webp";
-import { CHAPTERS as DEFAULT_CHAPTERS, LAYERS, PROBLEMS } from "./data";
+import { GROUPS, PROBLEMS, SERVICES, STAGES } from "./data";
 
-const pad = "px-8 sm:px-[64px]";
-const ease = [0.16, 1, 0.3, 1];
+export const pad = "px-8 sm:px-[64px]";
+export const ease = [0.16, 1, 0.3, 1];
+export const sectionY = "py-16 sm:py-20";
+
+export const SERVICE_ICONS = {
+    s4hana: RefreshCcw,
+    implementation: Settings2,
+    migration: ArrowRightLeft,
+    rollout: Globe2,
+    ams: LifeBuoy,
+    support: Wrench,
+    btp: Blocks,
+    integration: Network,
+    analytics: BarChart3,
+    ariba: ShoppingCart,
+    successfactors: Users,
+    ehs: HardHat,
+    cx: HeartHandshake,
+};
+
+export function Heading({ children, accent, after = "", className = "" }) {
+    return (
+        <h2 className={`text-2xl font-medium leading-tight text-[#2E3033] sm:text-[32px] ${className}`}>
+            {children}
+            <span className="text-[#2D8EC5]">{accent}</span>
+            {after}
+        </h2>
+    );
+}
+
+export function Lead({ children, className = "" }) {
+    return <p className={`text-base font-light leading-[1.6] text-[#55595E] sm:text-lg ${className}`}>{children}</p>;
+}
+
+export function ServiceChips({ ids, className = "" }) {
+    return (
+        <ul className={`flex flex-wrap gap-2 ${className}`}>
+            {ids.map((id) => (
+                <li key={id}>
+                    <Link
+                        href={SERVICES[id].href}
+                        className="inline-flex min-h-9 items-center rounded-ui-sm border border-[#2d8ec5]/50 bg-white px-3 py-1 text-sm text-[#1c5f85] transition-colors duration-300 hover:border-[#2D8EC5] hover:bg-[#2D8EC5] hover:text-white"
+                    >
+                        {SERVICES[id].name}
+                    </Link>
+                </li>
+            ))}
+        </ul>
+    );
+}
 
 /* ---------------------------------------------------------------- hero -- */
 
@@ -38,7 +107,7 @@ export function HeroText() {
                 <nav aria-label="Breadcrumb" className="text-sm text-white/80 sm:text-base">
                     <Link href="/services/" className="hover:text-white">Services</Link>
                     <span aria-hidden className="px-2 text-white/40">/</span>
-                    <span aria-current="page" className="text-white">SAP &amp; Enterprise Applications</span>
+                    <span aria-current="page" className="text-white">SAP Core Services</span>
                 </nav>
                 <div className="mt-3 h-px w-full bg-white/40" />
                 <h1 className="mt-6 text-[28px] font-medium capitalize leading-tight text-white sm:text-4xl lg:text-5xl">
@@ -52,7 +121,7 @@ export function HeroText() {
                     <Link href="/contact/" className={`${button} bg-[#0061AF] text-white hover:bg-[#004174]`}>
                         Discuss your SAP requirements
                     </Link>
-                    <a href="#sap-landscape" className={`${button} border border-white/60 text-white hover:bg-white hover:text-[#00223D]`}>
+                    <a href="#sap-services" className={`${button} border border-white/60 text-white hover:bg-white hover:text-[#00223D]`}>
                         See all 13 SAP services
                     </a>
                 </div>
@@ -63,30 +132,27 @@ export function HeroText() {
 
 /* ------------------------------------------------------------ problems -- */
 
-const ICONS = { processes: Shuffle, ageing: Hourglass, custom: Code, reporting: FileSpreadsheet, integration: Network, backlog: Inbox };
+const PROBLEM_ICONS = { processes: Shuffle, ageing: Hourglass, custom: Code, reporting: FileSpreadsheet, integration: Network, backlog: Inbox };
 
-export function Problems() {
+export function Problems({ bg }) {
     return (
-        <section className={`w-full bg-white ${pad} py-16 sm:py-20`}>
+        <section className={`w-full ${bg} ${pad} ${sectionY}`}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12">
-                    <h2 className="text-2xl font-medium leading-tight text-[#2E3033] sm:text-[32px] lg:col-span-5">
-                        Where an ageing ERP <span className="text-[#2D8EC5]">holds the business back</span>
-                    </h2>
-                    <p className="max-w-[640px] text-base font-light leading-[1.6] text-[#55595E] sm:text-lg lg:col-span-7">
+                    <Heading accent="holds the business back" className="lg:col-span-5">Where an ageing ERP </Heading>
+                    <Lead className="max-w-[640px] lg:col-span-7">
                         Fragmented processes, ageing ERP environments, costly customisations, limited reporting, complex
                         integrations and support backlogs. Most SAP conversations we have start with two or three of these.
-                    </p>
+                    </Lead>
                 </div>
 
                 <ul className="grid grid-cols-1 border-t border-[#C9CFD6] sm:grid-cols-2 lg:grid-cols-3">
                     {PROBLEMS.map((problem, index) => {
-                        const Icon = ICONS[problem.icon];
+                        const Icon = PROBLEM_ICONS[problem.icon];
                         return (
                             <li
                                 key={problem.title}
-                                className={`group flex flex-col gap-4 border-b border-[#C9CFD6] py-8 sm:py-10 sm:pr-10 ${index % 3 !== 0 ? "lg:border-l lg:pl-10" : ""
-                                    } ${index % 2 === 1 ? "sm:max-lg:border-l sm:max-lg:pl-10" : ""}`}
+                                className={`group flex flex-col gap-4 border-b border-[#C9CFD6] py-8 sm:py-10 sm:pr-10 ${index % 3 !== 0 ? "lg:border-l lg:pl-10" : ""} ${index % 2 === 1 ? "sm:max-lg:border-l sm:max-lg:pl-10" : ""}`}
                             >
                                 <Icon aria-hidden strokeWidth={1.25} className="size-8 text-[#2D8EC5] transition-transform duration-300 group-hover:-translate-y-0.5 sm:size-10" />
                                 <h3 className="text-xl font-medium text-[#2E3033] sm:text-2xl">{problem.title}</h3>
@@ -100,273 +166,186 @@ export function Problems() {
     );
 }
 
-/* ------------------------------------------------------------ chapters -- */
+/* ------------------------------------------- solution and capabilities -- */
 
-const clamp = (v) => Math.min(1, Math.max(0, v));
-
-function ServiceLinks({ services, className = "" }) {
-    return (
-        <ul className={`flex flex-wrap gap-2 ${className}`}>
-            {services.map((service) => (
-                <li key={service.name}>
-                    <Link
-                        href={service.href}
-                        className="inline-flex min-h-9 items-center rounded-ui-sm border border-[#2d8ec5]/50 bg-white px-3 py-1 text-sm text-[#1c5f85] transition-colors duration-300 hover:border-[#2D8EC5] hover:bg-[#2D8EC5] hover:text-white"
-                    >
-                        {service.name}
-                    </Link>
-                </li>
-            ))}
-        </ul>
-    );
-}
-
-// The dealt moment (photo chapters): the section holds on screen while the
-// engagement plays out in four photographs. Each new photograph uncovers the
-// last from its foot upward, settling from a slight zoom, and the panel on its
-// lower left changes to that stage and the services that do its work. Screens
-// under 600px tall and reduced motion get the four stages as a plain list.
-const DEFAULT_CHAPTER_HEADING = {
-    title: "From the first assessment ",
-    highlight: "to support after go-live",
-    intro: "We assess the landscape, define a roadmap, implement the agreed changes and support the environment after deployment.",
-};
-
-// Props: `chapters` ({ title, text, image, alt, services? }), `heading`
-// ({ title, highlight, intro }) and `bg` (a Tailwind background class).
-export function Chapters({ chapters: CHAPTERS = DEFAULT_CHAPTERS, heading: copy = DEFAULT_CHAPTER_HEADING, bg = "bg-[#F3F6F9]" }) {
-    const track = useRef(null);
-    const [wipes, setWipes] = useState(() => CHAPTERS.map((_, i) => (i === 0 ? 1 : 0)));
-    const [live, setLive] = useState(true);
-
-    useEffect(() => {
-        const query = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 599px)");
-        const sync = () => setLive(!query.matches);
-        sync();
-        query.addEventListener("change", sync);
-        return () => query.removeEventListener("change", sync);
-    }, []);
-
-    useEffect(() => {
-        if (!live) return undefined;
-        let frame = 0;
-        const update = () => {
-            frame = 0;
-            const node = track.current;
-            if (!node) return;
-            // One chapter per 70% of a screen of scroll; the wipe takes the
-            // first part of it and the photograph holds for the rest.
-            const u = -node.getBoundingClientRect().top / (window.innerHeight * 0.7);
-            setWipes(CHAPTERS.map((_, i) => (i === 0 ? 1 : clamp((u - (i - 1) - 0.1) / 0.45))));
-        };
-        const onScroll = () => {
-            if (!frame) frame = requestAnimationFrame(update);
-        };
-        update();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll);
-        return () => {
-            window.removeEventListener("scroll", onScroll);
-            window.removeEventListener("resize", onScroll);
-            cancelAnimationFrame(frame);
-        };
-    }, [live]);
-
-    const heading = (
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
-            <h2 className="text-2xl font-medium leading-tight text-[#2E3033] sm:text-[32px]">
-                {copy.title}<span className="text-[#2D8EC5]">{copy.highlight}</span>
-            </h2>
-            <p className="max-w-[520px] text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">{copy.intro}</p>
-        </div>
-    );
-
-    if (!live) {
-        return (
-            <section className={`w-full ${bg} ${pad} py-16 sm:py-20`}>
-                <div className="flex flex-col gap-10">
-                    {heading}
-                    <ol className="grid grid-cols-1 gap-10 md:grid-cols-2">
-                        {CHAPTERS.map((chapter, index) => (
-                            <li key={chapter.title} className="flex flex-col gap-4">
-                                <div className="relative aspect-[16/10] overflow-hidden rounded-ui-lg bg-[#565656]">
-                                    <Image src={chapter.image} alt={chapter.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-                                </div>
-                                <p className="text-sm text-[#2D8EC5]">0{index + 1} / 0{CHAPTERS.length}</p>
-                                <h3 className="text-xl font-medium text-[#2E3033]">{chapter.title}</h3>
-                                <p className="text-base font-light leading-[1.6] text-[#55595E]">{chapter.text}</p>
-                                {chapter.services && <ServiceLinks services={chapter.services} />}
-                            </li>
-                        ))}
-                    </ol>
-                </div>
-            </section>
-        );
-    }
-
-    const active = wipes.reduce((last, w, i) => (w >= 0.5 ? i : last), 0);
-    const chapter = CHAPTERS[active];
+// The playbook's solution story as four stages on one track. Choosing a stage
+// opens a working panel: what we look at, the questions the stage settles,
+// what you receive and the services that carry it. Phones get the same track
+// as a scrollable row of stage buttons above the panel.
+export function Lifecycle({ bg }) {
+    const [activeId, setActiveId] = useState("assess");
+    const index = STAGES.findIndex((stage) => stage.id === activeId);
+    const stage = STAGES[index];
 
     return (
-        <section className={`w-full ${bg}`}>
-            <div ref={track} className="relative" style={{ height: `calc(100vh + ${(CHAPTERS.length - 1) * 70 + 30}vh)` }}>
-                <div className={`sticky top-0 flex h-screen flex-col gap-8 pb-10 pt-[104px] sm:pb-14 ${pad}`}>
-                    {heading}
-
-                    <div className="relative min-h-0 flex-1 overflow-hidden rounded-ui-lg bg-[#1c5f85]">
-                        {CHAPTERS.map((c, i) => (
-                            <div
-                                key={c.title}
-                                className="absolute inset-0"
-                                style={{ clipPath: `inset(${(1 - wipes[i]) * 100}% 0 0 0)`, zIndex: i }}
-                                aria-hidden={i !== active}
-                            >
-                                <Image
-                                    src={c.image}
-                                    alt={i === active ? c.alt : ""}
-                                    fill
-                                    sizes="100vw"
-                                    className="object-cover"
-                                    style={{ transform: `scale(${1.06 - 0.06 * wipes[i]})` }}
-                                />
-                            </div>
-                        ))}
-
-                        {/* Stage panel, lower left, in the page's ground */}
-                        <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-col gap-3 rounded-ui-md bg-white p-5 sm:bottom-8 sm:left-8 sm:right-auto sm:w-[460px] sm:p-7">
-                            <div className="flex items-center gap-3">
-                                <span className="text-sm text-[#2D8EC5]">0{active + 1} / 0{CHAPTERS.length}</span>
-                                <span aria-hidden className="flex flex-1 gap-1">
-                                    {CHAPTERS.map((c, i) => (
-                                        <span key={c.title} className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#E2E7EC]">
-                                            <span className="block h-full origin-left bg-[#2D8EC5]" style={{ transform: `scaleX(${i <= active ? 1 : wipes[i]})` }} />
-                                        </span>
-                                    ))}
-                                </span>
-                            </div>
-                            <motion.div key={chapter.title} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease }} className="flex flex-col gap-3">
-                                <h3 className="text-xl font-medium text-[#2E3033] sm:text-2xl">{chapter.title}</h3>
-                                <p className="text-sm font-light leading-[1.6] text-[#55595E] sm:text-base">{chapter.text}</p>
-                                {chapter.services && <ServiceLinks services={chapter.services} className="pt-1" />}
-                            </motion.div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* ----------------------------------------------------------- landscape -- */
-
-// Depth shading: lightest at the top of the landscape, the site's navy at
-// the core.
-const LAYER_TONES = [
-    { bg: "#EAF4FB", text: "#00223D", sub: "#1c5f85" },
-    { bg: "#D3E7F4", text: "#00223D", sub: "#1c5f85" },
-    { bg: "#A9CDE6", text: "#00223D", sub: "#1c5f85" },
-    { bg: "#4F8FBF", text: "#ffffff", sub: "rgba(255,255,255,0.8)" },
-    { bg: "#1C5F85", text: "#ffffff", sub: "rgba(255,255,255,0.8)" },
-    { bg: "#00223D", text: "#ffffff", sub: "rgba(255,255,255,0.75)" },
-];
-
-export function Landscape() {
-    const [activeId, setActiveId] = useState("core");
-    return (
-        <section id="sap-landscape" className={`w-full scroll-mt-[68px] bg-white ${pad} py-16 sm:py-20`}>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-                <div className="flex flex-col gap-8 lg:col-span-5">
-                    <div className="flex flex-col gap-3">
-                        <h2 className="text-2xl font-medium leading-tight text-[#2E3033] sm:text-[32px]">
-                            Thirteen SAP services, <span className="text-[#2D8EC5]">across every layer</span> of your landscape
-                        </h2>
-                        <p className="text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">
-                            Select a layer to see what it carries and which of our services work there.
-                        </p>
-                    </div>
-
-                    {/* Selected layer (desktop; phones show it under the stack) */}
-                    <div className="hidden border-t border-[#C9CFD6] pt-6 lg:block">
-                        <LayerDetails activeId={activeId} />
-                    </div>
+        <section className={`w-full ${bg} ${pad} ${sectionY}`}>
+            <div className="flex flex-col gap-10 sm:gap-12">
+                <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12">
+                    <Heading accent="from assessment to support" className="lg:col-span-5">How Ascendus works across SAP, </Heading>
+                    <Lead className="max-w-[640px] lg:col-span-7">
+                        We assess the SAP landscape, define a transformation or improvement roadmap, implement agreed changes
+                        and support the environment after deployment. Choose a stage to see what it involves.
+                    </Lead>
                 </div>
 
-                <div className="flex flex-col gap-8 lg:col-span-7">
-                    <ol className="flex flex-col gap-1.5 lg:sticky lg:top-28" aria-label="Layers of an SAP landscape">
-                        {LAYERS.map((layer, index) => {
-                            const tone = LAYER_TONES[index];
-                            const isActive = layer.id === activeId;
+                {/* Stage track */}
+                <div className="relative">
+                    <span aria-hidden className="absolute inset-x-0 top-[22px] h-[2px] bg-[#D5DBE1]" />
+                    <span
+                        aria-hidden
+                        className="absolute left-0 top-[22px] h-[2px] bg-[#0061AF] transition-[width] duration-500 ease-[cubic-bezier(.16,1,.3,1)]"
+                        style={{ width: `${(index / (STAGES.length - 1)) * 100}%` }}
+                    />
+                    <ol className="relative flex justify-between gap-2" role="tablist" aria-label="SAP engagement stages">
+                        {STAGES.map((s, i) => {
+                            const isActive = s.id === activeId;
+                            const done = i < index;
                             return (
-                                <li key={layer.id}>
+                                <li key={s.id} className="flex">
                                     <button
                                         type="button"
-                                        onMouseEnter={() => setActiveId(layer.id)}
-                                        onFocus={() => setActiveId(layer.id)}
-                                        onClick={() => setActiveId(layer.id)}
-                                        aria-pressed={isActive}
-                                        style={{ backgroundColor: tone.bg, color: tone.text }}
-                                        className={`flex min-h-16 w-full items-center justify-between gap-4 rounded-ui-md px-5 text-left outline-offset-2 transition-[box-shadow,opacity] duration-300 ease-[cubic-bezier(.16,1,.3,1)] sm:px-6 ${isActive
-                                            ? "shadow-[0_12px_28px_-14px_rgba(0,34,61,0.55)] ring-2 ring-[#2D8EC5] ring-offset-2"
-                                            : "opacity-90 hover:opacity-100"
-                                            }`}
+                                        role="tab"
+                                        aria-selected={isActive}
+                                        onClick={() => setActiveId(s.id)}
+                                        className={`group flex flex-col gap-3 ${i === 0 ? "items-start" : i === STAGES.length - 1 ? "items-end" : "items-center"}`}
                                     >
-                                        <span className="text-base font-medium sm:text-lg">{layer.name}</span>
-                                        <span className="shrink-0 text-sm" style={{ color: tone.sub }}>
-                                            {layer.services.length} {layer.services.length === 1 ? "service" : "services"}
+                                        <span
+                                            className={`flex size-11 items-center justify-center rounded-full border-2 text-sm font-medium transition-colors duration-300 ${isActive ? "border-[#0061AF] bg-[#0061AF] text-white" : done ? "border-[#0061AF] bg-white text-[#0061AF]" : "border-[#C9CFD6] bg-white text-[#55595E] group-hover:border-[#2D8EC5]"}`}
+                                        >
+                                            {done ? <Check aria-hidden strokeWidth={2.25} className="size-5" /> : i + 1}
                                         </span>
+                                        <span className={`text-base sm:text-xl ${isActive ? "font-medium text-[#2E3033]" : "text-[#55595E] group-hover:text-[#2E3033]"}`}>{s.name}</span>
                                     </button>
                                 </li>
                             );
                         })}
                     </ol>
+                </div>
 
-                    <div className="lg:hidden">
-                        <LayerDetails activeId={activeId} />
-                    </div>
+                {/* Stage panel */}
+                <div className="overflow-hidden rounded-ui-lg border border-[#C9CFD6] bg-white" role="tabpanel">
+                    <AnimatePresence mode="wait" initial={false}>
+                        <motion.div
+                            key={stage.id}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.3, ease }}
+                            className="grid grid-cols-1 lg:grid-cols-12"
+                        >
+                            <div className="relative aspect-[16/9] bg-[#565656] lg:col-span-4 lg:aspect-auto">
+                                <Image src={stage.image} alt={stage.alt} fill sizes="(min-width: 1024px) 32vw, 100vw" className="object-cover" />
+                            </div>
+                            <div className="flex flex-col gap-8 p-6 sm:p-8 lg:col-span-8 xl:p-10">
+                                <div className="flex flex-col gap-3">
+                                    <h3 className="text-xl font-medium text-[#2E3033] sm:text-2xl">{stage.line}</h3>
+                                    <p className="text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">{stage.text}</p>
+                                </div>
+                                <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                                    <div className="flex flex-col gap-3">
+                                        <h4 className="text-sm font-medium text-[#2E3033]">What we work through</h4>
+                                        <ul className="flex flex-col">
+                                            {stage.work.map((item) => (
+                                                <li key={item} className="flex items-start gap-3 border-b border-[#E2E7EC] py-2.5 text-base text-[#2E3033]">
+                                                    <Check aria-hidden strokeWidth={2} className="mt-0.5 size-5 shrink-0 text-[#0061AF]" />
+                                                    {item}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                    <div className="flex flex-col gap-6">
+                                        <div className="flex flex-col gap-3">
+                                            <h4 className="text-sm font-medium text-[#2E3033]">Questions this stage settles</h4>
+                                            <ul className="flex flex-col gap-2">
+                                                {stage.settles.map((q) => (
+                                                    <li key={q} className="rounded-ui-sm bg-[#F3F6F9] px-4 py-3 text-base leading-[1.45] text-[#2E3033]">{q}</li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                        <div className="flex flex-col gap-1 border-l-2 border-[#0061AF] pl-4">
+                                            <h4 className="text-sm text-[#55595E]">You receive</h4>
+                                            <p className="text-base font-medium text-[#2E3033]">{stage.output}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="flex flex-col gap-3 border-t border-[#E2E7EC] pt-6">
+                                    <h4 className="text-sm font-medium text-[#2E3033]">Services at this stage</h4>
+                                    <ServiceChips ids={stage.services} />
+                                </div>
+                            </div>
+                        </motion.div>
+                    </AnimatePresence>
                 </div>
             </div>
         </section>
     );
 }
 
-// Every layer's detail is rendered in the same grid cell and only the
-// selected one is shown, so the box is always as tall as the longest list and
-// switching layers never changes the page height under the pointer.
-function LayerDetails({ activeId }) {
+/* ------------------------------------------------ the thirteen services -- */
+
+function ServiceCard({ id, featured }) {
+    const service = SERVICES[id];
+    const Icon = SERVICE_ICONS[service.icon];
     return (
-        <div className="grid">
-            {LAYERS.map((layer) => {
-                const isActive = layer.id === activeId;
-                return (
-                    <div
-                        key={layer.id}
-                        aria-hidden={!isActive}
-                        className={`col-start-1 row-start-1 flex flex-col gap-4 transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)] ${isActive ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0"
-                            }`}
-                    >
-                        <LayerDetail layer={layer} />
-                    </div>
-                );
-            })}
-        </div>
+        <Link
+            href={service.href}
+            className="group flex h-full flex-col gap-4 rounded-ui-lg border border-[#D5DBE1] bg-white p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-[#2D8EC5] hover:shadow-[0px_10px_28px_rgba(10,58,82,0.10)]"
+        >
+            <div className="flex items-start justify-between gap-4">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-ui-sm bg-[#ECF2F9]">
+                    <Icon aria-hidden strokeWidth={1.5} className="size-6 text-[#1C5F85]" />
+                </span>
+                <ArrowRight aria-hidden strokeWidth={1.5} className="size-5 shrink-0 text-[#2D8EC5] transition-transform duration-300 group-hover:translate-x-1" />
+            </div>
+            <h4 className={`font-medium text-[#2E3033] transition-colors group-hover:text-[#0061AF] ${featured ? "text-xl" : "text-lg"}`}>{service.name}</h4>
+            <p className="text-base font-light leading-[1.55] text-[#55595E]">{service.intro}</p>
+            {featured && (
+                <ul className="mt-auto flex flex-wrap gap-1.5 pt-1">
+                    {service.tags.map((tag) => (
+                        <li key={tag} className="rounded-[4px] bg-[#F3F6F9] px-2.5 py-1 text-sm text-[#2E3033]">{tag}</li>
+                    ))}
+                </ul>
+            )}
+        </Link>
     );
 }
 
-function LayerDetail({ layer }) {
+// All thirteen services on show at once, in priority order: the core
+// programme work first and larger, then support, then the services around the
+// core and the lines of business.
+export function Catalogue({ bg }) {
     return (
-        <>
-            <h3 className="text-xl font-medium text-[#0061AF]">{layer.name}</h3>
-            <p className="text-base font-light leading-[1.6] text-[#55595E]">{layer.text}</p>
-            <ul className="flex flex-col">
-                {layer.services.map((service) => (
-                    <li key={service.name}>
-                        <Link href={service.href} className="group flex items-center justify-between gap-4 border-b border-[#E2E7EC] py-3 text-base text-[#2E3033] transition-colors hover:text-[#0061AF] sm:text-lg">
-                            {service.name}
-                            <ArrowRight aria-hidden strokeWidth={1.5} className="size-5 shrink-0 text-[#2D8EC5] transition-transform duration-300 group-hover:translate-x-1" />
-                        </Link>
-                    </li>
-                ))}
-            </ul>
-        </>
+        <section id="sap-services" className={`w-full scroll-mt-[68px] ${bg} ${pad} ${sectionY}`}>
+            <div className="flex flex-col gap-10 sm:gap-14">
+                <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12">
+                    <Heading accent="grouped by what you need" className="lg:col-span-5">Thirteen SAP services, </Heading>
+                    <Lead className="max-w-[640px] lg:col-span-7">
+                        S/4HANA transformation, implementation, migration, rollouts, application management, functional and
+                        technical support, BTP, integration, Ariba, SuccessFactors, analytics, EHS and customer experience.
+                    </Lead>
+                </div>
+
+                <div className="flex flex-col">
+                    {GROUPS.map((group) => (
+                        <div key={group.name} className="grid grid-cols-1 gap-6 border-t border-[#C9CFD6] py-8 first:pt-8 lg:grid-cols-12 lg:gap-12 lg:py-10">
+                            <div className="flex flex-col gap-2 self-start lg:sticky lg:top-28 lg:col-span-3">
+                                <h3 className="text-xl font-medium text-[#2E3033]">{group.name}</h3>
+                                <p className="text-base font-light leading-[1.5] text-[#55595E]">{group.text}</p>
+                                <p className="text-sm text-[#1C5F85]">
+                                    {group.services.length} {group.services.length === 1 ? "service" : "services"}
+                                </p>
+                            </div>
+                            <ul className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-9 ${group.featured ? "" : "xl:grid-cols-3"}`}>
+                                {group.services.map((id) => (
+                                    <li key={id}>
+                                        <ServiceCard id={id} featured={group.featured} />
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
     );
 }
