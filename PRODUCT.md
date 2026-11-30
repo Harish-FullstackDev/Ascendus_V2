@@ -2,8 +2,8 @@
 
 <!-- impeccable:product-schema 1 -->
 
-<!-- Inferred on 2026-11-29 from the Ascendus Website Content & Lead Generation Playbook and the
-     existing site; the user asked to proceed without an interview. Confirm or correct any line. -->
+<!-- Inferred from the content playbook and the existing site, not from an
+interview. Facts marked (inferred) need confirming with the team. -->
 
 ## Platform
 
@@ -11,50 +11,38 @@ web
 
 ## Users
 
-Enterprise decision-makers in Saudi Arabia and the wider GCC: CEOs, CFOs, CIOs, CTOs, COOs, finance
-leaders and ERP owners. They arrive with a business problem (an ageing ERP, a support backlog, an
-e-invoicing deadline, scattered collaboration tools) and are judging whether Ascendus understands it
-well enough to be trusted with the next step.
+Decision makers and project owners at mid-size and large enterprises in Saudi Arabia, the UAE and the wider GCC: CIOs, IT heads, finance and operations leaders. They come to the site while evaluating a partner for an SAP, e-invoicing, Microsoft/cloud or digital engineering need, often comparing several vendors. (inferred)
 
 ## Product Purpose
 
-Ascendus Company (Riyadh) sells enterprise technology and business transformation services: SAP-led
-transformation first, then e-invoicing and tax technology, Microsoft and cloud, digital engineering,
-and digital transformation and managed services. The website exists to help a buyer recognise their
-problem, understand the likely solution, and take a relevant next step (a consultation request).
+Ascendus Company's marketing site. It explains each service plainly, shows how Ascendus works, and turns a qualified visit into a consultation request. Success is a visitor who understands the offer and books a conversation.
 
 ## Positioning
 
-One accountable partner that connects enterprise applications, finance technology and digital
-engineering around business priorities, with regional (GCC) understanding and support that continues
-after go-live. Tagline: Build. Grow. Serve.
+SAP-led enterprise expertise combined with e-invoicing, Microsoft and cloud, and digital engineering, starting from the business problem rather than the technology. Structured delivery: discovery, assessment, design, implementation, transition, support.
 
 ## Operating Context
 
-Buyers compare consultancies, often on desktop at work, sometimes forwarded a link on a phone. Pages
-follow the playbook's pattern: hero headline, introduction, business problems, Ascendus solution story,
-capabilities, primary call to action.
+Visitors read on desktop at work and on phones between meetings. Pages follow one pattern: dark hero, light middle sections, dark closing CTA band, footer.
 
 ## Capabilities and Constraints
 
-- Copy comes from the playbook; only describe capabilities Ascendus can genuinely deliver.
-- Never invent outcomes, client names, certifications, vendor status, partner tiers or figures.
-- Do not call Ascendus an accredited e-invoicing ASP.
-- Next.js 15 + Tailwind v4 + framer-motion codebase; Switzer is the brand typeface.
+- Content source: `C:\Users\DHANOOSH\Downloads\Ascendus_Complete_Website_Content_and_Lead_Generation_Playbook (1).pdf`.
+- Never claim to be a UAE accredited service provider (ASP) unless officially listed.
+- Market figures only with their source (PwC Middle East, Avasant, the November 2026 MENA enterprise survey).
+- Engagement models are subject to capability and availability and agreed contractually.
 
 ## Brand Commitments
 
-- Name: Ascendus Company (Arabic and English logo lockups in src/assets/Navbar).
-- Voice: plain, business-led, measured; no AI hype.
+Name: Ascendus Company (Arabic and English logo). Font: Switzer. Voice: plain, specific and measured, with no hype.
 
 ## Evidence on Hand
 
-- Playbook PDF (C:\Users\DHANOOSH\Downloads\Ascendus_Complete_Website_Content_and_Lead_Generation_Playbook (1).pdf).
-- Photography under src/assets (services, about, home); no client logos, case studies or verified
-  metrics for service pages. Do not fabricate them.
+No client names, case studies, testimonials or delivery statistics are approved yet; never invent them. Example data in illustrations must be labelled as an example.
 
 ## Product Principles
 
-1. Lead with the buyer's business problem, not the technology.
-2. Prove understanding with specifics, never with invented results.
-3. Every page ends in one clear next step.
+1. The business problem comes before the technology.
+2. Show how the work is done instead of claiming outcomes.
+3. Be specific and honest about scope.
+4. Write as a calm, senior partner, never a salesperson.

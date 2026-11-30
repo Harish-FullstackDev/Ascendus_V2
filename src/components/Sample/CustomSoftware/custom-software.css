@@ -1,0 +1,14 @@
+/* Custom Software sample: one short dash travelling the selected connector
+   in the Connections drawing. */
+.cs-current {
+  stroke-dashoffset: 126;
+  animation: cs-current 2.4s linear infinite;
+}
+
+@keyframes cs-current {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-current { display: none; }
+}
