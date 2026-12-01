@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Minus, Plus } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { FaqList } from "@/components/Services/Hub/Sections";
 
 // Shared pieces for the Digital Engineering service pages (same family as the
 // Custom Software page): section padding, heading with its blue phrase, the
@@ -141,7 +141,6 @@ export function RelatedServices({ items, title = "Related ", accent = "services"
 
 // Props: `items` ({ q, a }), `bg`.
 export function Faq({ items, bg = "bg-white" }) {
-    const [open, setOpen] = useState(0);
     return (
         <section className={`${section} ${bg}`}>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
@@ -149,26 +148,7 @@ export function Faq({ items, bg = "bg-white" }) {
                     <Heading accent="questions">Frequently asked </Heading>
                     <Lead>Something else on your mind? Ask it in the consultation.</Lead>
                 </div>
-                <ul className="flex flex-col border-t border-[#C9CFD6] lg:col-span-8">
-                    {items.map((f, i) => {
-                        const isOpen = open === i;
-                        return (
-                            <li key={f.q} className="border-b border-[#C9CFD6]">
-                                <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)} className="group flex min-h-14 w-full items-center justify-between gap-6 py-4 text-left">
-                                    <span className={`text-lg font-medium transition-colors sm:text-xl ${isOpen ? "text-[#0061AF]" : "text-[#2E3033] group-hover:text-[#0061AF]"}`}>{f.q}</span>
-                                    <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-[6px] border border-[#2D8EC5] text-[#2D8EC5] transition-colors group-hover:bg-[#2D8EC5] group-hover:text-white">
-                                        {isOpen ? <Minus className="size-4" /> : <Plus className="size-4" />}
-                                    </span>
-                                </button>
-                                <div className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-                                    <p className="overflow-hidden pr-14 text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">
-                                        <span className="block pb-6">{f.a}</span>
-                                    </p>
-                                </div>
-                            </li>
-                        );
-                    })}
-                </ul>
+                <FaqList items={items} className="lg:col-span-8" />
             </div>
         </section>
     );

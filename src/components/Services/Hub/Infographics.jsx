@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { m as motion } from "framer-motion";
 import { ArrowDown, ArrowRight, CircleCheck, CircleHelp } from "lucide-react";
 import { Heading, Lead, pad } from "./Sections";
+import useAutoCycle from "./useAutoCycle";
 
 // One infographic per service-category page. Each carries content a buyer
 // uses to decide (dates, structure, a decision path, a sequence), drawn in
@@ -371,15 +373,19 @@ const STEP_TONES = [
 ];
 
 // Three horizons as a rising staircase: each step stands on the one before
-// it. Phones get the steps stacked in order.
+// it. Phones get the steps stacked in order. Hovering a step (or its "Ready
+// to" button) marks it as the focus; while on screen the focus also moves up
+// the staircase by itself every HORIZON_STEP_MS, pausing while hovered or
+// focused (see useAutoCycle).
 const HERE_LABELS = ["Foundation in place", "Focus now", "Builds on this"];
+const HORIZON_STEP_MS = 4500;
 
 function Horizons({ title, lead, steps, axis, caption, bg }) {
-    const [here, setHere] = useState(null);
-    const badge = (i) => (here === null ? null : HERE_LABELS[i < here ? 0 : i === here ? 1 : 2]);
+    const { active: here, setActive: setHere, playing, bind } = useAutoCycle(steps.length, HORIZON_STEP_MS);
+    const badge = (i) => HERE_LABELS[i < here ? 0 : i === here ? 1 : 2];
     return (
         <section className={sectionClass(bg)}>
-            <div className="flex flex-col gap-10 sm:gap-14">
+            <div {...bind} className="flex flex-col gap-10 sm:gap-14">
                 <Header title={title} lead={lead} />
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
                     <p className="text-base font-medium text-[#2E3033]">Where is your organisation today?</p>
@@ -389,10 +395,21 @@ function Horizons({ title, lead, steps, axis, caption, bg }) {
                                 key={step.name}
                                 type="button"
                                 aria-pressed={here === i}
-                                onClick={() => setHere(here === i ? null : i)}
-                                className={`inline-flex min-h-11 items-center rounded-ui-sm border px-4 text-base transition-colors duration-300 ${here === i ? "border-[#0061AF] bg-[#0061AF] text-white" : "border-[#C9CFD6] bg-white text-[#2E3033] hover:border-[#2D8EC5]"}`}
+                                onClick={() => setHere(i)}
+                                onMouseEnter={() => setHere(i)}
+                                className={`relative inline-flex min-h-11 items-center overflow-hidden rounded-ui-sm border px-4 text-base transition-colors duration-300 ${here === i ? "border-[#0061AF] bg-[#0061AF] text-white" : "border-[#C9CFD6] bg-white text-[#2E3033] hover:border-[#2D8EC5]"}`}
                             >
                                 Ready to {step.name.toLowerCase()}
+                                {here === i && playing && (
+                                    <motion.span
+                                        key={here}
+                                        aria-hidden
+                                        initial={{ scaleX: 0 }}
+                                        animate={{ scaleX: 1 }}
+                                        transition={{ duration: HORIZON_STEP_MS / 1000, ease: "linear" }}
+                                        className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-white/70"
+                                    />
+                                )}
                             </button>
                         ))}
                     </div>
@@ -404,15 +421,14 @@ function Horizons({ title, lead, steps, axis, caption, bg }) {
                             return (
                                 <li
                                     key={step.name}
+                                    onMouseEnter={() => setHere(index)}
                                     className={`flex flex-col gap-4 rounded-ui-lg p-6 transition-[box-shadow,transform] duration-500 sm:p-8 ${tone.offset} ${here === index ? "-translate-y-1.5 ring-2 ring-[#2D8EC5] ring-offset-4" : ""}`}
                                     style={{ backgroundColor: tone.bg, color: tone.text }}
                                 >
-                                    {badge(index) && (
-                                        <span className={`inline-flex items-center gap-1.5 self-start rounded-[4px] px-2.5 py-1 text-sm font-medium ${index === 2 ? "bg-white/15 text-white" : "bg-white text-[#00223D]"}`}>
-                                            {index < here && <CircleCheck aria-hidden strokeWidth={2} className="size-4 text-[#1C7A4A]" />}
-                                            {badge(index)}
-                                        </span>
-                                    )}
+                                    <span className={`inline-flex items-center gap-1.5 self-start rounded-[4px] px-2.5 py-1 text-sm font-medium ${index === 2 ? "bg-white/15 text-white" : "bg-white text-[#00223D]"}`}>
+                                        {index < here && <CircleCheck aria-hidden strokeWidth={2} className="size-4 text-[#1C7A4A]" />}
+                                        {badge(index)}
+                                    </span>
                                     <div className="flex items-baseline justify-between gap-4">
                                         <h3 className="text-2xl font-medium">{step.name}</h3>
                                         <span className="text-sm" style={{ color: tone.sub }}>{step.when}</span>
