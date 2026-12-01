@@ -320,16 +320,12 @@ export const symptomServices = {
     "Rejections with no owner": [EI("support-maintenance"), EI("invoice-automation")],
 };
 
-// Industries against the invoice patterns that shape the work.
-export const industryMatrix = {
-    columns: ["High volumes", "Simplified invoices", "Credit and debit notes", "Milestone billing", "Several currencies", "Billing outside the ERP"],
-    marks: {
-        Manufacturing: [true, false, true, false, true, false],
-        "Retail and distribution": [true, true, true, false, false, false],
-        "Engineering and construction": [false, false, true, true, false, false],
-        "Transportation and logistics": [true, false, true, false, true, true],
-        Healthcare: [true, false, false, false, false, true],
-        "Energy and utilities": [true, false, false, false, false, true],
-    },
-    caption: "Typical patterns we plan for in each sector, not a statement about any client. Your own invoice types are confirmed during discovery.",
+// "Know which invoice you issue": Saudi (ZATCA) standard and simplified tax
+// invoice fields, drawn on an illustrative invoice (Hub/InvoiceAnatomy). The
+// field lists and phases live in that component, next to the invoice markup.
+export const invoiceAnatomy = {
+    title: { text: "Know which invoice you issue, and ", accent: "which fields it must carry" },
+    lead: "In Saudi Arabia, standard tax invoices go to businesses and simplified tax invoices go to consumers. Each has its own mandatory fields, and Phase 2 adds more to both. Point at a field to trace it.",
+    caption: "Illustrative example based on ZATCA's published invoice examples. Confirm field requirements against the current official guidance for your invoice types.",
+    cta: { label: "Discuss your e-invoicing readiness", href: "/contact/" },
 };

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, CircleCheck, CircleHelp } from "lucide-react";
 import { Heading, Lead, pad } from "./Sections";
+import { ICONS } from "./icons";
 
 // One infographic per service-category page. Each carries content a buyer
 // uses to decide (dates, structure, a decision path, a sequence), drawn in
@@ -169,70 +170,84 @@ function RegulatoryTimeline({ title, lead, start, end, lanes, sources, caption, 
 /* --------------------------------------------------- environment map -- */
 
 const LAYER_TONES = [
-    { bg: "#EAF4FB", text: "#00223D", sub: "#1c5f85", chip: "light" },
-    { bg: "#D3E7F4", text: "#00223D", sub: "#1c5f85", chip: "light" },
-    { bg: "#1C5F85", text: "#FFFFFF", sub: "rgba(255,255,255,0.85)", chip: "dark" },
-    { bg: "#00223D", text: "#FFFFFF", sub: "rgba(255,255,255,0.8)", chip: "dark" },
+    { bg: "#EAF4FB", text: "#00223D", sub: "#1C5F85", line: "rgba(28,95,133,0.22)", chip: "light" },
+    { bg: "#D3E7F4", text: "#00223D", sub: "#1C5F85", line: "rgba(28,95,133,0.25)", chip: "light" },
+    { bg: "#1C5F85", text: "#FFFFFF", sub: "rgba(255,255,255,0.85)", line: "rgba(255,255,255,0.22)", chip: "dark" },
+    { bg: "#00223D", text: "#FFFFFF", sub: "rgba(255,255,255,0.8)", line: "rgba(255,255,255,0.2)", chip: "dark" },
 ];
+const FRAME_TONE = { text: "#00223D", sub: "#1C5F85" };
 
-// A Microsoft environment as four layers, from the people who use it down to
-// the platform it runs on, inside a security frame that touches every layer.
-// `symptoms` ({ label, text, layers: [index], frame? }) adds a row of
-// problems above the map: choosing one shows where in the stack it starts.
+// One challenge, written out in full: no click needed to read it.
+function Gap({ gap, tone }) {
+    const Icon = ICONS[gap.icon];
+    return (
+        <div className="flex gap-4">
+            <Icon aria-hidden strokeWidth={1.5} className="mt-0.5 size-6 shrink-0" style={{ color: tone.icon ?? tone.sub }} />
+            <div className="flex flex-col gap-1.5">
+                <h3 className="text-lg font-medium leading-snug" style={{ color: tone.text }}>{gap.title}</h3>
+                <p className="text-base leading-[1.55]" style={{ color: tone.sub }}>{gap.text}</p>
+                <p className="text-sm font-medium leading-[1.5]" style={{ color: tone.text }}>{gap.note}</p>
+            </div>
+        </div>
+    );
+}
+
+// The business challenges drawn on a Microsoft environment: three layers,
+// from the people who use it down to the platform it runs on (each band a
+// shade deeper), inside a security frame that touches every layer. Every
+// challenge sits, fully written out, on the layer where it usually starts,
+// beside the services that work on that layer. Nothing to click to read it.
 function EnvironmentMap({ title, lead, layers, frame, symptoms = [], caption, bg }) {
-    const [sel, setSel] = useState(null);
-    const symptom = sel === null ? null : symptoms[sel];
-    const lit = (i) => symptom === null || symptom.layers.includes(i);
+    const framed = symptoms.filter((g) => g.frame);
     return (
         <section className={sectionClass(bg)}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <Header title={title} lead={lead} />
-                {symptoms.length > 0 && (
-                    <div className="flex flex-col gap-4">
-                        <p className="text-base font-medium text-[#2E3033]">Start from the problem you see</p>
-                        <div className="flex flex-wrap gap-2">
-                            {symptoms.map((sym, i) => (
-                                <button
-                                    key={sym.label}
-                                    type="button"
-                                    aria-pressed={sel === i}
-                                    onClick={() => setSel(sel === i ? null : i)}
-                                    className={`inline-flex min-h-11 items-center rounded-ui-sm border px-4 text-base transition-colors duration-300 ${sel === i ? "border-[#0061AF] bg-[#0061AF] text-white" : "border-[#C9CFD6] bg-white text-[#2E3033] hover:border-[#2D8EC5]"}`}
-                                >
-                                    {sym.label}
-                                </button>
-                            ))}
-                        </div>
-                        <p className="min-h-[3.2em] max-w-[860px] text-base font-light leading-[1.6] text-[#55595E]" aria-live="polite">
-                            {symptom ? symptom.text : "Choose a problem to see which layer of the environment it usually starts in."}
-                        </p>
-                    </div>
-                )}
                 <figure className="flex flex-col gap-4">
-                    <div className={`rounded-ui-lg border-2 bg-white p-3 transition-[border-color,box-shadow] duration-300 sm:p-4 ${symptom?.frame ? "border-[#2D8EC5] shadow-[0_0_0_4px_rgba(45,142,197,0.25)]" : "border-[#0061AF]"}`}>
-                        <div className="flex flex-col gap-1 px-2 pb-4 pt-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-3">
-                            <Link href={frame.href} className="text-base font-medium text-[#0061AF] hover:text-[#00223D] sm:text-lg">
-                                {frame.name}
-                            </Link>
-                            <span className="text-sm text-[#55595E]">{frame.text}</span>
+                    <div className="rounded-ui-lg border-2 border-[#0061AF] bg-white p-3 sm:p-4">
+                        {/* The security frame and the challenge that belongs to it. */}
+                        <div className="grid grid-cols-1 gap-5 px-2 pb-5 pt-2 sm:px-3 md:grid-cols-12 md:gap-8">
+                            <div className="flex flex-col gap-1 md:col-span-4">
+                                <span className="text-sm text-[#1C5F85]">{frame.question}</span>
+                                <p className="text-xl font-medium text-[#00223D]">{frame.layer}</p>
+                                <p className="text-base leading-[1.5] text-[#1C5F85]">{frame.text}</p>
+                                <div className="mt-3 flex flex-wrap gap-2">
+                                    <ServiceChip service={frame} />
+                                </div>
+                            </div>
+                            <div className="grid grid-cols-1 gap-6 md:col-span-8 md:border-l md:border-[#C9CFD6] md:pl-8 lg:grid-cols-2">
+                                {framed.map((gap) => (
+                                    <Gap key={gap.title} gap={gap} tone={FRAME_TONE} />
+                                ))}
+                            </div>
                         </div>
+
                         <ol className="flex flex-col gap-2">
                             {layers.map((layer, index) => {
                                 const tone = LAYER_TONES[index];
+                                const gaps = symptoms.filter((g) => !g.frame && g.layers?.includes(index));
                                 return (
                                     <li
                                         key={layer.name}
-                                        className={`grid grid-cols-1 gap-4 rounded-ui-md p-5 transition-[opacity,box-shadow] duration-300 sm:p-6 md:grid-cols-12 md:items-center md:gap-8 ${lit(index) ? "opacity-100" : "opacity-35"} ${symptom && lit(index) ? "ring-2 ring-[#2D8EC5] ring-offset-2" : ""}`}
+                                        className="grid grid-cols-1 gap-6 rounded-ui-md p-5 sm:p-7 md:grid-cols-12 md:gap-8"
                                         style={{ backgroundColor: tone.bg, color: tone.text }}
                                     >
-                                        <div className="flex flex-col gap-1 md:col-span-5">
+                                        <div className="flex flex-col gap-1 md:col-span-4">
                                             <span className="text-sm" style={{ color: tone.sub }}>{layer.question}</span>
-                                            <h3 className="text-xl font-medium">{layer.name}</h3>
+                                            <p className="text-xl font-medium">{layer.name}</p>
+                                            <p className="text-base leading-[1.5]" style={{ color: tone.sub }}>{layer.text}</p>
+                                            <div className="mt-3 flex flex-wrap gap-2">
+                                                {layer.services.map((service) => (
+                                                    <ServiceChip key={service.href} service={service} tone={tone.chip} />
+                                                ))}
+                                            </div>
                                         </div>
-                                        <p className="text-base leading-[1.5] md:col-span-4" style={{ color: tone.sub }}>{layer.text}</p>
-                                        <div className="flex flex-wrap gap-2 md:col-span-3 md:justify-end">
-                                            {layer.services.map((service) => (
-                                                <ServiceChip key={service.href} service={service} tone={tone.chip} />
+                                        <div
+                                            className="grid grid-cols-1 gap-6 border-t pt-6 md:col-span-8 md:border-l md:border-t-0 md:pl-8 md:pt-0 lg:grid-cols-2"
+                                            style={{ borderColor: tone.line }}
+                                        >
+                                            {gaps.map((gap) => (
+                                                <Gap key={gap.title} gap={gap} tone={tone} />
                                             ))}
                                         </div>
                                     </li>

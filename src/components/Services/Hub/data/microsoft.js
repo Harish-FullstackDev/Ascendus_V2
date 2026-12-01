@@ -23,7 +23,7 @@ export const hub = {
 
     challenges: {
         title: { text: "Where Microsoft investments ", accent: "fall short" },
-        lead: "Licences are often in place long before the ways of working are. These are the gaps we see most.",
+        lead: "Licences are often in place long before the ways of working are. These are the gaps we see most, each marked on the layer of the environment where it usually starts.",
         items: [
             { icon: "boxes", title: "Underused tools", text: "Licences paid for across Microsoft 365 and Azure while teams keep working the old way." },
             { icon: "unlink", title: "Disconnected data", text: "Reports built from exports and spreadsheets that never quite agree with each other." },
@@ -56,6 +56,8 @@ export const hub = {
         title: { text: "A Microsoft environment, ", accent: "layer by layer" },
         lead: "Each service works on one layer of the environment. Problems in the top layers often start lower down, which is why we assess the whole stack before changing one part of it.",
         frame: {
+            question: "How is the environment protected?",
+            layer: "Security and access",
             name: "Microsoft Security",
             href: "/services/microsoft/security/",
             text: "Identity, devices, email and data controls apply to every layer below.",
@@ -240,13 +242,17 @@ import education from "@/assets/HomePage/Industries/education_research.webp";
 
 // Challenges as symptoms on the environment map: each points at the layers
 // (by index, top first) where the problem usually starts.
+// The challenges placed on the layer where they usually start, for the
+// "Where Microsoft investments fall short" map. `note` says where the fix
+// begins. `frame` marks a challenge that belongs to the security frame
+// around every layer.
 export const symptoms = [
-    { label: "Underused tools", layers: [0], text: "Licences paid for across Microsoft 365 and Azure while teams keep working the old way. Usually a collaboration and adoption problem, not a licensing one." },
-    { label: "Disconnected data", layers: [1], text: "Reports built from exports and spreadsheets that never quite agree. The fix starts with shared measures and governed data sources." },
-    { label: "Untested recovery", layers: [2], text: "Backups and recovery plans that were never tested against the workloads that matter. Recovery is planned per workload, then tested." },
-    { label: "Inconsistent collaboration", layers: [0], text: "Documents spread across drives, email and sites, with unclear ownership and sharing. Information structure comes before migration." },
-    { label: "Cloud cost", layers: [2], text: "Cloud spend that grows faster than anyone can explain, with no owner per workload. Each workload needs an owner, a cost view and monitoring." },
-    { label: "Security concerns", layers: [0, 1, 2], frame: true, text: "Access, devices and sharing settings never reviewed after the first rollout. Security applies to every layer, so it frames the whole environment." },
+    { icon: "boxes", title: "Underused tools", layers: [0], text: "Licences paid for across Microsoft 365 and Azure while teams keep working the old way.", note: "Usually an adoption problem, not a licensing one." },
+    { icon: "folders", title: "Inconsistent collaboration", layers: [0], text: "Documents spread across drives, email and sites, with unclear ownership and sharing.", note: "Information structure comes before migration." },
+    { icon: "unlink", title: "Disconnected data", layers: [1], text: "Reports built from exports and spreadsheets that never quite agree with each other.", note: "The fix starts with shared measures and governed sources." },
+    { icon: "alert", title: "Untested recovery", layers: [2], text: "Backups and recovery plans that were never tested against the workloads that matter.", note: "Recovery is planned per workload, then tested." },
+    { icon: "wallet", title: "Cloud cost", layers: [2], text: "Cloud spend that grows faster than anyone can explain, with no owner per workload.", note: "Each workload needs an owner, a cost view and monitoring." },
+    { icon: "shield", title: "Security concerns", frame: true, text: "Access, devices and sharing settings that were never reviewed after the first rollout.", note: "Security applies to every layer, so it frames the whole environment." },
 ];
 
 const IMAGES = {
