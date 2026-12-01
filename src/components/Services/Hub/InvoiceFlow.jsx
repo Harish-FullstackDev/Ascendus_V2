@@ -1,18 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { m as motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { ICONS } from "./icons";
 import { Heading, Lead, pad } from "./Sections";
+import useAutoCycle from "./useAutoCycle";
 
-// E-Invoicing overview: the invoice lifecycle as a chain of stages. Selecting
-// a stage shows what has to be right there, the exceptions that usually show
+// E-Invoicing overview: the invoice lifecycle as a chain of stages. Hovering
+// a stage (or focusing / tapping it) shows what has to be right there, the exceptions that usually show
 // up and who tends to own it, so a finance or IT lead can see where their own
 // process is exposed. Illustrative: exact steps depend on the jurisdiction,
 // the invoice type and the provider. Every stage is in the page text at rest;
-// on phones they are all listed open.
+// on phones they are all listed open. The last stage hovered stays shown on
+// mouse leave, so the pointer can travel down to the detail panel.
+//
+// Auto-play: while the chain is on screen it steps to the next stage every
+// STEP_MS, with a progress bar on the active stage. It pauses while the
+// pointer or keyboard focus is inside the block, and is off entirely for
+// reduced-motion users.
+const STEP_MS = 5000;
+
 export default function InvoiceFlow({ title, lead, stages, caption, bg }) {
-    const [active, setActive] = useState(0);
+    const { active, setActive, playing, bind } = useAutoCycle(stages.length, STEP_MS);
     const stage = stages[active];
 
     return (
@@ -24,7 +33,7 @@ export default function InvoiceFlow({ title, lead, stages, caption, bg }) {
                 </div>
 
                 {/* Desktop: the chain, then the selected stage */}
-                <div className="hidden flex-col gap-6 lg:flex">
+                <div {...bind} className="hidden flex-col gap-6 lg:flex">
                     <ol className="grid gap-2" style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }}>
                         {stages.map((s, index) => {
                             const Icon = ICONS[s.icon];
@@ -33,16 +42,27 @@ export default function InvoiceFlow({ title, lead, stages, caption, bg }) {
                                 <li key={s.name} className="relative">
                                     <button
                                         type="button"
+                                        onMouseEnter={() => setActive(index)}
                                         onClick={() => setActive(index)}
                                         onFocus={() => setActive(index)}
                                         aria-pressed={isActive}
-                                        className={`flex h-full min-h-[132px] w-full flex-col items-start gap-3 rounded-ui-md border p-4 text-left transition-colors duration-300 ${isActive ? "border-[#0061AF] bg-[#00223D] text-white" : "border-[#C9CFD6] bg-white text-[#2E3033] hover:border-[#2D8EC5]"}`}
+                                        className={`relative flex h-full min-h-[132px] w-full flex-col items-start gap-3 overflow-hidden rounded-ui-md border p-4 text-left transition-colors duration-300 ${isActive ? "border-[#0061AF] bg-[#00223D] text-white" : "border-[#C9CFD6] bg-white text-[#2E3033] hover:border-[#2D8EC5]"}`}
                                     >
                                         <span className="flex w-full items-center justify-between">
                                             <Icon aria-hidden strokeWidth={1.5} className={`size-6 ${isActive ? "text-[#68C2F2]" : "text-[#0061AF]"}`} />
                                             <span className={`text-sm tabular-nums ${isActive ? "text-white/75" : "text-[#55595E]"}`}>0{index + 1}</span>
                                         </span>
                                         <span className="text-base font-medium leading-[1.3]">{s.name}</span>
+                                        {isActive && playing && (
+                                            <motion.span
+                                                key={active}
+                                                aria-hidden
+                                                initial={{ scaleX: 0 }}
+                                                animate={{ scaleX: 1 }}
+                                                transition={{ duration: STEP_MS / 1000, ease: "linear" }}
+                                                className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[#68C2F2]"
+                                            />
+                                        )}
                                     </button>
                                     {index < stages.length - 1 && (
                                         <ArrowRight aria-hidden strokeWidth={2} className="absolute -right-[13px] top-1/2 z-10 size-4 -translate-y-1/2 rounded-full bg-[#F3F6F9] text-[#55595E]" />
@@ -63,7 +83,7 @@ export default function InvoiceFlow({ title, lead, stages, caption, bg }) {
                             </div>
                         ))}
                     </div>
-                    <p className="sr-only" aria-live="polite">Showing stage {active + 1}: {stage.name}</p>
+                    <p className="sr-only" aria-live={playing ? "off" : "polite"}>Showing stage {active + 1}: {stage.name}</p>
                 </div>
 
                 {/* Phones and tablets */}

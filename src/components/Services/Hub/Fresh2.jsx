@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight, Check, RotateCcw } from "lucide-react";
 import { ICONS } from "./icons";
 import { Heading, Lead, pad } from "./Sections";
 import { SplitHeader } from "./Fresh";
+import useAutoCycle from "./useAutoCycle";
 
 // More section designs for the overview pages (see Fresh.jsx).
 
@@ -136,16 +137,20 @@ export function ServiceLifecycle({ id = "services", title, lead, stages, items, 
 
 /* --------------------------------------------------- technology tabs -- */
 
-// Technologies by layer, one layer at a time. `groups`: { icon, name, text,
-// items[] }.
+// Technologies by layer, one layer at a time. Hovering a tab opens it; while
+// the block is on screen it moves to the next layer every TECH_STEP_MS, with a
+// progress bar on the open tab, and pauses while hovered or focused (see
+// useAutoCycle). `groups`: { icon, name, text, items[] }.
+const TECH_STEP_MS = 4000;
+
 export function TechTabs({ title, lead, groups, footnote, bg }) {
-    const [active, setActive] = useState(0);
+    const { active, setActive, playing, bind } = useAutoCycle(groups.length, TECH_STEP_MS);
     const group = groups[active];
     return (
         <section className={sectionClass(bg)}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <SplitHeader title={title} lead={lead} />
-                <div className="flex flex-col gap-6">
+                <div {...bind} className="flex flex-col gap-6">
                     <div className="grid grid-cols-2 gap-2 lg:grid-cols-4" role="tablist" aria-label="Technology layers">
                         {groups.map((g, i) => {
                             const Icon = ICONS[g.icon];
@@ -157,10 +162,21 @@ export function TechTabs({ title, lead, groups, footnote, bg }) {
                                     role="tab"
                                     aria-selected={on}
                                     onClick={() => setActive(i)}
-                                    className={`flex min-h-16 items-center gap-3 rounded-ui-md border px-4 text-left transition-[background-color,border-color,color] duration-300 ${on ? "border-[#0061AF] bg-[#0061AF] text-white" : "border-[#D5DBE1] bg-white text-[#2E3033] hover:border-[#2D8EC5]"}`}
+                                    onMouseEnter={() => setActive(i)}
+                                    className={`relative flex min-h-16 items-center gap-3 overflow-hidden rounded-ui-md border px-4 text-left transition-[background-color,border-color,color] duration-300 ${on ? "border-[#0061AF] bg-[#0061AF] text-white" : "border-[#D5DBE1] bg-white text-[#2E3033] hover:border-[#2D8EC5]"}`}
                                 >
                                     <Icon aria-hidden strokeWidth={1.5} className={`size-6 shrink-0 ${on ? "text-white" : "text-[#1C5F85]"}`} />
                                     <span className="text-base font-medium leading-tight">{g.name}</span>
+                                    {on && playing && (
+                                        <motion.span
+                                            key={active}
+                                            aria-hidden
+                                            initial={{ scaleX: 0 }}
+                                            animate={{ scaleX: 1 }}
+                                            transition={{ duration: TECH_STEP_MS / 1000, ease: "linear" }}
+                                            className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-white/70"
+                                        />
+                                    )}
                                 </button>
                             );
                         })}
@@ -354,10 +370,19 @@ export function IndustryCarousel({ title, lead, items, bg }) {
 
 // The engagement as a loop: six stages around a ring, the last feeding back
 // into the first. The selected stage fills the centre. Phones get a list.
-// `steps`: { name, text, output }.
+// While the ring is on screen it moves round by itself every LOOP_STEP_MS,
+// the ring stroke filling towards the next stage as a timer; hovering or
+// focusing it pauses (see useAutoCycle). `steps`: { name, text, output }.
+const LOOP_STEP_MS = 5000;
+
 export function CycleLoop({ title, lead, steps, caption, bg }) {
-    const [active, setActive] = useState(0);
+    const { active, setActive, playing, bind } = useAutoCycle(steps.length, LOOP_STEP_MS);
     const step = steps[active];
+    // Stage i sits at i / n of the way round from the top, so the stroke ends
+    // exactly on the active stage. While playing it runs on to the next stage,
+    // arriving as that stage becomes active (and closes the ring after the last).
+    const fill = active / steps.length;
+    const next = (active + 1) / steps.length;
     const R = 42; // ring radius, % of the box
     const at = (i) => {
         const a = (i / steps.length) * Math.PI * 2 - Math.PI / 2;
@@ -379,7 +404,7 @@ export function CycleLoop({ title, lead, steps, caption, bg }) {
                 </div>
 
                 {/* Desktop ring */}
-                <div className="relative mx-auto hidden aspect-square w-full max-w-[600px] md:block lg:col-span-7">
+                <div {...bind} className="relative mx-auto hidden aspect-square w-full max-w-[600px] md:block lg:col-span-7">
                     <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden>
                         <circle cx="50" cy="50" r={R} fill="none" stroke="#D5DBE1" strokeWidth="0.5" />
                         <motion.circle
@@ -392,8 +417,8 @@ export function CycleLoop({ title, lead, steps, caption, bg }) {
                             strokeLinecap="round"
                             transform="rotate(-90 50 50)"
                             initial={false}
-                            animate={{ pathLength: (active + 1) / steps.length }}
-                            transition={{ duration: 0.6, ease }}
+                            animate={{ pathLength: playing ? [fill, next] : fill }}
+                            transition={playing ? { duration: LOOP_STEP_MS / 1000, ease: "linear" } : { duration: 0.6, ease }}
                         />
                     </svg>
                     <div className="absolute left-1/2 top-1/2 flex w-[54%] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 text-center">
