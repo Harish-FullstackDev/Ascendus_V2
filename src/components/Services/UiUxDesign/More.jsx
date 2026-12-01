@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Archive, BadgeCheck, Check, FileSearch, MonitorSmartphone, Network } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import workshopPhoto from "@/assets/Services/UiUxDesign/wireframing.jpg";
 import manufacturing from "@/assets/HomePage/Industries/manufacturing.webp";
@@ -159,25 +159,23 @@ export function Industries() {
 }
 
 // ---------------------------------------------------------------------------
-// Delivery methodology: five phases, and who is involved in each, drawn as a
-// participation chart beside a photograph of a wireframing session.
+// Delivery methodology: five phases beside a photograph of a wireframing
+// session. Each phase column says who is in the room and what it hands you;
+// columns are split by hairlines and rise in once, left to right.
 // ---------------------------------------------------------------------------
 
 const PHASES = [
-    { name: "Discover", out: "Research findings" },
-    { name: "Define", out: "Journeys and structure" },
-    { name: "Design", out: "Wireframes, then screens" },
-    { name: "Validate", out: "Usability results" },
-    { name: "Hand over", out: "Specs and components" },
-];
-const LANES = [
-    { who: "Your users", plan: [2, 0, 0, 2, 0] },
-    { who: "Your process owners", plan: [2, 2, 1, 1, 1] },
-    { who: "Ascendus designers", plan: [2, 2, 2, 2, 2] },
-    { who: "Your developers", plan: [0, 1, 1, 1, 2] },
+    { name: "Discover", room: "Ascendus + Users & Process Owners", out: "Research findings", icon: FileSearch },
+    { name: "Define", room: "Ascendus + Process Owners & Developers", out: "Journeys & structure", icon: Network },
+    { name: "Design", room: "Ascendus + Process Owners & Developers", out: "Wireframes & screens", icon: MonitorSmartphone },
+    { name: "Validate", room: "Ascendus + Users, Devs & Owners", out: "Usability validation", icon: BadgeCheck },
+    { name: "Hand over", room: "Ascendus + Developers & Owners", out: "Specs & components", icon: Archive },
 ];
 
+const label = "text-xs font-medium uppercase tracking-[0.06em]";
+
 export function Methodology() {
+    const reduce = useReducedMotion();
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
@@ -189,43 +187,39 @@ export function Methodology() {
                     <Photo src={workshopPhoto} alt="Wireframe sketches and pens spread across a work table" className="aspect-[16/9] lg:col-span-7 lg:aspect-[21/9]" />
                 </div>
 
-                <div className="overflow-x-auto">
-                    <table className="w-full min-w-[640px] border-collapse">
-                        <thead>
-                            <tr>
-                                <th className="w-[200px]" />
-                                {PHASES.map((p, i) => (
-                                    <th key={p.name} className="px-2 pb-4 text-left align-bottom font-normal">
-                                        <span className="block text-sm tabular-nums text-[#8A9099]">Phase {i + 1}</span>
-                                        <span className="block text-lg font-medium text-[#2E3033]">{p.name}</span>
-                                    </th>
-                                ))}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {LANES.map((lane) => (
-                                <tr key={lane.who} className="border-t border-[#E2E7EC]">
-                                    <th scope="row" className="py-4 pr-4 text-left text-base font-medium text-[#2E3033]">{lane.who}</th>
-                                    {lane.plan.map((v, i) => (
-                                        <td key={i} className="px-2 py-4">
-                                            <span aria-label={["Not involved", "Takes part", "Leads"][v]} className={`block h-3 rounded-[2px] ${v === 2 ? "bg-[#0061AF]" : v === 1 ? "bg-[#9CC4E6]" : "bg-[#EEF1F4]"}`} />
-                                        </td>
-                                    ))}
-                                </tr>
-                            ))}
-                            <tr className="border-t border-[#C9CFD6]">
-                                <th scope="row" className="py-4 pr-4 text-left text-sm font-normal text-[#55595E]">You receive</th>
-                                {PHASES.map((p) => (
-                                    <td key={p.name} className="px-2 py-4 text-sm text-[#1C5F85]">{p.out}</td>
-                                ))}
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div className="flex flex-wrap gap-6 text-sm text-[#55595E]">
-                    <span className="flex items-center gap-2"><span aria-hidden className="h-3 w-6 rounded-[2px] bg-[#0061AF]" /> Leads</span>
-                    <span className="flex items-center gap-2"><span aria-hidden className="h-3 w-6 rounded-[2px] bg-[#9CC4E6]" /> Takes part</span>
-                </div>
+                <ol className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-x-0">
+                    {PHASES.map((p, i) => {
+                        const Icon = p.icon;
+                        return (
+                            <motion.li
+                                key={p.name}
+                                initial={reduce ? false : { opacity: 0, y: 12 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, margin: "-60px" }}
+                                transition={{ duration: 0.5, ease, delay: i * 0.08 }}
+                                className="flex flex-col gap-6 border-t border-[#E2E7EC] py-6 lg:border-l lg:border-t-0 lg:px-6 lg:py-2 lg:first:border-l-0 lg:first:pl-0"
+                            >
+                                <div className="flex flex-col gap-1">
+                                    <span className={`${label} tabular-nums text-[#55595E]`}>Phase {i + 1}</span>
+                                    <h3 className="text-2xl font-medium text-[#0061AF]">{p.name}</h3>
+                                </div>
+                                <div className="flex flex-col gap-2">
+                                    <span className={`${label} text-[#55595E]`}>In the room</span>
+                                    <p className="text-base leading-[1.5] text-[#2E3033]">{p.room}</p>
+                                </div>
+                                <div className="mt-auto flex flex-col gap-3 border-t border-[#E2E7EC] pt-5">
+                                    <span className={`${label} text-[#0061AF]`}>Key deliverable</span>
+                                    <p className="flex items-center gap-3 text-base font-medium leading-snug text-[#2E3033]">
+                                        <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-ui-sm bg-[#E8F1FA] text-[#0061AF]">
+                                            <Icon strokeWidth={1.75} className="size-5" />
+                                        </span>
+                                        {p.out}
+                                    </p>
+                                </div>
+                            </motion.li>
+                        );
+                    })}
+                </ol>
             </div>
         </section>
     );
