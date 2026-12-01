@@ -104,9 +104,9 @@ export function Industries() {
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="we would test first" className="max-w-[560px]">In every industry, the journey </Heading>
-                    <Lead className="max-w-[540px]">Each industry has a journey where a defect costs more than anywhere else. That is where test scope starts.</Lead>
+                    <Lead className="max-w-[767px]">Each industry has a journey where a defect costs more than anywhere else. That is where test scope starts.</Lead>
                 </div>
                 <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {INDUSTRIES.map((x) => (

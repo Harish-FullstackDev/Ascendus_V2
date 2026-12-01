@@ -137,9 +137,9 @@ export function Assessment() {
     return (
         <section id="assessment" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="not one decision" className="max-w-[560px]">Every module gets its own decision, </Heading>
-                    <Lead className="max-w-[540px]">We assess dependencies and business criticality before defining a phased roadmap. Pick a module to see its approach and what depends on it.</Lead>
+                    <Lead className="max-w-[767px]">We assess dependencies and business criticality before defining a phased roadmap. Pick a module to see its approach and what depends on it.</Lead>
                 </div>
 
                 <div className={`grid grid-cols-1 gap-8 rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 ${shadow}`}>
@@ -274,9 +274,9 @@ export function Phased() {
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="the business keeps running" className="max-w-[560px]">Modernised in phases, while </Heading>
-                    <Lead className="max-w-[540px]">A phased roadmap that considers continuity and risk: the new grows around the old, one slice at a time, until the old can be switched off.</Lead>
+                    <Lead className="max-w-[767px]">A phased roadmap that considers continuity and risk: the new grows around the old, one slice at a time, until the old can be switched off.</Lead>
                 </div>
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
                     <div className="flex flex-col gap-4 lg:col-span-8">

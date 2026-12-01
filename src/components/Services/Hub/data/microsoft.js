@@ -90,7 +90,7 @@ export const hub = {
 
     offerings: {
         title: { text: "Five Microsoft and cloud services, ", accent: "one environment" },
-        lead: "Start with the business problem: how teams share work, how leaders see performance, or where workloads should run. Select a service to see what it covers.",
+        lead: "Start with the business problem: how teams share work, how leaders see performance, or where workloads should run. Every service is listed below.",
         items: [
             {
                 name: "Microsoft Azure",

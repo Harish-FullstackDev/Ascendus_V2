@@ -1,8 +1,9 @@
 "use client";
 
+import ServiceIndex from "@/components/Services/Hub/ServiceIndex";
 import HubPage, { casesFor } from "@/components/Services/Hub/HubPage";
 import Infographic from "@/components/Services/Hub/Infographics";
-import { Approach, Faq, Offerings, Related, Technologies } from "@/components/Services/Hub/Sections";
+import { Approach, Faq, Related, Technologies } from "@/components/Services/Hub/Sections";
 import { BeforeAfter, IndustryMosaic, RoadmapTimeline } from "@/components/Services/Hub/Fresh";
 import { CTA, hub, industryPhotos, symptoms } from "@/components/Services/Hub/data/microsoft";
 
@@ -21,7 +22,7 @@ const sections = [
         />
     ),
     (bg) => <Approach key="approach" bg={bg} {...hub.approach} />,
-    (bg) => <Offerings key="services" bg={bg} {...hub.offerings} />,
+    (bg) => <ServiceIndex key="services" bg={bg} {...hub.offerings} />,
     (bg) => <BeforeAfter key="outcomes" bg={bg} {...hub.outcomes} />,
     (bg) => <Technologies key="technologies" bg={bg} {...hub.technologies} />,
     (bg) => <IndustryMosaic key="industries" bg={bg} {...hub.industries} items={industryPhotos} />,

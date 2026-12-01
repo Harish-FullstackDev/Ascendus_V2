@@ -37,9 +37,9 @@ export function Challenges() {
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="matters as much as the defect" className="max-w-[600px]">When a defect is found </Heading>
-                    <Lead className="max-w-[520px]">Late defect discovery, incomplete coverage, regression risk and unclear acceptance criteria all push problems towards the end. Move the defect earlier and see who it stops reaching.</Lead>
+                    <Lead className="max-w-[767px]">Late defect discovery, incomplete coverage, regression risk and unclear acceptance criteria all push problems towards the end. Move the defect earlier and see who it stops reaching.</Lead>
                 </div>
 
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
@@ -105,9 +105,9 @@ export function Coverage() {
     return (
         <section id="coverage" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="business-critical journeys" className="max-w-[560px]">Test scope built around </Heading>
-                    <Lead className="max-w-[540px]">We define test scope around the journeys the business cannot afford to break, then coordinate the right testing for each: functional, integration, regression, UAT and performance.</Lead>
+                    <Lead className="max-w-[767px]">We define test scope around the journeys the business cannot afford to break, then coordinate the right testing for each: functional, integration, regression, UAT and performance.</Lead>
                 </div>
 
                 <div className={`grid grid-cols-1 gap-8 rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 ${shadow}`}>
@@ -180,9 +180,9 @@ export function Offerings() {
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="one project or every release" className="max-w-[560px]">Testing services for </Heading>
-                    <Lead className="max-w-[540px]">Take one service for a single go-live, or the full set as an ongoing part of how you deliver.</Lead>
+                    <Lead className="max-w-[767px]">Take one service for a single go-live, or the full set as an ongoing part of how you deliver.</Lead>
                 </div>
                 <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <li className="sm:col-span-2 lg:row-span-2">

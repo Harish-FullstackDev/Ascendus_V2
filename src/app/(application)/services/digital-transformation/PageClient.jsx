@@ -1,9 +1,10 @@
 "use client";
 
+import ServiceIndex from "@/components/Services/Hub/ServiceIndex";
 import HubPage, { casesFor } from "@/components/Services/Hub/HubPage";
 import Infographic from "@/components/Services/Hub/Infographics";
 import { Approach, Challenges, Faq, Related, Technologies } from "@/components/Services/Hub/Sections";
-import { CycleLoop, IndustryCarousel, OutcomeTabs, ServiceLedger } from "@/components/Services/Hub/Fresh2";
+import { CycleLoop, IndustryCarousel, OutcomeTabs } from "@/components/Services/Hub/Fresh2";
 import { CTA, hub, industryPhotos } from "@/components/Services/Hub/data/digitalTransformation";
 
 // Digital Transformation overview: why programmes stall, the three steps,
@@ -12,7 +13,7 @@ import { CTA, hub, industryPhotos } from "@/components/Services/Hub/data/digital
 const sections = [
     (bg) => <Challenges key="challenges" bg={bg} {...hub.challenges} />,
     (bg) => <Infographic key="horizons" bg={bg} {...hub.infographic} />,
-    (bg) => <ServiceLedger key="services" bg={bg} {...hub.offerings} />,
+    (bg) => <ServiceIndex key="services" bg={bg} {...hub.offerings} />,
     (bg) => <Approach key="approach" bg={bg} {...hub.approach} />,
     (bg) => <OutcomeTabs key="outcomes" bg={bg} {...hub.outcomes} />,
     (bg) => <IndustryCarousel key="industries" bg={bg} {...hub.industries} items={industryPhotos} />,

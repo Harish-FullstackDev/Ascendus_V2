@@ -127,9 +127,9 @@ export function Industries() {
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="in every industry" className="max-w-[560px]">Web applications at work </Heading>
-                    <Lead className="max-w-[540px]">Wherever customers, partners or staff wait for an answer, a web application can give it to them directly.</Lead>
+                    <Lead className="max-w-[767px]">Wherever customers, partners or staff wait for an answer, a web application can give it to them directly.</Lead>
                 </div>
                 <ul className="grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {INDUSTRIES.map((x, i) => (

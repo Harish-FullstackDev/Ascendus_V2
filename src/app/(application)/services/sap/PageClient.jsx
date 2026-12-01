@@ -6,8 +6,9 @@ import StickyHero from "@/components/CommonComponents/StickyHero";
 import PageCta from "@/components/CommonComponents/PageCta";
 import { staticCaseStudiesData } from "@/data/caseStudiesData";
 import { Faq, Related } from "@/components/Services/Hub/Sections";
-import { FAQ, RELATED } from "@/components/Services/SapOverview/data";
-import { Catalogue, HeroBackground, HeroText, Lifecycle, Problems } from "@/components/Services/SapOverview/Sections";
+import ServiceIndex from "@/components/Services/Hub/ServiceIndex";
+import { CATALOGUE, FAQ, RELATED } from "@/components/Services/SapOverview/data";
+import { HeroBackground, HeroText, Lifecycle, Problems } from "@/components/Services/SapOverview/Sections";
 import { Benefits, DeliveryRoute, Industries /* , Platforms */ } from "@/components/Services/SapOverview/More";
 
 const cases = RELATED.caseSlugs
@@ -22,7 +23,7 @@ const cases = RELATED.caseSlugs
 const SECTIONS = [
     (bg) => <Problems key="problems" bg={bg} />,
     (bg) => <Lifecycle key="lifecycle" bg={bg} />,
-    (bg) => <Catalogue key="catalogue" bg={bg} />,
+    (bg) => <ServiceIndex key="catalogue" id="sap-services" bg={bg} {...CATALOGUE} />,
     (bg) => <Benefits key="benefits" bg={bg} />,
     // Hidden for now: "SAP technologies and platforms, layer by layer".
     // (bg) => <Platforms key="platforms" bg={bg} />,
@@ -39,7 +40,7 @@ export default function PageClient() {
             <StickyHero background={<HeroBackground />} overlay={<HeroText />}>
                 {SECTIONS.map((render, index) => render(index % 2 === 0 ? "bg-white" : "bg-[#F3F6F9]"))}
             </StickyHero>
-            <PageCta
+            <PageCta stacked
                 title="Discuss Your SAP Requirements."
                 description="Tell us what needs to improve, from one support backlog to a full S/4HANA programme. We will help frame the next step."
                 ctaLabel="Discuss Your SAP Requirements"

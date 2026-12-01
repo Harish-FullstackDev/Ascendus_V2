@@ -37,7 +37,7 @@ export default function PageClient() {
                 <Capabilities />
                 <Roadmap />
             </StickyHero>
-            <PageCta
+            <PageCta stacked
                 title="Explore Your SaaS Product Idea."
                 description="Bring the idea and who it is for. We will help you find the smallest version worth building and the foundations it needs."
                 ctaLabel="Scope a Digital Engineering Project"

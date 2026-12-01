@@ -173,31 +173,6 @@ export const STAGES = [
     },
 ];
 
-// Detailed service offerings: all thirteen visible, in priority order.
-export const GROUPS = [
-    {
-        name: "Move to S/4HANA and implement",
-        text: "The core programme work: choosing a route, implementing, converting and rolling out.",
-        services: ["s4hana", "implementation", "migration", "rollout"],
-        featured: true,
-    },
-    {
-        name: "Run and support SAP",
-        text: "Keeping SAP stable and improving after go-live.",
-        services: ["ams", "support"],
-    },
-    {
-        name: "Extend, connect and report",
-        text: "Around the core: extensions, interfaces and the numbers leaders use.",
-        services: ["btp", "integration", "analytics"],
-    },
-    {
-        name: "Lines of business",
-        text: "Procurement, people, safety and customers.",
-        services: ["ariba", "successfactors", "ehs", "cx"],
-    },
-];
-
 // Business benefits, following the template's SAP example: streamline
 // operations, improve visibility, support growth.
 export const BENEFITS = [
@@ -346,4 +321,13 @@ export const FAQ = {
             a: "Your SAP release and hosting, the entities in scope, the two or three problems that matter most and how SAP is supported today. Detailed documentation can wait for the assessment.",
         },
     ],
+};
+
+// The thirteen services for the shared services list (Hub/ServiceIndex), in
+// priority order: core programme, run and support, around the core, lines of
+// business.
+export const CATALOGUE = {
+    title: { text: "Thirteen SAP services, ", accent: "grouped by what you need" },
+    lead: "S/4HANA transformation, implementation, migration, rollouts, application management, functional and technical support, BTP, integration, Ariba, SuccessFactors, analytics, EHS and customer experience.",
+    items: Object.values(SERVICES).map(({ name, href, intro }) => ({ name, href, summary: intro })),
 };

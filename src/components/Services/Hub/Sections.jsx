@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
@@ -35,14 +34,14 @@ export function Lead({ children, className = "" }) {
     return <p className={`text-base font-light leading-[1.6] text-[#55595E] sm:text-lg ${className}`}>{children}</p>;
 }
 
-// Heading on the left, lead paragraph on the right (stacked on phones).
+// Heading with the lead paragraph below it.
 function SplitHeader({ title, lead }) {
     return (
-        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12">
-            <Heading accent={title.accent} after={title.after} className="lg:col-span-5">
+        <div className="flex flex-col gap-4">
+            <Heading accent={title.accent} after={title.after}>
                 {title.text}
             </Heading>
-            {lead && <Lead className="max-w-[640px] lg:col-span-7">{lead}</Lead>}
+            {lead && <Lead className="max-w-[767px]">{lead}</Lead>}
         </div>
     );
 }
@@ -172,132 +171,6 @@ export function Approach({ title, story, capabilities, image, alt, note, bg }) {
                 </div>
             </div>
         </section>
-    );
-}
-
-/* ----------------------------------------------------------- offerings -- */
-
-// The page's main moment: the category's services as an index. On desktop the
-// list sits on the left and the selected service opens in the panel on the
-// right (hover, focus or click). Phones show every service as a full card.
-// `items`: { name, href, summary, problems[], capabilities[] }. `more`:
-// optional { label, links: [{ name, href }] } for related pages outside the
-// core list.
-export function Offerings({ id = "services", title, lead, items, more, bg }) {
-    const [active, setActive] = useState(0);
-
-    return (
-        <section id={id} className={`w-full scroll-mt-[68px] ${bg} ${pad} ${sectionY}`}>
-            <div className="flex flex-col gap-10 sm:gap-14">
-                <SplitHeader title={title} lead={lead} />
-
-                {/* Desktop index */}
-                <div className="hidden grid-cols-12 items-start gap-12 lg:grid">
-                    <ol className="col-span-5 flex flex-col border-t border-[#C9CFD6]">
-                        {items.map((item, index) => {
-                            const isActive = index === active;
-                            return (
-                                <li key={item.href}>
-                                    <button
-                                        type="button"
-                                        onMouseEnter={() => setActive(index)}
-                                        onFocus={() => setActive(index)}
-                                        onClick={() => setActive(index)}
-                                        aria-pressed={isActive}
-                                        className={`relative flex min-h-16 w-full items-center gap-5 border-b border-[#C9CFD6] py-4 pl-5 pr-4 text-left transition-colors duration-300 ${isActive ? "bg-[#F3F6F9]" : "hover:bg-[#F3F6F9]/60"}`}
-                                    >
-                                        <span className={`flex-1 text-lg ${isActive ? "font-medium text-[#00223D]" : "text-[#2E3033]"}`}>{item.name}</span>
-                                        <ArrowRight aria-hidden strokeWidth={1.5} className={`size-5 shrink-0 transition-[opacity,transform] duration-300 ${isActive ? "translate-x-0 text-[#0061AF] opacity-100" : "-translate-x-1 opacity-0"}`} />
-                                    </button>
-                                </li>
-                            );
-                        })}
-                    </ol>
-
-                    {/* All panels share one grid cell, so the box is as tall as
-                        the longest one and never jumps between services. */}
-                    <div className="sticky top-28 col-span-7 grid rounded-ui-lg border border-[#C9CFD6] bg-white">
-                        {items.map((item, index) => (
-                            <div
-                                key={item.href}
-                                aria-hidden={index !== active}
-                                className={`col-start-1 row-start-1 transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)] ${index === active ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0"}`}
-                            >
-                                <OfferingDetail item={item} index={index} total={items.length} />
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Phones and tablets */}
-                <ol className="flex flex-col gap-4 lg:hidden">
-                    {items.map((item, index) => (
-                        <li key={item.href} className="rounded-ui-lg border border-[#C9CFD6] bg-white">
-                            <OfferingDetail item={item} index={index} total={items.length} />
-                        </li>
-                    ))}
-                </ol>
-
-                {more && (
-                    <div className="flex flex-col gap-3 border-t border-[#C9CFD6] pt-6 sm:flex-row sm:items-center sm:gap-6">
-                        <p className="shrink-0 text-base text-[#55595E]">{more.label}</p>
-                        <ul className="flex flex-wrap gap-2">
-                            {more.links.map((link) => (
-                                <li key={link.href}>
-                                    <Link
-                                        href={link.href}
-                                        className="inline-flex min-h-11 items-center rounded-ui-sm border border-[#2d8ec5]/50 bg-white px-4 text-sm text-[#1c5f85] transition-colors duration-300 hover:border-[#2D8EC5] hover:bg-[#2D8EC5] hover:text-white"
-                                    >
-                                        {link.name}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                )}
-            </div>
-        </section>
-    );
-}
-
-function OfferingDetail({ item, index, total }) {
-    return (
-        <div className="flex flex-col gap-6 p-6 sm:p-8 xl:p-10">
-            <div className="flex flex-col gap-3">
-                <h3 className="text-xl font-medium text-[#2E3033] sm:text-2xl">{item.name}</h3>
-                <p className="text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">{item.summary}</p>
-            </div>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                <div className="flex flex-col gap-3">
-                    <h4 className="text-sm font-medium text-[#2E3033]">Problems it addresses</h4>
-                    <ul className="flex flex-col gap-2">
-                        {item.problems.map((problem) => (
-                            <li key={problem} className="flex items-start gap-3 text-base leading-[1.5] text-[#2E3033]">
-                                <span aria-hidden className="mt-[9px] size-[6px] shrink-0 bg-[#2D8EC5]" />
-                                {problem}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-                <div className="flex flex-col gap-3">
-                    <h4 className="text-sm font-medium text-[#2E3033]">What the work covers</h4>
-                    <ul className="flex flex-wrap gap-2">
-                        {item.capabilities.map((capability) => (
-                            <li key={capability} className="rounded-[4px] bg-[#E8F1FA] px-2.5 py-1 text-sm text-[#00467F]">
-                                {capability}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </div>
-            <Link
-                href={item.href}
-                className="group inline-flex min-h-11 items-center gap-2 self-start text-base font-medium text-[#0061AF] hover:text-[#00223D]"
-            >
-                Explore {item.name}
-                <ArrowRight aria-hidden strokeWidth={1.75} className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-        </div>
     );
 }
 

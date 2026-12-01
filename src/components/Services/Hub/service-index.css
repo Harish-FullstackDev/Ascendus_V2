@@ -1,0 +1,109 @@
+/* Hover / focus motion for the shared services list (ServiceIndex.jsx).
+   Arrive: the #00223D fill wipes in from the left; text colours follow just
+   behind its edge (title, then summary, then arrow) so nothing is ever light
+   on the light ground. Leave: the fill fades out in place and everything
+   settles back together. */
+
+.si-row {
+    --si-out: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Arrive: soft start, long gentle settle. */
+    --si-in: cubic-bezier(0.5, 0, 0.15, 1);
+    --si-nudge: 1rem;
+}
+@media (min-width: 640px) {
+    .si-row {
+        --si-nudge: 1.5rem;
+    }
+}
+
+/* Resting state, which is also the "leave" transition. */
+.si-fill {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transition: opacity 450ms ease, clip-path 0s linear 450ms;
+}
+.si-line {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 450ms ease;
+}
+.si-title,
+.si-text,
+.si-arrow,
+.si-arrow-out,
+.si-arrow-in {
+    transition: color 450ms ease, transform 600ms var(--si-out);
+}
+.si-arrow-in {
+    transform: translateX(-2rem);
+}
+
+/* Arrive. */
+.si-row:hover .si-fill,
+.si-row:focus-visible .si-fill {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transition: opacity 250ms ease, clip-path 900ms var(--si-in);
+}
+.si-row:hover .si-line,
+.si-row:focus-visible .si-line {
+    transform: scaleX(1);
+    transition: transform 900ms var(--si-in);
+}
+.si-row:hover .si-title,
+.si-row:focus-visible .si-title {
+    color: #fff;
+    transform: translateX(var(--si-nudge));
+    transition: color 400ms ease 100ms, transform 900ms var(--si-in);
+}
+.si-row:hover .si-text,
+.si-row:focus-visible .si-text {
+    color: rgb(255 255 255 / 0.8);
+    transition: color 400ms ease 340ms, transform 900ms var(--si-in);
+}
+.si-row:hover .si-arrow,
+.si-row:focus-visible .si-arrow {
+    transform: translateX(calc(var(--si-nudge) * -1));
+    transition: transform 800ms var(--si-in) 150ms;
+}
+.si-row:hover .si-arrow-out,
+.si-row:focus-visible .si-arrow-out {
+    transform: translateX(2rem);
+    transition: transform 600ms var(--si-in) 250ms;
+}
+.si-row:hover .si-arrow-in,
+.si-row:focus-visible .si-arrow-in {
+    color: #fff;
+    transform: translateX(0);
+    transition: color 400ms ease 500ms, transform 700ms var(--si-in) 350ms;
+}
+/* Below lg the summary sits under the title, so it moves with it. */
+@media (max-width: 1023px) {
+    .si-row:hover .si-text,
+    .si-row:focus-visible .si-text {
+        transform: translateX(var(--si-nudge));
+    }
+}
+
+.si-row:focus-visible .si-ring {
+    opacity: 1;
+}
+
+/* Reduced motion: colour crossfade only. */
+@media (prefers-reduced-motion: reduce) {
+    .si-fill {
+        clip-path: none !important;
+    }
+    .si-row .si-title,
+    .si-row .si-text,
+    .si-row .si-arrow,
+    .si-row .si-arrow-in {
+        transform: none !important;
+    }
+    .si-line {
+        transition: none !important;
+    }
+    .si-arrow-out {
+        display: none;
+    }
+}

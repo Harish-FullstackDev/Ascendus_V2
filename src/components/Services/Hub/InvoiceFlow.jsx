@@ -27,9 +27,9 @@ export default function InvoiceFlow({ title, lead, stages, caption, bg }) {
     return (
         <section className={`w-full ${bg} ${pad} py-16 sm:py-20`}>
             <div className="flex flex-col gap-10 sm:gap-14">
-                <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12">
-                    <Heading accent={title.accent} after={title.after} className="lg:col-span-5">{title.text}</Heading>
-                    <Lead className="max-w-[640px] lg:col-span-7">{lead}</Lead>
+                <div className="flex flex-col gap-4">
+                    <Heading accent={title.accent} after={title.after}>{title.text}</Heading>
+                    <Lead className="max-w-[767px]">{lead}</Lead>
                 </div>
 
                 {/* Desktop: the chain, then the selected stage */}

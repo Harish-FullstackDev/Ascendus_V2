@@ -209,11 +209,11 @@ export function Releases() {
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="without surprising customers" className="max-w-[600px]">
                         Continuous releases{" "}
                     </Heading>
-                    <Lead className="max-w-[520px]">
+                    <Lead className="max-w-[767px]">
                         Release-process gaps turn every update into a risk. Automated tests, staging and feature flags let
                         a SaaS product ship often and to a few customers first.
                     </Lead>

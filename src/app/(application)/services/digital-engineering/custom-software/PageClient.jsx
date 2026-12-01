@@ -26,7 +26,7 @@ export default function PageClient() {
                 <Releases />
                 <FirstConversation />
             </StickyHero>
-            <PageCta
+            <PageCta stacked
                 title="Scope Your Custom Software Requirement."
                 description="Bring one process that runs on workarounds. We will show you what a first release could look like."
                 ctaLabel="Scope a Digital Engineering Project"

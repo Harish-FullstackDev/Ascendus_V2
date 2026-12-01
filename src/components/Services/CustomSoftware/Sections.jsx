@@ -121,11 +121,11 @@ export function PackageGap() {
     return (
         <section className={`w-full bg-white ${pad} py-16 sm:py-20`}>
             <div className="flex flex-col gap-10 sm:gap-14">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="workarounds start" className="max-w-[560px]">
                         Where packaged software stops,{" "}
                     </Heading>
-                    <Lead className="max-w-[540px]">
+                    <Lead className="max-w-[767px]">
                         Most packages handle the common path well. The trouble is in the steps they were never designed
                         for: an approval rule, a budget check, a hand-off to another system. Those steps get handled
                         somewhere else.

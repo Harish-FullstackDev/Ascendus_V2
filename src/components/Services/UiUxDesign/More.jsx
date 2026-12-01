@@ -132,9 +132,9 @@ export function Industries() {
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="every industry has one" className="max-w-[560px]">A workflow that needs fixing: </Heading>
-                    <Lead className="max-w-[540px]">The screens differ by industry; the problem is the same. These are workflows where better design pays back quickly.</Lead>
+                    <Lead className="max-w-[767px]">The screens differ by industry; the problem is the same. These are workflows where better design pays back quickly.</Lead>
                 </div>
                 <div role="tablist" aria-label="Industries" className="flex gap-1 overflow-x-auto border-b border-[#C9CFD6]">
                     {INDUSTRIES.map((ind, i) => (

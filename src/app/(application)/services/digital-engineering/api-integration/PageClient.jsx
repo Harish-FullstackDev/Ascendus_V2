@@ -39,7 +39,7 @@ export default function PageClient() {
                 <RelatedServices items={RELATED} lead="Integration touches every system. These services work alongside it." />
                 <Faq items={FAQ} />
             </StickyHero>
-            <PageCta
+            <PageCta stacked
                 title="Discuss Your Integration Challenge."
                 description="Tell us which connection worries you most. We will show you how it fails today and how it could recover."
                 ctaLabel="Book a Consultation"

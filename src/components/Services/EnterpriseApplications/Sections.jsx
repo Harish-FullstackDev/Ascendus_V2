@@ -147,9 +147,9 @@ export function Ownership() {
     return (
         <section id="ownership" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="who owns each piece of data" className="max-w-[560px]">Designed around </Heading>
-                    <Lead className="max-w-[540px]">We design around the operating process, data ownership, integration points and lifecycle support. One owner per piece of data; everyone else reads the same version.</Lead>
+                    <Lead className="max-w-[767px]">We design around the operating process, data ownership, integration points and lifecycle support. One owner per piece of data; everyone else reads the same version.</Lead>
                 </div>
 
                 <div className={`grid grid-cols-1 gap-8 rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 ${shadow}`}>

@@ -114,9 +114,9 @@ export function RelatedServices({ items, title = "Related ", accent = "services"
     return (
         <section className={`${section} ${bg}`}>
             <div className="flex flex-col gap-10">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent={accent} className="max-w-[560px]">{title}</Heading>
-                    {lead && <Lead className="max-w-[540px]">{lead}</Lead>}
+                    {lead && <Lead className="max-w-[767px]">{lead}</Lead>}
                 </div>
                 <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {items.map((s) => (
