@@ -12,3 +12,53 @@
 @media (prefers-reduced-motion: reduce) {
   .cs-current { display: none; }
 }
+
+/* Governance cards: hover inverts to navy.
+   Arrive: a #00223D fill spreads from the top-left corner on an ease-out curve (quick to cover, long soft settle) and
+   each piece turns light just after the fill passes it (.gv-d1 nearest the
+   corner ... .gv-d4 farthest), so no light text ever sits on white.
+   Leave: the fill fades out in place and everything settles back together. */
+.gv-card {
+  --gv-in: cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 450ms ease, box-shadow 600ms ease;
+}
+.gv-card > :not(.gv-fill) {
+  position: relative;
+}
+.gv-fill {
+  position: absolute;
+  inset: 0;
+  background: #00223d;
+  opacity: 0;
+  clip-path: circle(0% at 0 0);
+  transition: opacity 450ms ease, clip-path 0s linear 450ms;
+  pointer-events: none;
+}
+.gv-t {
+  transition: color 450ms ease, background-color 450ms ease, opacity 500ms ease;
+}
+
+@media (hover: hover) {
+  .gv-card:hover {
+    border-color: #00223d;
+    box-shadow: 0 18px 40px rgba(0, 34, 61, 0.18);
+    transition: border-color 300ms ease 150ms, box-shadow 700ms var(--gv-in);
+  }
+  .gv-card:hover .gv-fill {
+    opacity: 1;
+    clip-path: circle(150% at 0 0);
+    transition: opacity 150ms ease, clip-path 900ms var(--gv-in);
+  }
+  .gv-card:hover .gv-t {
+    transition: color 380ms ease var(--gv-d), background-color 380ms ease var(--gv-d), opacity 500ms ease;
+  }
+  .gv-card:hover .gv-d1 { --gv-d: 50ms; }
+  .gv-card:hover .gv-d2 { --gv-d: 120ms; }
+  .gv-card:hover .gv-d3 { --gv-d: 200ms; }
+  .gv-card:hover .gv-d4 { --gv-d: 280ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gv-fill { clip-path: none !important; }
+  .gv-card:hover .gv-t { transition-delay: 0s !important; }
+}
