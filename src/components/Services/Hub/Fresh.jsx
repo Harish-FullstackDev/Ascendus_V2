@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { ICONS } from "./icons";
 import { Heading, Lead, pad } from "./Sections";
@@ -222,44 +222,175 @@ export function IndustryMosaic({ title, lead, items, bg }) {
 
 /* --------------------------------------------------- roadmap timeline -- */
 
-// The engagement as a vertical route. The line fills as the visitor scrolls
-// through it and each stage lights up as the fill reaches it.
+// The engagement as a vertical route inside a short window: about two stages
+// show at once. The section keeps its size and the page around it stays in
+// view. When the section's centre reaches the centre of the screen, the page
+// holds still and the wheel or swipe moves the route through the window
+// instead (eased, no scrollbar). When the route reaches its end the page
+// scroll carries on; scrolling back up works the same way in reverse. Soft
+// fades mark more above or below. The line fills to 60% down the window (all
+// the way at the end) and each stage lights up as the fill reaches it.
 // `steps`: { name, text, output }.
 export function RoadmapTimeline({ title, lead, steps, bg }) {
-    const ref = useRef(null);
-    const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
-    const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+    const section = useRef(null);
+    const box = useRef(null);
+    const list = useRef(null);
+    const [fill, setFill] = useState(0);
+    const [track, setTrack] = useState({ top: 28, bottom: 28 });
     const [reached, setReached] = useState(0);
-    useMotionValueEvent(scrollYProgress, "change", (v) => setReached(Math.min(steps.length, Math.floor(v * steps.length + 0.35))));
+    const [edges, setEdges] = useState({ top: true, end: false });
+
+    useEffect(() => {
+        const el = box.current;
+        const sec = section.current;
+        if (!el || !sec) return undefined;
+
+        const update = () => {
+            const items = [...(list.current?.children ?? [])].filter((c) => c.tagName === "LI");
+            if (!items.length) return;
+            // Dot centres: the track runs from the first to the last.
+            const top = items[0].offsetTop + 20;
+            const bottom = items[items.length - 1].offsetTop + 20;
+            const range = Math.max(1, el.scrollHeight - el.clientHeight);
+            const progress = Math.min(1, el.scrollTop / range);
+            const end = progress >= 0.997;
+            // Starts 60% down the window and reaches the last dot exactly
+            // when the route reaches its end.
+            const start = el.clientHeight * 0.6;
+            const line = end ? bottom : start + (bottom - start) * progress;
+            setTrack({ top, bottom });
+            setReached(items.filter((li) => li.offsetTop + 20 <= line).length);
+            setFill(Math.min(Math.max(line, top), bottom) - top);
+            setEdges({ top: el.scrollTop < 2, end });
+        };
+
+        // Eased inner scroll: input moves a target, a frame loop glides to it.
+        // Position is tracked as a float, because scrollTop rounds.
+        let target = el.scrollTop;
+        let pos = el.scrollTop;
+        let frame = 0;
+        let settledAt = 0; // when the glide last came to rest at an end
+        const HOLD = 300; // ms the finished state stays before the page moves on
+        const max = () => Math.max(0, el.scrollHeight - el.clientHeight);
+        const glide = () => {
+            const diff = target - pos;
+            if (Math.abs(diff) <= 1) {
+                if (pos !== target) settledAt = performance.now();
+                pos = target;
+                el.scrollTop = pos;
+                frame = 0;
+                update();
+                return;
+            }
+            pos += Math.sign(diff) * Math.max(1, Math.abs(diff) * 0.16);
+            el.scrollTop = pos;
+            update();
+            frame = requestAnimationFrame(glide);
+        };
+
+        // Returns true when this scroll step belongs to the timeline.
+        const capture = (delta) => {
+            const r = sec.getBoundingClientRect();
+            const offset = r.top + r.height / 2 - window.innerHeight / 2; // > 0: section below centre
+            const down = delta > 0;
+            // Keep holding the page until the glide has really arrived at the
+            // end and the finished state has had a moment on screen.
+            const arrived = down ? pos >= max() - 1 : pos <= 1;
+            const more = !arrived || frame !== 0 || performance.now() - settledAt < HOLD;
+            if (!more) return false;
+            const crossing = down ? offset - delta <= 0 && offset > -r.height / 2 : offset - delta >= 0 && offset < r.height / 2;
+            if (!crossing) return false;
+            if (Math.abs(offset) > 0.5) window.scrollTo({ top: window.scrollY + offset, behavior: "instant" });
+            const next = Math.min(max(), Math.max(0, target + delta));
+            if (next !== target) {
+                target = next;
+                if (!frame) frame = requestAnimationFrame(glide);
+            }
+            return true;
+        };
+
+        const onWheel = (e) => {
+            if (e.ctrlKey) return;
+            const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+            if (capture(delta)) e.preventDefault();
+        };
+        let touchY = null;
+        const onTouchStart = (e) => {
+            touchY = e.touches[0].clientY;
+        };
+        const onTouchMove = (e) => {
+            if (touchY === null) return;
+            const y = e.touches[0].clientY;
+            const delta = touchY - y;
+            touchY = y;
+            if (capture(delta)) e.preventDefault();
+        };
+        const onKey = (e) => {
+            const keys = { ArrowDown: 60, ArrowUp: -60, PageDown: el.clientHeight * 0.8, PageUp: -el.clientHeight * 0.8, " ": e.shiftKey ? -el.clientHeight * 0.8 : el.clientHeight * 0.8 };
+            if (!(e.key in keys)) return;
+            const tag = document.activeElement?.tagName;
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+            if (capture(keys[e.key])) e.preventDefault();
+        };
+
+        update();
+        window.addEventListener("wheel", onWheel, { passive: false });
+        window.addEventListener("touchstart", onTouchStart, { passive: true });
+        window.addEventListener("touchmove", onTouchMove, { passive: false });
+        window.addEventListener("keydown", onKey);
+        const ro = new ResizeObserver(update);
+        ro.observe(el);
+        return () => {
+            cancelAnimationFrame(frame);
+            window.removeEventListener("wheel", onWheel);
+            window.removeEventListener("touchstart", onTouchStart);
+            window.removeEventListener("touchmove", onTouchMove);
+            window.removeEventListener("keydown", onKey);
+            ro.disconnect();
+        };
+    }, []);
+
+    const fade = 56;
+    const mask = `linear-gradient(to bottom, ${edges.top ? "#000" : "transparent"} 0, #000 ${fade}px, #000 calc(100% - ${fade}px), ${edges.end ? "#000" : "transparent"} 100%)`;
 
     return (
-        <section className={sectionClass(bg)}>
-            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
-                <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:col-span-5">
+        <section ref={section} className={sectionClass(bg)}>
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+                <div className="flex flex-col gap-4 lg:col-span-5">
                     <Heading accent={title.accent} after={title.after}>{title.text}</Heading>
                     {lead && <Lead>{lead}</Lead>}
+                    <p className="text-sm text-[#55595E]" aria-live="polite">
+                        Stage {Math.max(1, Math.min(reached, steps.length))} of {steps.length}
+                    </p>
                 </div>
-                <ol ref={ref} className="relative flex flex-col lg:col-span-7">
-                    <span aria-hidden className="absolute bottom-6 left-[19px] top-6 w-[2px] bg-[#D5DBE1]" />
-                    <motion.span aria-hidden className="absolute bottom-6 left-[19px] top-6 w-[2px] origin-top bg-[#0061AF]" style={{ scaleY: fill }} />
-                    {steps.map((step, i) => {
-                        const lit = i < reached;
-                        return (
-                            <li key={step.name} className="relative flex gap-6 pb-10 last:pb-0">
-                                <span className={`relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border-2 text-sm font-medium transition-colors duration-500 ${lit ? "border-[#0061AF] bg-[#0061AF] text-white" : "border-[#C9CFD6] bg-white text-[#55595E]"}`}>
-                                    {i + 1}
-                                </span>
-                                <div className={`flex flex-1 flex-col gap-2 rounded-ui-lg border bg-white p-5 transition-[border-color,box-shadow] duration-500 sm:p-6 ${lit ? "border-[#B9D3E8] shadow-[0px_10px_28px_rgba(10,58,82,0.08)]" : "border-[#E2E7EC]"}`}>
-                                    <h3 className="text-xl font-medium text-[#2E3033]">{step.name}</h3>
-                                    <p className="text-base font-light leading-[1.6] text-[#55595E]">{step.text}</p>
-                                    <p className="mt-1 inline-flex items-center gap-2 self-start rounded-[4px] bg-[#ECF2F9] px-2.5 py-1 text-sm text-[#1C5F85]">
-                                        You receive: {step.output}
-                                    </p>
-                                </div>
-                            </li>
-                        );
-                    })}
-                </ol>
+                <div
+                    ref={box}
+                    aria-label={`${title.text}${title.accent}: ${steps.length} stages`}
+                    className="h-[460px] overflow-hidden pr-3 lg:col-span-7 lg:h-[440px]"
+                    style={{ WebkitMaskImage: mask, maskImage: mask }}
+                >
+                    <ol ref={list} className="relative flex flex-col pb-4 pt-2">
+                        <span aria-hidden className="absolute left-[19px] w-[2px] bg-[#D5DBE1]" style={{ top: track.top, height: track.bottom - track.top }} />
+                        <span aria-hidden className="absolute left-[19px] w-[2px] bg-[#0061AF] transition-[height] duration-300 ease-out" style={{ top: track.top, height: fill }} />
+                        {steps.map((step, i) => {
+                            const lit = i < reached;
+                            return (
+                                <li key={step.name} className="relative flex gap-6 pb-10 last:pb-0">
+                                    <span className={`relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border-2 text-sm font-medium transition-colors duration-500 ${lit ? "border-[#0061AF] bg-[#0061AF] text-white" : "border-[#C9CFD6] bg-white text-[#55595E]"}`}>
+                                        {i + 1}
+                                    </span>
+                                    <div className={`flex flex-1 flex-col gap-2 rounded-ui-lg border bg-white p-5 transition-[border-color,box-shadow] duration-500 sm:p-6 ${lit ? "border-[#B9D3E8] shadow-[0px_10px_28px_rgba(10,58,82,0.08)]" : "border-[#E2E7EC]"}`}>
+                                        <h3 className="text-xl font-medium text-[#2E3033]">{step.name}</h3>
+                                        <p className="text-base font-light leading-[1.6] text-[#55595E]">{step.text}</p>
+                                        <p className="mt-1 inline-flex items-center gap-2 self-start rounded-[4px] bg-[#ECF2F9] px-2.5 py-1 text-sm text-[#1C5F85]">
+                                            You receive: {step.output}
+                                        </p>
+                                    </div>
+                                </li>
+                            );
+                        })}
+                    </ol>
+                </div>
             </div>
         </section>
     );
