@@ -288,6 +288,44 @@ export function RoadmapTimeline({ title, lead, steps, bg }) {
             frame = requestAnimationFrame(glide);
         };
 
+        // Page lock while the timeline owns the scroll. In a fast flick the
+        // browser makes the later wheel/touch events of the gesture
+        // non-cancelable, so preventDefault alone cannot stop the page and it
+        // would fight the snap every event. So: any drift is put straight back
+        // (scroll listener), and a non-cancelable event also turns page
+        // scrolling off until release (the gutter stays, so nothing shifts).
+        // The lock lets go on release, or after a short pause with no input
+        // so the scrollbar and other scrolling are never held.
+        const root = document.documentElement;
+        let lockY = null;
+        let hard = null; // saved inline styles while page scrolling is off
+        let idle = 0;
+        const unlock = () => {
+            lockY = null;
+            clearTimeout(idle);
+            if (hard) {
+                root.style.overflow = hard.overflow;
+                root.style.scrollbarGutter = hard.gutter;
+                hard = null;
+            }
+        };
+        const lock = () => {
+            if (lockY === null) lockY = window.scrollY;
+            clearTimeout(idle);
+            idle = setTimeout(() => (frame ? (idle = setTimeout(unlock, 200)) : unlock()), 250);
+        };
+        const hardLock = () => {
+            if (hard || lockY === null) return;
+            hard = { overflow: root.style.overflow, gutter: root.style.scrollbarGutter };
+            // Keep the scrollbar's width only where it takes space (not
+            // overlay scrollbars), so the layout never shifts.
+            if (window.innerWidth - root.clientWidth > 0) root.style.scrollbarGutter = "stable";
+            root.style.overflow = "hidden";
+        };
+        const onScroll = () => {
+            if (lockY !== null && Math.abs(window.scrollY - lockY) > 0.5) window.scrollTo({ top: lockY, behavior: "instant" });
+        };
+
         // Returns true when this scroll step belongs to the timeline.
         const capture = (delta) => {
             const r = sec.getBoundingClientRect();
@@ -297,10 +335,16 @@ export function RoadmapTimeline({ title, lead, steps, bg }) {
             // end and the finished state has had a moment on screen.
             const arrived = down ? pos >= max() - 1 : pos <= 1;
             const more = !arrived || frame !== 0 || performance.now() - settledAt < HOLD;
-            if (!more) return false;
-            const crossing = down ? offset - delta <= 0 && offset > -r.height / 2 : offset - delta >= 0 && offset < r.height / 2;
+            if (!more) {
+                unlock();
+                return false;
+            }
+            // While locked the section is already centred: stay engaged even
+            // if a stray native step nudged it before the lock caught it.
+            const crossing = lockY !== null || (down ? offset - delta <= 0 && offset > -r.height / 2 : offset - delta >= 0 && offset < r.height / 2);
             if (!crossing) return false;
-            if (Math.abs(offset) > 0.5) window.scrollTo({ top: window.scrollY + offset, behavior: "instant" });
+            if (lockY === null && Math.abs(offset) > 0.5) window.scrollTo({ top: window.scrollY + offset, behavior: "instant" });
+            lock(); // holds the position on first capture, re-arms the idle timer after
             const next = Math.min(max(), Math.max(0, target + delta));
             if (next !== target) {
                 target = next;
@@ -312,7 +356,10 @@ export function RoadmapTimeline({ title, lead, steps, bg }) {
         const onWheel = (e) => {
             if (e.ctrlKey) return;
             const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
-            if (capture(delta)) e.preventDefault();
+            if (capture(delta)) {
+                if (e.cancelable) e.preventDefault();
+                else hardLock();
+            }
         };
         let touchY = null;
         const onTouchStart = (e) => {
@@ -323,7 +370,10 @@ export function RoadmapTimeline({ title, lead, steps, bg }) {
             const y = e.touches[0].clientY;
             const delta = touchY - y;
             touchY = y;
-            if (capture(delta)) e.preventDefault();
+            if (capture(delta)) {
+                if (e.cancelable) e.preventDefault();
+                else hardLock();
+            }
         };
         const onKey = (e) => {
             const keys = { ArrowDown: 60, ArrowUp: -60, PageDown: el.clientHeight * 0.8, PageUp: -el.clientHeight * 0.8, " ": e.shiftKey ? -el.clientHeight * 0.8 : el.clientHeight * 0.8 };
@@ -338,10 +388,13 @@ export function RoadmapTimeline({ title, lead, steps, bg }) {
         window.addEventListener("touchstart", onTouchStart, { passive: true });
         window.addEventListener("touchmove", onTouchMove, { passive: false });
         window.addEventListener("keydown", onKey);
+        window.addEventListener("scroll", onScroll, { passive: true });
         const ro = new ResizeObserver(update);
         ro.observe(el);
         return () => {
             cancelAnimationFrame(frame);
+            unlock();
+            window.removeEventListener("scroll", onScroll);
             window.removeEventListener("wheel", onWheel);
             window.removeEventListener("touchstart", onTouchStart);
             window.removeEventListener("touchmove", onTouchMove);
