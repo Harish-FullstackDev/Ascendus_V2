@@ -30,9 +30,9 @@ export function Architecture() {
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="on the systems you run" className="max-w-[560px]">Four layers, built </Heading>
-                    <Lead className="max-w-[540px]">Architecture decides how the application fits your landscape, scales and stays secure. We keep your systems of record and build the layers above them.</Lead>
+                    <Lead className="max-w-[767px]">Architecture decides how the application fits your landscape, scales and stays secure. We keep your systems of record and build the layers above them.</Lead>
                 </div>
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
                     <div className="flex flex-col gap-2 rounded-ui-lg bg-[#F3F6F9] p-4 sm:p-6 lg:col-span-7">
@@ -89,9 +89,9 @@ export function Industries() {
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="nobody owns end to end" className="max-w-[560px]">Every industry has a process </Heading>
-                    <Lead className="max-w-[540px]">These are the cross-department processes we see most often turned into enterprise applications.</Lead>
+                    <Lead className="max-w-[767px]">These are the cross-department processes we see most often turned into enterprise applications.</Lead>
                 </div>
 
                 {/* Desktop: panels widen on hover */}

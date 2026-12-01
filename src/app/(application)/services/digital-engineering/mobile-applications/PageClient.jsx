@@ -38,7 +38,7 @@ export default function PageClient() {
                 <TestRelease />
                 <Capabilities />
             </StickyHero>
-            <PageCta
+            <PageCta stacked
                 title="Discuss Your Mobile Application."
                 description="Tell us who will use it and where. We will show you which workflows belong on the phone first."
                 ctaLabel="Scope a Digital Engineering Project"

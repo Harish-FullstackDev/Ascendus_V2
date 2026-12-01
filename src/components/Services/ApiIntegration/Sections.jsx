@@ -183,9 +183,9 @@ export function Mapping() {
     return (
         <section id="mapping" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="field by field" className="max-w-[560px]">Interfaces defined </Heading>
-                    <Lead className="max-w-[540px]">We map systems and data flows, define interface requirements and plan patterns aligned to security and operations. Here is part of one interface specification.</Lead>
+                    <Lead className="max-w-[767px]">We map systems and data flows, define interface requirements and plan patterns aligned to security and operations. Here is part of one interface specification.</Lead>
                 </div>
 
                 <div className={`grid grid-cols-1 gap-8 rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 ${shadow}`}>

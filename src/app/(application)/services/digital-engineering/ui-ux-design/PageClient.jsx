@@ -40,7 +40,7 @@ export default function PageClient() {
                 <RelatedServices items={RELATED} lead="Design is usually the first step. These services take it into a working product." />
                 <Faq items={FAQ} />
             </StickyHero>
-            <PageCta
+            <PageCta stacked
                 title="Improve Your Application Experience."
                 description="Show us the screen people avoid. We will show you where the time goes and what to change first."
                 ctaLabel="Book a Consultation"

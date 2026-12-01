@@ -39,7 +39,7 @@ export default function PageClient() {
                 <RelatedServices items={RELATED} lead="A web application is often one part of a wider change. These services cover the rest." />
                 <Faq items={FAQ} />
             </StickyHero>
-            <PageCta
+            <PageCta stacked
                 title="Discuss Your Web Application."
                 description="Tell us which questions fill your inbox. We will show you which ones a web application could answer."
                 ctaLabel="Book a Consultation"

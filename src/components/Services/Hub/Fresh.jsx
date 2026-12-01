@@ -17,9 +17,9 @@ const sectionClass = (bg) => `w-full ${bg} ${pad} py-16 sm:py-20`;
 
 export function SplitHeader({ title, lead }) {
     return (
-        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12">
-            <Heading accent={title.accent} after={title.after} className="lg:col-span-5">{title.text}</Heading>
-            {lead && <Lead className="max-w-[640px] lg:col-span-7">{lead}</Lead>}
+        <div className="flex flex-col gap-4">
+            <Heading accent={title.accent} after={title.after}>{title.text}</Heading>
+            {lead && <Lead className="max-w-[767px]">{lead}</Lead>}
         </div>
     );
 }
@@ -124,55 +124,6 @@ export function SymptomCheck({ title, lead, items, services, bg }) {
                             </div>
                         )}
                     </aside>
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* ----------------------------------------------------- service groups -- */
-
-// Every service visible, in columns by starting point. `groups`: { name,
-// question, hrefs }; `items`: the hub's offering items.
-export function ServiceGroups({ id = "services", title, lead, groups, items, bg }) {
-    const byHref = Object.fromEntries(items.map((i) => [i.href, i]));
-    return (
-        <section id={id} className={`${sectionClass(bg)} scroll-mt-[68px]`}>
-            <div className="flex flex-col gap-10 sm:gap-14">
-                <SplitHeader title={title} lead={lead} />
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-6">
-                    {groups.map((group) => (
-                        <div key={group.name} className="flex flex-col gap-4">
-                            <div className="flex flex-col gap-1 border-t-2 border-[#0061AF] pt-4">
-                                <h3 className="text-xl font-medium text-[#2E3033]">{group.name}</h3>
-                                <p className="text-base font-light text-[#55595E]">{group.question}</p>
-                            </div>
-                            <ul className="flex flex-col gap-3">
-                                {group.hrefs.map((href) => {
-                                    const item = byHref[href];
-                                    return (
-                                        <li key={href}>
-                                            <Link
-                                                href={href}
-                                                className="group flex flex-col gap-3 rounded-ui-lg border border-[#D5DBE1] bg-white p-5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-[#2D8EC5] hover:shadow-[0px_10px_28px_rgba(10,58,82,0.10)] sm:p-6"
-                                            >
-                                                <span className="flex items-start justify-between gap-3">
-                                                    <span className="text-lg font-medium text-[#2E3033] group-hover:text-[#0061AF]">{item.name}</span>
-                                                    <ArrowRight aria-hidden strokeWidth={1.5} className="mt-1 size-5 shrink-0 text-[#2D8EC5] transition-transform duration-300 group-hover:translate-x-1" />
-                                                </span>
-                                                <span className="text-base font-light leading-[1.55] text-[#55595E]">{item.summary}</span>
-                                                <span className="flex flex-wrap gap-1.5">
-                                                    {item.capabilities.slice(0, 3).map((c) => (
-                                                        <span key={c} className="rounded-[4px] bg-[#ECF2F9] px-2.5 py-1 text-sm text-[#1C5F85]">{c}</span>
-                                                    ))}
-                                                </span>
-                                            </Link>
-                                        </li>
-                                    );
-                                })}
-                            </ul>
-                        </div>
-                    ))}
                 </div>
             </div>
         </section>

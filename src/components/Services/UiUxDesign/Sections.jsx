@@ -281,9 +281,9 @@ export function Approach() {
     return (
         <section id="approach" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="to screens people use" className="max-w-[560px]">From people and process </Heading>
-                    <Lead className="max-w-[540px]">
+                    <Lead className="max-w-[767px]">
                         We use user and process understanding to shape information architecture, journeys, wireframes and
                         interface systems. Pick a stage to see what it produced for the invoice approval.
                     </Lead>

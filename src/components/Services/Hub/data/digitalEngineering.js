@@ -90,7 +90,7 @@ export const hub = {
 
     offerings: {
         title: { text: "Nine digital engineering services, ", accent: "from idea to support" },
-        lead: "Start with what you need to build, connect or modernise. All nine are laid out along a product's life.",
+        lead: "Start with what you need to build, connect or modernise. Every service is listed below.",
         items: [
             {
                 name: "Custom Software Development",
@@ -266,11 +266,3 @@ export const problemServices = {
     "Fragile integrations": [DE("api-integration"), DE("quality-engineering")],
 };
 
-// The nine services by where they sit in a product's life.
-export const lifecycle = [
-    { name: "Shape", text: "Decide what to build and for whom.", hrefs: [DE("ui-ux-design")] },
-    { name: "Build", text: "Software designed around users and workflows.", hrefs: [DE("custom-software"), DE("enterprise-applications"), DE("saas-development"), DE("web-applications"), DE("mobile-applications")] },
-    { name: "Connect", text: "Data entered once and shared.", hrefs: [DE("api-integration")] },
-    { name: "Renew", text: "Move ageing software forward safely.", hrefs: [DE("application-modernisation")] },
-    { name: "Assure", text: "Releases you can trust.", hrefs: [DE("quality-engineering")] },
-];

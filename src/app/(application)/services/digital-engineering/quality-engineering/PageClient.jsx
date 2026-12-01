@@ -39,7 +39,7 @@ export default function PageClient() {
                 <RelatedServices items={RELATED} lead="Quality engineering works best alongside the teams that build and run the software." />
                 <Faq items={FAQ} />
             </StickyHero>
-            <PageCta
+            <PageCta stacked
                 title="Discuss Your Quality Engineering Needs."
                 description="Tell us about the next release that worries you. We will show you where testing should start."
                 ctaLabel="Book a Consultation"

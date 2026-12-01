@@ -14,9 +14,9 @@ const sectionClass = (bg) => `w-full ${bg} ${pad} py-16 sm:py-20`;
 
 function Header({ title, lead }) {
     return (
-        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12">
-            <Heading accent={title.accent} after={title.after} className="lg:col-span-5">{title.text}</Heading>
-            {lead && <Lead className="max-w-[640px] lg:col-span-7">{lead}</Lead>}
+        <div className="flex flex-col gap-4">
+            <Heading accent={title.accent} after={title.after}>{title.text}</Heading>
+            {lead && <Lead className="max-w-[767px]">{lead}</Lead>}
         </div>
     );
 }

@@ -39,7 +39,7 @@ export default function PageClient() {
                 <RelatedServices items={RELATED} lead="Modernisation touches integration, hosting and testing. These services cover them." />
                 <Faq items={FAQ} />
             </StickyHero>
-            <PageCta
+            <PageCta stacked
                 title="Assess Your Modernisation Options."
                 description="Tell us about the application nobody wants to touch. We will show you what to keep, what to change and in what order."
                 ctaLabel="Book a Consultation"

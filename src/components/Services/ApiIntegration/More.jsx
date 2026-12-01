@@ -54,9 +54,9 @@ export function Patterns() {
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="for each connection" className="max-w-[560px]">The right pattern </Heading>
-                    <Lead className="max-w-[540px]">There is no single best way to integrate. We choose per connection, with security and day-to-day operations in mind.</Lead>
+                    <Lead className="max-w-[767px]">There is no single best way to integrate. We choose per connection, with security and day-to-day operations in mind.</Lead>
                 </div>
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
                     <div className="flex flex-col gap-5 lg:col-span-7">
@@ -111,9 +111,9 @@ export function Industries() {
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="every industry runs on" className="max-w-[560px]">The integration </Heading>
-                    <Lead className="max-w-[540px]">Each industry has one flow of data that, if it stops, stops the business. That is where integration work starts.</Lead>
+                    <Lead className="max-w-[767px]">Each industry has one flow of data that, if it stops, stops the business. That is where integration work starts.</Lead>
                 </div>
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
                     <ul className="flex flex-col border-t border-[#C9CFD6] lg:col-span-7">

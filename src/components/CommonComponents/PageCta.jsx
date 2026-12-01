@@ -28,6 +28,9 @@ import CalendlyModal from "@/components/CommonComponents/CommonCalendy";
 // `backgroundImage` overrides the shared photo for a page whose Figma band
 // uses a different one (About Us and Careers pass cta-bg-corridor.webp);
 // `backgroundPositionClassName` sets how that photo is cropped.
+//
+// `stacked` puts the description under the heading (button still on the
+// right), as on the service overview and Digital Engineering pages.
 export default function PageCta({
     title,
     description,
@@ -37,6 +40,7 @@ export default function PageCta({
     descriptionClassName = "",
     backgroundImage = ctaBg,
     backgroundPositionClassName = "object-bottom",
+    stacked = false,
 }) {
     const [showCalendly, setShowCalendly] = useState(false);
 
@@ -70,27 +74,29 @@ export default function PageCta({
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="relative flex w-full flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
                 >
-                    <h2
-                        className={`text-[clamp(1.5rem,3vw,2rem)] font-medium leading-[1.2] text-[#f8f8f8] lg:shrink ${titleClassName}`}
-                    >
-                        {titleLines.map((line, index) => (
-                            <span key={line} className="block">
-                                {line}
-                                {index < titleLines.length - 1 ? " " : null}
-                            </span>
-                        ))}
-                    </h2>
+                    <div className={stacked ? "flex max-w-[767px] flex-col gap-3" : "contents"}>
+                        <h2
+                            className={`text-[clamp(1.5rem,3vw,2rem)] font-medium leading-[1.2] text-[#f8f8f8] lg:shrink ${titleClassName}`}
+                        >
+                            {titleLines.map((line, index) => (
+                                <span key={line} className="block">
+                                    {line}
+                                    {index < titleLines.length - 1 ? " " : null}
+                                </span>
+                            ))}
+                        </h2>
 
-                    <p
-                        className={`text-sm font-normal capitalize leading-[1.5] text-[#f8f8f8] sm:text-base ${descriptionClassName}`}
-                    >
-                        {descriptionLines.map((line, index) => (
-                            <span key={line} className={descriptionLines.length > 1 ? "sm:block" : undefined}>
-                                {line}
-                                {index < descriptionLines.length - 1 ? " " : null}
-                            </span>
-                        ))}
-                    </p>
+                        <p
+                            className={`text-sm font-normal capitalize leading-[1.5] text-[#f8f8f8] sm:text-base ${descriptionClassName}`}
+                        >
+                            {descriptionLines.map((line, index) => (
+                                <span key={line} className={descriptionLines.length > 1 ? "sm:block" : undefined}>
+                                    {line}
+                                    {index < descriptionLines.length - 1 ? " " : null}
+                                </span>
+                            ))}
+                        </p>
+                    </div>
 
                     {href ? (
                         <Link href={href} className={buttonClassName}>

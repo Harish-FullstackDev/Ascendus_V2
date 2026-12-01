@@ -89,7 +89,7 @@ export const hub = {
     offerings: {
         title: { text: "Seven e-invoicing services, ", accent: "from readiness to support" },
         lead:
-            "Start with the country requirement, the system that creates your invoices, or the stage your programme has reached. Every service is listed below, grouped by where you start.",
+            "Start with the country requirement, the system that creates your invoices, or the stage your programme has reached. Every service is listed below.",
         items: [
             {
                 name: "Saudi Arabia – ZATCA E-Invoicing",
@@ -319,13 +319,6 @@ export const symptomServices = {
     "Uncertain regulatory scope": [EI("saudi-arabia"), EI("uae")],
     "Rejections with no owner": [EI("support-maintenance"), EI("invoice-automation")],
 };
-
-// The seven services, grouped by where a buyer starts.
-export const serviceGroups = [
-    { name: "Start from your country", question: "Which mandate applies to you?", hrefs: [EI("saudi-arabia"), EI("uae")] },
-    { name: "Start from your system", question: "Which system creates your invoices?", hrefs: [EI("sap-integration"), EI("erp-integration")] },
-    { name: "Start from your stage", question: "Where is your programme today?", hrefs: [EI("invoice-automation"), EI("implementation"), EI("support-maintenance")] },
-];
 
 // Industries against the invoice patterns that shape the work.
 export const industryMatrix = {

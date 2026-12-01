@@ -348,9 +348,9 @@ export function JobFlow() {
     return (
         <section id="job" className={`${section} scroll-mt-[68px] bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-14">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="from start to finish" className="max-w-[560px]">One job on the phone, </Heading>
-                    <Lead className="max-w-[540px]">
+                    <Lead className="max-w-[767px]">
                         A mobile experience planned around the work and connected to the systems behind it. Scroll through
                         the chiller service visit.
                     </Lead>
@@ -422,9 +422,9 @@ export function PlatformChoice() {
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="or cross-platform" className="max-w-[560px]">Native iOS and Android, </Heading>
-                    <Lead className="max-w-[540px]">
+                    <Lead className="max-w-[767px]">
                         Both are good answers to different questions. Tick what matters for your app and see which way it
                         leans. It is where our conversation starts, not where it ends.
                     </Lead>

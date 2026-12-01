@@ -39,7 +39,7 @@ export default function PageClient() {
                 <RelatedServices items={RELATED} lead="Enterprise applications sit among your other systems. These services connect and protect them." />
                 <Faq items={FAQ} />
             </StickyHero>
-            <PageCta
+            <PageCta stacked
                 title="Discuss an Enterprise Application."
                 description="Bring one process that crosses departments. We will show you where it waits and how one application could carry it."
                 ctaLabel="Book a Consultation"

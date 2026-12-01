@@ -38,7 +38,7 @@ export default function HubPage({ hub, cta, sections }) {
             >
                 {sections.map((render, index) => render(index % 2 === 0 ? "bg-white" : "bg-[#F3F6F9]"))}
             </StickyHero>
-            <PageCta title={hub.cta.title} description={hub.cta.description} ctaLabel={cta} href="/contact/" />
+            <PageCta stacked title={hub.cta.title} description={hub.cta.description} ctaLabel={cta} href="/contact/" />
             <Footer />
         </div>
     );

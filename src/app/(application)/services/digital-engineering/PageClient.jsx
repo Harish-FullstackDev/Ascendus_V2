@@ -1,10 +1,11 @@
 "use client";
 
+import ServiceIndex from "@/components/Services/Hub/ServiceIndex";
 import HubPage, { casesFor } from "@/components/Services/Hub/HubPage";
 import Infographic from "@/components/Services/Hub/Infographics";
 import { Approach, Faq, Industries, Methodology, Outcomes, Related } from "@/components/Services/Hub/Sections";
-import { ProblemToService, ServiceLifecycle, TechTabs } from "@/components/Services/Hub/Fresh2";
-import { CTA, hub, lifecycle, problemServices } from "@/components/Services/Hub/data/digitalEngineering";
+import { ProblemToService, TechTabs } from "@/components/Services/Hub/Fresh2";
+import { CTA, hub, problemServices } from "@/components/Services/Hub/data/digitalEngineering";
 
 const services = hub.offerings.items.map(({ name, href }) => ({ name, href }));
 const problems = hub.challenges.items.map((item) => ({ ...item, services: problemServices[item.title] ?? [] }));
@@ -15,7 +16,7 @@ const problems = hub.challenges.items.map((item) => ({ ...item, services: proble
 const sections = [
     (bg) => <ProblemToService key="problems" bg={bg} {...hub.challenges} items={problems} services={services} />,
     (bg) => <Infographic key="decision" bg={bg} {...hub.infographic} />,
-    (bg) => <ServiceLifecycle key="services" bg={bg} {...hub.offerings} stages={lifecycle} />,
+    (bg) => <ServiceIndex key="services" bg={bg} {...hub.offerings} />,
     (bg) => <Approach key="approach" bg={bg} {...hub.approach} />,
     (bg) => <TechTabs key="technologies" bg={bg} {...hub.technologies} />,
     (bg) => <Outcomes key="outcomes" bg={bg} {...hub.outcomes} />,

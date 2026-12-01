@@ -64,11 +64,11 @@ export function BuildLog() {
     return (
         <section className={`w-full bg-[#F3F6F9] ${pad} py-16 sm:py-20`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="the running application" className="max-w-[600px]">
                         Everything between the idea and{" "}
                     </Heading>
-                    <Lead className="max-w-[520px]">
+                    <Lead className="max-w-[767px]">
                         Requirements, architecture, web applications, API integration, testing, deployment and
                         maintenance, from one team. Each leaves something behind you can check.
                     </Lead>
@@ -347,11 +347,11 @@ export function Releases() {
     return (
         <section className={`w-full bg-white ${pad} py-16 sm:py-20`}>
             <div className="flex flex-col gap-10 sm:gap-14">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="the first release" className="max-w-[560px]">
                         Go-live is{" "}
                     </Heading>
-                    <Lead className="max-w-[540px]">
+                    <Lead className="max-w-[767px]">
                         We deploy with your IT team and stay for what comes next: fixes, updates and the improvements users
                         ask for once the software is in their hands.
                     </Lead>

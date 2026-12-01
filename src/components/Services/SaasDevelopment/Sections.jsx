@@ -44,11 +44,11 @@ export function MvpCut() {
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-14">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="proves the idea" className="max-w-[560px]">
                         Start with the smallest product that{" "}
                     </Heading>
-                    <Lead className="max-w-[540px]">
+                    <Lead className="max-w-[767px]">
                         An unclear MVP is where many SaaS products lose their first year. We shape the scope around the
                         users who must adopt it and the customers who must pay for it. Move the line to see the trade.
                     </Lead>

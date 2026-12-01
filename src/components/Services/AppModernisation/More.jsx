@@ -90,9 +90,9 @@ export function Industries() {
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="we see most often" className="max-w-[560px]">The legacy applications </Heading>
-                    <Lead className="max-w-[540px]">Every industry has its own version of the application nobody wants to touch, and its own reason to modernise it.</Lead>
+                    <Lead className="max-w-[767px]">Every industry has its own version of the application nobody wants to touch, and its own reason to modernise it.</Lead>
                 </div>
                 <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     {INDUSTRIES.map((x) => (

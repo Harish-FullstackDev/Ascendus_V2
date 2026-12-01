@@ -5,49 +5,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-    ArrowRight,
-    ArrowRightLeft,
-    BarChart3,
-    Blocks,
     Check,
     Code,
     FileSpreadsheet,
-    Globe2,
-    HardHat,
-    HeartHandshake,
     Hourglass,
     Inbox,
-    LifeBuoy,
     Network,
-    RefreshCcw,
-    Settings2,
-    ShoppingCart,
     Shuffle,
-    Users,
-    Wrench,
 } from "lucide-react";
 import heroBg from "@/assets/Services/RiseWithSap/hero.webp";
-import { GROUPS, PROBLEMS, SERVICES, STAGES } from "./data";
+import { PROBLEMS, SERVICES, STAGES } from "./data";
 
 export const pad = "px-8 sm:px-[64px]";
 export const ease = [0.16, 1, 0.3, 1];
 export const sectionY = "py-16 sm:py-20";
-
-export const SERVICE_ICONS = {
-    s4hana: RefreshCcw,
-    implementation: Settings2,
-    migration: ArrowRightLeft,
-    rollout: Globe2,
-    ams: LifeBuoy,
-    support: Wrench,
-    btp: Blocks,
-    integration: Network,
-    analytics: BarChart3,
-    ariba: ShoppingCart,
-    successfactors: Users,
-    ehs: HardHat,
-    cx: HeartHandshake,
-};
 
 export function Heading({ children, accent, after = "", className = "" }) {
     return (
@@ -138,9 +109,9 @@ export function Problems({ bg }) {
     return (
         <section className={`w-full ${bg} ${pad} ${sectionY}`}>
             <div className="flex flex-col gap-10 sm:gap-14">
-                <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12">
-                    <Heading accent="holds the business back" className="lg:col-span-5">Where an ageing ERP </Heading>
-                    <Lead className="max-w-[640px] lg:col-span-7">
+                <div className="flex flex-col gap-4">
+                    <Heading accent="holds the business back">Where an ageing ERP </Heading>
+                    <Lead className="max-w-[767px]">
                         Fragmented processes, ageing ERP environments, costly customisations, limited reporting, complex
                         integrations and support backlogs. Most SAP conversations we have start with two or three of these.
                     </Lead>
@@ -180,9 +151,9 @@ export function Lifecycle({ bg }) {
     return (
         <section className={`w-full ${bg} ${pad} ${sectionY}`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12">
-                    <Heading accent="from assessment to support" className="lg:col-span-5">How Ascendus works across SAP, </Heading>
-                    <Lead className="max-w-[640px] lg:col-span-7">
+                <div className="flex flex-col gap-4">
+                    <Heading accent="from assessment to support">How Ascendus works across SAP, </Heading>
+                    <Lead className="max-w-[767px]">
                         We assess the SAP landscape, define a transformation or improvement roadmap, implement agreed changes
                         and support the environment after deployment. Choose a stage to see what it involves.
                     </Lead>
@@ -275,75 +246,6 @@ export function Lifecycle({ bg }) {
                             </div>
                         </motion.div>
                     </AnimatePresence>
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* ------------------------------------------------ the thirteen services -- */
-
-function ServiceCard({ id, featured }) {
-    const service = SERVICES[id];
-    const Icon = SERVICE_ICONS[service.icon];
-    return (
-        <Link
-            href={service.href}
-            className="group flex h-full flex-col gap-4 rounded-ui-lg border border-[#D5DBE1] bg-white p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-[#2D8EC5] hover:shadow-[0px_10px_28px_rgba(10,58,82,0.10)]"
-        >
-            <div className="flex items-start justify-between gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-ui-sm bg-[#ECF2F9]">
-                    <Icon aria-hidden strokeWidth={1.5} className="size-6 text-[#1C5F85]" />
-                </span>
-                <ArrowRight aria-hidden strokeWidth={1.5} className="size-5 shrink-0 text-[#2D8EC5] transition-transform duration-300 group-hover:translate-x-1" />
-            </div>
-            <h4 className={`font-medium text-[#2E3033] transition-colors group-hover:text-[#0061AF] ${featured ? "text-xl" : "text-lg"}`}>{service.name}</h4>
-            <p className="text-base font-light leading-[1.55] text-[#55595E]">{service.intro}</p>
-            {featured && (
-                <ul className="mt-auto flex flex-wrap gap-1.5 pt-1">
-                    {service.tags.map((tag) => (
-                        <li key={tag} className="rounded-[4px] bg-[#F3F6F9] px-2.5 py-1 text-sm text-[#2E3033]">{tag}</li>
-                    ))}
-                </ul>
-            )}
-        </Link>
-    );
-}
-
-// All thirteen services on show at once, in priority order: the core
-// programme work first and larger, then support, then the services around the
-// core and the lines of business.
-export function Catalogue({ bg }) {
-    return (
-        <section id="sap-services" className={`w-full scroll-mt-[68px] ${bg} ${pad} ${sectionY}`}>
-            <div className="flex flex-col gap-10 sm:gap-14">
-                <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12">
-                    <Heading accent="grouped by what you need" className="lg:col-span-5">Thirteen SAP services, </Heading>
-                    <Lead className="max-w-[640px] lg:col-span-7">
-                        S/4HANA transformation, implementation, migration, rollouts, application management, functional and
-                        technical support, BTP, integration, Ariba, SuccessFactors, analytics, EHS and customer experience.
-                    </Lead>
-                </div>
-
-                <div className="flex flex-col">
-                    {GROUPS.map((group) => (
-                        <div key={group.name} className="grid grid-cols-1 gap-6 border-t border-[#C9CFD6] py-8 first:pt-8 lg:grid-cols-12 lg:gap-12 lg:py-10">
-                            <div className="flex flex-col gap-2 self-start lg:sticky lg:top-28 lg:col-span-3">
-                                <h3 className="text-xl font-medium text-[#2E3033]">{group.name}</h3>
-                                <p className="text-base font-light leading-[1.5] text-[#55595E]">{group.text}</p>
-                                <p className="text-sm text-[#1C5F85]">
-                                    {group.services.length} {group.services.length === 1 ? "service" : "services"}
-                                </p>
-                            </div>
-                            <ul className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-9 ${group.featured ? "" : "xl:grid-cols-3"}`}>
-                                {group.services.map((id) => (
-                                    <li key={id}>
-                                        <ServiceCard id={id} featured={group.featured} />
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
                 </div>
             </div>
         </section>

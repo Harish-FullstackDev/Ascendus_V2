@@ -48,9 +48,9 @@ export function OfflineSync() {
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="no signal" className="max-w-[560px]">Connected to your systems, even with </Heading>
-                    <Lead className="max-w-[540px]">
+                    <Lead className="max-w-[767px]">
                         API integration decides whether an app removes duplicate entry or adds to it. Work is saved on the
                         phone first, then delivered to each system once the signal returns.
                     </Lead>
@@ -245,9 +245,9 @@ export function TestRelease() {
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="before your users do" className="max-w-[560px]">Tested on the phones people carry, </Heading>
-                    <Lead className="max-w-[540px]">
+                    <Lead className="max-w-[767px]">
                         Field teams rarely all have the newest phone. We test on the range they really use, then release in
                         stages.
                     </Lead>

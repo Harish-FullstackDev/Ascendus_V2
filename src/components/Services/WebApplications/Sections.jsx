@@ -137,9 +137,9 @@ export function Journeys() {
     return (
         <section id="journeys" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+                <div className="flex flex-col gap-3">
                     <Heading accent="before the technology" className="max-w-[560px]">Journeys and roles </Heading>
-                    <Lead className="max-w-[540px]">We define journeys, workflows, roles and integrations before selecting architecture and delivery scope. Pick a role to see the part of the portal built for it.</Lead>
+                    <Lead className="max-w-[767px]">We define journeys, workflows, roles and integrations before selecting architecture and delivery scope. Pick a role to see the part of the portal built for it.</Lead>
                 </div>
 
                 <div className={`grid grid-cols-1 gap-8 rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 ${shadow}`}>

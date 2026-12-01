@@ -1,11 +1,12 @@
 "use client";
 
+import ServiceIndex from "@/components/Services/Hub/ServiceIndex";
 import HubPage, { casesFor } from "@/components/Services/Hub/HubPage";
 import Infographic from "@/components/Services/Hub/Infographics";
 import InvoiceFlow from "@/components/Services/Hub/InvoiceFlow";
 import { Approach, Faq, Methodology, Outcomes, Related, Technologies } from "@/components/Services/Hub/Sections";
-import { IndustryMatrix, ServiceGroups, SymptomCheck } from "@/components/Services/Hub/Fresh";
-import { CTA, hub, industryMatrix, serviceGroups, symptomServices } from "@/components/Services/Hub/data/eInvoicing";
+import { IndustryMatrix, SymptomCheck } from "@/components/Services/Hub/Fresh";
+import { CTA, hub, industryMatrix, symptomServices } from "@/components/Services/Hub/data/eInvoicing";
 
 const services = hub.offerings.items.map(({ name, href }) => ({ name, href }));
 const symptoms = hub.challenges.items.map((item) => ({ ...item, services: symptomServices[item.title] ?? [] }));
@@ -18,7 +19,7 @@ const sections = [
     (bg) => <SymptomCheck key="check" bg={bg} {...hub.challenges} items={symptoms} services={services} />,
     (bg) => <Infographic key="timeline" bg={bg} {...hub.infographic} />,
     (bg) => <Approach key="approach" bg={bg} {...hub.approach} />,
-    (bg) => <ServiceGroups key="services" bg={bg} {...hub.offerings} groups={serviceGroups} />,
+    (bg) => <ServiceIndex key="services" bg={bg} {...hub.offerings} />,
     (bg) => <InvoiceFlow key="flow" bg={bg} {...hub.flow} />,
     (bg) => <Outcomes key="outcomes" bg={bg} {...hub.outcomes} />,
     (bg) => (
