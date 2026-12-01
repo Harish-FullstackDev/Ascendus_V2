@@ -9,7 +9,7 @@ export default function MaintenancePage() {
       <div className="max-w-4xl text-center">
         {/* Heading */}
         <h1 className="text-3xl md:text-3xl font-medium text-gray-900 mb-6">
-          We're sorry! The site is under maintenance right now.
+          We're Sorry! The Site Is Under Maintenance Right Now.
         </h1>
 
         {/* Description */}

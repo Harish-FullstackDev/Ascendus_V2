@@ -34,7 +34,7 @@ export function Automation() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[680px] flex-col gap-3">
-                        <Heading accent="at the right layer">Automation </Heading>
+                        <Heading accent="at the Right Layer">Automation </Heading>
                         <Lead>Most checks belong low in the stack, where they are fast and stable. Many teams start the other way up, with mostly manual testing through the screen. Switch to compare.</Lead>
                     </div>
                     <div role="group" aria-label="Test shape" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
@@ -105,7 +105,7 @@ export function Industries() {
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="we would test first" className="max-w-[560px]">In every industry, the journey </Heading>
+                    <Heading accent="We Would Test First" className="max-w-[560px]">In Every Industry, the Journey </Heading>
                     <Lead className="max-w-[767px]">Each industry has a journey where a defect costs more than anywhere else. That is where test scope starts.</Lead>
                 </div>
                 <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -145,7 +145,7 @@ export function Methodology() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
                     <div className="flex flex-col justify-center gap-3 lg:col-span-5">
-                        <Heading accent="not after it">Testing inside delivery, </Heading>
+                        <Heading accent="Not After It">Testing Inside Delivery, </Heading>
                         <Lead>Testing should be integrated into delivery and validate business workflows, integrations and performance. Each delivery phase has its quality work running beside it.</Lead>
                     </div>
                     <Photo src={teamPhoto} alt="A delivery team reviewing a plan together" className="aspect-[16/9] lg:col-span-7 lg:aspect-[21/9]" />

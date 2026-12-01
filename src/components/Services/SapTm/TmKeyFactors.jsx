@@ -105,7 +105,7 @@ export default function TmKeyFactors() {
             >
                 <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Optimize, Track, Succeed.</p>
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Key Factors that Enhance <span className="text-[#2D8EC5]">Project Efficiency</span> at Ascendus through T&amp;M
+                    Key Factors That Enhance <span className="text-[#2D8EC5]">Project Efficiency</span> at Ascendus Through T&amp;M
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Six capabilities that keep every project measured, costed, and billed accurately.

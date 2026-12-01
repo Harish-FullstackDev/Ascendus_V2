@@ -185,7 +185,7 @@ export default function Process() {
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
                     <h2 className="text-2xl font-medium leading-tight text-[#2E3033] sm:text-[32px]">
-                        How we bring order <span className="text-[#2D8EC5]">to SAP support</span>
+                        How We Bring Order <span className="text-[#2D8EC5]">to SAP Support</span>
                     </h2>
                     <p className="max-w-[520px] text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">
                         We understand the support environment, classify issues, establish escalation paths and address

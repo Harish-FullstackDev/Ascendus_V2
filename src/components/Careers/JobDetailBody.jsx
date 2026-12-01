@@ -51,7 +51,7 @@ export default function JobDetailBody({ job, otherJobs }) {
 
                 {otherJobs.length > 0 && (
                     <aside className="flex flex-col gap-6">
-                        <h2 className="text-[18px] font-medium leading-[1.2] text-[#0061af]">Similar jobs</h2>
+                        <h2 className="text-[18px] font-medium leading-[1.2] text-[#0061af]">Similar Jobs</h2>
                         <ul className="flex flex-col gap-10">
                             {otherJobs.map((other) => (
                                 <li key={other.slug}>

@@ -80,7 +80,7 @@ const page = () => {
                 {/* Figma's CTA here is "Contact Us" on the contact page itself, so it
                     jumps to the enquiry form rather than reloading the route. */}
                 <PageCta
-                    title={["Partner With Us", "for a Stronger Tomorrow."]}
+                    title={["Partner with Us", "for a Stronger Tomorrow."]}
                     description={["Let's connect and explore how we can help you", "transform, innovate and grow."]}
                     ctaLabel="CONTACT US"
                     href="#tell-us-what-youre-looking-to-achieve"

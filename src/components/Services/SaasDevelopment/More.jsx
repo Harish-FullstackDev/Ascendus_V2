@@ -60,7 +60,7 @@ export function TenantConsole() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-8 lg:col-span-4">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="from the first release">User and tenant management, </Heading>
+                        <Heading accent="from the First Release">User and Tenant Management, </Heading>
                         <Lead>
                             Fragmented user management is one of the hardest things to fix later. Each customer gets its own
                             admin, sign-in, roles and record of who did what.
@@ -198,8 +198,8 @@ export function Releases() {
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="without surprising customers" className="max-w-[600px]">
-                        Continuous releases{" "}
+                    <Heading accent="Without Surprising Customers" className="max-w-[600px]">
+                        Continuous Releases{" "}
                     </Heading>
                     <Lead className="max-w-[767px]">Tests, staging and feature flags let a SaaS product ship often, to a few customers first.</Lead>
                 </div>
@@ -335,7 +335,7 @@ export function Capabilities() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-6 lg:col-span-5">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="paying customers">Everything between the idea and </Heading>
+                        <Heading accent="Paying Customers">Everything Between the Idea and </Heading>
                         <Lead>One team from discovery to the product&apos;s second year.</Lead>
                     </div>
                     <Photo src={buildPhoto} alt="An engineering team building software at their desks" className="aspect-[4/3] lg:sticky lg:top-[calc(var(--nav-offset,0px)+32px)]" />
@@ -375,7 +375,7 @@ export function Roadmap() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
                     <div className="flex flex-col justify-end gap-3 lg:col-span-5">
-                        <Heading accent="paying customers">From idea to </Heading>
+                        <Heading accent="Paying Customers">From Idea to </Heading>
                         <Lead>
                             Four phases, each ending in a decision you make with evidence: carry on, adjust, or stop. Milestones,
                             owners and acceptance criteria are agreed before each one starts.

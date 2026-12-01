@@ -31,7 +31,7 @@ export default function WhySwitchToS4hana() {
             >
                 <div className="flex flex-col gap-2">
                     <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                        Why Switch From ECC to <span className="text-[#2D8EC5]">S/4HANA?</span>
+                        Why Switch from ECC to <span className="text-[#2D8EC5]">S/4HANA?</span>
                     </h2>
                     <div className="flex flex-col gap-4 text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                         <p>

@@ -21,8 +21,8 @@ export default function PageClient() {
                 overlay={
                     <HeroText
                         crumb="Enterprise Application Development"
-                        title="Connect enterprise workflows with "
-                        accent="purpose-built applications"
+                        title="Connect Enterprise Workflows with "
+                        accent="Purpose-Built Applications"
                         intro="Enterprise applications must fit systems, user roles, security and business processes. We design around how your organisation actually works, then connect it end to end."
                         primary={{ label: "Discuss an enterprise application", href: "/contact/" }}
                         secondary={{ label: "See who owns what", href: "#ownership" }}

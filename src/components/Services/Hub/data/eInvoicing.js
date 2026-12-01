@@ -16,8 +16,8 @@ export const hub = {
     hero: {
         image: heroImg,
         position: "object-[50%_45%]",
-        title: "Turn e-invoicing requirements into ",
-        accent: "a connected finance process",
+        title: "Turn E-Invoicing Requirements into ",
+        accent: "a Connected Finance Process",
         intro:
             "E-invoicing is not simply a change to invoice format. It affects ERP, master data, tax processes, customer and supplier workflows, integration, exceptions and finance operations.",
         primary: { label: CTA, href: "/contact/" },
@@ -25,7 +25,7 @@ export const hub = {
     },
 
     challenges: {
-        title: { text: "Where e-invoicing readiness ", accent: "usually breaks down" },
+        title: { text: "Where E-Invoicing Readiness ", accent: "Usually Breaks Down" },
         lead:
             "Most organisations we speak with know a mandate is coming. What is less clear is how far it reaches into their systems, data and daily finance work.",
         items: [
@@ -39,7 +39,7 @@ export const hub = {
     },
 
     approach: {
-        title: { text: "How Ascendus approaches ", accent: "e-invoicing" },
+        title: { text: "How Ascendus Approaches ", accent: "E-Invoicing" },
         story: [
             "We assess the invoicing landscape, identify system and process dependencies, plan integration and coordinate implementation with the relevant solution providers.",
             "The work starts from how invoices are created, approved, sent and recorded today, so the changes land in finance operations and not only in the interface.",
@@ -58,7 +58,7 @@ export const hub = {
 
     infographic: {
         type: "timeline",
-        title: { text: "E-invoicing deadlines ", accent: "in Saudi Arabia and the UAE" },
+        title: { text: "E-Invoicing Deadlines ", accent: "in Saudi Arabia and the UAE" },
         lead: "The dates published so far, on one calendar. Most programmes need several months between readiness and go-live, so the preparation dates matter as much as the final ones.",
         start: "2026-10-01",
         end: "2027-07-31",
@@ -87,7 +87,7 @@ export const hub = {
     },
 
     offerings: {
-        title: { text: "Seven e-invoicing services, ", accent: "from readiness to support" },
+        title: { text: "Seven E-Invoicing Services, ", accent: "from Readiness to Support" },
         lead:
             "Start with the country requirement, the system that creates your invoices, or the stage your programme has reached. Every service is listed below.",
         items: [
@@ -151,7 +151,7 @@ export const hub = {
     },
 
     flow: {
-        title: { text: "Where e-invoicing touches ", accent: "your invoice lifecycle" },
+        title: { text: "Where E-Invoicing Touches ", accent: "Your Invoice Lifecycle" },
         lead:
             "A compliant invoice depends on every step before and after it is issued. Select a stage to see what has to be right there and what tends to go wrong.",
         caption:
@@ -209,7 +209,7 @@ export const hub = {
     },
 
     outcomes: {
-        title: { text: "What changes for ", accent: "finance and tax teams" },
+        title: { text: "What Changes for ", accent: "Finance and Tax Teams" },
         lead: "These are the results the work is designed around. What is achievable depends on your landscape, data and timeline, and is agreed during discovery.",
         rows: [
             { area: "Readiness", before: "Scope and gaps are unclear until close to the deadline.", after: "A documented view of entities, invoice types, systems and gaps, with an agreed plan." },
@@ -221,7 +221,7 @@ export const hub = {
     },
 
     technologies: {
-        title: { text: "Platforms and standards ", accent: "these engagements involve" },
+        title: { text: "Platforms and Standards ", accent: "These Engagements Involve" },
         lead: "E-invoicing sits between your finance systems and the tax framework. These are the platforms and standards the work typically touches.",
         groups: [
             { icon: "server", name: "ERP and billing systems", text: "Where invoices are created and recorded.", items: ["SAP S/4HANA", "SAP ECC", "Oracle ERP", "Microsoft Dynamics 365", "Industry billing systems"] },
@@ -241,7 +241,7 @@ export const hub = {
     },
 
     industries: {
-        title: { text: "E-invoicing ", accent: "across industries" },
+        title: { text: "E-Invoicing ", accent: "Across Industries" },
         lead: "Every sector issues invoices, but volumes, invoice types and the systems behind them differ. These are the patterns we plan for.",
         items: [
             { icon: "factory", name: "Manufacturing", text: "High volumes from ERP billing, credit notes for returns, and several legal entities." },
@@ -254,7 +254,7 @@ export const hub = {
     },
 
     methodology: {
-        title: { text: "How an e-invoicing ", accent: "engagement runs" },
+        title: { text: "How an E-Invoicing ", accent: "Engagement Runs" },
         lead: "The same structure we use across Ascendus work, applied to the invoice lifecycle. Each stage ends with something you can review and sign off.",
         steps: [
             { name: "Discovery", text: "Confirm entities, invoice types, systems and your own notification or phase.", output: "Scope and stakeholder map" },
@@ -267,7 +267,7 @@ export const hub = {
     },
 
     related: {
-        title: { text: "Related services and ", accent: "case studies" },
+        title: { text: "Related Services and ", accent: "Case Studies" },
         services: [
             { name: "SAP & Enterprise Applications", href: "/services/sap/", text: "S/4HANA, migration, integration and application management for the ERP behind your invoices." },
             { name: "Digital Transformation", href: "/services/digital-transformation/", text: "Process optimisation, automation and data work across finance operations." },
@@ -279,7 +279,7 @@ export const hub = {
     },
 
     faq: {
-        title: { text: "E-invoicing ", accent: "questions" },
+        title: { text: "E-Invoicing ", accent: "Questions" },
         lead: "Short answers to the questions finance and IT leaders ask first. Regulatory details change, so always confirm against official guidance.",
         items: [
             {
@@ -332,7 +332,7 @@ export const symptomServices = {
 // invoice fields, drawn on an illustrative invoice (Hub/InvoiceAnatomy). The
 // field lists and phases live in that component, next to the invoice markup.
 export const invoiceAnatomy = {
-    title: { text: "Know which invoice you issue, and ", accent: "which fields it must carry" },
+    title: { text: "Know Which Invoice You Issue, and ", accent: "Which Fields It Must Carry" },
     lead: "In Saudi Arabia, standard tax invoices go to businesses and simplified tax invoices go to consumers. Each has its own mandatory fields, and Phase 2 adds more to both. Point at a field to trace it.",
     caption: "Illustrative example based on ZATCA's published invoice examples. Confirm field requirements against the current official guidance for your invoice types.",
     cta: { label: "Discuss your e-invoicing readiness", href: "/contact/" },

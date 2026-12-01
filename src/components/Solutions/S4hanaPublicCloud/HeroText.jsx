@@ -16,7 +16,7 @@ export default function HeroText() {
                 </p>
                 <div className="mt-3 sm:mt-1 h-px w-full bg-white/40" />
                 <h1 className="text-white text-xl sm:text-4xl lg:text-5xl font-medium capitalize mt-6 sm:mt-6 leading-tight">
-                    Best-practice cloud ERP, extended<br className="hidden sm:inline" /> only where it differentiates
+                    Best-Practice Cloud ERP, Extended<br className="hidden sm:inline" /> Only Where It Differentiates
                 </h1>
             </motion.div>
         </div>

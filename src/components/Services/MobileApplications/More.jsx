@@ -49,7 +49,7 @@ export function OfflineSync() {
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="no signal" className="max-w-[560px]">Connected to your systems, even with </Heading>
+                    <Heading accent="No Signal" className="max-w-[560px]">Connected to Your Systems, Even with </Heading>
                     <Lead className="max-w-[767px]">
                         API integration decides whether an app removes duplicate entry or adds to it. Work is saved on the
                         phone first, then delivered to each system once the signal returns.
@@ -151,7 +151,7 @@ export function FieldUx() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
                 <div className="flex flex-col gap-8 lg:col-span-4">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="not the desk">UX designed for the floor, </Heading>
+                        <Heading accent="Not the Desk">UX Designed for the Floor, </Heading>
                         <Lead>Every screen is checked against where it will be used. Switch the language to see the layout mirror for Arabic.</Lead>
                     </div>
                     <ol className="flex flex-col border-t border-[#C9CFD6]">
@@ -246,7 +246,7 @@ export function TestRelease() {
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="before your users do" className="max-w-[560px]">Tested on the phones people carry, </Heading>
+                    <Heading accent="Before Your Users Do" className="max-w-[560px]">Tested on the Phones People Carry, </Heading>
                     <Lead className="max-w-[767px]">
                         Field teams rarely all have the newest phone. We test on the range they really use, then release in
                         stages.
@@ -324,7 +324,7 @@ export function Capabilities() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-8 lg:col-span-6">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="to the app stores">From the first site visit </Heading>
+                        <Heading accent="to the App Stores">From the First Site Visit </Heading>
                         <Lead>Discovery starts where the work happens: we walk the process with the people who will use the app.</Lead>
                     </div>
                     <ul className="flex flex-col border-t border-[#C9CFD6]">

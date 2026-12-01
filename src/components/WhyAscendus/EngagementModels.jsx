@@ -17,8 +17,8 @@ export default function EngagementModels() {
     return (
         <section id="engagement-models" className="scroll-mt-16 w-full px-8 sm:px-[64px] py-10 sm:py-16">
             <SectionTitle
-                title="A delivery model that fits the work."
-                highlight="fits the work."
+                title="A Delivery Model That Fits the Work."
+                highlight="Fits the Work."
                 subtitle="We discuss scope, skills, governance and commercial needs before recommending a model."
                 className="mb-10 sm:mb-16"
             />

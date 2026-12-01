@@ -277,7 +277,7 @@ export const ROUTE = [
 export const AGREED = ["Objectives", "Scope", "Roles", "Dependencies", "Acceptance criteria", "Governance"];
 
 export const RELATED = {
-    title: { text: "Related services and ", accent: "case studies" },
+    title: { text: "Related Services and ", accent: "Case Studies" },
     services: [
         { name: "E-Invoicing & Tax Technology", href: "/services/e-invoicing/", text: "SAP billing, tax data and interfaces ready for ZATCA and UAE e-invoicing." },
         { name: "Microsoft & Cloud Solutions", href: "/services/microsoft/", text: "Azure and AWS hosting for SAP, plus Power BI reporting around it." },
@@ -293,7 +293,7 @@ export const RELATED = {
 };
 
 export const FAQ = {
-    title: { text: "SAP ", accent: "questions" },
+    title: { text: "SAP ", accent: "Questions" },
     lead: "Short answers to the questions finance, operations and IT leaders ask first.",
     items: [
         {
@@ -327,7 +327,7 @@ export const FAQ = {
 // priority order: core programme, run and support, around the core, lines of
 // business.
 export const CATALOGUE = {
-    title: { text: "Thirteen SAP services, ", accent: "grouped by what you need" },
+    title: { text: "Thirteen SAP Services, ", accent: "Grouped by What You Need" },
     lead: "S/4HANA transformation, implementation, migration, rollouts, application management, functional and technical support, BTP, integration, Ariba, SuccessFactors, analytics, EHS and customer experience.",
     items: Object.values(SERVICES).map(({ name, href, intro }) => ({ name, href, summary: intro })),
 };

@@ -12,8 +12,8 @@ export const hub = {
     hero: {
         image: heroImg,
         position: "object-[50%_40%]",
-        title: "Build digital products and applications ",
-        accent: "around real business needs",
+        title: "Build Digital Products and Applications ",
+        accent: "Around Real Business Needs",
         intro:
             "When off-the-shelf platforms do not fit the process, organisations need software that connects people, data and operations. We start with the users and the workflow, then build.",
         primary: { label: CTA, href: "/contact/" },
@@ -21,7 +21,7 @@ export const hub = {
     },
 
     challenges: {
-        title: { text: "When standard software ", accent: "stops fitting the process" },
+        title: { text: "When Standard Software ", accent: "Stops Fitting the Process" },
         lead: "Most digital engineering work we take on starts with a workaround that has grown too important to ignore.",
         items: [
             { icon: "sheet", title: "Manual workarounds", text: "Spreadsheets, shared inboxes and re-keying that hold a critical process together." },
@@ -34,7 +34,7 @@ export const hub = {
     },
 
     approach: {
-        title: { text: "How Ascendus approaches ", accent: "digital engineering" },
+        title: { text: "How Ascendus Approaches ", accent: "Digital Engineering" },
         story: [
             "We understand users, business processes, data and integrations before defining architecture and a phased delivery roadmap.",
             "That way the first release solves a real problem for real users, and the foundations are in place for what comes after it.",
@@ -53,7 +53,7 @@ export const hub = {
 
     infographic: {
         type: "decision",
-        title: { text: "Build, buy or extend: ", accent: "how we decide with you" },
+        title: { text: "Build, Buy or Extend: ", accent: "How We Decide with You" },
         lead: "Custom software is not always the answer. These are the first two questions we ask, and where each answer usually leads.",
         start: "A process needs better software",
         questions: [
@@ -89,7 +89,7 @@ export const hub = {
     },
 
     offerings: {
-        title: { text: "Nine digital engineering services, ", accent: "from idea to support" },
+        title: { text: "Nine Digital Engineering Services, ", accent: "from Idea to Support" },
         lead: "Start with what you need to build, connect or modernise. Every service is listed below.",
         items: [
             {
@@ -159,7 +159,7 @@ export const hub = {
     },
 
     outcomes: {
-        title: { text: "What changes when ", accent: "the software fits" },
+        title: { text: "What Changes When ", accent: "the Software Fits" },
         lead: "These are the results the work is designed around. Scope, timeline and expected results are agreed during discovery.",
         rows: [
             { area: "Process", before: "Work depends on spreadsheets and people who know the workaround.", after: "The workflow runs in an application designed around it, with roles and records." },
@@ -171,7 +171,7 @@ export const hub = {
     },
 
     technologies: {
-        title: { text: "Technologies ", accent: "we build with" },
+        title: { text: "Technologies ", accent: "We Build With" },
         lead: "We choose the stack for the problem, your team's skills and the systems it must connect to.",
         groups: [
             { icon: "monitor", name: "Web front end", text: "Interfaces users work in every day.", items: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
@@ -205,7 +205,7 @@ export const hub = {
     },
 
     industries: {
-        title: { text: "Digital engineering ", accent: "across industries" },
+        title: { text: "Digital Engineering ", accent: "Across Industries" },
         lead: "The patterns repeat across sectors: a process outgrows its spreadsheet, a field team needs an app, or two systems need to talk.",
         items: [
             { icon: "factory", name: "Manufacturing", text: "Shop-floor apps, quality checks and portals connected to ERP." },
@@ -218,7 +218,7 @@ export const hub = {
     },
 
     methodology: {
-        title: { text: "How a digital engineering ", accent: "project runs" },
+        title: { text: "How a Digital Engineering ", accent: "Project Runs" },
         lead: "The same structure we use across Ascendus work, applied to software delivery. Each stage ends with something you can review and sign off.",
         steps: [
             { name: "Discovery", text: "Meet the users, map the workflow and agree what the first release must do.", output: "Problem statement and scope" },
@@ -231,7 +231,7 @@ export const hub = {
     },
 
     related: {
-        title: { text: "Related services and ", accent: "case studies" },
+        title: { text: "Related Services and ", accent: "Case Studies" },
         services: [
             { name: "SAP & Enterprise Applications", href: "/services/sap/", text: "SAP BTP extensions and integrations where the ERP is the system of record." },
             { name: "Microsoft & Cloud Solutions", href: "/services/microsoft/", text: "Azure and cloud hosting for the applications we build." },
@@ -243,7 +243,7 @@ export const hub = {
     },
 
     faq: {
-        title: { text: "Digital engineering ", accent: "questions" },
+        title: { text: "Digital Engineering ", accent: "Questions" },
         lead: "Short answers to the questions product owners and IT leaders ask first.",
         items: [
             {

@@ -22,8 +22,8 @@ export default function PageClient() {
                 overlay={
                     <HeroText
                         crumb="UI/UX Design"
-                        title="Make complex digital workflows "
-                        accent="easier to use"
+                        title="Make Complex Digital Workflows "
+                        accent="Easier to Use"
                         intro="Enterprise software can reflect system complexity rather than the user's actual task. We start from the people and the process, then shape the screens around them."
                         primary={{ label: "Improve your application experience", href: "/contact/" }}
                         secondary={{ label: "See how we design", href: "#approach" }}

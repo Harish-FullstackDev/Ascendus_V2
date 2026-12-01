@@ -82,7 +82,7 @@ export function HeroText() {
                 </nav>
                 <div className="mt-3 h-px w-full bg-white/40" />
                 <h1 className="mt-6 text-[28px] font-medium capitalize leading-tight text-white sm:text-4xl lg:text-5xl">
-                    Transform your enterprise <span className="text-[#68C2F2]">with SAP.</span>
+                    Transform Your Enterprise <span className="text-[#68C2F2]">with SAP.</span>
                 </h1>
                 <p className="mt-6 max-w-[680px] text-base font-normal leading-relaxed text-white/90 sm:text-xl">
                     Your ERP should help the business operate with clarity, control and agility. Ascendus supports SAP
@@ -110,7 +110,7 @@ export function Problems({ bg }) {
         <section className={`w-full ${bg} ${pad} ${sectionY}`}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="flex flex-col gap-4">
-                    <Heading accent="holds the business back">Where an ageing ERP </Heading>
+                    <Heading accent="Holds the Business Back">Where an Ageing ERP </Heading>
                     <Lead className="max-w-[767px]">
                         Fragmented processes, ageing ERP environments, costly customisations, limited reporting, complex
                         integrations and support backlogs. Most SAP conversations we have start with two or three of these.
@@ -152,7 +152,7 @@ export function Lifecycle({ bg }) {
         <section className={`w-full ${bg} ${pad} ${sectionY}`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-4">
-                    <Heading accent="from assessment to support">How Ascendus works across SAP, </Heading>
+                    <Heading accent="from Assessment to Support">How Ascendus Works Across SAP, </Heading>
                     <Lead className="max-w-[767px]">
                         We assess the SAP landscape, define a transformation or improvement roadmap, implement agreed changes
                         and support the environment after deployment. Choose a stage to see what it involves.

@@ -13,8 +13,8 @@ export const hub = {
     hero: {
         image: heroImg,
         position: "object-[50%_60%]",
-        title: "Make your Microsoft environment ",
-        accent: "work harder for the business",
+        title: "Make Your Microsoft Environment ",
+        accent: "Work Harder for the Business",
         intro:
             "Microsoft technologies can connect collaboration, data, cloud infrastructure and security. Value comes from improving how teams work and make decisions, not simply from deploying tools.",
         primary: { label: CTA, href: "/contact/" },
@@ -22,7 +22,7 @@ export const hub = {
     },
 
     challenges: {
-        title: { text: "Where Microsoft investments ", accent: "fall short" },
+        title: { text: "Where Microsoft Investments ", accent: "Fall Short" },
         lead: "Licences are often in place long before the ways of working are. These are the gaps we see most, each marked on the layer of the environment where it usually starts.",
         items: [
             { icon: "boxes", title: "Underused tools", text: "Licences paid for across Microsoft 365 and Azure while teams keep working the old way." },
@@ -35,7 +35,7 @@ export const hub = {
     },
 
     approach: {
-        title: { text: "How Ascendus approaches ", accent: "Microsoft and cloud" },
+        title: { text: "How Ascendus Approaches ", accent: "Microsoft and Cloud" },
         story: [
             "We assess requirements and design Microsoft and cloud initiatives aligned to your operating model, security needs and existing applications.",
             "Where SAP or other enterprise systems are part of the picture, we plan how Microsoft tools connect to them, so collaboration and reporting draw on the same data.",
@@ -53,7 +53,7 @@ export const hub = {
 
     infographic: {
         type: "environment",
-        title: { text: "A Microsoft environment, ", accent: "layer by layer" },
+        title: { text: "A Microsoft Environment, ", accent: "Layer by Layer" },
         lead: "Each service works on one layer of the environment. Problems in the top layers often start lower down, which is why we assess the whole stack before changing one part of it.",
         frame: {
             question: "How is the environment protected?",
@@ -91,7 +91,7 @@ export const hub = {
     },
 
     offerings: {
-        title: { text: "Five Microsoft and cloud services, ", accent: "one environment" },
+        title: { text: "Five Microsoft and Cloud Services, ", accent: "One Environment" },
         lead: "Start with the business problem: how teams share work, how leaders see performance, or where workloads should run. Every service is listed below.",
         items: [
             {
@@ -133,7 +133,7 @@ export const hub = {
     },
 
     outcomes: {
-        title: { text: "What changes for ", accent: "teams and leaders" },
+        title: { text: "What Changes for ", accent: "Teams and Leaders" },
         lead: "These are the results the work is designed around. What is achievable depends on your environment and is agreed during discovery.",
         rows: [
             { area: "Collaboration", before: "Files live in personal drives and long email threads.", after: "Agreed places for team, project and company information, with clear owners." },
@@ -145,7 +145,7 @@ export const hub = {
     },
 
     technologies: {
-        title: { text: "Microsoft and cloud ", accent: "platforms we work with" },
+        title: { text: "Microsoft and Cloud ", accent: "Platforms We Work With" },
         lead: "Grouped by the job they do for the business, not by product family.",
         groups: [
             { icon: "users", name: "Collaboration and content", text: "Where teams work and keep information.", items: ["Microsoft 365", "Microsoft Teams", "SharePoint", "OneDrive", "Exchange Online"] },
@@ -178,7 +178,7 @@ export const hub = {
     },
 
     industries: {
-        title: { text: "Microsoft and cloud ", accent: "across industries" },
+        title: { text: "Microsoft and Cloud ", accent: "Across Industries" },
         lead: "The tools are the same everywhere. What differs is who needs access, from where, and to which information.",
         items: [
             { icon: "factory", name: "Manufacturing", text: "Plant and office teams sharing procedures, quality records and production reporting." },
@@ -191,7 +191,7 @@ export const hub = {
     },
 
     methodology: {
-        title: { text: "How a Microsoft ", accent: "engagement runs" },
+        title: { text: "How a Microsoft ", accent: "Engagement Runs" },
         lead: "The same structure we use across Ascendus work. Each stage ends with something you can review and sign off.",
         steps: [
             { name: "Discovery", text: "Understand the teams, processes and decisions the work should improve.", output: "Objectives and scope" },
@@ -204,7 +204,7 @@ export const hub = {
     },
 
     related: {
-        title: { text: "Related services and ", accent: "case studies" },
+        title: { text: "Related Services and ", accent: "Case Studies" },
         services: [
             { name: "SAP & Enterprise Applications", href: "/services/sap/", text: "Connect Microsoft reporting and workflows to the ERP the business runs on." },
             { name: "Digital Transformation", href: "/services/digital-transformation/", text: "Data, AI, cybersecurity and managed services beyond the Microsoft stack." },
@@ -215,7 +215,7 @@ export const hub = {
     },
 
     faq: {
-        title: { text: "Microsoft and cloud ", accent: "questions" },
+        title: { text: "Microsoft and Cloud ", accent: "Questions" },
         lead: "Short answers to the questions IT and business leaders ask first.",
         items: [
             {

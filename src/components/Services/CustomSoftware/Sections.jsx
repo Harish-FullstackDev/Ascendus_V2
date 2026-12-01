@@ -62,7 +62,7 @@ export function HeroText() {
                 </nav>
                 <div className="mt-3 h-px w-full bg-white/40" />
                 <h1 className="mt-6 text-[28px] font-medium capitalize leading-tight text-white sm:text-4xl lg:text-5xl">
-                    Replace workarounds with software <span className="text-[#68C2F2]">designed for your business</span>.
+                    Replace Workarounds with Software <span className="text-[#68C2F2]">Designed for Your Business</span>.
                 </h1>
                 <p className="mt-6 max-w-[680px] text-base font-normal leading-relaxed text-white/90 sm:text-xl">
                     When generic software does not fit the process or the systems around it, a custom application can.
@@ -122,8 +122,8 @@ export function PackageGap() {
         <section className={`w-full bg-white ${pad} py-16 sm:py-20`}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="workarounds start" className="max-w-[560px]">
-                        Where packaged software stops,{" "}
+                    <Heading accent="Workarounds Start" className="max-w-[560px]">
+                        Where Packaged Software Stops,{" "}
                     </Heading>
                     <Lead className="max-w-[767px]">
                         Most packages handle the common path well. The trouble is in the steps they were never designed
@@ -400,7 +400,7 @@ export function Workaround() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-8 lg:col-span-5">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="outgrown its tools">Four signs a process has </Heading>
+                        <Heading accent="Outgrown Its Tools">Four Signs a Process Has </Heading>
                         <Lead>
                             Spreadsheets, manual steps, disconnected systems and rigid tools. Drag the divider to see the
                             same requests in an application built for the process.

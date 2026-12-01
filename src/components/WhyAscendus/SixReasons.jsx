@@ -47,7 +47,7 @@ export default function SixReasons() {
 
     return (
         <section className="w-full px-8 sm:px-[64px] pt-5 pb-10 sm:pt-8 sm:pb-16">
-            <SectionTitle title="What working with Ascendus looks like." highlight="with Ascendus" className="mb-10 sm:mb-16" />
+            <SectionTitle title="What Working with Ascendus Looks Like." highlight="with Ascendus" className="mb-10 sm:mb-16" />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 {REASONS.map((reason, index) => (

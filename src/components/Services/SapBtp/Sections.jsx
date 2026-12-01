@@ -44,7 +44,7 @@ export function HeroText() {
                 </nav>
                 <div className="mt-3 h-px w-full bg-white/40" />
                 <h1 className="mt-6 text-[28px] font-medium capitalize leading-tight text-white sm:text-4xl lg:text-5xl">
-                    Extend your SAP landscape with <span className="text-[#68C2F2]">purpose-built</span> innovation.
+                    Extend Your SAP Landscape with <span className="text-[#68C2F2]">Purpose-Built</span> Innovation.
                 </h1>
                 <p className="mt-6 max-w-[680px] text-base font-normal leading-relaxed text-white/90 sm:text-xl">
                     Point-to-point integrations, core customisation and manual workflows slow SAP down. We assess where
@@ -135,7 +135,7 @@ export function CleanCore() {
             <div className="flex flex-col gap-10">
                 <div className="flex max-w-[760px] flex-col gap-3">
                     <h2 className="text-2xl font-medium text-[#2E3033] sm:text-[32px] leading-tight">
-                        Keep the core clean. <span className="text-[#2D8EC5]">Build beside it.</span>
+                        Keep the Core Clean. <span className="text-[#2D8EC5]">Build Beside It.</span>
                     </h2>
                     <p className="text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">
                         The same six connections, drawn twice. Switch views to see what moves out of SAP S/4HANA when
@@ -183,7 +183,7 @@ export function Matrix() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <h2 className="max-w-[640px] text-2xl font-medium leading-tight text-[#2E3033] sm:text-[32px]">
-                        Four problems a <span className="text-[#2D8EC5]">BTP assessment</span> starts with
+                        Four Problems a <span className="text-[#2D8EC5]">BTP Assessment</span> Starts With
                     </h2>
                     <p className="max-w-[520px] text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">
                         We assess where platform services can support integration, extension, workflow or application needs
@@ -241,7 +241,7 @@ function ToggleIcon({ open }) {
 export function Capabilities({
     items: CAPS = CAPABILITIES,
     title = "What an SAP BTP ",
-    highlight = "engagement covers",
+    highlight = "Engagement Covers",
     image = capabilitiesImg,
     alt = "Two engineers reviewing a server rack in a data centre",
     bg = "bg-[#F3F6F9]",

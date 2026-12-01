@@ -14,7 +14,7 @@ const CHALLENGES = [
 export default function TheChallenge() {
     return (
         <section id="why-us" className="scroll-mt-16 w-full px-8 sm:px-[64px] pt-10 pb-5 sm:pt-16 sm:pb-8">
-            <SectionTitle title="Why technology programmes lose their way." highlight="lose their way." className="mb-10 sm:mb-16" />
+            <SectionTitle title="Why Technology Programmes Lose Their Way." highlight="Lose Their Way." className="mb-10 sm:mb-16" />
 
             <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
                 {CHALLENGES.map((text, index) => (

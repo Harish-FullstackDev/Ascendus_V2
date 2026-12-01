@@ -21,8 +21,8 @@ export default function PageClient() {
                 overlay={
                     <HeroText
                         crumb="Application Modernisation"
-                        title="Modernise legacy applications "
-                        accent="without losing sight of continuity"
+                        title="Modernise Legacy Applications "
+                        accent="Without Losing Sight of Continuity"
                         intro="Legacy applications may be costly to maintain, difficult to integrate and slow to change. We assess every module first, then modernise in phases while the business keeps running."
                         primary={{ label: "Assess your modernisation options", href: "/contact/" }}
                         secondary={{ label: "See a module-by-module assessment", href: "#assessment" }}

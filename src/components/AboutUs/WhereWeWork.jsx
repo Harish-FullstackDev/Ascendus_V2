@@ -18,7 +18,7 @@ export default function WhereWeWork() {
         <section id="where-we-work" className="scroll-mt-16 w-full px-8 sm:px-[64px] py-10 sm:py-16">
             <SectionTitle
                 capitalize
-                title="Rooted in Saudi Arabia. Focused on the GCC. Open to global collaboration."
+                title="Rooted in Saudi Arabia. Focused on the GCC. Open to Global Collaboration."
                 highlight="Focused on the GCC."
                 className="mb-10 sm:mb-16"
             />

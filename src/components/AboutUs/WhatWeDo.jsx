@@ -56,7 +56,7 @@ export default function WhatWeDo() {
                         What We Do
                     </p>
                     <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-medium capitalize leading-[1.2] text-white">
-                        Five capabilities. One accountable team.
+                        Five Capabilities. One Accountable Team.
                     </h2>
                 </div>
 

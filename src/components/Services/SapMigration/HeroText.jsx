@@ -16,8 +16,8 @@ export default function HeroText() {
                 </p>
                 <div className="mt-3 sm:mt-1 h-px w-full bg-white/40" />
                 <h1 className="text-white text-xl sm:text-4xl lg:text-5xl font-medium capitalize mt-6 sm:mt-6 leading-tight">
-                    Optimize your business with
-                    <br className="hidden sm:inline" /> SAP migration expertise.
+                    Optimize Your Business with
+                    <br className="hidden sm:inline" /> SAP Migration Expertise.
                 </h1>
             </motion.div>
         </div>

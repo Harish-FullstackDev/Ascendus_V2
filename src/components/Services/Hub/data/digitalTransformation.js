@@ -14,8 +14,8 @@ export const hub = {
     hero: {
         image: heroImg,
         position: "object-center",
-        title: "Turn technology change into ",
-        accent: "operational improvement",
+        title: "Turn Technology Change into ",
+        accent: "Operational Improvement",
         intro:
             "Digital transformation redesigns processes, systems, data and ways of working to improve performance. We connect business priorities to a practical roadmap, then help deliver and run it.",
         primary: { label: CTA, href: "/contact/" },
@@ -23,7 +23,7 @@ export const hub = {
     },
 
     challenges: {
-        title: { text: "Why transformation programmes ", accent: "stall" },
+        title: { text: "Why Transformation Programmes ", accent: "Stall" },
         lead: "Technology spend rarely fails for lack of tools. It stalls when nobody can connect the spend to how the business runs.",
         items: [
             { icon: "wallet", title: "Spend without outcomes", text: "New platforms paid for, but no measurable change in how work gets done." },
@@ -36,7 +36,7 @@ export const hub = {
     },
 
     approach: {
-        title: { text: "How Ascendus approaches ", accent: "transformation" },
+        title: { text: "How Ascendus Approaches ", accent: "Transformation" },
         story: [
             "We connect business priorities to a practical roadmap combining advisory, applications, data, automation, infrastructure and support.",
             "Evidence from the region points the same way. PwC Middle East reported in November 2026 that 93% of surveyed GCC technology leaders with visibility of AI budgets expect spending to increase, but only 21% say enterprise transformation is being scaled or fully embedded. We start from the business case and the data, not the technology.",
@@ -57,7 +57,7 @@ export const hub = {
 
     infographic: {
         type: "horizons",
-        title: { text: "Three steps that ", accent: "build on each other" },
+        title: { text: "Three Steps That ", accent: "Build on Each Other" },
         lead: "Transformation holds when each step stands on the one before it. Automating an unstable process, or adding AI to data nobody trusts, tends to undo the gain.",
         axis: "Each step depends on the one before it",
         steps: [
@@ -98,7 +98,7 @@ export const hub = {
     },
 
     offerings: {
-        title: { text: "Nine transformation and managed services, ", accent: "one roadmap" },
+        title: { text: "Nine Transformation and Managed Services, ", accent: "One Roadmap" },
         lead: "Start with the process to improve, the decision to make, or the operation to stabilise. Each service is listed in full below.",
         items: [
             {
@@ -168,7 +168,7 @@ export const hub = {
     },
 
     outcomes: {
-        title: { text: "What changes when ", accent: "transformation lands" },
+        title: { text: "What Changes When ", accent: "Transformation Lands" },
         lead: "These are the results the work is designed around. Priorities and measures are agreed with your leadership during discovery.",
         rows: [
             { area: "Priorities", before: "Initiatives compete for budget with no shared view of value.", after: "A roadmap that ties each initiative to a business priority and an owner." },
@@ -180,7 +180,7 @@ export const hub = {
     },
 
     technologies: {
-        title: { text: "Platforms and practices ", accent: "behind the work" },
+        title: { text: "Platforms and Practices ", accent: "Behind the Work" },
         lead: "Grouped by the job they do. We choose tools to fit your landscape rather than bring a fixed stack.",
         groups: [
             // `rows`: how many tags sit on each line (logo tags first).
@@ -200,7 +200,7 @@ export const hub = {
     },
 
     industries: {
-        title: { text: "Transformation ", accent: "across industries" },
+        title: { text: "Transformation ", accent: "Across Industries" },
         lead: "Avasant's 2026 GCC research highlights resilience, cybersecurity, sovereign cloud, automation, cloud modernisation and ERP standardisation. Which of these matter depends on the sector.",
         items: [
             { icon: "factory", name: "Manufacturing", text: "Production visibility, connected supply chain processes and plant data." },
@@ -213,7 +213,7 @@ export const hub = {
     },
 
     methodology: {
-        title: { text: "How a transformation ", accent: "engagement runs" },
+        title: { text: "How a Transformation ", accent: "Engagement Runs" },
         lead: "The same structure we use across Ascendus work. Each stage ends with something your leadership can review and sign off.",
         steps: [
             { name: "Discovery", text: "Frame the business priorities, constraints and what success should look like.", output: "Priorities and success measures" },
@@ -226,7 +226,7 @@ export const hub = {
     },
 
     related: {
-        title: { text: "Related services and ", accent: "case studies" },
+        title: { text: "Related Services and ", accent: "Case Studies" },
         services: [
             { name: "SAP & Enterprise Applications", href: "/services/sap/", text: "ERP standardisation and modernisation at the centre of many transformation roadmaps." },
             { name: "E-Invoicing", href: "/services/e-invoicing/", text: "Readiness, integration and automation for Saudi Arabia and UAE e-invoicing." },
@@ -237,7 +237,7 @@ export const hub = {
     },
 
     faq: {
-        title: { text: "Digital transformation ", accent: "questions" },
+        title: { text: "Digital Transformation ", accent: "Questions" },
         lead: "Short answers to the questions business and technology leaders ask first.",
         items: [
             {

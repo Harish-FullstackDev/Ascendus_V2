@@ -17,7 +17,7 @@ export default function HeroText() {
                 <div className="mt-3 sm:mt-1 h-px w-full bg-white/40" />
                 <h1 className="text-white text-xl sm:text-4xl lg:text-5xl font-medium capitalize mt-6 sm:mt-6 leading-tight">
                     {/* nbsp keeps "Digital Services" together even where the line wraps on its own. */}
-                    SAP, Microsoft, cloud and digital&nbsp;services <br className="hidden sm:inline" />under one roof
+                    SAP, Microsoft, Cloud and Digital&nbsp;Services <br className="hidden sm:inline" />Under One Roof
                 </h1>
             </motion.div>
         </div>

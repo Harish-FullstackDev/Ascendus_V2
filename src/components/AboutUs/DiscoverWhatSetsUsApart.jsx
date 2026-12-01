@@ -33,7 +33,7 @@ export default function DiscoverWhatSetsUsApart() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="text-center max-w-3xl mx-auto mb-16"
             >
-                <h2 className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]">Discover What Sets us <span className="text-[#2D8EC5]">Apart</span></h2>
+                <h2 className="text-2xl sm:text-[28px] font-semibold text-[#2E3033]">Discover What Sets Us <span className="text-[#2D8EC5]">Apart</span></h2>
                 <p className="mt-2 text-base sm:text-lg font-light text-[#55595E]">
                     We are passionate about empowering individuals and businesses to take control of their finances
                     and achieve their financial goals.

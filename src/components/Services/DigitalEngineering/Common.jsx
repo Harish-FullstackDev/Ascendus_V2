@@ -110,7 +110,7 @@ export function Tag({ tone = "blue", children, className = "" }) {
 
 // Props: `items` ({ name, text, href }), `title` + `accent`, `lead`, `bg`.
 // Case studies are added here once approved; none are invented.
-export function RelatedServices({ items, title = "Related ", accent = "services", lead, bg = "bg-[#F3F6F9]" }) {
+export function RelatedServices({ items, title = "Related ", accent = "Services", lead, bg = "bg-[#F3F6F9]" }) {
     return (
         <section className={`${section} ${bg}`}>
             <div className="flex flex-col gap-10">
@@ -145,7 +145,7 @@ export function Faq({ items, bg = "bg-white" }) {
         <section className={`${section} ${bg}`}>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-3 lg:col-span-4">
-                    <Heading accent="questions">Frequently asked </Heading>
+                    <Heading accent="Questions">Frequently Asked </Heading>
                     <Lead>Something else on your mind? Ask it in the consultation.</Lead>
                 </div>
                 <FaqList items={items} className="lg:col-span-8" />

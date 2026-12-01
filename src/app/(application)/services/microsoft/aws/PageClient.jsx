@@ -38,7 +38,7 @@ const page = () => {
             </div>
 
             <ReadyToTransform
-                title="Scale Your Business With AWS."
+                title="Scale Your Business with AWS."
                 description="Improve performance and resilience through flexible cloud infrastructure."
                 buttonLabel="Get in Touch"
                 bgImage={customBg}

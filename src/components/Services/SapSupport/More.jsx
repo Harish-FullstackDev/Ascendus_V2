@@ -41,7 +41,7 @@ export function EngagementModels() {
         <section className={`w-full bg-white ${pad} py-16 sm:py-20`}>
             <div className="mx-auto mb-14 flex max-w-[767px] flex-col gap-2 text-left sm:mb-20 sm:text-center">
                 <h2 className="text-2xl font-semibold text-[#2E3033] sm:text-[28px]">
-                    Choose how <span className="text-[#2D8EC5]">support is delivered</span>
+                    Choose How <span className="text-[#2D8EC5]">Support Is Delivered</span>
                 </h2>
                 <p className="text-base font-light text-[#55595E] sm:text-lg">
                     Different needs call for different engagement structures. We discuss scope, skills, governance and
@@ -107,7 +107,7 @@ export function Governance() {
                 <div className="flex flex-col gap-8 lg:col-span-7">
                     <div className="flex flex-col gap-3">
                         <h2 className="text-2xl font-semibold leading-tight text-[#2E3033] sm:text-[28px]">
-                            How support <span className="text-[#2D8EC5]">stays accountable</span>
+                            How Support <span className="text-[#2D8EC5]">Stays Accountable</span>
                         </h2>
                         <p className="max-w-[640px] text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">
                             Support needs decision rights, controls, testing discipline and transparent reporting. We set

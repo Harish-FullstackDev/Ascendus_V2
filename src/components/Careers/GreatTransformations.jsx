@@ -25,7 +25,7 @@ export default function GreatTransformations() {
                 className="flex w-full flex-col items-center text-center"
             >
                 <h2 className=" text-[clamp(2rem,3.4vw,3rem)] font-medium capitalize leading-[1.2] text-[#0e2b4b]">
-                    Great Transformations Start With Great People
+                    Great Transformations Start with Great People
                 </h2>
 
                 <p className="mt-6  pt-[2px] text-sm font-normal capitalize leading-[1.5] text-[#415773] sm:text-base">

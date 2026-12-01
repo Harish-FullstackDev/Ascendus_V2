@@ -18,8 +18,8 @@ export default function Governance() {
     return (
         <section id="governance" className="scroll-mt-16 w-full bg-[#f3f6f9] px-8 sm:px-[64px] py-10 sm:py-16">
             <SectionTitle
-                title="Governance that keeps transformation accountable."
-                highlight="accountable."
+                title="Governance That Keeps Transformation Accountable."
+                highlight="Accountable."
                 subtitle="Enterprise initiatives need decision rights, delivery controls, testing discipline and transparent reporting. We set governance in proportion to the engagement."
                 className="mb-10 sm:mb-16"
             />

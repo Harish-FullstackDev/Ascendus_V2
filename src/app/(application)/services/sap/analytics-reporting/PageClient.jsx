@@ -37,7 +37,7 @@ const page = () => {
             </div>
 
             <ReadyToTransform
-                title="Turn Business Data Into Decisions."
+                title="Turn Business Data into Decisions."
                 description="Unify analytics and planning to enable confident business decisions."
                 buttonLabel="Get in Touch"
             />

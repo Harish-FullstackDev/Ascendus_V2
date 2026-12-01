@@ -65,7 +65,7 @@ export function Platforms() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-8 lg:col-span-5">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="your users already know">Designed for the platforms </Heading>
+                        <Heading accent="Your Users Already Know">Designed for the Platforms </Heading>
                         <Lead>An approver in SAP expects Fiori; a Teams user expects Fluent. We design in the language of the platform, so new screens feel familiar.</Lead>
                     </div>
                     <dl className="flex flex-col border-t border-[#E2E7EC]">
@@ -81,7 +81,7 @@ export function Platforms() {
                 <div className="flex flex-col gap-5 rounded-ui-lg bg-[#F3F6F9] p-5 sm:p-8 lg:col-span-7">
                     <div role="tablist" aria-label="Design language" className="flex flex-wrap gap-2">
                         {LANGS.map((x, i) => (
-                            <button key={x.id} type="button" role="tab" aria-selected={i === sel} onClick={() => setSel(i)} className={`min-h-10 rounded-ui-sm border px-4 text-sm font-medium transition-colors ${i === sel ? "border-[#00223D] bg-[#00223D] text-white" : "border-[#C9CFD6] bg-white text-[#2E3033] hover:border-[#0061AF]"}`}>
+                            <button key={x.id} type="button" role="tab" aria-selected={i === sel} onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} className={`min-h-10 rounded-ui-sm border px-4 text-sm font-medium transition-colors ${i === sel ? "border-[#00223D] bg-[#00223D] text-white" : "border-[#C9CFD6] bg-white text-[#2E3033] hover:border-[#0061AF]"}`}>
                                 {x.name}
                             </button>
                         ))}
@@ -133,7 +133,7 @@ export function Industries() {
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="every industry has one" className="max-w-[560px]">A workflow that needs fixing: </Heading>
+                    <Heading accent="Every Industry Has One" className="max-w-[560px]">A Workflow That Needs Fixing: </Heading>
                     <Lead className="max-w-[767px]">The screens differ by industry; the problem is the same. These are workflows where better design pays back quickly.</Lead>
                 </div>
                 <div role="tablist" aria-label="Industries" className="flex gap-1 overflow-x-auto border-b border-[#C9CFD6]">
@@ -183,7 +183,7 @@ export function Methodology() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
                     <div className="flex flex-col justify-center gap-3 lg:col-span-5">
-                        <Heading accent="with your people in the room">Five phases, </Heading>
+                        <Heading accent="with Your People in the Room">Five Phases, </Heading>
                         <Lead>Users and process owners take part where their knowledge matters most. Developers join early, so nothing is designed that cannot be built.</Lead>
                     </div>
                     <Photo src={workshopPhoto} alt="Wireframe sketches and pens spread across a work table" className="aspect-[16/9] lg:col-span-7 lg:aspect-[21/9]" />

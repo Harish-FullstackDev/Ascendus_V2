@@ -45,8 +45,8 @@ export function MvpCut() {
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="proves the idea" className="max-w-[560px]">
-                        Start with the smallest product that{" "}
+                    <Heading accent="Proves the Idea" className="max-w-[560px]">
+                        Start with the Smallest Product That{" "}
                     </Heading>
                     <Lead className="max-w-[767px]">
                         An unclear MVP is where many SaaS products lose their first year. We shape the scope around the
@@ -159,7 +159,7 @@ export function AfterLaunch() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[680px] flex-col gap-3">
-                        <Heading accent="after launch">Problems that surface </Heading>
+                        <Heading accent="After Launch">Problems That Surface </Heading>
                         <Lead>
                             Non-scalable architecture, fragmented user management and release gaps rarely show in a demo.
                             They show when customers arrive.
@@ -400,7 +400,7 @@ export function Tenancy() {
         <section id="foundations" className={`${section} scroll-mt-[68px] bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="flex max-w-[780px] flex-col gap-3">
-                    <Heading accent="no data crossing">One platform, many customers, </Heading>
+                    <Heading accent="No Data Crossing">One Platform, Many Customers, </Heading>
                     <Lead>
                         Multi-tenant architecture decides how customers share the platform and how their data stays apart.
                         It is cheap to choose early and expensive to change later. Here are the three common models.
@@ -488,7 +488,7 @@ export function Discovery() {
                 <Photo src={discoveryPhoto} alt="A product team working through plans around a table" className="aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:min-h-[600px]" position="object-[50%_40%]" />
                 <div className="flex flex-col gap-8 lg:col-span-7">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="not just the build">Discovery that tests the business, </Heading>
+                        <Heading accent="Not Just the Build">Discovery That Tests the Business, </Heading>
                         <Lead className="max-w-[620px]">
                             We shape product scope and technical foundations around user needs, security, integration and
                             future evolution. These are the questions we work through first.

@@ -64,7 +64,7 @@ export function Challenges() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[700px] flex-col gap-3">
-                        <Heading accent="nobody hears it break">The link that fails at 2 a.m., when </Heading>
+                        <Heading accent="Nobody Hears It Break">The Link That Fails at 2 a.m., When </Heading>
                         <Lead>Modern business platforms depend on secure and well-governed interfaces. Run tonight&apos;s batch on today&apos;s links, then with an integration layer.</Lead>
                     </div>
                     <div role="group" aria-label="Links" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
@@ -184,7 +184,7 @@ export function Mapping() {
         <section id="mapping" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="field by field" className="max-w-[560px]">Interfaces defined </Heading>
+                    <Heading accent="Field by Field" className="max-w-[560px]">Interfaces Defined </Heading>
                     <Lead className="max-w-[767px]">We map systems and data flows, define interface requirements and plan patterns aligned to security and operations. Here is part of one interface specification.</Lead>
                 </div>
 
@@ -260,7 +260,7 @@ export function Offerings() {
                 </ul>
                 <div className="flex flex-col gap-6 lg:order-1 lg:col-span-5">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="you can trust at 2 a.m.">Integration services </Heading>
+                        <Heading accent="You Can Trust at 2 a.m.">Integration Services </Heading>
                         <Lead>From one troublesome interface to the integration layer for your whole landscape.</Lead>
                     </div>
                     <Photo src={dataCentrePhoto} alt="An engineer checking systems on a laptop in a data centre" className="aspect-[4/3]" />
@@ -302,7 +302,7 @@ export function Resilience() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-6 lg:col-span-5">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="when something goes wrong">Integration that recovers </Heading>
+                        <Heading accent="When Something Goes Wrong">Integration That Recovers </Heading>
                         <Lead>Error handling and monitoring are what make interfaces reliable. The outcome is data the business can trust.</Lead>
                     </div>
                     <ul className="flex flex-col gap-3">

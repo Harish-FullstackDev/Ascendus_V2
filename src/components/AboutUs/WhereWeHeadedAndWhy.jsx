@@ -42,7 +42,7 @@ export default function WhereWeHeadedAndWhy() {
                         Vision &amp; Mission
                     </p>
                     <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-medium capitalize leading-[1.2] text-white">
-                        Where we&apos;re headed, and why.
+                        Where We&apos;re Headed, and Why.
                     </h2>
                 </motion.div>
 

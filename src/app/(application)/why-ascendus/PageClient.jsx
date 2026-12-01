@@ -61,7 +61,7 @@ export default function PageClient() {
         <Governance />
         <BeyondGoLive />
         <ReadyToTransform
-          title="Let's turn your business challenge into an opportunity."
+          title="Let's Turn Your Business Challenge into an Opportunity."
           text="Tell us what needs to improve and we will help frame the next step."
           buttonLabel="Request a Consultation"
         />

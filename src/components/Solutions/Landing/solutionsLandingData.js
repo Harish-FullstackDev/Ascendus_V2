@@ -2,9 +2,9 @@
 // /solutions/ page. Category ids and page hrefs match Navbar/menuLinks.js, so
 // the mega menu's category links (/solutions#erp…) land on these bands.
 export const INTRO = {
-    title: "Explore our",
-    titleAccent: "innovative solutions",
-    titleAfter: "designed to propel your success",
+    title: "Explore Our",
+    titleAccent: "Innovative Solutions",
+    titleAfter: "Designed to Propel Your Success",
     body: "Discover unparalleled commitment at Solutions Hub. Our comprehensive range of services guarantees cutting-edge solutions, personalized support, and a proven track record of achieving tangible success for your business.",
 };
 

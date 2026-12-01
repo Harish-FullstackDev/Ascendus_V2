@@ -267,7 +267,7 @@ export default function Blueprint() {
         <section id="blueprint" className={`w-full scroll-mt-[68px] bg-white ${pad} py-16 sm:py-20`}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="flex max-w-[780px] flex-col gap-3">
-                    <Heading accent="before we build it">We draw the process </Heading>
+                    <Heading accent="Before We Build It">We Draw the Process </Heading>
                     <Lead>
                         We define the problem, the users, the workflow and the interfaces before shaping the scope. Here is
                         the purchase request blueprint, one layer at a time.

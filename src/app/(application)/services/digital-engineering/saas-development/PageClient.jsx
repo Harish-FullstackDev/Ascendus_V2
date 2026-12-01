@@ -20,8 +20,8 @@ export default function PageClient() {
                 overlay={
                     <HeroText
                         crumb="SaaS Development"
-                        title="Build a SaaS platform with "
-                        accent="the foundations to grow"
+                        title="Build a SaaS Platform with "
+                        accent="the Foundations to Grow"
                         intro="SaaS products need architecture, user and tenant management, security, analytics and continuous releases. We shape the product and its foundations together."
                         primary={{ label: "Explore your SaaS product idea", href: "/contact/" }}
                         secondary={{ label: "See the foundations", href: "#foundations" }}

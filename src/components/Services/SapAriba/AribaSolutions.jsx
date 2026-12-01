@@ -84,7 +84,7 @@ export default function AribaSolutions() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-center gap-2 max-w-[767px] mx-auto text-center mb-10 sm:mb-[50px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium"><span className="text-[#2D8EC5]">Source-to-Pay</span> With SAP Ariba</h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium"><span className="text-[#2D8EC5]">Source-to-Pay</span> with SAP Ariba</h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The procurement areas we implement and connect on the SAP Ariba platform.
                 </p>

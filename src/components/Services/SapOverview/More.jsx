@@ -30,8 +30,8 @@ export function Benefits({ bg }) {
         <section className={`w-full ${bg} ${pad} ${sectionY}`}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <SplitHeader
-                    title="What SAP should do "
-                    accent="for the business"
+                    title="What SAP Should Do "
+                    accent="for the Business"
                     lead="SAP work is worth doing when it streamlines operations, improves visibility and supports growth. What is achievable depends on your landscape and is agreed during discovery."
                 />
 
@@ -128,7 +128,7 @@ export function Platforms({ bg }) {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-8 lg:col-span-5">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="layer by layer">SAP technologies and platforms, </Heading>
+                        <Heading accent="Layer by Layer">SAP Technologies and Platforms, </Heading>
                         <Lead>Select a layer of a typical SAP landscape to see the platforms in it and which of our services work there.</Lead>
                     </div>
                     <div className="hidden border-t border-[#C9CFD6] pt-6 lg:block">
@@ -224,7 +224,7 @@ export function Industries({ bg }) {
             <div className="flex flex-col gap-10 sm:gap-14">
                 <SplitHeader
                     title="SAP "
-                    accent="across industries"
+                    accent="Across Industries"
                     lead="The ERP is the same product everywhere, but where the work concentrates differs by sector. These are the areas each one usually brings to the table."
                 />
                 <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -279,8 +279,8 @@ export function DeliveryRoute({ bg }) {
         <section className={`w-full ${bg} ${pad} ${sectionY}`}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <SplitHeader
-                    title="A structured route "
-                    accent="from challenge to change"
+                    title="A Structured Route "
+                    accent="from Challenge to Change"
                     lead="Every SAP engagement follows the same route: discovery, roadmap, architecture, implementation, testing, cutover, adoption and support. Select a stop to see what happens there."
                 />
 

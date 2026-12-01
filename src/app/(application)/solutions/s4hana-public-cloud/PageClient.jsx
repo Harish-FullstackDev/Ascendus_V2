@@ -38,7 +38,7 @@ const page = () => {
             </div>
 
             <ReadyToTransform
-                title="Move Forward With Cloud ERP."
+                title="Move Forward with Cloud ERP."
                 description="Simplify operations through scalable cloud ERP and standardized processes."
                 buttonLabel="Get in Touch"
                 bgImage={customBg}

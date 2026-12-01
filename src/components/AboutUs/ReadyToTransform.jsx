@@ -10,7 +10,7 @@ import CalendlyModal from "@/components/CommonComponents/CommonCalendy";
 
 // Closing CTA band, shared by About and Why Ascendus; each page passes its own copy.
 export default function ReadyToTransform({
-    title = "Tell us what you need to change.",
+    title = "Tell Us What You Need to Change.",
     text = "Describe the challenge and the outcome you want. We will help frame the next step.",
     buttonLabel = "Request a Consultation",
     capitalizeTitle = false,

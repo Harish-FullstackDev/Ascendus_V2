@@ -105,7 +105,7 @@ export function Challenges() {
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="not the task">When the screen shows the system, </Heading>
+                    <Heading accent="Not the Task">When the Screen Shows the System, </Heading>
                     <Lead className="max-w-[767px]">One supplier invoice approval, before and after redesign.</Lead>
                 </div>
 
@@ -277,7 +277,7 @@ export function Approach() {
         <section id="approach" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="to screens people use" className="max-w-[560px]">From people and process </Heading>
+                    <Heading accent="to Screens People Use" className="max-w-[560px]">From People and Process </Heading>
                     <Lead className="max-w-[767px]">
                         We use user and process understanding to shape information architecture, journeys, wireframes and
                         interface systems. Pick a stage to see what it produced for the invoice approval.
@@ -332,7 +332,7 @@ export function Offerings() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-6 lg:col-span-5">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="start where you are">Service offerings that </Heading>
+                        <Heading accent="Start Where You Are">Service Offerings That </Heading>
                         <Lead>From one troublesome screen to a design system for a whole product family.</Lead>
                     </div>
                     <Photo src={researchPhoto} alt="A designer interviewing a user about how they work" className="aspect-[4/3] lg:sticky lg:top-[calc(var(--nav-offset,0px)+32px)]" />
@@ -383,12 +383,12 @@ export function Outcomes() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[680px] flex-col gap-3">
-                        <Heading accent="you can measure">Outcomes </Heading>
+                        <Heading accent="You Can Measure">Outcomes </Heading>
                         <Lead>Easier screens show up in the numbers the business already watches. We agree the measures before design starts and check them after release.</Lead>
                     </div>
                     <div role="group" aria-label="Journey" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
                         {[[false, "Before"], [true, "After"]].map(([v, l]) => (
-                            <button key={l} type="button" aria-pressed={after === v} onClick={() => setAfter(v)} className={`min-h-10 rounded-[6px] px-5 text-sm font-medium transition-colors sm:text-base ${after === v ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}>{l}</button>
+                            <button key={l} type="button" aria-pressed={after === v} onClick={() => setAfter(v)} onMouseEnter={() => setAfter(v)} className={`min-h-10 rounded-[6px] px-5 text-sm font-medium transition-colors sm:text-base ${after === v ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}>{l}</button>
                         ))}
                     </div>
                 </div>

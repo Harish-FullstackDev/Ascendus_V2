@@ -21,8 +21,8 @@ export default function PageClient() {
                 overlay={
                     <HeroText
                         crumb="Quality Engineering & Testing"
-                        title="Find issues earlier. "
-                        accent="Release with greater confidence"
+                        title="Find Issues Earlier. "
+                        accent="Release with Greater Confidence"
                         intro="Testing should be integrated into delivery and validate business workflows, integrations and performance. We build test scope around the journeys your business depends on."
                         primary={{ label: "Discuss your quality engineering needs", href: "/contact/" }}
                         secondary={{ label: "See a risk-based test plan", href: "#coverage" }}

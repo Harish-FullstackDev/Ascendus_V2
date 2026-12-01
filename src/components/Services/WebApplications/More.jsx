@@ -43,7 +43,7 @@ export function Responsive() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[680px] flex-col gap-3">
-                        <Heading accent="and every screen size">Built for your platforms </Heading>
+                        <Heading accent="and Every Screen Size">Built for Your Platforms </Heading>
                         <Lead>Responsive interfaces mean one application for the office, the site and the road. Switch the device to see the same screen adapt.</Lead>
                     </div>
                     <div role="group" aria-label="Device" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
@@ -128,7 +128,7 @@ export function Industries() {
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="in every industry" className="max-w-[560px]">Web applications at work </Heading>
+                    <Heading accent="in Every Industry" className="max-w-[560px]">Web Applications at Work </Heading>
                     <Lead className="max-w-[767px]">Wherever customers, partners or staff wait for an answer, a web application can give it to them directly.</Lead>
                 </div>
                 <ul className="grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -172,7 +172,7 @@ export function Sprints() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
                     <div className="flex flex-col justify-center gap-3 lg:col-span-5">
-                        <Heading accent="every two weeks">Working software </Heading>
+                        <Heading accent="Every Two Weeks">Working Software </Heading>
                         <Lead>We deliver in short sprints and show the portal working at the end of each one, so priorities change while change is still cheap.</Lead>
                     </div>
                     <Photo src={methodologyPhoto} alt="A developer designing a web interface at a desktop" className="aspect-[16/9] lg:col-span-7 lg:aspect-[21/9]" position="object-[50%_40%]" />

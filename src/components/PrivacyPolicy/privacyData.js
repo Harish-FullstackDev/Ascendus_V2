@@ -20,7 +20,7 @@ export const sectionContent = {
   },
 
   "How We Use Your Data": {
-    title: "How do We Use Your Personal Data",
+    title: "How Do We Use Your Personal Data",
     paragraphs: [
       "The following section describes how Ascendus collects and uses personal information:",
       { text: "To Provide Access to Our Website and Client Portals", heading: true },

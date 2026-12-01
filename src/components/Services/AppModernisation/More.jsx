@@ -36,7 +36,7 @@ export function Stack() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[680px] flex-col gap-3">
-                        <Heading accent="to supported technology">From end-of-life </Heading>
+                        <Heading accent="to Supported Technology">From End-of-Life </Heading>
                         <Lead>Cloud readiness is assessed per component. Choose where it should run and see the target stack change.</Lead>
                     </div>
                     <div role="group" aria-label="Hosting" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
@@ -91,7 +91,7 @@ export function Industries() {
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="we see most often" className="max-w-[560px]">The legacy applications </Heading>
+                    <Heading accent="We See Most Often" className="max-w-[560px]">The Legacy Applications </Heading>
                     <Lead className="max-w-[767px]">Every industry has its own version of the application nobody wants to touch, and its own reason to modernise it.</Lead>
                 </div>
                 <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -134,7 +134,7 @@ export function Continuity() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
                     <div className="flex flex-col justify-center gap-3 lg:col-span-5">
-                        <Heading accent="from the first day to the last">Continuity, </Heading>
+                        <Heading accent="from the First Day to the Last">Continuity, </Heading>
                         <Lead>Every stage is planned so the business keeps working, and so any change can be undone until the old system is retired.</Lead>
                     </div>
                     <Photo src={planningPhoto} alt="A planning session with documents and charts on a table" className="aspect-[16/9] lg:col-span-7 lg:aspect-[21/9]" />

@@ -21,8 +21,8 @@ export default function PageClient() {
                 overlay={
                     <HeroText
                         crumb="API Development & Integration"
-                        title="Connect applications, data and digital services "
-                        accent="reliably"
+                        title="Connect Applications, Data and Digital Services "
+                        accent="Reliably"
                         intro="Modern business platforms depend on secure and well-governed interfaces. We map how your data moves, then build connections that recover when something fails."
                         primary={{ label: "Discuss your integration challenge", href: "/contact/" }}
                         secondary={{ label: "See an interface, field by field", href: "#mapping" }}

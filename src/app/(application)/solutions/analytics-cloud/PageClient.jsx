@@ -40,7 +40,7 @@ const page = () => {
             </div>
 
             <ReadyToTransform
-                title="Make Better Decisions With Better Insights."
+                title="Make Better Decisions with Better Insights."
                 description="Combine planning, analytics and predictive insights for informed decisions."
                 buttonLabel="Get in Touch"
             />

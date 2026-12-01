@@ -44,7 +44,7 @@ export function HeroText() {
                 </nav>
                 <div className="mt-3 h-px w-full bg-white/40" />
                 <h1 className="mt-6 text-[28px] font-medium capitalize leading-tight text-white sm:text-4xl lg:text-5xl">
-                    Support the systems your business <span className="text-[#68C2F2]">depends on.</span>
+                    Support the Systems Your Business <span className="text-[#68C2F2]">Depends On.</span>
                 </h1>
                 <p className="mt-6 max-w-[680px] text-base font-normal leading-relaxed text-white/90 sm:text-xl">
                     Recurring incidents, unresolved defects, limited documentation and support gaps. We put structure
@@ -96,7 +96,7 @@ export function Problems() {
                     <div className="flex flex-col gap-6 lg:sticky lg:top-28">
                         <div className="flex flex-col gap-3">
                             <h2 className="text-2xl font-medium leading-tight text-[#2E3033] sm:text-[32px]">
-                                Where SAP support <span className="text-[#2D8EC5]">starts to slip</span>
+                                Where SAP Support <span className="text-[#2D8EC5]">Starts to Slip</span>
                             </h2>
                             <p className="text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">
                                 Four signs that support is reacting to SAP rather than running it.

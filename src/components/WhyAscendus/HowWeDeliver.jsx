@@ -18,7 +18,7 @@ const STAGES = [
 export default function HowWeDeliver() {
     return (
         <section id="how-we-deliver" className="scroll-mt-16 w-full bg-[#f3f6f9] px-8 sm:px-[64px] py-10 sm:py-16">
-            <SectionTitle title="From business challenge to business change." highlight="business change." className="mb-10 sm:mb-16" />
+            <SectionTitle title="From Business Challenge to Business Change." highlight="Business Change." className="mb-10 sm:mb-16" />
 
             <ol className="relative grid grid-cols-1 xl:grid-cols-6 gap-8 xl:gap-6">
                 {/* The rail: down the left of the numbers on phones and tablets,

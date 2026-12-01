@@ -37,7 +37,7 @@ export function Challenges() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[700px] flex-col gap-3">
-                        <Heading accent="a web application could answer">Every email here is a question </Heading>
+                        <Heading accent="a Web Application Could Answer">Every Email Here Is a Question </Heading>
                         <Lead>Manual processes, disconnected portals, poor user experience and limited real-time access all end up in someone&apos;s inbox.</Lead>
                     </div>
                     <div role="group" aria-label="View" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
@@ -138,7 +138,7 @@ export function Journeys() {
         <section id="journeys" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="before the technology" className="max-w-[560px]">Journeys and roles </Heading>
+                    <Heading accent="Before the Technology" className="max-w-[560px]">Journeys and Roles </Heading>
                     <Lead className="max-w-[767px]">We define journeys, workflows, roles and integrations before selecting architecture and delivery scope. Pick a role to see the part of the portal built for it.</Lead>
                 </div>
 
@@ -213,7 +213,7 @@ export function Offerings() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-6 lg:col-span-5">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="in the browser">Web applications that do the work </Heading>
+                        <Heading accent="in the Browser">Web Applications That Do the Work </Heading>
                         <Lead>A web application should simplify a process, give users the right information and integrate with supporting systems.</Lead>
                     </div>
                     <Photo src={offeringsPhoto} alt="A web application layout open on a large monitor" className="aspect-[4/3] lg:sticky lg:top-[calc(var(--nav-offset,0px)+32px)]" />
@@ -256,7 +256,7 @@ export function LiveStatus() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-6 lg:col-span-5">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="instead of asking">Customers see </Heading>
+                        <Heading accent="Instead of Asking">Customers See </Heading>
                         <Lead>Real-time access changes how a business is run: questions stop arriving, and people act on what they can see.</Lead>
                     </div>
                     <ul className="flex flex-col gap-3">

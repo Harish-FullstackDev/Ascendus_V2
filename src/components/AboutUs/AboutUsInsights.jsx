@@ -32,9 +32,9 @@ export default function AboutUsInsights() {
                 >
                     <p className="text-[14px] font-semibold uppercase leading-4 tracking-[0.7px] text-[#0061af]">Our Insights</p>
                     <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-medium capitalize leading-[1.2] text-[#0e2b4b]">
-                        Ideas that inspire.
+                        Ideas That Inspire.
                         <br />
-                        Insights that drive impact.
+                        Insights That Drive Impact.
                     </h2>
                     <p className="text-sm sm:text-base font-normal capitalize leading-[1.5] text-[#415773]">
                         Explore perspectives, trends and practical ideas shaping the future of business, technology and

@@ -29,7 +29,7 @@ export default function StayUpdated() {
                         Why Our Services
                     </p>
                     <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-medium leading-[1.2] text-white">
-                        Stay Updated On New Opportunities
+                        Stay Updated on New Opportunities
                     </h2>
                 </div>
 

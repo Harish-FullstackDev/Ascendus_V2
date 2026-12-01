@@ -14,8 +14,8 @@ export default function BeyondGoLive() {
     return (
         <section id="beyond-go-live" className="scroll-mt-16 w-full px-8 sm:px-[64px] py-10 sm:py-16">
             <SectionTitle
-                title="A technology relationship built to stay in the room after go-live."
-                highlight="stay in the room after go-live."
+                title="A Technology Relationship Built to Stay in the Room After Go-Live."
+                highlight="Stay in the Room After Go-Live."
             />
 
             <motion.p

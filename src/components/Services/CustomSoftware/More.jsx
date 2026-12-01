@@ -30,7 +30,7 @@ export function BuildLog() {
         <section className={`w-full bg-[#F3F6F9] ${pad} py-16 sm:py-20`}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="flex flex-col gap-4">
-                    <Heading accent="the running application">Everything between the idea and </Heading>
+                    <Heading accent="the Running Application">Everything Between the Idea and </Heading>
                     <Lead className="max-w-[767px]">
                         Requirements, architecture, web applications, API integration, testing, deployment and
                         maintenance, from one team. Each leaves something behind you can check.
@@ -89,7 +89,7 @@ export function Connections() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-8 lg:col-span-4">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="you already run">Built to work with the systems </Heading>
+                        <Heading accent="You Already Run">Built to Work with the Systems </Heading>
                         <Lead>
                             A custom application is only as useful as its connections. We plan them with the build, not
                             after it.
@@ -323,7 +323,7 @@ export function Governance() {
         <section className={`w-full bg-[#F3F6F9] ${pad} py-16 sm:py-20`}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="keeps the build accountable">Governance that </Heading>
+                    <Heading accent="Keeps the Build Accountable">Governance That </Heading>
                     <Lead className="max-w-[767px]">Agreed before work starts.</Lead>
                 </div>
 
@@ -374,8 +374,8 @@ export function Releases() {
         <section className={`w-full bg-white ${pad} py-16 sm:py-20`}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="the first release" className="max-w-[560px]">
-                        Go-live is{" "}
+                    <Heading accent="the First Release" className="max-w-[560px]">
+                        Go-Live Is{" "}
                     </Heading>
                     <Lead className="max-w-[767px]">
                         We deploy with your IT team and stay for what comes next: fixes, updates and the improvements users
@@ -466,7 +466,7 @@ export function FirstConversation() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-8 lg:col-span-6">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="the first conversation">What to bring to </Heading>
+                        <Heading accent="the First Conversation">What to Bring to </Heading>
                         <Lead>
                             You don&apos;t need a specification. These five answers are enough for us to tell you whether
                             custom software is the right call, and roughly what the first release would be.

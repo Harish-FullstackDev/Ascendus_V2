@@ -21,8 +21,8 @@ export default function PageClient() {
                 overlay={
                     <HeroText
                         crumb="Web Application Development"
-                        title="Create web applications that "
-                        accent="improve how work gets done"
+                        title="Create Web Applications That "
+                        accent="Improve How Work Gets Done"
                         intro="A web application should simplify a process, give users the right information and integrate with supporting systems. We start from the journeys, then choose the technology."
                         primary={{ label: "Discuss your web application", href: "/contact/" }}
                         secondary={{ label: "See it by role", href: "#journeys" }}

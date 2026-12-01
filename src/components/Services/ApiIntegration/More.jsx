@@ -55,7 +55,7 @@ export function Patterns() {
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="for each connection" className="max-w-[560px]">The right pattern </Heading>
+                    <Heading accent="for Each Connection" className="max-w-[560px]">The Right Pattern </Heading>
                     <Lead className="max-w-[767px]">There is no single best way to integrate. We choose per connection, with security and day-to-day operations in mind.</Lead>
                 </div>
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
@@ -112,7 +112,7 @@ export function Industries() {
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="every industry runs on" className="max-w-[560px]">The integration </Heading>
+                    <Heading accent="Every Industry Runs On" className="max-w-[560px]">The Integration </Heading>
                     <Lead className="max-w-[767px]">Each industry has one flow of data that, if it stops, stops the business. That is where integration work starts.</Lead>
                 </div>
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
@@ -158,7 +158,7 @@ export function Delivery() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-6 lg:col-span-5">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="something you can check">Six steps, each leaving </Heading>
+                        <Heading accent="Something You Can Check">Six Steps, Each Leaving </Heading>
                         <Lead>Interfaces outlive projects. Each step produces something your teams can read, test or use long after go-live.</Lead>
                     </div>
                     <Photo src={teamPhoto} alt="A team reviewing a plan on a screen in a meeting room" className="aspect-[4/3]" />

@@ -56,7 +56,7 @@ export default function WhatShapesHowWeDeliver() {
                     <p className="text-[14px] font-semibold uppercase leading-4 tracking-[0.7px] text-[#68c2f2]">How We Build</p>
 
                     <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-medium capitalize leading-[1.2] text-white">
-                        What shapes how we deliver.
+                        What Shapes How We Deliver.
                     </h2>
 
                     <p className="max-w-[340px] text-sm font-normal capitalize leading-[1.5] text-white sm:text-base">

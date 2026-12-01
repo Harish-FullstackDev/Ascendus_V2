@@ -53,7 +53,7 @@ export function Challenges() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-6 lg:col-span-5">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="nobody wants to touch">The application everyone depends on and </Heading>
+                        <Heading accent="Nobody Wants to Touch">The Application Everyone Depends On and </Heading>
                         <Lead>Legacy applications may be costly to maintain, difficult to integrate and slow to change. Most organisations have at least one. This is what its health report usually says.</Lead>
                     </div>
                     <ul className="flex flex-col gap-2 text-base text-[#55595E]">
@@ -138,7 +138,7 @@ export function Assessment() {
         <section id="assessment" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="not one decision" className="max-w-[560px]">Every module gets its own decision, </Heading>
+                    <Heading accent="Not One Decision" className="max-w-[560px]">Every Module Gets Its Own Decision, </Heading>
                     <Lead className="max-w-[767px]">We assess dependencies and business criticality before defining a phased roadmap. Pick a module to see its approach and what depends on it.</Lead>
                 </div>
 
@@ -234,7 +234,7 @@ export function Offerings() {
             <div className="flex flex-col gap-10">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
                     <div className="flex flex-col gap-3 lg:col-span-6">
-                        <Heading accent="at the pace you can absorb">Modernisation services, </Heading>
+                        <Heading accent="at the Pace You Can Absorb">Modernisation Services, </Heading>
                         <Lead>Start with an assessment and a roadmap, or bring us in for one step of a programme already under way.</Lead>
                     </div>
                 </div>
@@ -275,7 +275,7 @@ export function Phased() {
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="the business keeps running" className="max-w-[560px]">Modernised in phases, while </Heading>
+                    <Heading accent="the Business Keeps Running" className="max-w-[560px]">Modernised in Phases, While </Heading>
                     <Lead className="max-w-[767px]">A phased roadmap that considers continuity and risk: the new grows around the old, one slice at a time, until the old can be switched off.</Lead>
                 </div>
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">

@@ -55,7 +55,7 @@ export default function CareersBenefits() {
             >
                 <div className="flex max-w-[740px] flex-col gap-2">
                     <h2 className="text-2xl font-medium capitalize leading-[1.2] text-[#0e2b4b]">
-                        Benefits that help you thrive and grow
+                        Benefits That Help You Thrive and Grow
                     </h2>
                     <p className="text-sm leading-[1.4] text-[#415773]">
                         Our benefits program is built with you in mind so you can enjoy a fulfilling, balanced and

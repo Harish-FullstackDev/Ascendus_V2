@@ -65,7 +65,7 @@ export function MarketBand() {
                 <div className="flex flex-col gap-8 lg:col-span-7 lg:pt-3">
                     <div className="flex flex-col gap-3">
                         <h2 className="text-2xl font-semibold leading-tight text-[#2E3033] sm:text-[28px]">
-                            Legacy integration is slowing <span className="text-[#2D8EC5]">transformation across the region</span>
+                            Legacy Integration Is Slowing <span className="text-[#2D8EC5]">Transformation Across the Region</span>
                         </h2>
                         <p className="max-w-[640px] text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">
                             Technology integration rose in importance in the 2026 findings. It is the work SAP BTP is built
@@ -137,7 +137,7 @@ export function DeliveryRoute() {
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <h2 className="text-2xl font-semibold leading-tight text-[#2E3033] sm:text-[28px]">
-                        How an SAP BTP <span className="text-[#2D8EC5]">engagement runs</span>
+                        How an SAP BTP <span className="text-[#2D8EC5]">Engagement Runs</span>
                     </h2>
                     <p className="max-w-[560px] text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">
                         A structured route from business challenge to business change, in three phases and eight steps.

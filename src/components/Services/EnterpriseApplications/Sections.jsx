@@ -45,7 +45,7 @@ export function Challenges() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[700px] flex-col gap-3">
-                        <Heading accent="between departments">Where enterprise work waits: </Heading>
+                        <Heading accent="Between Departments">Where Enterprise Work Waits: </Heading>
                         <Lead>Enterprise applications must fit systems, user roles, security and business processes. Follow one new joiner through their first week.</Lead>
                     </div>
                     <div role="group" aria-label="Process" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
@@ -148,7 +148,7 @@ export function Ownership() {
         <section id="ownership" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="who owns each piece of data" className="max-w-[560px]">Designed around </Heading>
+                    <Heading accent="Who Owns Each Piece of Data" className="max-w-[560px]">Designed Around </Heading>
                     <Lead className="max-w-[767px]">We design around the operating process, data ownership, integration points and lifecycle support. One owner per piece of data; everyone else reads the same version.</Lead>
                 </div>
 
@@ -228,7 +228,7 @@ export function Offerings() {
             <div className="flex flex-col gap-10">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
                     <div className="flex flex-col justify-end gap-3 lg:col-span-5">
-                        <Heading accent="that cross departments">Applications for work </Heading>
+                        <Heading accent="That Cross Departments">Applications for Work </Heading>
                         <Lead>Build a new application, connect the ones you have, or take over one that has outgrown its first design.</Lead>
                     </div>
                     <Photo src={teamPhoto} alt="Colleagues from several departments working together at a meeting table" className="aspect-[16/9] lg:col-span-7 lg:aspect-[21/9]" position="object-[50%_45%]" />
@@ -269,7 +269,7 @@ export function Access() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-6 lg:col-span-5">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="sees only what they should">Everyone sees the same record, and </Heading>
+                        <Heading accent="Sees Only What They Should">Everyone Sees the Same Record, and </Heading>
                         <Lead>Role-based applications fix inconsistent access at the source. The outcomes show up across the organisation.</Lead>
                     </div>
                     <ul className="flex flex-col gap-3">

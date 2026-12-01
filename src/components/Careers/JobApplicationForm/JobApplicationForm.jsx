@@ -449,7 +449,7 @@ export default function JobApplicationForm() {
                     </div>
                 </Card>
 
-                <Card title="Where did you hear about this opportunity?">
+                <Card title="Where Did You Hear About This Opportunity?">
                     <div className="max-w-[calc(50%-8px)]">
                         <SelectField id="hearAbout" name="hearAbout" label="" placeholder="Select an option" options={SOURCE_OPTIONS} value={formData.hearAbout} onChange={handleChange} isPreFilled={preFilledFields.hearAbout} />
                     </div>

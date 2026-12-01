@@ -38,7 +38,7 @@ const page = () => {
             </div>
 
             <ReadyToTransform
-                title="Secure Your Business With Confidence."
+                title="Secure Your Business with Confidence."
                 description="Strengthen digital protection through proactive security and threat detection."
                 buttonLabel="Get in Touch"
             />

@@ -31,7 +31,7 @@ export function Architecture() {
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="on the systems you run" className="max-w-[560px]">Four layers, built </Heading>
+                    <Heading accent="on the Systems You Run" className="max-w-[560px]">Four Layers, Built </Heading>
                     <Lead className="max-w-[767px]">Architecture decides how the application fits your landscape, scales and stays secure. We keep your systems of record and build the layers above them.</Lead>
                 </div>
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
@@ -90,7 +90,7 @@ export function Industries() {
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="nobody owns end to end" className="max-w-[560px]">Every industry has a process </Heading>
+                    <Heading accent="Nobody Owns End to End" className="max-w-[560px]">Every Industry Has a Process </Heading>
                     <Lead className="max-w-[767px]">These are the cross-department processes we see most often turned into enterprise applications.</Lead>
                 </div>
 
@@ -168,7 +168,7 @@ export function Lifecycle() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-8 lg:col-span-8">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="not a one-off project">A lifecycle, </Heading>
+                        <Heading accent="Not a One-Off Project">A Lifecycle, </Heading>
                         <Lead>Enterprise applications live for years. Support is part of the plan from the first workshop, and what users ask for flows back into the next round.</Lead>
                     </div>
                     <div className="relative flex flex-col gap-6 rounded-ui-lg bg-[#F3F6F9] p-5 sm:p-8">

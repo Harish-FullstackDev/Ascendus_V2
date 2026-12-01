@@ -40,7 +40,7 @@ export function FieldGap() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[700px] flex-col gap-3">
-                        <Heading accent="the site and the office">Where field work gets stuck between </Heading>
+                        <Heading accent="the Site and the Office">Where Field Work Gets Stuck Between </Heading>
                         <Lead>
                             Paper-based field processes, delayed updates, fragmented communication and duplicate entry. Follow
                             one job sheet and count the hand-offs.
@@ -161,7 +161,7 @@ export function UserContext() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-8 lg:col-span-5">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="where they are">Designed for who uses it, and </Heading>
+                        <Heading accent="Where They Are">Designed for Who Uses It, and </Heading>
                         <Lead>
                             We assess user context and operational processes first. The same job looks different to the
                             person on site, the supplier, the customer and the office.
@@ -349,7 +349,7 @@ export function JobFlow() {
         <section id="job" className={`${section} scroll-mt-[68px] bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="from start to finish" className="max-w-[560px]">One job on the phone, </Heading>
+                    <Heading accent="from Start to Finish" className="max-w-[560px]">One Job on the Phone, </Heading>
                     <Lead className="max-w-[767px]">
                         A mobile experience planned around the work and connected to the systems behind it. Scroll through
                         the chiller service visit.
@@ -423,7 +423,7 @@ export function PlatformChoice() {
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="or cross-platform" className="max-w-[560px]">Native iOS and Android, </Heading>
+                    <Heading accent="or Cross-Platform" className="max-w-[560px]">Native iOS and Android, </Heading>
                     <Lead className="max-w-[767px]">
                         Both are good answers to different questions. Tick what matters for your app and see which way it
                         leans. It is where our conversation starts, not where it ends.

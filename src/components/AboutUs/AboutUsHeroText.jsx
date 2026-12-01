@@ -17,7 +17,7 @@ export default function AboutUsHeroText() {
                 <div className="mt-3 sm:mt-1 h-px w-full bg-white/40" />
 
                 <h1 className="text-white text-xl sm:text-4xl lg:text-5xl font-medium capitalize mt-6 sm:mt-6 leading-tight">
-                    An enterprise technology partner built <br className="hidden sm:inline" />to stay in the room after go live.
+                    An Enterprise Technology Partner Built <br className="hidden sm:inline" />to Stay in the Room After Go Live.
                 </h1>
             </motion.div>
         </div>

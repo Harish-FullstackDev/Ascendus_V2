@@ -21,8 +21,8 @@ export default function PageClient() {
                 overlay={
                     <HeroText
                         crumb="Mobile Application Development"
-                        title="Put essential business workflows "
-                        accent="in the hands of your users"
+                        title="Put Essential Business Workflows "
+                        accent="in the Hands of Your Users"
                         intro="Mobile apps can support field teams, customers, suppliers and employees when access, usability and integration are planned. We plan all three before we build."
                         primary={{ label: "Discuss your mobile application", href: "/contact/" }}
                         secondary={{ label: "Follow one job on the phone", href: "#job" }}

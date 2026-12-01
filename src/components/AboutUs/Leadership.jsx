@@ -33,9 +33,9 @@ export default function Leadership() {
                     minus 540 panel, 64 padding and a 16 gap) and tops out at
                     Figma's 32px. */}
                 <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-medium capitalize leading-[1.2] text-[#0e2b4b] lg:text-[28px] xl:text-[clamp(26px,calc((100vw-620px)/24.7),32px)]">
-                    <span className="xl:whitespace-nowrap">Digital transformation doesn&apos;t begin with technology.</span>
+                    <span className="xl:whitespace-nowrap">Digital Transformation Doesn&apos;t Begin with Technology.</span>
                     <br className="hidden sm:block lg:hidden xl:block" />{" "}
-                    <span className="xl:whitespace-nowrap">It begins with the right business problem.</span>
+                    <span className="xl:whitespace-nowrap">It Begins with the Right Business Problem.</span>
                 </h2>
 
                 <p className="text-sm font-normal capitalize leading-[1.5] text-[#415773] sm:text-base">
