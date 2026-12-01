@@ -171,13 +171,8 @@ function RegulatoryTimeline({ title, lead, start, end, lanes, sources, caption, 
 
 /* --------------------------------------------------- environment map -- */
 
-const LAYER_TONES = [
-    { bg: "#EAF4FB", text: "#00223D", sub: "#1C5F85", line: "rgba(28,95,133,0.22)", chip: "light" },
-    { bg: "#D3E7F4", text: "#00223D", sub: "#1C5F85", line: "rgba(28,95,133,0.25)", chip: "light" },
-    { bg: "#1C5F85", text: "#FFFFFF", sub: "rgba(255,255,255,0.85)", line: "rgba(255,255,255,0.22)", chip: "dark" },
-    { bg: "#00223D", text: "#FFFFFF", sub: "rgba(255,255,255,0.8)", line: "rgba(255,255,255,0.2)", chip: "dark" },
-];
-const FRAME_TONE = { text: "#00223D", sub: "#1C5F85" };
+// One light tone for the security card and every layer card.
+const TONE = { bg: "#EAF4FB", text: "#00223D", sub: "#1C5F85", line: "rgba(28,95,133,0.22)", chip: "light" };
 
 // One challenge, written out in full: no click needed to read it.
 function Gap({ gap, tone }) {
@@ -194,9 +189,9 @@ function Gap({ gap, tone }) {
     );
 }
 
-// The business challenges drawn on a Microsoft environment: three layers,
-// from the people who use it down to the platform it runs on (each band a
-// shade deeper), inside a security frame that touches every layer. Every
+// The business challenges drawn on a Microsoft environment: a security card,
+// then three layers from the people who use it down to the platform it runs
+// on, all four cards in the same light tone. Every
 // challenge sits, fully written out, on the layer where it usually starts,
 // beside the services that work on that layer. Nothing to click to read it.
 function EnvironmentMap({ title, lead, layers, frame, symptoms = [], caption, bg }) {
@@ -206,57 +201,35 @@ function EnvironmentMap({ title, lead, layers, frame, symptoms = [], caption, bg
             <div className="flex flex-col gap-10 sm:gap-14">
                 <Header title={title} lead={lead} />
                 <figure className="flex flex-col gap-4">
-                    <div className="rounded-ui-lg border-2 border-[#0061AF] bg-white p-3 sm:p-4">
-                        {/* The security frame and the challenge that belongs to it. */}
-                        <div className="grid grid-cols-1 gap-5 px-2 pb-5 pt-2 sm:px-3 md:grid-cols-12 md:gap-8">
-                            <div className="flex flex-col gap-1 md:col-span-4">
-                                <span className="text-sm text-[#1C5F85]">{frame.question}</span>
-                                <p className="text-xl font-medium text-[#00223D]">{frame.layer}</p>
-                                <p className="text-base leading-[1.5] text-[#1C5F85]">{frame.text}</p>
-                                <div className="mt-3 flex flex-wrap gap-2">
-                                    <ServiceChip service={frame} />
+                    <ol className="flex flex-col gap-2">
+                        {/* Security first, then the layers: same card, same tone. */}
+                        {[{ ...frame, name: frame.layer, services: [frame], gaps: framed }, ...layers.map((layer, index) => ({ ...layer, gaps: symptoms.filter((g) => !g.frame && g.layers?.includes(index)) }))].map((card) => (
+                            <li
+                                key={card.name}
+                                className="grid grid-cols-1 gap-6 rounded-ui-md p-5 sm:p-7 md:grid-cols-12 md:gap-8"
+                                style={{ backgroundColor: TONE.bg, color: TONE.text }}
+                            >
+                                <div className="flex flex-col gap-1 md:col-span-4">
+                                    <span className="text-sm" style={{ color: TONE.sub }}>{card.question}</span>
+                                    <p className="text-xl font-medium">{card.name}</p>
+                                    <p className="text-base leading-[1.5]" style={{ color: TONE.sub }}>{card.text}</p>
+                                    <div className="mt-3 flex flex-wrap gap-2">
+                                        {card.services.map((service) => (
+                                            <ServiceChip key={service.href} service={service} tone={TONE.chip} />
+                                        ))}
+                                    </div>
                                 </div>
-                            </div>
-                            <div className="grid grid-cols-1 gap-6 md:col-span-8 md:border-l md:border-[#C9CFD6] md:pl-8 lg:grid-cols-2">
-                                {framed.map((gap) => (
-                                    <Gap key={gap.title} gap={gap} tone={FRAME_TONE} />
-                                ))}
-                            </div>
-                        </div>
-
-                        <ol className="flex flex-col gap-2">
-                            {layers.map((layer, index) => {
-                                const tone = LAYER_TONES[index];
-                                const gaps = symptoms.filter((g) => !g.frame && g.layers?.includes(index));
-                                return (
-                                    <li
-                                        key={layer.name}
-                                        className="grid grid-cols-1 gap-6 rounded-ui-md p-5 sm:p-7 md:grid-cols-12 md:gap-8"
-                                        style={{ backgroundColor: tone.bg, color: tone.text }}
-                                    >
-                                        <div className="flex flex-col gap-1 md:col-span-4">
-                                            <span className="text-sm" style={{ color: tone.sub }}>{layer.question}</span>
-                                            <p className="text-xl font-medium">{layer.name}</p>
-                                            <p className="text-base leading-[1.5]" style={{ color: tone.sub }}>{layer.text}</p>
-                                            <div className="mt-3 flex flex-wrap gap-2">
-                                                {layer.services.map((service) => (
-                                                    <ServiceChip key={service.href} service={service} tone={tone.chip} />
-                                                ))}
-                                            </div>
-                                        </div>
-                                        <div
-                                            className="grid grid-cols-1 gap-6 border-t pt-6 md:col-span-8 md:border-l md:border-t-0 md:pl-8 md:pt-0 lg:grid-cols-2"
-                                            style={{ borderColor: tone.line }}
-                                        >
-                                            {gaps.map((gap) => (
-                                                <Gap key={gap.title} gap={gap} tone={tone} />
-                                            ))}
-                                        </div>
-                                    </li>
-                                );
-                            })}
-                        </ol>
-                    </div>
+                                <div
+                                    className="grid grid-cols-1 gap-6 border-t pt-6 md:col-span-8 md:border-l md:border-t-0 md:pl-8 md:pt-0 lg:grid-cols-2"
+                                    style={{ borderColor: TONE.line }}
+                                >
+                                    {card.gaps.map((gap) => (
+                                        <Gap key={gap.title} gap={gap} tone={TONE} />
+                                    ))}
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
                     <figcaption className="text-sm leading-[1.6] text-[#55595E]">{caption}</figcaption>
                 </figure>
             </div>

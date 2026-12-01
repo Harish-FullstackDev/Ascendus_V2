@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import { Heading, Lead } from "./Sections";
 
 const pad = "px-8 sm:px-[64px]";
@@ -226,103 +226,176 @@ export function Connections() {
 }
 
 // ---------------------------------------------------------------------------
-// 6. Governance (playbook section 11), shown as the example project's own
-// register: milestones with an owner on each side, a change request on its way
-// to v1.2, and the escalation route.
+// 6. Governance (playbook section 11), on the example project: the three
+// milestones with an owner on each side, a change request moving through
+// control, and the escalation route. Minimal motion: cards rise in once, the
+// milestone links draw, and the change steps and escalation rows light in
+// order up to where the example stands.
 // ---------------------------------------------------------------------------
 
 const MILESTONES = [
-    { id: "M1", name: "Blueprint agreed", detail: "Problem, lanes, workflow, systems, Release 1 scope", yours: "Process owner", ours: "delivery lead", state: "Signed off" },
-    { id: "M2", name: "Release 1 accepted", detail: "UAT against REQ-001 to REQ-031", yours: "Finance lead", ours: "QA lead", state: "Signed off" },
-    { id: "M3", name: "Cutover and handover", detail: "Rollback rehearsed, handover notes delivered", yours: "IT manager", ours: "delivery lead", state: "In progress" },
+    { id: "M1", name: "Blueprint agreed", client: "Process owner", ours: "Delivery lead", state: "Signed off" },
+    { id: "M2", name: "Release 1 accepted", client: "Finance lead", ours: "QA lead", state: "Signed off" },
+    { id: "M3", name: "Cutover and handover", client: "IT manager", ours: "Delivery lead", state: "In progress" },
 ];
-
+const CHANGE_STEPS = ["Request", "Sized", "Agreed", "Scheduled"];
 const ESCALATION = ["Delivery lead", "Engagement manager", "Steering group"];
 
-function Register() {
+// Cards invert on hover: a navy fill spreads from the top-left corner and
+// each piece turns light just after the fill reaches it (`t(1..4)`, nearest
+// first), so nothing is ever light on white. Motion is in custom-software.css.
+const card = "gv-card group relative overflow-hidden rounded-ui-lg border border-[#E2E7EC] bg-white shadow-[0px_10px_28px_rgba(10,58,82,0.06)]";
+const t = (d = 1) => `gv-t gv-d${d}`;
+const badge = (d = 1) => `${t(d)} bg-[#00223D] text-white group-hover:bg-white group-hover:text-[#00223D]`;
+const tint = (d = 1) => `${t(d)} bg-[#F3F6F9] group-hover:bg-white/10`;
+const Fill = () => <span aria-hidden className="gv-fill" />;
+
+function GroupLabel({ n, children, inCard = false }) {
     return (
-        <div className="overflow-hidden rounded-ui-lg border border-[#D3DAE2] bg-white shadow-[0px_10px_28px_rgba(10,58,82,0.10)]">
-            <div className="flex items-center justify-between gap-4 border-b border-[#E2E7EC] bg-[#F8FAFC] px-5 py-3 sm:px-6">
-                <span className="text-sm font-medium text-[#2E3033]">Project register</span>
-                <span className="text-sm text-[#55595E]">Example project: purchase requests</span>
-            </div>
-
-            <div className="px-5 py-5 sm:px-6">
-                <p className="text-sm text-[#55595E]">Milestones</p>
-                <ul className="mt-2 flex flex-col">
-                    {MILESTONES.map((m) => (
-                        <li key={m.id} className="grid grid-cols-[36px_1fr_auto] items-start gap-x-3 gap-y-1 border-t border-[#EEF1F4] py-3.5 first:border-0">
-                            <span className="pt-0.5 text-sm tabular-nums text-[#8A9099]">{m.id}</span>
-                            <div className="flex flex-col gap-0.5">
-                                <span className="font-medium text-[#2E3033]">{m.name}</span>
-                                <span className="text-sm text-[#55595E]">{m.detail}</span>
-                                <span className="mt-1 text-sm text-[#55595E]">
-                                    <span className="text-[#2E3033]">{m.yours}</span> with our <span className="text-[#2E3033]">{m.ours}</span>
-                                </span>
-                            </div>
-                            <span
-                                className={`whitespace-nowrap rounded-[4px] px-2 py-0.5 text-xs font-medium ${m.state === "Signed off" ? "bg-[#E7F4EC] text-[#1C7A4A]" : "bg-[#E8F1FA] text-[#0061AF]"}`}
-                            >
-                                {m.state}
-                            </span>
-                        </li>
-                    ))}
-                </ul>
-            </div>
-
-            <div className="grid grid-cols-1 border-t border-[#E2E7EC] sm:grid-cols-2">
-                <div className="flex flex-col gap-2 px-5 py-5 sm:border-r sm:border-[#E2E7EC] sm:px-6">
-                    <p className="text-sm text-[#55595E]">Change request</p>
-                    <p className="font-medium text-[#2E3033]">
-                        <span className="tabular-nums text-[#8A9099]">CR-07</span> Arabic interface for warehouse teams
-                    </p>
-                    <p className="text-sm leading-[1.5] text-[#55595E]">Sized, agreed by the steering group, scheduled for v1.2 instead of entering Release 1.</p>
-                </div>
-                <div className="flex flex-col gap-2 border-t border-[#E2E7EC] px-5 py-5 sm:border-t-0 sm:px-6">
-                    <p className="text-sm text-[#55595E]">Escalation route</p>
-                    <ol className="flex flex-col gap-1.5">
-                        {ESCALATION.map((e, i) => (
-                            <li key={e} className="flex items-center gap-2 text-[#2E3033]">
-                                <span className="w-4 text-sm tabular-nums text-[#8A9099]">{i + 1}</span>
-                                {e}
-                            </li>
-                        ))}
-                    </ol>
-                </div>
-            </div>
-        </div>
+        <h3 className={`flex items-start gap-2.5 text-sm font-medium uppercase tracking-[0.04em] text-[#2E3033] ${inCard ? `${t(1)} group-hover:text-white` : ""}`}>
+            <span className={`shrink-0 rounded-[4px] px-2 py-0.5 text-xs tabular-nums tracking-normal ${inCard ? badge(1) : "bg-[#00223D] text-white"}`}>{n}</span>
+            {children}
+        </h3>
     );
 }
 
-const PRINCIPLES = [
-    { name: "Owners on both sides", text: "Every milestone has someone from your team and someone from ours who signs it off." },
-    { name: "Change goes through control", text: "New requests are sized and agreed before they touch the build, so scope moves on purpose." },
-    { name: "Nothing stalls quietly", text: "Risks and blockers follow a known route, and the documentation is part of the handover." },
-];
+function Rise({ i = 0, className = "", children }) {
+    const reduce = useReducedMotion();
+    return (
+        <motion.div
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, ease, delay: i * 0.1 }}
+            className={className}
+        >
+            {children}
+        </motion.div>
+    );
+}
+
+// Lights `count` items one by one once started; all lit at the end.
+function useStepIn(count, gap = 280) {
+    const reduce = useReducedMotion();
+    const [lit, setLit] = useState(0);
+    const [seen, setSeen] = useState(false);
+    useEffect(() => {
+        if (!seen) return undefined;
+        if (reduce) {
+            setLit(count);
+            return undefined;
+        }
+        const timers = Array.from({ length: count }, (_, i) => setTimeout(() => setLit(i + 1), 250 + i * gap));
+        return () => timers.forEach(clearTimeout);
+    }, [seen, count, gap, reduce]);
+    return [lit, () => setSeen(true)];
+}
+
+function Milestone({ m, i }) {
+    return (
+        <Rise i={i} className="relative w-full">
+            {/* Link to the next milestone, drawn after the cards land. */}
+            {i < MILESTONES.length - 1 && (
+                <motion.span
+                    aria-hidden
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, ease, delay: 0.5 + i * 0.15 }}
+                    className="absolute -right-5 top-[46px] hidden h-px w-5 origin-left bg-[#C9CFD6] md:block"
+                />
+            )}
+            <div className={`${card} flex h-full flex-col gap-6 p-5 sm:p-6`}>
+                <Fill />
+                <div className="flex items-start justify-between gap-4">
+                    <span className={`grid size-11 place-items-center rounded-ui-sm text-sm font-medium ${badge(1)}`}>{m.id}</span>
+                    <span className={`rounded-[4px] bg-[#E7F4EC] px-2 py-0.5 text-xs font-medium text-[#1C7A4A] ${t(3)} group-hover:bg-white/15 group-hover:text-white`}>
+                        {m.state}
+                    </span>
+                </div>
+                <h4 className={`text-xl font-medium text-[#2E3033] ${t(2)} group-hover:text-white`}>{m.name}</h4>
+                <dl className={`mt-auto grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-ui-sm px-4 py-3 text-sm ${tint(2)}`}>
+                    <dt className={`text-[#55595E] ${t(2)} group-hover:text-white/70`}>Client</dt>
+                    <dd className={`text-right font-medium text-[#2E3033] ${t(3)} group-hover:text-white`}>{m.client}</dd>
+                    <dt className={`text-[#55595E] ${t(3)} group-hover:text-white/70`}>Ascendus</dt>
+                    <dd className={`text-right font-medium text-[#0061AF] ${t(4)} group-hover:text-white`}>{m.ours}</dd>
+                </dl>
+            </div>
+        </Rise>
+    );
+}
+
+// One numbered row of a lit-in-order list (change steps, escalation route).
+const step = (d) => `${t(d)} flex min-h-11 items-center rounded-ui-sm bg-[#F3F6F9] px-2.5 py-2 text-[#2E3033] group-hover:bg-white/10 group-hover:text-white`;
+
+function ChangeControl() {
+    const [lit, start] = useStepIn(CHANGE_STEPS.length);
+    return (
+        <Rise className="h-full">
+            <motion.div onViewportEnter={start} viewport={{ once: true, margin: "-80px" }} className={`${card} flex h-full flex-col gap-6 p-5 sm:p-7`}>
+                <Fill />
+                <GroupLabel n="02" inCard>Change goes through control</GroupLabel>
+                <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {CHANGE_STEPS.map((name, i) => (
+                        <li key={name} className={`${step(i + 1)} gap-2 text-sm font-medium ${i < lit ? "" : "opacity-40"}`}>
+                            <span className={`grid size-6 shrink-0 place-items-center rounded-full text-xs ${badge(i + 1)}`}>{i + 1}</span>
+                            {name}
+                            {i < CHANGE_STEPS.length - 1 && (
+                                <ChevronRight aria-hidden strokeWidth={1.75} className={`ml-auto hidden size-4 text-[#A4A9B0] sm:block ${t(i + 1)} group-hover:text-white/60`} />
+                            )}
+                        </li>
+                    ))}
+                </ol>
+                <p className={`mt-auto text-sm text-[#55595E] lg:pt-6 ${t(2)} group-hover:text-white/80`}>Example: Arabic interface request moved to v1.2.</p>
+            </motion.div>
+        </Rise>
+    );
+}
+
+function Escalation() {
+    const [lit, start] = useStepIn(ESCALATION.length);
+    return (
+        <Rise i={1} className="h-full">
+            <motion.div onViewportEnter={start} viewport={{ once: true, margin: "-80px" }} className={`${card} flex h-full flex-col gap-6 p-5 sm:p-7`}>
+                <Fill />
+                <GroupLabel n="03" inCard>Nothing stalls quietly</GroupLabel>
+                <ol className="flex flex-col gap-2">
+                    {ESCALATION.map((name, i) => (
+                        <li key={name} className={`${step(i + 1)} gap-3 ${i < lit ? "" : "opacity-40"}`}>
+                            <span className={`grid size-6 shrink-0 place-items-center rounded-[4px] text-xs font-medium ${badge(i + 1)}`}>{i + 1}</span>
+                            {name}
+                        </li>
+                    ))}
+                </ol>
+            </motion.div>
+        </Rise>
+    );
+}
 
 export function Governance() {
     return (
         <section className={`w-full bg-[#F3F6F9] ${pad} py-16 sm:py-20`}>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-                <div className="flex flex-col gap-8 lg:col-span-5">
-                    <div className="flex flex-col gap-3">
-                        <Heading accent="keeps the build accountable">Governance that </Heading>
-                        <Lead>
-                            Proportionate to the engagement and agreed before work starts: milestones, responsibilities,
-                            escalation, testing and acceptance criteria.
-                        </Lead>
-                    </div>
-                    <ul className="flex flex-col border-t border-[#C9CFD6]">
-                        {PRINCIPLES.map((p) => (
-                            <li key={p.name} className="flex flex-col gap-1 border-b border-[#C9CFD6] py-4">
-                                <h3 className="text-lg font-medium text-[#2E3033]">{p.name}</h3>
-                                <p className="text-base font-light leading-[1.5] text-[#55595E]">{p.text}</p>
+            <div className="flex flex-col gap-10 sm:gap-14">
+                <div className="flex flex-col gap-3">
+                    <Heading accent="keeps the build accountable">Governance that </Heading>
+                    <Lead className="max-w-[767px]">Agreed before work starts.</Lead>
+                </div>
+
+                <div className="flex flex-col gap-5">
+                    <GroupLabel n="01">Owners on both sides</GroupLabel>
+                    <ol className="grid grid-cols-1 gap-5 md:grid-cols-3">
+                        {MILESTONES.map((m, i) => (
+                            <li key={m.id} className="flex">
+                                <Milestone m={m} i={i} />
                             </li>
                         ))}
-                    </ul>
+                    </ol>
+                    <p className="text-sm text-[#55595E]">Example project: purchase requests</p>
                 </div>
-                <div className="lg:col-span-7 lg:pt-2">
-                    <Register />
+
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                    <ChangeControl />
+                    <Escalation />
                 </div>
             </div>
         </section>
