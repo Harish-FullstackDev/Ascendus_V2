@@ -212,9 +212,28 @@ export function Outcomes({ title, lead, rows, bg }) {
 
 /* -------------------------------------------------------- technologies -- */
 
-// `groups`: { name, text, items[] }. Each platform is a plain name tile: no
-// vendor logos, which would read as partner badges we have not been granted.
-export function Technologies({ title, lead, groups, footnote, bg }) {
+// `groups`: { name, text, items[] }. `logos` (optional): { [item name]:
+// "/path.svg" } adds the product mark inside its name tile. Keep the footnote
+// saying the names and logos imply no partnership, so they never read as
+// partner badges. Tags with a logo come first, each set in its data order.
+export const withLogosFirst = (items, logos = {}) => [...items.filter((n) => logos[n]), ...items.filter((n) => !logos[n])];
+
+// A group's optional `rows` (e.g. [3, 2]) breaks its tags into lines of that
+// many tags; any left over go on a last line. Without it, one wrapping line.
+const toRows = (items, rows) => {
+    if (!rows) return [items];
+    const out = [];
+    let start = 0;
+    for (const count of rows) {
+        if (start >= items.length) break;
+        out.push(items.slice(start, start + count));
+        start += count;
+    }
+    if (start < items.length) out.push(items.slice(start));
+    return out;
+};
+
+export function Technologies({ title, lead, groups, footnote, logos = {}, bg }) {
     return (
         <section className={`w-full ${bg} ${pad} ${sectionY}`}>
             <div className="flex flex-col gap-10 sm:gap-14">
@@ -223,7 +242,7 @@ export function Technologies({ title, lead, groups, footnote, bg }) {
                     {groups.map((group) => {
                         const Icon = ICONS[group.icon];
                         return (
-                            <div key={group.name} className="flex flex-col gap-5 rounded-ui-lg border border-[#C9CFD6] bg-white p-6 sm:p-8">
+                            <div key={group.name} className="flex flex-col gap-5 rounded-ui-lg border border-[#C9CFD6] bg-white p-6">
                                 <div className="flex items-start gap-4">
                                     <span className="flex size-11 shrink-0 items-center justify-center rounded-ui-sm bg-[#E8F1FA]">
                                         <Icon aria-hidden strokeWidth={1.5} className="size-6 text-[#0061AF]" />
@@ -233,13 +252,20 @@ export function Technologies({ title, lead, groups, footnote, bg }) {
                                         <p className="text-base font-light leading-[1.5] text-[#55595E]">{group.text}</p>
                                     </div>
                                 </div>
-                                <ul className="flex flex-wrap gap-2">
-                                    {group.items.map((name) => (
-                                        <li key={name} className="rounded-ui-sm border border-[#D5DBE1] bg-[#F7FAFC] px-3 py-2 text-sm text-[#2E3033]">
-                                            {name}
-                                        </li>
+                                <div className="flex flex-col gap-2">
+                                    {toRows(withLogosFirst(group.items, logos), group.rows).map((row) => (
+                                        <ul key={row.join("|")} className="flex flex-wrap gap-2">
+                                            {row.map((name) => (
+                                                <li key={name} className="flex items-center gap-2 whitespace-nowrap rounded-ui-sm border border-[#D5DBE1] bg-white px-2.5 py-2 text-[13px] text-[#2E3033]">
+                                                    {logos[name] && (
+                                                        <Image src={logos[name]} alt="" width={20} height={20} unoptimized className="h-5 w-auto max-w-[72px] shrink-0 object-contain" />
+                                                    )}
+                                                    {name}
+                                                </li>
+                                            ))}
+                                        </ul>
                                     ))}
-                                </ul>
+                                </div>
                             </div>
                         );
                     })}

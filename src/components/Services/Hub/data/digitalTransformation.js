@@ -183,12 +183,20 @@ export const hub = {
         title: { text: "Platforms and practices ", accent: "behind the work" },
         lead: "Grouped by the job they do. We choose tools to fit your landscape rather than bring a fixed stack.",
         groups: [
-            { icon: "workflow", name: "Process and automation", text: "Mapping and automating how work moves.", items: ["Process mapping (BPMN)", "Power Automate", "RPA platforms", "Workflow engines"] },
-            { icon: "chart", name: "Data and AI", text: "Turning data into decisions.", items: ["Power BI", "SAP Analytics Cloud", "Microsoft Fabric", "Azure AI services", "Data quality tooling"] },
-            { icon: "shield", name: "Security and infrastructure", text: "Keeping operations protected and available.", items: ["Identity and access management", "Endpoint management", "Backup and recovery", "Network monitoring"] },
-            { icon: "headset", name: "Service management", text: "Running technology day to day.", items: ["ITIL-aligned processes", "Service desk tooling", "Monitoring and alerting", "Service reporting"] },
+            // `rows`: how many tags sit on each line (logo tags first).
+            { icon: "workflow", name: "Process and automation", text: "Mapping and automating how work moves.", items: ["Process mapping (BPMN)", "Power Automate", "RPA platforms", "Workflow engines"], rows: [4] },
+            { icon: "chart", name: "Data and AI", text: "Turning data into decisions.", items: ["Power BI", "SAP Analytics Cloud", "Microsoft Fabric", "Azure AI services", "Data quality tooling"], rows: [3, 2] },
+            { icon: "shield", name: "Security and infrastructure", text: "Keeping operations protected and available.", items: ["Identity and access management", "Endpoint management", "Backup and recovery", "Network monitoring"], rows: [2, 2] },
+            { icon: "headset", name: "Service management", text: "Running technology day to day.", items: ["ITIL-aligned processes", "Service desk tooling", "Monitoring and alerting", "Service reporting"], rows: [2, 2] },
         ],
-        footnote: "Names describe platforms and practices we work with. They do not imply a vendor partnership, accreditation or certification.",
+        footnote: "Names and logos describe platforms and practices we work with. They do not imply a vendor partnership, accreditation or certification. Logos are trademarks of their owners.",
+        // Logo for each named product, served from public/logos/tech.
+        logos: {
+            "Power Automate": "/logos/tech/power-automate.svg",
+            "Power BI": "/logos/tech/power-bi.svg",
+            "Microsoft Fabric": "/logos/tech/fabric.svg",
+            "Azure AI services": "/logos/tech/azure-ai-services.svg",
+        },
     },
 
     industries: {

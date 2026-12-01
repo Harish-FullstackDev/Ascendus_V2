@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, ClipboardCheck } from "lucide-react";
 import { AGREED, BENEFITS, INDUSTRIES, LAYERS, ROUTE, SERVICES } from "./data";
 import { Heading, Lead, ServiceChips, ease, pad, sectionY } from "./Sections";
+import useAutoCycle from "@/components/Services/Hub/useAutoCycle";
 
 function SplitHeader({ title, accent, lead }) {
     return (
@@ -265,9 +266,13 @@ const PHASES = ["Plan", "Build", "Run"];
 
 // The delivery approach as one route of eight stops in three phases. The
 // selected stop's description sits under the route; the card on the right
-// lists what is agreed before any build starts.
+// lists what is agreed before any build starts. While on screen the route
+// moves to the next stop every ROUTE_STEP_MS, the line to the next stop
+// filling as the timer; hovering or focusing it pauses (see useAutoCycle).
+const ROUTE_STEP_MS = 4500;
+
 export function DeliveryRoute({ bg }) {
-    const [active, setActive] = useState(0);
+    const { active, setActive, playing, bind } = useAutoCycle(ROUTE.length, ROUTE_STEP_MS);
     const stop = ROUTE[active];
 
     return (
@@ -279,7 +284,7 @@ export function DeliveryRoute({ bg }) {
                     lead="Every SAP engagement follows the same route: discovery, roadmap, architecture, implementation, testing, cutover, adoption and support. Select a stop to see what happens there."
                 />
 
-                <div className="flex flex-col gap-8">
+                <div {...bind} className="flex flex-col gap-8">
                     <div className="flex flex-col gap-6">
                         {/* Desktop route */}
                         <div className="hidden grid-cols-8 gap-0 md:grid">
@@ -299,7 +304,17 @@ export function DeliveryRoute({ bg }) {
                                 return (
                                     <li key={r.name} className="relative flex flex-col items-start md:items-center">
                                         {i < ROUTE.length - 1 && (
-                                            <span aria-hidden className={`absolute left-1/2 top-5 hidden h-[2px] w-full transition-colors duration-300 md:block ${passed ? "bg-[#0061AF]" : "bg-[#D5DBE1]"}`} />
+                                            <span aria-hidden className={`absolute left-1/2 top-5 hidden h-[2px] w-full overflow-hidden transition-colors duration-300 md:block ${passed ? "bg-[#0061AF]" : "bg-[#D5DBE1]"}`}>
+                                                {isActive && playing && (
+                                                    <motion.span
+                                                        key={active}
+                                                        initial={{ scaleX: 0 }}
+                                                        animate={{ scaleX: 1 }}
+                                                        transition={{ duration: ROUTE_STEP_MS / 1000, ease: "linear" }}
+                                                        className="absolute inset-0 origin-left bg-[#0061AF]"
+                                                    />
+                                                )}
+                                            </span>
                                         )}
                                         <button
                                             type="button"

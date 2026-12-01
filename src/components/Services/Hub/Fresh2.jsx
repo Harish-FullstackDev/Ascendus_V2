@@ -6,7 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, RotateCcw } from "lucide-react";
 import { ICONS } from "./icons";
-import { Heading, Lead, pad } from "./Sections";
+import { Heading, Lead, pad, withLogosFirst } from "./Sections";
 import { SplitHeader } from "./Fresh";
 import useAutoCycle from "./useAutoCycle";
 
@@ -137,7 +137,7 @@ export function TechTabs({ title, lead, groups, footnote, logos = {}, bg }) {
                                     <p className="text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">{group.text}</p>
                                 </div>
                                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-8">
-                                    {group.items.map((name, i) => (
+                                    {withLogosFirst(group.items, logos).map((name, i) => (
                                         <motion.li
                                             key={name}
                                             initial={{ opacity: 0, scale: 0.96 }}
@@ -182,6 +182,7 @@ export function OutcomeTabs({ title, lead, rows, bg }) {
                                 role="tab"
                                 aria-selected={i === active}
                                 onClick={() => setActive(i)}
+                                onMouseEnter={() => setActive(i)}
                                 className={`relative -mb-px min-h-12 px-4 text-base transition-colors duration-300 ${i === active ? "font-medium text-[#0061AF]" : "text-[#55595E] hover:text-[#2E3033]"}`}
                             >
                                 {r.area}

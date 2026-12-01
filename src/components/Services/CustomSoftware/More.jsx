@@ -3,109 +3,55 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, BadgeCheck, Cable, Check, ClipboardList, DraftingCompass, MonitorSmartphone, Rocket } from "lucide-react";
 import { Heading, Lead } from "./Sections";
+import useAutoCycle from "@/components/Services/Hub/useAutoCycle";
 
 const pad = "px-8 sm:px-[64px]";
 const ease = [0.16, 1, 0.3, 1];
 
 // ---------------------------------------------------------------------------
-// 4. What the work covers, as one project's log. The seven playbook
-// capabilities in the order a build meets them, grouped by phase, each with
-// the artefact it leaves behind on the example project.
+// 4. What the work covers: six capabilities from requirements to maintenance,
+// in the ruled three-column grid used by the SAP overview's "Where an ageing
+// ERP holds the business back" section (two columns on tablets, one on phones).
 // ---------------------------------------------------------------------------
 
-const LOG = [
-    {
-        phase: "Discovery",
-        name: "Requirements",
-        text: "User stories and acceptance criteria written with the people who do the work, numbered so every later decision traces back.",
-        artefact: "REQ-014  Above SAR 50,000 needs GM approval",
-    },
-    {
-        phase: "Discovery",
-        name: "Architecture",
-        text: "A structure sized to the problem: what runs where, how data moves, and how the application grows without a rewrite.",
-        artefact: "Web app  →  API layer  →  SAP connector",
-    },
-    {
-        phase: "Build",
-        name: "Web applications",
-        text: "Browser-based applications that work on a desktop in the office and a phone on the warehouse floor.",
-        artefact: "/requests   /approvals   /reports",
-    },
-    {
-        phase: "Build",
-        name: "API integration",
-        text: "Connections to SAP and the other systems you run, so data is entered once and nobody re-keys it.",
-        artefact: "POST /purchase-orders  →  201 Created",
-    },
-    {
-        phase: "Build",
-        name: "Testing",
-        text: "Automated checks on every change, then user acceptance testing against the criteria agreed at the start.",
-        artefact: "UAT  REQ-001 to REQ-031 accepted",
-    },
-    {
-        phase: "Release",
-        name: "Deployment",
-        text: "Releases planned with your IT team: environments, cutover, a tested way back, and the first days of use.",
-        artefact: "Cutover plan signed  ·  rollback rehearsed",
-    },
-    {
-        phase: "Run",
-        name: "Maintenance",
-        text: "Fixes, updates and small improvements after go-live, so the software keeps fitting the process as it changes.",
-        artefact: "Support hours and response times agreed",
-    },
+const CAPABILITIES = [
+    { icon: ClipboardList, name: "Requirements", text: "User stories and acceptance criteria written with the people who do the work." },
+    { icon: DraftingCompass, name: "Architecture", text: "A structure sized to the problem: what runs where, how data moves, and how it grows." },
+    { icon: MonitorSmartphone, name: "Web applications", text: "Browser-based applications that work on desktop and mobile for warehouse or office teams." },
+    { icon: Cable, name: "API integration", text: "Connections to SAP and external systems so data is entered once and nobody re-keys it." },
+    { icon: BadgeCheck, name: "Testing", text: "Automated checks on every change, then user acceptance testing against the criteria." },
+    { icon: Rocket, name: "Deployment & maintenance", text: "Releases planned with your IT team: environments, cutover, rollback, and SLA support." },
 ];
 
 export function BuildLog() {
     return (
         <section className={`w-full bg-[#F3F6F9] ${pad} py-16 sm:py-20`}>
-            <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3">
-                    <Heading accent="the running application" className="max-w-[600px]">
-                        Everything between the idea and{" "}
-                    </Heading>
+            <div className="flex flex-col gap-10 sm:gap-14">
+                <div className="flex flex-col gap-4">
+                    <Heading accent="the running application">Everything between the idea and </Heading>
                     <Lead className="max-w-[767px]">
                         Requirements, architecture, web applications, API integration, testing, deployment and
                         maintenance, from one team. Each leaves something behind you can check.
                     </Lead>
                 </div>
 
-                <div className="flex flex-col gap-2">
-                <p className="text-sm font-medium text-[#2E3033]">Example project: purchase requests</p>
-                <ol className="relative flex flex-col">
-                    {/* The project line the entries hang from */}
-                    <span aria-hidden className="absolute bottom-10 left-[7px] top-10 w-px bg-[#C9CFD6] lg:left-[135px]" />
-                    {LOG.map((row, i) => {
-                        const firstOfPhase = i === 0 || LOG[i - 1].phase !== row.phase;
+                <ul className="grid grid-cols-1 border-t border-[#C9CFD6] sm:grid-cols-2 lg:grid-cols-3">
+                    {CAPABILITIES.map((item, index) => {
+                        const Icon = item.icon;
                         return (
                             <li
-                                key={row.name}
-                                className={`group relative grid grid-cols-[16px_1fr] gap-x-6 gap-y-2 py-6 lg:grid-cols-[104px_16px_220px_1fr_minmax(0,360px)] lg:items-baseline lg:gap-x-6 ${firstOfPhase && i > 0 ? "border-t border-[#C9CFD6]" : ""}`}
+                                key={item.name}
+                                className={`group flex flex-col gap-4 border-b border-[#C9CFD6] py-8 sm:py-10 sm:pr-10 ${index % 3 !== 0 ? "lg:border-l lg:pl-10" : ""} ${index % 2 === 1 ? "sm:max-lg:border-l sm:max-lg:pl-10" : ""}`}
                             >
-                                <span className="hidden text-sm text-[#55595E] lg:block">{firstOfPhase ? row.phase : ""}</span>
-                                <span
-                                    aria-hidden
-                                    className="relative z-10 mt-1.5 size-[15px] self-start rounded-full border-2 border-[#2D8EC5] bg-[#F3F6F9] transition-colors duration-300 group-hover:bg-[#2D8EC5] lg:mt-0 lg:self-center"
-                                />
-                                <div className="flex flex-col gap-2 lg:contents">
-                                    <h3 className="text-lg font-medium text-[#2E3033] transition-colors duration-300 group-hover:text-[#0061AF] sm:text-xl">
-                                        {row.name}
-                                        {firstOfPhase && <span className="ml-2 text-sm font-normal text-[#8A9099] lg:hidden">{row.phase}</span>}
-                                    </h3>
-                                    <p className="text-base font-light leading-[1.5] text-[#55595E]">{row.text}</p>
-                                    <code className="w-fit rounded-[4px] border border-[#D3DAE2] bg-white px-3 py-1.5 font-mono text-[13px] leading-snug text-[#1C5F85] transition-colors duration-300 group-hover:border-[#2D8EC5] lg:justify-self-end">
-                                        {row.artefact}
-                                    </code>
-                                </div>
+                                <Icon aria-hidden strokeWidth={1.25} className="size-8 text-[#2D8EC5] transition-transform duration-300 group-hover:-translate-y-0.5 sm:size-10" />
+                                <h3 className="text-xl font-medium text-[#2E3033] sm:text-2xl">{item.name}</h3>
+                                <p className="text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">{item.text}</p>
                             </li>
                         );
                     })}
-                </ol>
-                </div>
+                </ul>
             </div>
         </section>
     );
@@ -341,9 +287,16 @@ const RELEASES = [
     { v: "2.0", when: "Next phase", what: "A supplier portal for quotes and delivery dates.", why: "Planned in the blueprint as a later release." },
 ];
 
+// While on screen it steps to the next release every RELEASE_STEP_MS; the line
+// grows towards the next release as the timer and pauses on hover or focus
+// (see useAutoCycle).
+const RELEASE_STEP_MS = 4500;
+const lineAt = (i) => (i / (RELEASES.length - 1)) * 75 + 2;
+
 export function Releases() {
-    const [sel, setSel] = useState(0);
+    const { active: sel, setActive: setSel, playing, bind } = useAutoCycle(RELEASES.length, RELEASE_STEP_MS);
     const r = RELEASES[sel];
+    const growing = playing && sel < RELEASES.length - 1;
     return (
         <section className={`w-full bg-white ${pad} py-16 sm:py-20`}>
             <div className="flex flex-col gap-10 sm:gap-14">
@@ -357,14 +310,18 @@ export function Releases() {
                     </Lead>
                 </div>
 
-                <div className="flex flex-col gap-8">
+                <div {...bind} className="flex flex-col gap-8">
                     <p className="text-sm font-medium text-[#2E3033]">Example: the purchase request app after go-live</p>
                     <div role="tablist" aria-label="Releases" className="relative grid grid-cols-2 gap-y-6 sm:grid-cols-4">
                         <span aria-hidden className="absolute left-0 right-0 top-[11px] hidden h-px bg-[#C9CFD6] sm:block" />
                         <span
                             aria-hidden
                             className="absolute left-0 top-[11px] hidden h-px bg-[#2D8EC5] transition-[width] duration-700 ease-[cubic-bezier(.16,1,.3,1)] sm:block"
-                            style={{ width: `${(sel / (RELEASES.length - 1)) * 75 + 2}%` }}
+                            style={
+                                growing
+                                    ? { width: `${lineAt(sel + 1)}%`, transitionDuration: `${RELEASE_STEP_MS}ms`, transitionTimingFunction: "linear" }
+                                    : { width: `${lineAt(sel)}%` }
+                            }
                         />
                         {RELEASES.map((rel, i) => {
                             const on = i === sel;

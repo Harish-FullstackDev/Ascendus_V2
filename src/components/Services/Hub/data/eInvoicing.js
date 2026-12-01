@@ -229,7 +229,15 @@ export const hub = {
             { icon: "code", name: "Formats and validation", text: "How the invoice is structured and checked.", items: ["Structured XML (UBL)", "QR codes on simplified invoices", "Validation rule sets", "Digital signatures"] },
             { icon: "network", name: "Integration", text: "How systems and providers connect.", items: ["SAP Integration Suite", "REST APIs", "Middleware", "Accredited service providers"] },
         ],
-        footnote: "Platform names describe systems we work with. They do not imply a partnership, accreditation or certification.",
+        footnote: "Platform names and logos describe systems and frameworks we work with. They do not imply a partnership, accreditation or certification, or endorsement by any tax authority. Logos are trademarks of their owners.",
+        // Logo for each item, served from public/logos/tech.
+        logos: {
+            "SAP ECC": "/logos/tech/sap-ecc.svg",
+            "Oracle ERP": "/logos/tech/oracle.svg",
+            "ZATCA e-invoicing (FATOORA)": "/logos/tech/zatca.svg",
+            "UAE e-invoicing": "/logos/tech/fta-uae.png",
+            "SAP Integration Suite": "/logos/tech/sap-integration-suite.svg",
+        },
     },
 
     industries: {

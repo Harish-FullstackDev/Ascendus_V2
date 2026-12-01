@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { KeyRound, Play, RotateCcw, ScrollText, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Check, ChevronRight, KeyRound, ScrollText, ShieldCheck } from "lucide-react";
+import useAutoCycle from "@/components/Services/Hub/useAutoCycle";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import buildPhoto from "@/assets/Services/SapTm/hero.webp";
 import teamPhoto from "@/assets/Careers/collaborative-teams.webp";
@@ -161,50 +162,37 @@ export function TenantConsole() {
 }
 
 // ---------------------------------------------------------------------------
-// 6. Continuous releases. One release travels the pipeline and reaches
-// customers in waves behind a feature flag. The visitor can make it fail at
-// the first wave and watch it roll back before most customers see it.
+// 6. Continuous releases. One release in two parts: it first passes the
+// quality gates (automated tests, then staging), and only then reaches
+// customers in waves behind a feature flag (2, then 10, then all 40). Plays by
+// itself while on screen and loops; pauses on hover or focus (useAutoCycle).
+// Reduced motion shows the finished state.
 // ---------------------------------------------------------------------------
 
-const STAGES = ["Code merged", "Automated tests", "Staging", "First 2 customers", "First 10", "All 40 customers"];
-const WAVE = [0, 0, 0, 2, 10, 40];
 const TOTAL = 40;
+const GATES = [
+    { name: "Automated tests", note: "Unit and regression pass" },
+    { name: "Staging", note: "Pre-production mirror validated" },
+];
+const WAVES = [
+    { pct: "5%", cohort: "First 2 customers", active: 2 },
+    { pct: "25%", cohort: "First 10", active: 10 },
+    { pct: "100%", cohort: "All 40", active: 40 },
+];
+// Timeline: 0 nothing yet, 1 tests pass, 2 staging passes, 3-5 waves 1-3,
+// 6 hold on the finished release before it starts again.
+const STEPS = 7;
+const RELEASE_STEP_MS = 1600;
 
 export function Releases() {
-    const [stage, setStage] = useState(-1);
-    const [state, setState] = useState("idle"); // idle | running | done | rolledback
-    const [fail, setFail] = useState(false);
-    const timer = useRef(null);
-
-    useEffect(() => () => clearTimeout(timer.current), []);
-
-    useEffect(() => {
-        if (state !== "running") return undefined;
-        if (fail && stage === 3) {
-            timer.current = setTimeout(() => setState("rolledback"), 1100);
-            return () => clearTimeout(timer.current);
-        }
-        if (stage >= STAGES.length - 1) {
-            timer.current = setTimeout(() => setState("done"), 700);
-            return () => clearTimeout(timer.current);
-        }
-        timer.current = setTimeout(() => setStage((s) => s + 1), stage < 0 ? 100 : 850);
-        return () => clearTimeout(timer.current);
-    }, [state, stage, fail]);
-
-    const run = () => {
-        clearTimeout(timer.current);
-        setStage(-1);
-        setState("running");
-    };
-
-    const reached = state === "rolledback" ? 0 : WAVE[Math.max(0, stage)] ?? 0;
-    const message = {
-        idle: "Press the button to follow one release from merge to every customer.",
-        running: stage >= 0 ? `${STAGES[stage]}…` : "Starting…",
-        done: "Released to all 40 customers. Use of the new feature is now tracked customer by customer.",
-        rolledback: "Errors rose for the first 2 customers, so the flag was switched off. The other 38 never saw the change.",
-    }[state];
+    const reduce = useReducedMotion();
+    const { active, bind } = useAutoCycle(STEPS, RELEASE_STEP_MS);
+    const step = reduce ? STEPS - 1 : active;
+    const gatesPassed = Math.min(step, GATES.length);
+    const verified = gatesPassed === GATES.length;
+    const waveIndex = step >= 3 ? Math.min(step - 3, WAVES.length - 1) : -1;
+    const wave = waveIndex >= 0 ? WAVES[waveIndex] : null;
+    const reached = wave ? wave.active : 0;
 
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
@@ -213,81 +201,112 @@ export function Releases() {
                     <Heading accent="without surprising customers" className="max-w-[600px]">
                         Continuous releases{" "}
                     </Heading>
-                    <Lead className="max-w-[767px]">
-                        Release-process gaps turn every update into a risk. Automated tests, staging and feature flags let
-                        a SaaS product ship often and to a few customers first.
-                    </Lead>
+                    <Lead className="max-w-[767px]">Tests, staging and feature flags let a SaaS product ship often, to a few customers first.</Lead>
                 </div>
 
-                <div className={`flex flex-col gap-8 rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-8 ${shadow}`}>
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                        <ExampleLabel>Example: one release of the supplier onboarding platform</ExampleLabel>
-                        <div className="flex flex-wrap items-center gap-4">
-                            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-[#55595E]">
-                                <input type="checkbox" checked={fail} onChange={(e) => setFail(e.target.checked)} className="size-4 accent-[#0061AF]" />
-                                Make it fail at the first wave
-                            </label>
-                            <button
-                                type="button"
-                                onClick={run}
-                                disabled={state === "running"}
-                                className="inline-flex min-h-11 items-center gap-2 rounded-ui-sm bg-[#0061AF] px-5 text-white transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#004174] active:scale-[0.98] disabled:opacity-60"
-                            >
-                                {state === "idle" ? <Play aria-hidden className="size-4" /> : <RotateCcw aria-hidden className="size-4" />}
-                                {state === "idle" ? "Ship a release" : "Ship again"}
-                            </button>
-                        </div>
+                <div {...bind} className={`flex flex-col rounded-ui-lg border border-[#D3DAE2] bg-white ${shadow}`}>
+                    <p className="sr-only">
+                        A release first passes automated tests and staging. It then reaches 2 of 40 customers, then 10, then all 40. If a check fails at any wave, the release stops there.
+                    </p>
+                    <div className="flex flex-col gap-2 border-b border-[#E2E7EC] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6">
+                        <ExampleLabel>Example: one release of a supplier onboarding platform</ExampleLabel>
+                        <p className="text-sm text-[#55595E]">Target cohort: {TOTAL} active enterprise customers</p>
                     </div>
 
-                    {/* Pipeline */}
-                    <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-0">
-                        {STAGES.map((s, i) => {
-                            const stopped = state === "rolledback" && i === 3;
-                            const done = state !== "idle" && (i < stage || (state === "done" && i <= stage)) && !(state === "rolledback" && i >= 3);
-                            const now = state === "running" && i === stage;
-                            return (
-                                <li key={s} className="relative flex flex-col gap-2 lg:pr-3">
-                                    <div className="flex items-center">
-                                        <span
-                                            aria-hidden
-                                            className={`grid size-7 shrink-0 place-items-center rounded-[6px] border-2 text-xs tabular-nums transition-colors duration-300 ${stopped ? "border-[#B26A00] bg-[#B26A00] text-white" : done ? "border-[#2D8EC5] bg-[#2D8EC5] text-white" : now ? "border-[#2D8EC5] bg-white text-[#2D8EC5]" : "border-[#C9CFD6] bg-white text-[#8A9099]"}`}
-                                        >
-                                            {i + 1}
-                                        </span>
-                                        {i < STAGES.length - 1 && (
-                                            <span aria-hidden className="relative ml-2 hidden h-px flex-1 bg-[#E2E7EC] lg:block">
-                                                <span className={`absolute inset-y-0 left-0 bg-[#2D8EC5] transition-[width] duration-700 ease-out ${done ? "w-full" : "w-0"}`} />
-                                            </span>
-                                        )}
-                                    </div>
-                                    <span className={`text-sm leading-snug ${now || done ? "text-[#2E3033]" : "text-[#8A9099]"} ${stopped ? "text-[#8A5300]" : ""}`}>{s}</span>
-                                </li>
-                            );
-                        })}
-                    </ol>
-
-                    <div className="grid grid-cols-1 gap-8 border-t border-[#E2E7EC] pt-6 lg:grid-cols-12">
-                        <div className="lg:col-span-7">
-                            <p className="mb-3 text-sm text-[#55595E]">Customers on the new version: <span className="tabular-nums text-[#2E3033]">{reached} of {TOTAL}</span></p>
-                            <div aria-hidden className="grid max-w-[480px] grid-cols-10 gap-1.5 sm:gap-2">
-                                {Array.from({ length: TOTAL }, (_, i) => {
-                                    const on = i < reached;
-                                    const bad = state === "rolledback" && i < 2;
-                                    return (
-                                        <span
-                                            key={i}
-                                            className={`aspect-square rounded-[4px] transition-colors duration-500 ${bad ? "bg-[#F2D6AE]" : on ? "bg-[#0061AF]" : "bg-[#E2E7EC]"}`}
-                                            style={{ transitionDelay: on ? `${(i % 10) * 30}ms` : "0ms" }}
+                    <div aria-hidden className="grid grid-cols-1 items-center gap-4 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-6">
+                        {/* Part 1: quality gates */}
+                        <div className="flex flex-col gap-8 rounded-ui-md bg-[#F3F6F9] p-5 sm:p-6">
+                            <div className="flex items-center justify-between gap-3">
+                                <p className="text-sm font-medium text-[#55595E]">Part 1: Quality gates</p>
+                                <Tag tone={verified ? "green" : "grey"} className="transition-colors duration-300">{verified ? "100% verified" : "Checking"}</Tag>
+                            </div>
+                            <div className="relative grid grid-cols-2 gap-4">
+                                {/* The line runs edge to edge through both gates, as in the reference.
+                                    The stub into Automated tests fills as it passes; the stretch to
+                                    Staging runs the whole way over one step, arriving as Staging
+                                    turns green; the stub out fills once Staging passes. */}
+                                <span className="absolute inset-x-0 top-5 h-[2px] bg-[#D5DBE1]">
+                                    <span className="absolute inset-y-0 left-0 w-1/4 overflow-hidden">
+                                        <span className={`absolute inset-y-0 left-0 bg-[#1C7A4A] transition-[width] duration-300 ease-out ${gatesPassed >= 1 ? "w-full" : "w-0"}`} />
+                                    </span>
+                                    <span className="absolute inset-y-0 right-0 w-1/4 overflow-hidden">
+                                        <span className={`absolute inset-y-0 left-0 bg-[#1C7A4A] transition-[width] duration-300 ease-out ${gatesPassed >= 2 ? "w-full" : "w-0"}`} />
+                                    </span>
+                                </span>
+                                <span className="absolute left-1/4 right-1/4 top-5 h-[2px]">
+                                    <span
+                                        className={`absolute inset-y-0 left-0 bg-[#1C7A4A] ${gatesPassed >= 1 ? "w-full" : "w-0"}`}
+                                        style={gatesPassed === 1 ? { transition: `width ${RELEASE_STEP_MS}ms linear` } : undefined}
+                                    />
+                                    <span className="absolute left-1/2 top-1/2 grid size-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#D5DBE1] bg-white">
+                                        <ChevronRight
+                                            strokeWidth={2}
+                                            className={`size-3 transition-colors duration-300 ${gatesPassed >= 1 ? "text-[#1C7A4A]" : "text-[#8A9099]"}`}
+                                            style={gatesPassed === 1 ? { transitionDelay: `${RELEASE_STEP_MS / 2}ms` } : undefined}
                                         />
+                                    </span>
+                                </span>
+                                {GATES.map((gate, i) => {
+                                    const done = gatesPassed > i;
+                                    return (
+                                        <div key={gate.name} className="relative flex flex-col items-center gap-3 text-center">
+                                            <span className={`grid size-10 place-items-center rounded-full border-2 transition-[background-color,border-color,transform] duration-500 ${done ? "scale-100 border-[#1C7A4A] bg-[#1C7A4A] text-white" : "scale-95 border-[#C9CFD6] bg-white text-transparent"}`}>
+                                                <Check strokeWidth={2.5} className="size-5" />
+                                            </span>
+                                            <div className="flex flex-col gap-0.5">
+                                                <span className={`text-base font-medium transition-colors duration-300 ${done ? "text-[#2E3033]" : "text-[#8A9099]"}`}>{gate.name}</span>
+                                                <span className="text-sm text-[#55595E]">{gate.note}</span>
+                                            </div>
+                                        </div>
                                     );
                                 })}
                             </div>
                         </div>
-                        <div aria-live="polite" className="flex flex-col justify-center gap-3 lg:col-span-5">
-                            {state === "done" && <Tag tone="green" className="w-fit">Released</Tag>}
-                            {state === "rolledback" && <Tag tone="amber" className="w-fit">Rolled back</Tag>}
-                            <p className="text-lg leading-[1.5] text-[#2E3033]">{message}</p>
+
+                        <span className="mx-auto grid size-10 place-items-center rounded-full border border-[#D5DBE1] bg-white">
+                            <ArrowRight strokeWidth={1.75} className={`size-4 rotate-90 transition-colors duration-300 lg:rotate-0 ${verified ? "text-[#0061AF]" : "text-[#8A9099]"}`} />
+                        </span>
+
+                        {/* Part 2: waves */}
+                        <div className={`flex flex-col gap-6 rounded-ui-md p-5 transition-colors duration-500 sm:p-6 ${wave ? "bg-[#E8F1FA]" : "bg-[#F3F6F9]"}`}>
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                                <p className="text-sm font-medium text-[#55595E]">Part 2: Progressive wave rollout</p>
+                                <p className="text-sm font-medium text-[#0061AF]">Tenant isolation maintained</p>
+                            </div>
+                            <div className="flex items-center justify-between gap-3">
+                                <p className="text-base font-medium text-[#2E3033]">{wave ? `Wave ${waveIndex + 1}` : "Waiting for the quality gates"}</p>
+                                <span className="rounded-[4px] bg-white px-2 py-0.5 text-sm font-medium tabular-nums text-[#0061AF]">{wave ? wave.pct : "0%"}</span>
+                            </div>
+                            {/* Fixed label column so the grid never shifts as the cohort text changes. */}
+                            <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-6">
+                                <div className="flex flex-col gap-1 whitespace-nowrap">
+                                    <p className="text-base font-medium text-[#2E3033]">{wave ? wave.cohort : "No customers yet"}</p>
+                                    <p className="text-sm tabular-nums text-[#55595E]">{reached} of {TOTAL} active</p>
+                                </div>
+                                <div className="grid w-full grid-cols-10 gap-1.5 sm:gap-2">
+                                    {Array.from({ length: TOTAL }, (_, i) => {
+                                        const on = i < reached;
+                                        return (
+                                            <span
+                                                key={i}
+                                                className={`aspect-square rounded-[3px] border transition-colors duration-500 ${on ? "border-[#00223D] bg-[#00223D]" : "border-[#D5DBE1] bg-white"}`}
+                                                style={{ transitionDelay: on ? `${(i % 10) * 25 + Math.floor(i / 10) * 60}ms` : "0ms" }}
+                                            />
+                                        );
+                                    })}
+                                </div>
+                            </div>
                         </div>
+                    </div>
+
+                    <div className="flex flex-col gap-2 border-t border-[#E2E7EC] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6">
+                        <p className="flex items-center gap-3 text-base text-[#2E3033]">
+                            <span className="grid size-8 shrink-0 place-items-center rounded-[6px] bg-[#E8F1FA]">
+                                <ShieldCheck aria-hidden strokeWidth={1.75} className="size-4 text-[#0061AF]" />
+                            </span>
+                            If a check fails at any wave, the release stops there. Other customers are untouched.
+                        </p>
+                        <code className="font-mono text-xs text-[#8A9099]">feature_flag: cohort_canary</code>
                     </div>
                 </div>
             </div>

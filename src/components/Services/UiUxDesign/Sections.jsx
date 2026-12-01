@@ -2,162 +2,157 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ChevronDown, FileText, Paperclip, Search } from "lucide-react";
-import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
+import { ArrowRight, AtSign, BadgeCheck, Calendar, Check, CircleCheck, Landmark, TriangleAlert } from "lucide-react";
+import { Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import researchPhoto from "@/assets/Services/UiUxDesign/user-research.jpg";
 
 // UI/UX Design (playbook section 51). One example runs down the page: a
 // manager approving a supplier invoice in a finance system.
 
 // ---------------------------------------------------------------------------
-// Business challenges: the same approval screen as built around the system,
-// then redesigned around the task. The counts come from the two drawings.
+// Business challenges: one supplier invoice approval, before and after the
+// redesign, drawn as two schematic screens side by side. Before: a legacy ERP
+// screen of tabs, fields and buttons, with the four problems under it. After:
+// one card with the facts and one Approve action, with what changed under it.
 // ---------------------------------------------------------------------------
 
-const PROBLEMS = [
-    { title: "Confusing navigation", text: "Seven tabs, and the one thing the approver needs is on the fourth." },
-    { title: "Lengthy workflows", text: "Simulate, read the messages, then post: four actions to say yes." },
-    { title: "Inconsistent interfaces", text: "Two date formats and three button styles on one screen." },
-    { title: "Low adoption", text: "Approvers ask finance to approve for them, so the control is lost." },
-];
+const BEFORE_ISSUES = ["Confusing navigation", "Lengthy workflows", "Inconsistent interfaces", "Low adoption"];
+const AFTER_GAINS = ["One clear path", "One action to approve", "One consistent style", "Approvers use it directly"];
 
-const FIELDS = [
-    ["CoCd", "1000"], ["Vendor", "200145"], ["Doc. date", "02.11.2026"], ["Pmnt terms", "ZB30"], ["Bus. area", "0001"], ["Ref. doc", "4500018231"],
-    ["Tax code", "V1"], ["Cost ctr", "41000"], ["G/L acct", "400000"], ["Baseline", "2026-11-02"], ["Amount", "61,900.00"], ["Currency", "SAR"],
-    ["Pmt block", "A"], ["Pmt method", "T"], ["Part. bank", "BK01"], ["Assignment", "—"], ["Text", "CHILLER PARTS Q4"], ["Plant", "1100"],
-];
-const TABS = ["Basic data", "Payment", "Details", "Tax", "Contacts", "Notes", "Attachments"];
-
-function Pin({ n, className }) {
-    return <span aria-hidden className={`absolute z-10 grid size-6 place-items-center rounded-[4px] bg-[#B26A00] text-xs font-medium text-white shadow-[0_2px_6px_rgba(0,0,0,0.2)] ${className}`}>{n}</span>;
+// Grey bar used to draw the schematic screens.
+function Bar({ className = "" }) {
+    return <span className={`block rounded-[3px] ${className}`} />;
 }
 
-function AsBuilt() {
+function LegacyScreen() {
     return (
-        <div className="flex h-full flex-col bg-[#EEF0F2] text-[11px] text-[#333]">
-            <div className="flex items-center gap-2 bg-[#DADDE1] px-3 py-1.5">
-                <span className="font-medium">Invoice Verification: Display Document 5105600831</span>
-                <span className="ml-auto hidden text-[#666] sm:inline">FY 2026</span>
+        <div aria-hidden className="flex flex-1 flex-col justify-between gap-4 rounded-ui-md bg-[#E6E9EF] p-4 sm:min-h-[300px] sm:p-5">
+            <div className="flex items-center gap-1.5">
+                {[0, 1, 2].map((k) => <span key={k} className="size-2 rounded-full bg-[#B8BEC8]" />)}
+                <Bar className="ml-auto h-2 w-1/4 bg-[#D3D7DE]" />
             </div>
-            <div className="relative flex gap-px overflow-hidden border-b border-[#C4C8CC] bg-[#C4C8CC] px-2 pt-1.5">
-                {TABS.map((t, i) => (
-                    <span key={t} className={`whitespace-nowrap px-2 py-1 ${i === 0 ? "bg-white" : "bg-[#E3E6E9] text-[#555]"}`}>{t}</span>
+            <div className="grid grid-cols-7 gap-1">
+                {Array.from({ length: 7 }, (_, k) => <Bar key={k} className={`h-3.5 ${k === 0 ? "bg-[#B8BEC8]" : "bg-[#D3D7DE]"}`} />)}
+            </div>
+            <div className="flex flex-1 flex-col justify-between gap-4 rounded-[4px] bg-white p-3 sm:p-4">
+                {[[3, 3, 6], [5, 2.5, 2.5], [2.5, 7.5]].map((row, r) => (
+                    <div key={r} className="flex gap-2">
+                        {row.map((w, k) => (
+                            <div key={k} className="flex flex-col gap-1" style={{ flex: w }}>
+                                <Bar className="h-1.5 w-1/2 bg-[#D3D7DE]" />
+                                <Bar className="h-5 bg-[#ECEEF5]" />
+                            </div>
+                        ))}
+                    </div>
                 ))}
-                <Pin n={1} className="right-2 top-0.5" />
+                <div className="flex flex-col gap-1 rounded-[3px] bg-[#F1F2F6] p-1.5">
+                    {[0, 1].map((r) => (
+                        <div key={r} className="grid grid-cols-6 gap-1">
+                            {Array.from({ length: 6 }, (_, k) => <Bar key={k} className={`h-2 ${r === 0 ? "bg-[#C9CED7]" : "bg-[#DDE0E7]"}`} />)}
+                        </div>
+                    ))}
+                </div>
             </div>
-            <div className="relative grid flex-1 grid-cols-2 content-start gap-x-3 gap-y-1.5 bg-white p-3 sm:grid-cols-3">
-                {FIELDS.map(([k, v], i) => (
-                    <label key={k} className={`flex items-center gap-1.5 ${i > 11 ? "hidden sm:flex" : ""}`}>
-                        <span className="w-[62px] shrink-0 truncate text-[#666]">{k}</span>
-                        <span className="flex-1 truncate border border-[#B9BEC4] bg-[#FAFAFA] px-1 py-0.5 font-mono text-[10px]">{v}</span>
-                    </label>
-                ))}
-                <Pin n={3} className="left-[84px] top-[28px]" />
-            </div>
-            <div className="relative flex flex-wrap gap-1.5 border-t border-[#C4C8CC] bg-[#E3E6E9] p-2">
-                {["Hold", "Park", "Simulate", "Messages", "Post", "Cancel"].map((b, i) => (
-                    <span key={b} className={`px-2 py-1 ${i === 4 ? "bg-[#4A6FA5] text-white" : i === 2 ? "border border-[#888] bg-white" : "bg-[#CDD1D5]"}`}>{b}</span>
-                ))}
-                <Pin n={2} className="-top-3 left-[150px]" />
-            </div>
-            <div className="relative flex items-center justify-between bg-[#FFF4D6] px-3 py-1.5 text-[#7A5B00]">
-                <span>23 invoices waiting for approval</span>
-                <Pin n={4} className="-top-3 right-3" />
+            <div className="grid grid-cols-6 gap-1">
+                {Array.from({ length: 6 }, (_, k) => <Bar key={k} className={`h-5 ${k === 5 ? "bg-[#B8BEC8]" : "bg-[#D3D7DE]"}`} />)}
             </div>
         </div>
     );
 }
 
-function Redesigned() {
+function TaskScreen() {
+    const rows = [
+        [Calendar, "w-2/5", "w-1/3 bg-[#E2E7EC]"],
+        [Landmark, "w-1/2", "w-1/5 bg-[#E2E7EC]"],
+        [AtSign, "w-1/3", "w-1/4 bg-[#C7DDF5]"],
+    ];
     return (
-        <div className="flex h-full flex-col bg-[#F3F6F9] p-4 text-[#2E3033]">
-            <div className="flex flex-1 flex-col gap-4 rounded-ui-md border border-[#D3DAE2] bg-white p-5">
-                <div className="flex items-start justify-between gap-3">
-                    <div>
-                        <p className="text-xs text-[#55595E]">Invoice to approve</p>
-                        <p className="mt-0.5 text-base font-medium">Gulf Cooling Supplies</p>
+        <div aria-hidden className="flex flex-1 flex-col justify-center gap-5 rounded-ui-md bg-[#F4F8FC] p-5 sm:min-h-[300px] sm:p-6">
+            <div className="flex items-start justify-between gap-4">
+                <div className="flex flex-1 flex-col gap-2">
+                    <Bar className="h-4 w-3/5 bg-[#00223D]" />
+                    <Bar className="h-2.5 w-2/5 bg-[#5A7894]" />
+                </div>
+                <div className="flex w-1/3 flex-col items-end gap-2">
+                    <Bar className="h-6 w-full bg-[#0061AF]" />
+                    <Bar className="h-2 w-1/2 bg-[#C9CFD6]" />
+                </div>
+            </div>
+            <div className="flex flex-col gap-4 rounded-[8px] bg-white p-4 shadow-[0_1px_3px_rgba(10,58,82,0.06)]">
+                {rows.map(([Icon, label, value], k) => (
+                    <div key={k} className="flex items-center gap-3">
+                        <span className="grid size-5 shrink-0 place-items-center rounded-[4px] bg-[#E8F1FA]">
+                            <Icon strokeWidth={2} className="size-3 text-[#004174]" />
+                        </span>
+                        <Bar className={`h-2.5 bg-[#3E4A57] ${label}`} />
+                        <Bar className={`ml-auto h-2 ${value}`} />
                     </div>
-                    <Tag tone="amber">Due in 6 days</Tag>
-                </div>
-                <p className="text-[28px] font-medium tabular-nums leading-none">SAR 61,900</p>
-                <ul className="flex flex-col gap-2 text-sm">
-                    {["Matches purchase order 4500018231", "Goods received on 30 October", "Within your approval limit"].map((t) => (
-                        <li key={t} className="flex items-center gap-2"><Check className="size-4 text-[#1C7A4A]" strokeWidth={2.5} />{t}</li>
-                    ))}
-                </ul>
-                <div className="flex items-center gap-2 rounded-[8px] bg-[#F8FAFC] p-2.5 text-sm text-[#55595E]"><Paperclip className="size-4" /> Invoice PDF, 2 pages</div>
-                <div className="mt-auto flex gap-2">
-                    <span className="flex min-h-11 flex-1 items-center justify-center rounded-ui-sm bg-[#0061AF] text-sm font-medium text-white">Approve</span>
-                    <span className="flex min-h-11 flex-1 items-center justify-center rounded-ui-sm border border-[#C9CFD6] text-sm font-medium">Ask a question</span>
-                </div>
+                ))}
+            </div>
+            <div className="grid grid-cols-[2fr_1fr] gap-3">
+                <span className="flex min-h-11 items-center justify-center gap-2 rounded-[6px] bg-[#004174] text-sm font-medium text-white">
+                    <CircleCheck strokeWidth={2} className="size-4" />
+                    Approve
+                </span>
+                <span className="flex min-h-11 items-center justify-center rounded-[6px] bg-[#EEF1F4] text-sm font-medium text-[#55595E]">Reject</span>
             </div>
         </div>
     );
 }
 
 export function Challenges() {
-    const [after, setAfter] = useState(false);
-    const counts = [
-        ["Fields on screen", "18", "6"],
-        ["Tabs to search", "7", "0"],
-        ["Actions to approve", "4", "1"],
-    ];
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-                    <div className="flex max-w-[700px] flex-col gap-3">
-                        <Heading accent="not the task">When the screen shows the system, </Heading>
-                        <Lead>
-                            Enterprise software can reflect system complexity rather than the user&apos;s actual task. Here is
-                            one approval screen, as built and as redesigned.
-                        </Lead>
-                    </div>
-                    <div role="group" aria-label="Screen version" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
-                        {[
-                            [false, "As built"],
-                            [true, "Redesigned"],
-                        ].map(([v, l]) => (
-                            <button key={l} type="button" aria-pressed={after === v} onClick={() => setAfter(v)} className={`min-h-10 rounded-[6px] px-5 text-sm font-medium transition-colors sm:text-base ${after === v ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}>
-                                {l}
-                            </button>
-                        ))}
-                    </div>
+                <div className="flex flex-col gap-3">
+                    <Heading accent="not the task">When the screen shows the system, </Heading>
+                    <Lead className="max-w-[767px]">One supplier invoice approval, before and after redesign.</Lead>
                 </div>
 
-                <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-                    <ol className="flex flex-col border-t border-[#E2E7EC] lg:col-span-5">
-                        {PROBLEMS.map((p, i) => (
-                            <li key={p.title} className="flex gap-4 border-b border-[#E2E7EC] py-4">
-                                <span aria-hidden className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-[4px] text-xs font-medium text-white transition-colors duration-300 ${after ? "bg-[#1C7A4A]" : "bg-[#B26A00]"}`}>
-                                    {after ? <Check className="size-3.5" strokeWidth={3} /> : i + 1}
-                                </span>
-                                <div className="flex flex-col gap-1">
-                                    <h3 className="text-lg font-medium text-[#2E3033]">{p.title}</h3>
-                                    <p className="text-base font-light leading-[1.5] text-[#55595E]">{p.text}</p>
-                                </div>
-                            </li>
-                        ))}
-                    </ol>
-
-                    <div className="flex flex-col gap-4 lg:col-span-7">
-                        <ExampleLabel>Example: approving a supplier invoice</ExampleLabel>
-                        <div className={`relative h-[380px] overflow-hidden rounded-ui-lg border border-[#D3DAE2] ${shadow}`}>
-                            <AnimatePresence mode="wait" initial={false}>
-                                <motion.div key={String(after)} initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.985 }} transition={{ duration: 0.35, ease }} className="absolute inset-0">
-                                    {after ? <Redesigned /> : <AsBuilt />}
-                                </motion.div>
-                            </AnimatePresence>
-                        </div>
-                        <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-ui-md border border-[#E2E7EC] bg-[#E2E7EC]">
-                            {counts.map(([k, b, a]) => (
-                                <div key={k} className="flex flex-col gap-1 bg-white p-3 sm:p-4">
-                                    <dt className="text-xs text-[#55595E] sm:text-sm">{k}</dt>
-                                    <dd className={`text-xl font-medium tabular-nums transition-colors ${after ? "text-[#1C7A4A]" : "text-[#8A5300]"}`}>{after ? a : b}</dd>
-                                </div>
+                <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-10">
+                    {/* Before */}
+                    <figure className="flex h-full flex-col gap-6 rounded-ui-lg bg-[#F7F8FA] p-5 sm:p-7">
+                        <figcaption className="flex items-center gap-3">
+                            <Tag tone="amber">Before</Tag>
+                            <span className="text-sm text-[#55595E]">Legacy core ERP</span>
+                            <TriangleAlert aria-hidden strokeWidth={1.75} className="ml-auto size-5 text-[#B26A00]" />
+                        </figcaption>
+                        <LegacyScreen />
+                        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            {BEFORE_ISSUES.map((t) => (
+                                <li key={t} className="flex items-center gap-2.5 rounded-[6px] bg-[#EEF0F4] px-3 py-2 text-sm text-[#2E3033]">
+                                    <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[#B26A00]" />
+                                    {t}
+                                </li>
                             ))}
-                        </dl>
+                        </ul>
+                    </figure>
+
+                    {/* The shift */}
+                    <div aria-hidden className="flex flex-row items-center justify-center gap-3 self-center lg:flex-col">
+                        <span className="grid size-12 place-items-center rounded-full bg-[#EEF3F8]">
+                            <ArrowRight strokeWidth={2} className="size-5 rotate-90 text-[#00223D] lg:rotate-0" />
+                        </span>
+                        <span className="text-sm font-medium text-[#55595E]">Redesigned</span>
                     </div>
+
+                    {/* After */}
+                    <figure className={`flex h-full flex-col gap-6 rounded-ui-lg bg-[#E8F1FA] p-5 sm:p-7 ${shadow}`}>
+                        <figcaption className="flex items-center gap-3">
+                            <Tag tone="blue">After</Tag>
+                            <span className="text-sm font-medium text-[#2E3033]">Redesigned around the task</span>
+                            <BadgeCheck aria-hidden strokeWidth={1.75} className="ml-auto size-5 text-[#0061AF]" />
+                        </figcaption>
+                        <TaskScreen />
+                        <ul className="grid grid-cols-1 gap-x-4 gap-y-3 px-1 sm:grid-cols-2">
+                            {AFTER_GAINS.map((t) => (
+                                <li key={t} className="flex items-center gap-2.5 text-sm text-[#2E3033]">
+                                    <Check aria-hidden strokeWidth={2.5} className="size-4 shrink-0 text-[#0061AF]" />
+                                    {t}
+                                </li>
+                            ))}
+                        </ul>
+                    </figure>
                 </div>
             </div>
         </section>
