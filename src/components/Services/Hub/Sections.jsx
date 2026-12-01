@@ -1,9 +1,10 @@
 "use client";
 
+import { useId, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, Plus } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { ICONS } from "./icons";
 
 // Shared sections for the service-category overview pages (E-Invoicing,
@@ -372,8 +373,71 @@ export function Related({ title, services, cases, caseFallback, bg }) {
 
 /* ----------------------------------------------------------------- faq -- */
 
-// Native <details> so every answer opens without script and stays in the page
-// text for search engines. `items`: { q, a }.
+// Square outlined toggle (fills blue on hover and when open). The plus is two
+// bars: on open the box twists half a turn while the upright bar lies flat,
+// so it lands as a minus. Sits inside a `group/q` element for the hover fill.
+const TWIST = "duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none";
+function FaqToggle({ open }) {
+    return (
+        <span
+            aria-hidden
+            className={`relative grid size-8 shrink-0 place-items-center rounded-[6px] border border-[#2D8EC5] transition-[background-color,color,transform] ${TWIST} ${open ? "rotate-180 bg-[#2D8EC5] text-white" : "text-[#2D8EC5] group-hover/q:bg-[#2D8EC5] group-hover/q:text-white"}`}
+        >
+            <span className="absolute h-[1.5px] w-3.5 rounded-full bg-current" />
+            <span className={`absolute h-3.5 w-[1.5px] rounded-full bg-current transition-transform ${TWIST} ${open ? "rotate-90" : ""}`} />
+        </span>
+    );
+}
+
+// One answer open at a time: opening a question closes the one before. The
+// panel's height eases open (grid rows 0fr to 1fr) while the answer fades and
+// settles in just behind it; on close the text fades first, then the height
+// folds. Closed answers stay in the DOM (inert) so they remain in the page
+// text for search engines. `items`: { q, a }; the first starts open.
+export function FaqList({ items, className = "" }) {
+    const [open, setOpen] = useState(0);
+    const baseId = useId();
+    return (
+        <ul className={`flex flex-col divide-y divide-[#C9CFD6] ${className}`}>
+            {items.map((item, i) => {
+                const isOpen = open === i;
+                const panelId = `${baseId}-a${i}`;
+                return (
+                    <li key={item.q}>
+                        <h3>
+                            <button
+                                type="button"
+                                aria-expanded={isOpen}
+                                aria-controls={panelId}
+                                onClick={() => setOpen(isOpen ? -1 : i)}
+                                className="group/q flex min-h-16 w-full items-center justify-between gap-6 py-5 text-left"
+                            >
+                                <span className={`text-lg font-medium transition-colors duration-300 sm:text-xl ${isOpen ? "text-[#0061AF]" : "text-[#2E3033] group-hover/q:text-[#0061AF]"}`}>{item.q}</span>
+                                <FaqToggle open={isOpen} />
+                            </button>
+                        </h3>
+                        <div
+                            id={panelId}
+                            role="region"
+                            inert={!isOpen}
+                            className={`grid transition-[grid-template-rows] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${isOpen ? "grid-rows-[1fr] duration-500" : "grid-rows-[0fr] duration-400"}`}
+                        >
+                            <div className="overflow-hidden">
+                                <p
+                                    className={`max-w-[760px] pb-6 pr-14 text-base font-light leading-[1.7] text-[#55595E] transition-[opacity,transform] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none sm:text-lg ${isOpen ? "translate-y-0 opacity-100 delay-100 duration-500" : "-translate-y-2 opacity-0 delay-0 duration-200"}`}
+                                >
+                                    {item.a}
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+                );
+            })}
+        </ul>
+    );
+}
+
+// `items`: { q, a }.
 export function Faq({ title, lead, items, bg }) {
     return (
         <section className={`w-full ${bg} ${pad} ${sectionY}`}>
@@ -382,19 +446,7 @@ export function Faq({ title, lead, items, bg }) {
                     <Heading accent={title.accent} after={title.after}>{title.text}</Heading>
                     {lead && <Lead>{lead}</Lead>}
                 </div>
-                <ul className="flex flex-col border-t border-[#C9CFD6] lg:col-span-8">
-                    {items.map((item) => (
-                        <li key={item.q} className="border-b border-[#C9CFD6]">
-                            <details className="group">
-                                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-lg text-[#2E3033] [&::-webkit-details-marker]:hidden">
-                                    <h3 className="font-medium">{item.q}</h3>
-                                    <Plus aria-hidden strokeWidth={1.5} className="size-6 shrink-0 text-[#0061AF] transition-transform duration-300 group-open:rotate-45" />
-                                </summary>
-                                <p className="max-w-[760px] pb-6 text-base font-light leading-[1.7] text-[#55595E] sm:text-lg">{item.a}</p>
-                            </details>
-                        </li>
-                    ))}
-                </ul>
+                <FaqList items={items} className="lg:col-span-8" />
             </div>
         </section>
     );

@@ -165,10 +165,6 @@ export const hub = {
                 capabilities: ["E-commerce discovery", "Storefront", "Catalogue", "ERP and API integration", "Checkout", "Analytics"],
             },
         ],
-        more: {
-            label: "Also in digital transformation:",
-            links: [{ name: "Internet of Things", href: "/services/digital-transformation/iot/" }],
-        },
     },
 
     outcomes: {

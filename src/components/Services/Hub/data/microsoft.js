@@ -130,16 +130,6 @@ export const hub = {
                 capabilities: ["Security posture review", "Identity and access", "Endpoint and email planning", "Policy alignment"],
             },
         ],
-        more: {
-            label: "Also on Microsoft and cloud:",
-            links: [
-                { name: "Microsoft Dynamics 365", href: "/services/microsoft/dynamics-365/" },
-                { name: "Application Management", href: "/services/microsoft/application-management/" },
-                { name: "Rollout", href: "/services/microsoft/rollout/" },
-                { name: "Amazon Web Services", href: "/services/microsoft/aws/" },
-                { name: "Google Cloud Platform", href: "/services/microsoft/google-cloud/" },
-            ],
-        },
     },
 
     outcomes: {
