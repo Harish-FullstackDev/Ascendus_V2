@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Check, Eye, EyeOff, Mail } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Armchair, Banknote, Building2, Check, CircleUserRound, CreditCard, Eye, EyeOff, FileSignature, FileStack, FileText, GraduationCap, Hourglass, IdCard, KeyRound, Landmark, Laptop, LockKeyhole, MonitorSmartphone, Shield, ShieldCheck, UsersRound, Wallet } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import teamPhoto from "@/assets/Services/SapSuccessFactors/intro.webp";
 
@@ -11,105 +11,115 @@ import teamPhoto from "@/assets/Services/SapSuccessFactors/intro.webp";
 // the line manager.
 
 // ---------------------------------------------------------------------------
-// Business challenges: the joiner's first week drawn as lanes and days. Today
-// each team waits for an email from the one before; connected, one record
-// starts every task at once. The counts come from the drawing.
+// Business challenges: the joiner's first week as a department timeline.
+// Today each team starts only when the one before it hands over; connected,
+// the HR record starts every team at once and the joiner is ready on day 1.
+// Bars glide between the two states. Below, the three frictions behind it.
 // ---------------------------------------------------------------------------
 
-const DAYS = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5];
+const DAYS = ["Day -5", "Day 1", "Day 2", "Day 3", "Day 4", "Day 5"];
+// Bar positions in day columns: [start, end] on a 0..6 scale.
 const LANES = [
-    { team: "HR", task: "Contract and employee record", today: [0, 2], connected: [0, 2] },
-    { team: "IT", task: "Accounts and laptop", today: [5, 2], connected: [2, 2] },
-    { team: "Facilities", task: "Desk and access card", today: [6, 2], connected: [2, 2] },
-    { team: "Payroll", task: "Bank details and salary", today: [7, 2], connected: [2, 2] },
-    { team: "Manager", task: "Training and first-week plan", today: [8, 2], connected: [3, 2] },
+    { team: "HR", task: "Contract & record", today: [0.12, 1.55], connected: [0.05, 1.0], lead: true },
+    { team: "IT Operations", task: "Accounts & laptop", today: [1.1, 2.55], connected: [0.55, 1.6] },
+    { team: "Facilities", task: "Desk & access card", today: [2.12, 3.45], connected: [0.55, 1.6] },
+    { team: "Payroll & Finance", task: "Bank & salary setup", today: [3.1, 4.45], connected: [0.55, 1.6] },
+    { team: "Line Manager", task: "Training & 1st week plan", today: [4.2, 5.75], connected: [1.0, 2.55] },
 ];
 
 const PROBLEMS = [
-    ["Manual hand-offs", "Each team starts only when the previous one remembers to email."],
-    ["Fragmented data", "The joiner's details are typed into five systems, five slightly different ways."],
-    ["Inconsistent access", "Some accounts arrive on day one, some in week two, and some are never removed."],
-    ["Limited automation", "Nothing triggers the next step, so people chase it."],
+    { icon: Hourglass, title: "Manual hand-offs", text: "Each team starts only when someone remembers to email." },
+    { icon: FileStack, title: "Fragmented data", text: "Details retyped into multiple disconnected systems." },
+    { icon: LockKeyhole, title: "Inconsistent access", text: "Some accounts arrive on day one, some in week two." },
+];
+
+const MODES = [
+    { v: false, label: "Today (Disconnected)" },
+    { v: true, label: "Connected (Ascendus)" },
 ];
 
 export function Challenges() {
     const [connected, setConnected] = useState(false);
     const col = 100 / DAYS.length;
-    const counts = [
-        ["Hand-offs by email", "4", "0"],
-        ["Places the joiner is typed in", "5", "1"],
-        ["Ready to work", "Day 5", "Day 1"],
-    ];
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-                    <div className="flex max-w-[700px] flex-col gap-3">
-                        <Heading accent="Between Departments">Where Enterprise Work Waits: </Heading>
-                        <Lead>Enterprise applications must fit systems, user roles, security and business processes. Follow one new joiner through their first week.</Lead>
-                    </div>
-                    <div role="group" aria-label="Process" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
-                        {[[false, "Today"], [true, "Connected"]].map(([v, l]) => (
-                            <button key={l} type="button" aria-pressed={connected === v} onClick={() => setConnected(v)} className={`min-h-10 rounded-[6px] px-5 text-sm font-medium transition-colors sm:text-base ${connected === v ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}>{l}</button>
-                        ))}
-                    </div>
+                <div className="flex flex-col gap-3">
+                    <Heading accent="Between Departments">Where Enterprise Work Waits </Heading>
+                    <Lead className="max-w-[767px]">Enterprise applications must fit systems, user roles, security and business processes. Follow one new joiner through their first week.</Lead>
                 </div>
 
-                <div className="flex flex-col gap-4">
-                    <ExampleLabel>Example: onboarding one new joiner</ExampleLabel>
-                    <div className="overflow-x-auto rounded-ui-lg border border-[#D3DAE2]">
-                        <div className="min-w-[760px]">
-                            <div className="grid grid-cols-[140px_1fr] border-b border-[#E2E7EC] bg-[#F8FAFC] text-sm text-[#55595E]">
-                                <span className="px-4 py-3">Team</span>
-                                <div className="relative grid" style={{ gridTemplateColumns: `repeat(${DAYS.length}, 1fr)` }}>
+                <div className={`flex flex-col rounded-ui-lg border border-[#E2E7EC] bg-white p-5 sm:p-8 ${shadow}`}>
+                    <div className="flex flex-col gap-4 border-b border-[#E2E7EC] pb-6 sm:flex-row sm:items-center sm:justify-between">
+                        <div role="group" aria-label="Process" className="grid w-full grid-cols-2 rounded-ui-sm bg-[#F3F6F9] p-1 sm:inline-flex sm:w-fit">
+                            {MODES.map((m) => (
+                                <button
+                                    key={m.label}
+                                    type="button"
+                                    aria-pressed={connected === m.v}
+                                    onClick={() => setConnected(m.v)}
+                                    className={`min-h-10 rounded-[6px] px-2 py-1.5 text-[13px] font-medium leading-tight transition-colors duration-300 sm:px-4 sm:text-sm ${connected === m.v ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}
+                                >
+                                    {m.label}
+                                </button>
+                            ))}
+                        </div>
+                        <p aria-live="polite" className="w-fit rounded-ui-sm bg-[#E8F1FA] px-4 py-2 text-sm text-[#2E3033]">
+                            <span className="font-medium">Ready to work:</span>{" "}
+                            <span className="font-medium text-[#0061AF]">{connected ? "Day 1" : "Day 5"}</span>
+                            {connected && <span className="text-[#55595E]"> (was Day 5)</span>}
+                        </p>
+                    </div>
+
+                    <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+                        <div className="min-w-[720px]">
+                            <div className="grid grid-cols-[132px_1fr] border-b border-[#E2E7EC] py-4 sm:grid-cols-[180px_1fr] text-xs font-medium uppercase tracking-[0.06em] text-[#55595E]">
+                                <span className="sticky left-0 z-10 bg-white">Department</span>
+                                <div className="grid" style={{ gridTemplateColumns: `repeat(${DAYS.length}, 1fr)` }}>
                                     {DAYS.map((d) => (
-                                        <span key={d} className={`py-3 text-center tabular-nums ${d === 1 ? "font-medium text-[#0061AF]" : ""}`}>{d < 0 ? `Day ${d}` : d === 1 ? "Day 1" : `Day ${d}`}</span>
+                                        <span key={d} className="text-center tabular-nums">{d}</span>
                                     ))}
                                 </div>
                             </div>
-                            {LANES.map((l, i) => {
-                                const [start, len] = connected ? l.connected : l.today;
-                                return (
-                                    <div key={l.team} className="grid grid-cols-[140px_1fr] border-b border-[#EEF1F4] last:border-0">
-                                        <span className="px-4 py-4 text-base font-medium text-[#2E3033]">{l.team}</span>
-                                        <div className="relative h-[60px]">
-                                            <span aria-hidden className="absolute inset-y-0 border-l-2 border-dashed border-[#9CC4E6]" style={{ left: `${col * 5}%` }} />
-                                            <motion.div
-                                                initial={false}
-                                                animate={{ left: `${start * col}%`, width: `${len * col}%` }}
-                                                transition={{ duration: 0.7, ease, delay: i * 0.05 }}
-                                                className={`absolute top-1/2 flex h-9 -translate-y-1/2 items-center rounded-[6px] px-3 text-sm ${start + len <= 5 ? "bg-[#004174] text-white" : "bg-[#F2D6AE] text-[#6B4A1A]"}`}
-                                            >
-                                                <span className="truncate">{l.task}</span>
-                                            </motion.div>
-                                            {!connected && i > 0 && (
-                                                <span className="absolute top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-[6px] border border-[#E8D3B5] bg-white text-[#B26A00]" style={{ left: `calc(${start * col}% - 34px)` }}>
-                                                    <Mail aria-label="Waits for an email" className="size-3.5" />
-                                                </span>
-                                            )}
-                                        </div>
-                                    </div>
-                                );
-                            })}
+                            <ul className="flex flex-col gap-3 pt-5">
+                                {LANES.map((l, i) => {
+                                    const [start, end] = connected ? l.connected : l.today;
+                                    return (
+                                        <li key={l.team} className="grid grid-cols-[132px_1fr] items-center sm:grid-cols-[180px_1fr]">
+                                            <span className="sticky left-0 z-10 self-stretch bg-white pr-3 text-sm font-medium leading-snug text-[#2E3033] sm:pr-4 sm:text-base"><span className="flex h-full items-center">{l.team}</span></span>
+                                            <div className="relative h-11 rounded-ui-sm bg-[#F3F6F9]">
+                                                <motion.div
+                                                    initial={false}
+                                                    animate={{ left: `${start * col}%`, width: `${(end - start) * col}%` }}
+                                                    transition={{ duration: 0.7, ease, delay: i * 0.05 }}
+                                                    className={`absolute inset-y-1.5 flex items-center overflow-hidden rounded-[6px] px-3 text-sm font-medium text-white ${l.lead ? "bg-[#2D8EC5]" : "bg-[#1C5F85]"}`}
+                                                >
+                                                    <span className="truncate">{l.task}</span>
+                                                </motion.div>
+                                            </div>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
                         </div>
                     </div>
-                    <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-ui-md border border-[#E2E7EC] bg-[#E2E7EC]">
-                        {counts.map(([k, b, a]) => (
-                            <div key={k} className="flex flex-col gap-1 bg-white p-3 sm:p-4">
-                                <dt className="text-xs text-[#55595E] sm:text-sm">{k}</dt>
-                                <dd className={`text-xl font-medium tabular-nums transition-colors ${connected ? "text-[#1C7A4A]" : "text-[#8A5300]"}`}>{connected ? a : b}</dd>
-                            </div>
-                        ))}
-                    </dl>
                 </div>
 
-                <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
-                    {PROBLEMS.map(([t, d]) => (
-                        <li key={t} className="flex flex-col gap-1 border-t border-[#E2E7EC] py-4">
-                            <h3 className="text-lg font-medium text-[#2E3033]">{t}</h3>
-                            <p className="text-base font-light leading-[1.5] text-[#55595E]">{d}</p>
-                        </li>
-                    ))}
+                <ul className="grid grid-cols-1 gap-5 md:grid-cols-3">
+                    {PROBLEMS.map((p) => {
+                        const Icon = p.icon;
+                        return (
+                            <li key={p.title} className="flex gap-5 rounded-ui-lg border border-[#E2E7EC] bg-white p-5 sm:p-6">
+                                <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-ui-sm bg-[#E8F1FA] text-[#0061AF]">
+                                    <Icon strokeWidth={1.75} className="size-6" />
+                                </span>
+                                <div className="flex flex-col gap-1.5">
+                                    <h3 className="text-lg font-medium text-[#2E3033]">{p.title}</h3>
+                                    <p className="text-base font-light leading-[1.5] text-[#55595E]">{p.text}</p>
+                                </div>
+                            </li>
+                        );
+                    })}
                 </ul>
             </div>
         </section>
@@ -117,33 +127,23 @@ export function Challenges() {
 }
 
 // ---------------------------------------------------------------------------
-// Solution and capabilities: designed around data ownership. Each piece of the
-// joiner's data has one owner; everyone else reads it. Picking a team shows
-// what it owns and reads, then the capabilities that build it.
+// Solution and capabilities: designed around data ownership. One card per
+// team with the records it owns; each card links down to one shared line:
+// one version of each record, read by every other team. Cards rise in once
+// and the links draw after them.
 // ---------------------------------------------------------------------------
 
-const TEAMS = ["HR", "IT", "Facilities", "Payroll", "Manager"];
-// 2 owns, 1 reads, 0 no access
-const DATA = [
-    { item: "Employee record", cells: [2, 1, 1, 1, 1] },
-    { item: "Contract", cells: [2, 0, 0, 1, 1] },
-    { item: "Accounts and access rights", cells: [1, 2, 0, 0, 1] },
-    { item: "Laptop and equipment", cells: [0, 2, 0, 0, 1] },
-    { item: "Desk and access card", cells: [0, 0, 2, 0, 1] },
-    { item: "Bank and salary details", cells: [1, 0, 0, 2, 0] },
-    { item: "Training plan", cells: [1, 0, 0, 0, 2] },
-];
-const DOES = [
-    "Creates the employee record once; every other team works from it.",
-    "Receives the joiner automatically, provisions accounts and equipment, removes them on exit.",
-    "Sees the start date and location, issues the desk and access card.",
-    "Gets the record and bank details directly, without re-keying a form.",
-    "Approves access, sees what is ready, plans the first week.",
+const OWNERS = [
+    { team: "HR", icon: IdCard, owns: [["Employee record", FileText], ["Contract", FileSignature]] },
+    { team: "IT", icon: Shield, owns: [["Accounts", CircleUserRound], ["Access rights", KeyRound], ["Laptop", Laptop], ["Equipment", MonitorSmartphone]] },
+    { team: "Facilities", icon: Building2, owns: [["Desk", Armchair], ["Access card", CreditCard]] },
+    { team: "Payroll", icon: Wallet, owns: [["Bank details", Landmark], ["Salary details", Banknote]] },
+    { team: "Line Manager", icon: UsersRound, owns: [["Training plan", GraduationCap]] },
 ];
 const CAPS = ["Portals", "Role-based applications", "APIs", "Data interfaces", "Architecture", "Testing", "Maintenance"];
 
 export function Ownership() {
-    const [team, setTeam] = useState(0);
+    const reduce = useReducedMotion();
     return (
         <section id="ownership" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
@@ -152,48 +152,61 @@ export function Ownership() {
                     <Lead className="max-w-[767px]">We design around the operating process, data ownership, integration points and lifecycle support. One owner per piece of data; everyone else reads the same version.</Lead>
                 </div>
 
-                <div className={`grid grid-cols-1 gap-8 rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 ${shadow}`}>
-                    <div className="flex flex-col gap-3 lg:col-span-8">
-                        <ExampleLabel>Example: the joiner&apos;s data and who owns it</ExampleLabel>
-                        <div className="overflow-x-auto">
-                            <table className="w-full min-w-[520px] border-collapse text-sm">
-                                <thead>
-                                    <tr>
-                                        <th className="py-2 pr-3 text-left font-normal text-[#55595E]">Data</th>
-                                        {TEAMS.map((t, i) => (
-                                            <th key={t} className="px-1 py-2">
-                                                <button type="button" onClick={() => setTeam(i)} aria-pressed={i === team} className={`min-h-9 w-full rounded-[6px] px-2 text-sm font-medium transition-colors ${i === team ? "bg-[#00223D] text-white" : "text-[#2E3033] hover:bg-[#EEF1F4]"}`}>{t}</button>
-                                            </th>
-                                        ))}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {DATA.map((row) => (
-                                        <tr key={row.item} className="border-t border-[#EEF1F4]">
-                                            <td className="py-3 pr-3 font-medium text-[#2E3033]">{row.item}</td>
-                                            {row.cells.map((v, c) => (
-                                                <td key={c} className={`px-1 py-3 transition-colors ${c === team ? "bg-[#F3F7FB]" : ""}`}>
-                                                    {v === 2 && <span className="mx-auto block w-fit rounded-[4px] bg-[#004174] px-2 py-0.5 text-xs font-medium text-white">Owns</span>}
-                                                    {v === 1 && <span className="mx-auto block w-fit rounded-[4px] border border-[#9CC4E6] px-2 py-0.5 text-xs text-[#1C5F85]">Reads</span>}
-                                                    {v === 0 && <span className="mx-auto block w-fit text-[#C9CFD6]">–</span>}
-                                                </td>
+                <div className="flex flex-col">
+                    <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+                        {OWNERS.map((o, i) => {
+                            const Icon = o.icon;
+                            return (
+                                <motion.li
+                                    key={o.team}
+                                    initial={reduce ? false : { opacity: 0, y: 14 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, margin: "-60px" }}
+                                    transition={{ duration: 0.55, ease, delay: i * 0.08 }}
+                                    className="relative flex flex-col"
+                                >
+                                    <div className={`flex h-full min-h-[200px] flex-col gap-6 rounded-ui-lg border border-[#E2E7EC] bg-white p-5 sm:p-6 ${shadow}`}>
+                                        <div className="flex flex-col gap-1">
+                                            <div className="flex items-start justify-between gap-3">
+                                                <h3 className="text-xl font-medium leading-snug text-[#2E3033] sm:text-2xl">{o.team}</h3>
+                                                <Icon aria-hidden strokeWidth={1.75} className="mt-1.5 size-5 shrink-0 text-[#1C5F85]" />
+                                            </div>
+                                            <span className="text-xs font-medium uppercase tracking-[0.06em] text-[#0061AF]">Owns</span>
+                                        </div>
+                                        <ul className="flex flex-col gap-2">
+                                            {o.owns.map(([name, ItemIcon]) => (
+                                                <li key={name} className="flex min-h-9 items-center gap-2 rounded-[6px] bg-[#0061AF] px-3 py-1.5 text-sm font-medium text-white">
+                                                    <ItemIcon aria-hidden strokeWidth={2} className="size-4 shrink-0 text-white/85" />
+                                                    {name}
+                                                </li>
                                             ))}
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div aria-live="polite" className="flex flex-col gap-4 rounded-ui-md bg-[#F8FAFC] p-5 lg:col-span-4">
-                        <AnimatePresence mode="wait" initial={false}>
-                            <motion.div key={team} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease }} className="flex flex-col gap-4">
-                                <p className="text-sm text-[#55595E]">In the application</p>
-                                <p className="text-xl font-medium text-[#2E3033]">{TEAMS[team]}</p>
-                                <p className="text-base leading-[1.5] text-[#2E3033]">{DOES[team]}</p>
-                                <p className="text-sm text-[#55595E]">Owns {DATA.filter((d) => d.cells[team] === 2).length}, reads {DATA.filter((d) => d.cells[team] === 1).length} of {DATA.length} items</p>
-                            </motion.div>
-                        </AnimatePresence>
-                    </div>
+                                        </ul>
+                                    </div>
+                                    {/* Link down to the shared line (desktop). */}
+                                    <motion.span
+                                        aria-hidden
+                                        initial={reduce ? false : { scaleY: 0 }}
+                                        whileInView={{ scaleY: 1 }}
+                                        viewport={{ once: true }}
+                                        transition={{ duration: 0.4, ease, delay: 0.5 + i * 0.08 }}
+                                        className="mx-auto hidden h-8 w-px origin-top bg-[#2D8EC5] lg:block"
+                                    />
+                                </motion.li>
+                            );
+                        })}
+                    </ul>
+                    <motion.p
+                        initial={reduce ? false : { opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, ease, delay: 0.8 }}
+                        className="mt-5 flex items-center justify-center gap-3 rounded-ui-lg bg-[#E8F1FA] px-5 py-5 text-center text-base font-medium text-[#00223D] lg:mt-0"
+                    >
+                        <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-[#0061AF]">
+                            <ShieldCheck strokeWidth={1.75} className="size-5" />
+                        </span>
+                        One version of each record. Every other team reads it, never copies it.
+                    </motion.p>
                 </div>
 
                 <div className="flex flex-col gap-3">
