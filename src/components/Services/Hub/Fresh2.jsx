@@ -90,7 +90,8 @@ export function ProblemToService({ title, lead, items, services, bg }) {
 // useAutoCycle). `groups`: { icon, name, text, items[] }.
 const TECH_STEP_MS = 4000;
 
-export function TechTabs({ title, lead, groups, footnote, bg }) {
+// `logos` (optional): { [item name]: "/path.svg" } shown beside each name.
+export function TechTabs({ title, lead, groups, footnote, logos = {}, bg }) {
     const { active, setActive, playing, bind } = useAutoCycle(groups.length, TECH_STEP_MS);
     const group = groups[active];
     return (
@@ -142,8 +143,11 @@ export function TechTabs({ title, lead, groups, footnote, bg }) {
                                             initial={{ opacity: 0, scale: 0.96 }}
                                             animate={{ opacity: 1, scale: 1 }}
                                             transition={{ duration: 0.3, delay: i * 0.04, ease }}
-                                            className="flex min-h-16 items-center rounded-ui-md border border-[#D5DBE1] bg-[#F7FAFC] px-4 text-base text-[#2E3033]"
+                                            className="flex min-h-16 items-center gap-3 rounded-ui-md border border-[#D5DBE1] bg-white px-4 text-base text-[#2E3033]"
                                         >
+                                            {logos[name] && (
+                                                <Image src={logos[name]} alt="" width={28} height={28} unoptimized className="size-7 shrink-0 object-contain" />
+                                            )}
                                             {name}
                                         </motion.li>
                                     ))}
