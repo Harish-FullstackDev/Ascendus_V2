@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Check, Eye, EyeOff, FileStack, Hourglass, LockKeyhole } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Armchair, Banknote, Building2, Check, CircleUserRound, CreditCard, Eye, EyeOff, FileSignature, FileStack, FileText, GraduationCap, Hourglass, IdCard, KeyRound, Landmark, Laptop, LockKeyhole, MonitorSmartphone, Shield, ShieldCheck, UsersRound, Wallet } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import teamPhoto from "@/assets/Services/SapSuccessFactors/intro.webp";
 
@@ -127,33 +127,23 @@ export function Challenges() {
 }
 
 // ---------------------------------------------------------------------------
-// Solution and capabilities: designed around data ownership. Each piece of the
-// joiner's data has one owner; everyone else reads it. Picking a team shows
-// what it owns and reads, then the capabilities that build it.
+// Solution and capabilities: designed around data ownership. One card per
+// team with the records it owns; each card links down to one shared line:
+// one version of each record, read by every other team. Cards rise in once
+// and the links draw after them.
 // ---------------------------------------------------------------------------
 
-const TEAMS = ["HR", "IT", "Facilities", "Payroll", "Manager"];
-// 2 owns, 1 reads, 0 no access
-const DATA = [
-    { item: "Employee record", cells: [2, 1, 1, 1, 1] },
-    { item: "Contract", cells: [2, 0, 0, 1, 1] },
-    { item: "Accounts and access rights", cells: [1, 2, 0, 0, 1] },
-    { item: "Laptop and equipment", cells: [0, 2, 0, 0, 1] },
-    { item: "Desk and access card", cells: [0, 0, 2, 0, 1] },
-    { item: "Bank and salary details", cells: [1, 0, 0, 2, 0] },
-    { item: "Training plan", cells: [1, 0, 0, 0, 2] },
-];
-const DOES = [
-    "Creates the employee record once; every other team works from it.",
-    "Receives the joiner automatically, provisions accounts and equipment, removes them on exit.",
-    "Sees the start date and location, issues the desk and access card.",
-    "Gets the record and bank details directly, without re-keying a form.",
-    "Approves access, sees what is ready, plans the first week.",
+const OWNERS = [
+    { team: "HR", icon: IdCard, owns: [["Employee record", FileText], ["Contract", FileSignature]] },
+    { team: "IT", icon: Shield, owns: [["Accounts", CircleUserRound], ["Access rights", KeyRound], ["Laptop", Laptop], ["Equipment", MonitorSmartphone]] },
+    { team: "Facilities", icon: Building2, owns: [["Desk", Armchair], ["Access card", CreditCard]] },
+    { team: "Payroll", icon: Wallet, owns: [["Bank details", Landmark], ["Salary details", Banknote]] },
+    { team: "Line Manager", icon: UsersRound, owns: [["Training plan", GraduationCap]] },
 ];
 const CAPS = ["Portals", "Role-based applications", "APIs", "Data interfaces", "Architecture", "Testing", "Maintenance"];
 
 export function Ownership() {
-    const [team, setTeam] = useState(0);
+    const reduce = useReducedMotion();
     return (
         <section id="ownership" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
@@ -162,48 +152,61 @@ export function Ownership() {
                     <Lead className="max-w-[767px]">We design around the operating process, data ownership, integration points and lifecycle support. One owner per piece of data; everyone else reads the same version.</Lead>
                 </div>
 
-                <div className={`grid grid-cols-1 gap-8 rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 ${shadow}`}>
-                    <div className="flex flex-col gap-3 lg:col-span-8">
-                        <ExampleLabel>Example: the joiner&apos;s data and who owns it</ExampleLabel>
-                        <div className="overflow-x-auto">
-                            <table className="w-full min-w-[520px] border-collapse text-sm">
-                                <thead>
-                                    <tr>
-                                        <th className="py-2 pr-3 text-left font-normal text-[#55595E]">Data</th>
-                                        {TEAMS.map((t, i) => (
-                                            <th key={t} className="px-1 py-2">
-                                                <button type="button" onClick={() => setTeam(i)} aria-pressed={i === team} className={`min-h-9 w-full rounded-[6px] px-2 text-sm font-medium transition-colors ${i === team ? "bg-[#00223D] text-white" : "text-[#2E3033] hover:bg-[#EEF1F4]"}`}>{t}</button>
-                                            </th>
-                                        ))}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {DATA.map((row) => (
-                                        <tr key={row.item} className="border-t border-[#EEF1F4]">
-                                            <td className="py-3 pr-3 font-medium text-[#2E3033]">{row.item}</td>
-                                            {row.cells.map((v, c) => (
-                                                <td key={c} className={`px-1 py-3 transition-colors ${c === team ? "bg-[#F3F7FB]" : ""}`}>
-                                                    {v === 2 && <span className="mx-auto block w-fit rounded-[4px] bg-[#004174] px-2 py-0.5 text-xs font-medium text-white">Owns</span>}
-                                                    {v === 1 && <span className="mx-auto block w-fit rounded-[4px] border border-[#9CC4E6] px-2 py-0.5 text-xs text-[#1C5F85]">Reads</span>}
-                                                    {v === 0 && <span className="mx-auto block w-fit text-[#C9CFD6]">–</span>}
-                                                </td>
+                <div className="flex flex-col">
+                    <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+                        {OWNERS.map((o, i) => {
+                            const Icon = o.icon;
+                            return (
+                                <motion.li
+                                    key={o.team}
+                                    initial={reduce ? false : { opacity: 0, y: 14 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, margin: "-60px" }}
+                                    transition={{ duration: 0.55, ease, delay: i * 0.08 }}
+                                    className="relative flex flex-col"
+                                >
+                                    <div className={`flex h-full min-h-[200px] flex-col gap-6 rounded-ui-lg border border-[#E2E7EC] bg-white p-5 sm:p-6 ${shadow}`}>
+                                        <div className="flex flex-col gap-1">
+                                            <div className="flex items-start justify-between gap-3">
+                                                <h3 className="text-xl font-medium leading-snug text-[#2E3033] sm:text-2xl">{o.team}</h3>
+                                                <Icon aria-hidden strokeWidth={1.75} className="mt-1.5 size-5 shrink-0 text-[#1C5F85]" />
+                                            </div>
+                                            <span className="text-xs font-medium uppercase tracking-[0.06em] text-[#0061AF]">Owns</span>
+                                        </div>
+                                        <ul className="flex flex-col gap-2">
+                                            {o.owns.map(([name, ItemIcon]) => (
+                                                <li key={name} className="flex min-h-9 items-center gap-2 rounded-[6px] bg-[#0061AF] px-3 py-1.5 text-sm font-medium text-white">
+                                                    <ItemIcon aria-hidden strokeWidth={2} className="size-4 shrink-0 text-white/85" />
+                                                    {name}
+                                                </li>
                                             ))}
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div aria-live="polite" className="flex flex-col gap-4 rounded-ui-md bg-[#F8FAFC] p-5 lg:col-span-4">
-                        <AnimatePresence mode="wait" initial={false}>
-                            <motion.div key={team} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease }} className="flex flex-col gap-4">
-                                <p className="text-sm text-[#55595E]">In the application</p>
-                                <p className="text-xl font-medium text-[#2E3033]">{TEAMS[team]}</p>
-                                <p className="text-base leading-[1.5] text-[#2E3033]">{DOES[team]}</p>
-                                <p className="text-sm text-[#55595E]">Owns {DATA.filter((d) => d.cells[team] === 2).length}, reads {DATA.filter((d) => d.cells[team] === 1).length} of {DATA.length} items</p>
-                            </motion.div>
-                        </AnimatePresence>
-                    </div>
+                                        </ul>
+                                    </div>
+                                    {/* Link down to the shared line (desktop). */}
+                                    <motion.span
+                                        aria-hidden
+                                        initial={reduce ? false : { scaleY: 0 }}
+                                        whileInView={{ scaleY: 1 }}
+                                        viewport={{ once: true }}
+                                        transition={{ duration: 0.4, ease, delay: 0.5 + i * 0.08 }}
+                                        className="mx-auto hidden h-8 w-px origin-top bg-[#2D8EC5] lg:block"
+                                    />
+                                </motion.li>
+                            );
+                        })}
+                    </ul>
+                    <motion.p
+                        initial={reduce ? false : { opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, ease, delay: 0.8 }}
+                        className="mt-5 flex items-center justify-center gap-3 rounded-ui-lg bg-[#E8F1FA] px-5 py-5 text-center text-base font-medium text-[#00223D] lg:mt-0"
+                    >
+                        <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-[#0061AF]">
+                            <ShieldCheck strokeWidth={1.75} className="size-5" />
+                        </span>
+                        One version of each record. Every other team reads it, never copies it.
+                    </motion.p>
                 </div>
 
                 <div className="flex flex-col gap-3">
