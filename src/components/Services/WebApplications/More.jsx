@@ -192,7 +192,7 @@ export function Sprints() {
                         <ExampleLabel>Example: the customer portal, sprint by sprint</ExampleLabel>
                         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#55595E]">
                             <span className="flex items-center gap-2"><span aria-hidden className={`${swatch} border-[#0061AF] bg-[#ECF2F9]`} />New this sprint</span>
-                            <span className="flex items-center gap-2"><span aria-hidden className={`${swatch} border-[#1C7A4A] bg-[#E7F4EC]`} />Already live</span>
+                            <span className="flex items-center gap-2"><span aria-hidden className={`${swatch} border-[#00794C] bg-[#EEF6F1]`} />Already live</span>
                         </div>
                     </div>
 
@@ -219,7 +219,7 @@ export function Sprints() {
                                     className="flex flex-col gap-2.5"
                                 >
                                     <h3 className="mb-1 flex items-center justify-center gap-2 text-base font-medium text-[#2E3033]">
-                                        <Icon aria-hidden strokeWidth={1.75} className="size-4 text-[#1C5F85]" />
+                                        <Icon aria-hidden strokeWidth={1.75} className="size-4 text-[#005192]" />
                                         Sprint {si + 1}
                                     </h3>
                                     <div className="flex min-h-11 items-center justify-center gap-2 rounded-ui-sm border border-[#0061AF] bg-white px-3 text-sm font-medium text-[#0061AF]">
@@ -232,9 +232,9 @@ export function Sprints() {
                                             return (
                                                 <li
                                                     key={name}
-                                                    className={`flex min-h-12 items-center gap-3 rounded-ui-sm border bg-white py-2 pl-2.5 pr-3 ${isNew ? "border-[#0061AF]" : "border-[#BFDCCB]"}`}
+                                                    className={`flex min-h-12 items-center gap-3 rounded-ui-sm border bg-white py-2 pl-2.5 pr-3 ${isNew ? "border-[#0061AF]" : "border-[#B7D8C4]"}`}
                                                 >
-                                                    <span aria-hidden className={`grid size-8 shrink-0 place-items-center rounded-[8px] ${isNew ? "bg-[#ECF2F9] text-[#1C5F85]" : "bg-[#E7F4EC] text-[#1C7A4A]"}`}>
+                                                    <span aria-hidden className={`grid size-8 shrink-0 place-items-center rounded-[8px] ${isNew ? "bg-[#ECF2F9] text-[#005192]" : "bg-[#EEF6F1] text-[#00794C]"}`}>
                                                         <FIcon strokeWidth={1.75} className="size-[18px]" />
                                                     </span>
                                                     <span className="text-sm leading-snug text-[#2E3033]">{name}</span>

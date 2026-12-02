@@ -14,7 +14,7 @@ const POINTS = [
 
 export default function SfCloudShift() {
     return (
-        <section className="relative w-full min-h-[460px] sm:min-h-[471px] flex overflow-hidden bg-[#0A3A52]">
+        <section className="relative w-full min-h-[460px] sm:min-h-[471px] flex overflow-hidden bg-[#003056]">
             {/* Fixed background image; a gradient keeps the white copy legible over the
                 lighter areas of the photo. */}
             <div

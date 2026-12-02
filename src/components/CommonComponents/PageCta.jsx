@@ -117,8 +117,8 @@ export default function PageCta({
                     calendlyUrl={process.env.NEXT_PUBLIC_CALENDLY_URL}
                     pageSettings={{
                         backgroundColor: "ffffff",
-                        primaryColor: "#2d8ec5",
-                        textColor: "#003756",
+                        primaryColor: "#5189C5",
+                        textColor: "#003056",
                     }}
                 />
             )}

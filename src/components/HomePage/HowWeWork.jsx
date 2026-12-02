@@ -60,7 +60,7 @@ export default function HowWeWork() {
                 className="flex flex-col items-center gap-2 max-w-[1094px] mx-auto text-center mb-10 sm:mb-14"
             >
                 <h2 className="text-[#10161d] text-[28px] font-medium">
-                    A Delivery Approach Built Around <span className="text-[#2D8EC5]">SAP</span>, Not Adapted to It
+                    A Delivery Approach Built Around <span className="text-[#5189C5]">SAP</span>, Not Adapted to It
                 </h2>
             </motion.div>
 
@@ -107,7 +107,7 @@ export default function HowWeWork() {
                                 and eased on purpose so moving across steps feels soft. */}
                             <span
                                 aria-hidden="true"
-                                className={`pointer-events-none absolute -left-px top-0 bottom-0 w-[2px] origin-top bg-[#2d8ec5] motion-reduce:transition-none ${isActive
+                                className={`pointer-events-none absolute -left-px top-0 bottom-0 w-[2px] origin-top bg-[#5189C5] motion-reduce:transition-none ${isActive
                                     ? `scale-y-100 opacity-100 ${isPaused
                                         ? "transition-transform duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                                         : "transition-transform duration-[3000ms] ease-linear"
@@ -117,7 +117,7 @@ export default function HowWeWork() {
                             />
 
                             <p
-                                className={`relative text-lg font-medium transition-colors duration-[800ms] ease-[cubic-bezier(0.4,0,0.2,1)] ${isActive ? "text-[#2d8ec5]" : "text-[#8794a3]"
+                                className={`relative text-lg font-medium transition-colors duration-[800ms] ease-[cubic-bezier(0.4,0,0.2,1)] ${isActive ? "text-[#5189C5]" : "text-[#8794a3]"
                                     }`}
                             >
                                 {step.number}

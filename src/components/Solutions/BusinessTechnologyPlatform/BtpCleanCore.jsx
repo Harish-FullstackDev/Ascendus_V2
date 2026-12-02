@@ -5,7 +5,7 @@ import bgImage from "@/assets/Solutions/BusinessTechnologyPlatform/clean-core-ba
 
 export default function BtpCleanCore() {
     return (
-        <section className="relative w-full px-8 py-10 sm:px-[64px] sm:py-16 flex flex-col gap-8 sm:gap-10 overflow-hidden bg-[#1c5f85]">
+        <section className="relative w-full px-8 py-10 sm:px-[64px] sm:py-16 flex flex-col gap-8 sm:gap-10 overflow-hidden bg-[#005192]">
             {/* Fixed-attachment background with a left-to-right dark gradient, so the
                 left-aligned text stays legible while the photo shows through on the right. */}
             <div

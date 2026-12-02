@@ -119,7 +119,7 @@ export default function AmsKeyFeatures() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[340px] shrink-0 lg:pt-8"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Key <span className="text-[#2D8EC5]">SAP AMS</span> Features at Ascendus</h2>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Key <span className="text-[#5189C5]">SAP AMS</span> Features at Ascendus</h2>
                     <p className="text-[#55595E] text-base sm:text-xl font-normal">
                         The working practices built into every Ascendus application management engagement.
                     </p>
@@ -165,10 +165,10 @@ export default function AmsKeyFeatures() {
                             aria-valuemin={0}
                             aria-valuemax={100}
                             aria-valuenow={Math.round(progress * 100)}
-                            className="flex-1 h-1.5 bg-[#1C5F85]/15 overflow-hidden"
+                            className="flex-1 h-1.5 bg-[#005192]/15 overflow-hidden"
                         >
                             <div
-                                className="h-full bg-[#1C5F85]"
+                                className="h-full bg-[#005192]"
                                 style={{ width: `${progress * 100}%` }}
                             />
                         </div>

@@ -44,7 +44,7 @@ export default function GrowMethodology() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-4 w-full lg:w-[43%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">GROW with SAP <span className="text-[#2D8EC5]">Methodology</span></h2>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">GROW with SAP <span className="text-[#5189C5]">Methodology</span></h2>
                     <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         A cloud-first delivery path built on SAP Activate, designed to get a standard system live
                         quickly and keep it improving.
@@ -64,7 +64,7 @@ export default function GrowMethodology() {
                                 {/* Mobile: icon on a rail line, then title and description (as in CRM's How We Deliver) */}
                                 <div className="flex items-center gap-3 shrink-0 max-sm:w-full">
                                     <div className="relative size-8 sm:size-10 shrink-0">
-                                        <step.icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#1C5F85]" />
+                                        <step.icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#005192]" />
                                     </div>
                                     <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                                 </div>

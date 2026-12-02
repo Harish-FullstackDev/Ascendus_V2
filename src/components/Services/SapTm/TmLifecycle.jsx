@@ -20,7 +20,7 @@ export default function TmLifecycle() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">From Timesheet to <span className="text-[#2D8EC5]">Invoice</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">From Timesheet to <span className="text-[#5189C5]">Invoice</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     How SAP T&amp;M connects every hour and every material to cost, billing, and reporting.
                 </p>
@@ -42,7 +42,7 @@ export default function TmLifecycle() {
                         {index < STEPS.length - 1 && (
                             <span className="absolute -left-[29px] top-5 -bottom-8 w-px bg-[#D5D9DE]" aria-hidden="true" />
                         )}
-                        <span className="absolute -left-12 top-0 flex size-10 items-center justify-center bg-[#1C5F85] text-white text-sm font-semibold rounded-ui-sm">
+                        <span className="absolute -left-12 top-0 flex size-10 items-center justify-center bg-[#005192] text-white text-sm font-semibold rounded-ui-sm">
                             {index + 1}
                         </span>
                         <h3 className="text-[#2E3033] text-lg sm:text-xl font-medium pt-1.5">{step.title}</h3>
@@ -59,7 +59,7 @@ export default function TmLifecycle() {
                     whileInView={{ scaleX: 1 }}
                     viewport={{ once: true, amount: 0.5 }}
                     transition={{ duration: 1.1, ease: "easeOut" }}
-                    className="absolute left-[10%] right-[10%] top-6 h-px bg-[#2d8ec5] origin-left"
+                    className="absolute left-[10%] right-[10%] top-6 h-px bg-[#5189C5] origin-left"
                     aria-hidden="true"
                 />
                 {STEPS.map((step, index) => (
@@ -71,7 +71,7 @@ export default function TmLifecycle() {
                         transition={{ duration: 0.45, delay: 0.2 + index * 0.12 }}
                         className="relative flex flex-col items-center text-center gap-4"
                     >
-                        <span className="relative z-10 flex size-12 items-center justify-center bg-[#1C5F85] text-white text-lg font-medium rounded-ui-sm">
+                        <span className="relative z-10 flex size-12 items-center justify-center bg-[#005192] text-white text-lg font-medium rounded-ui-sm">
                             {index + 1}
                         </span>
                         <h3 className="text-[#2E3033] text-xl font-medium">{step.title}</h3>

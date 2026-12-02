@@ -33,7 +33,7 @@ export default function AwsOverview() {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex flex-col gap-2"
                     >
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Adapt, Innovate, <span className="text-[#2D8EC5]">Succeed.</span></h2>
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Adapt, Innovate, <span className="text-[#5189C5]">Succeed.</span></h2>
                         <ul className={`${INTRO_TAGS_CLASS} pt-2`}>
                             {CREDENTIALS.map((item) => (
                                 <li key={item} className={INTRO_TAG_CLASS}>

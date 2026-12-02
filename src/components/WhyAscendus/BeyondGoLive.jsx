@@ -44,12 +44,12 @@ export default function BeyondGoLive() {
                         {LOOP.map((step, index) => (
                             <Fragment key={step}>
                                 <li className="flex-1 bg-[#004174] px-4 py-4 text-center text-lg font-medium text-white rounded-ui-sm">{step}</li>
-                                {index < LOOP.length - 1 && <ArrowRight className="size-5 shrink-0 text-[#2D8EC5]" aria-hidden="true" />}
+                                {index < LOOP.length - 1 && <ArrowRight className="size-5 shrink-0 text-[#5189C5]" aria-hidden="true" />}
                             </Fragment>
                         ))}
                     </ol>
-                    <div aria-hidden="true" className="relative mx-[10%] h-8 border-x border-b border-[#2D8EC5] rounded-ui-sm">
-                        <span className="absolute -left-[5px] -top-1 size-0 border-x-[5px] border-b-[7px] border-x-transparent border-b-[#2D8EC5]" />
+                    <div aria-hidden="true" className="relative mx-[10%] h-8 border-x border-b border-[#5189C5] rounded-ui-sm">
+                        <span className="absolute -left-[5px] -top-1 size-0 border-x-[5px] border-b-[7px] border-x-transparent border-b-[#5189C5]" />
                     </div>
                     <p className="mt-3 flex items-center justify-center gap-2 text-sm text-[#55595E]">
                         <RotateCcw className="size-4" aria-hidden="true" /> A continuing cycle, with one accountable team
@@ -62,7 +62,7 @@ export default function BeyondGoLive() {
                         {LOOP.map((step, index) => (
                             <Fragment key={step}>
                                 <li className="bg-[#004174] px-4 py-3 text-center text-lg font-medium text-white rounded-ui-sm">{step}</li>
-                                {index < LOOP.length - 1 && <ArrowDown className="size-5 self-center text-[#2D8EC5]" aria-hidden="true" />}
+                                {index < LOOP.length - 1 && <ArrowDown className="size-5 self-center text-[#5189C5]" aria-hidden="true" />}
                             </Fragment>
                         ))}
                     </ol>

@@ -24,7 +24,7 @@ export default function GreatTransformations() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex w-full flex-col items-center text-center"
             >
-                <h2 className=" text-[clamp(2rem,3.4vw,3rem)] font-medium capitalize leading-[1.2] text-[#0e2b4b]">
+                <h2 className=" text-[clamp(2rem,3.4vw,3rem)] font-medium capitalize leading-[1.2] text-[#003056]">
                     Great Transformations Start with Great People
                 </h2>
 

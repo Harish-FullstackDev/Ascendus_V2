@@ -41,7 +41,7 @@ export default function CyberApproach() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-center gap-2 max-w-[767px] mx-auto text-center"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Our <span className="text-[#2D8EC5]">Cybersecurity</span> Approach</h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Our <span className="text-[#5189C5]">Cybersecurity</span> Approach</h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Connected functions covering threat detection, response, and prevention end to end.
                 </p>
@@ -62,7 +62,7 @@ export default function CyberApproach() {
                             className="group flex lg:flex-col items-start lg:items-center gap-5 lg:gap-4 lg:text-center"
                         >
                             {/* Navy tile + white icon; 44px tile with a 24px icon, as in SAP CX Methodology. */}
-                            <div className="relative shrink-0 size-11 bg-[#0A3A52] flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105 rounded-ui-sm">
+                            <div className="relative shrink-0 size-11 bg-[#003056] flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105 rounded-ui-sm">
                                 <step.icon aria-hidden="true" strokeWidth={1.5} className="size-6 text-white" />
                             </div>
                             <div className="flex flex-col gap-2 min-w-0">

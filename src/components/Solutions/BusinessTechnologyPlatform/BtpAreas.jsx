@@ -27,7 +27,7 @@ const CARDS = [
     },
 ];
 
-// Same card as Google Cloud Platform's services: navy (#0A2B3E to #003756), the
+// Same card as Google Cloud Platform's services: navy (#00223D to #003056), the
 // area's Lucide icon (same set as the rest of the site) centred just below the
 // title in a fine line. When a card opens, a soft deep-blue lift rises from the
 // foot and the icon redraws itself stroke by stroke and brightens; the
@@ -37,7 +37,7 @@ const DRAW_KEYFRAMES = "@keyframes btp-draw { to { stroke-dashoffset: 0; } }";
 
 function CardBackground({ isActive }) {
     return (
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top_right,#0A2B3E,#003756)]">
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top_right,#00223D,#003056)]">
             <div
                 className={`absolute inset-0 bg-[linear-gradient(to_top,rgba(28,95,133,0.45),rgba(28,95,133,0)_70%)] transition-opacity duration-700 ease-out ${isActive ? "opacity-100" : "opacity-0"
                     }`}
@@ -84,7 +84,7 @@ export default function BtpAreas() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-[50px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">One Platform, <span className="text-[#2D8EC5]">Core Capability</span> Areas</h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">One Platform, <span className="text-[#5189C5]">Core Capability</span> Areas</h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Development, integration, data, and AI brought together on a single foundation.
                 </p>

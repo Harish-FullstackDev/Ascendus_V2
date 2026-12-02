@@ -27,7 +27,7 @@ export default function JobCard({ job, className = "", summaryLines = "line-clam
     return (
         <Link href={`/careers/${job.slug}`} className={`group flex flex-col gap-4 ${className}`}>
             <div className="flex items-start justify-between gap-4 border-b-[0.5px] border-[#8695a7] pb-2">
-                <div className="flex flex-col gap-[6px] capitalize text-[#0e2b4b]">
+                <div className="flex flex-col gap-[6px] capitalize text-[#003056]">
                     <h3 className="text-[18px] font-medium leading-[1.2]">{job.title}</h3>
                     {subtitle && <p className="text-base leading-[1.5]">{subtitle}</p>}
                 </div>
@@ -55,7 +55,7 @@ export default function JobCard({ job, className = "", summaryLines = "line-clam
 // `textClass` sets the type size: 16px on the listing, 14px on similar jobs.
 export function JobMeta({ job, textClass = "text-base" }) {
     return (
-        <div className={`flex flex-wrap items-center gap-x-6 gap-y-2 ${textClass} capitalize leading-[1.5] text-[#0e2b4b]`}>
+        <div className={`flex flex-wrap items-center gap-x-6 gap-y-2 ${textClass} capitalize leading-[1.5] text-[#003056]`}>
             {job.location && (
                 <Meta
                     icon={

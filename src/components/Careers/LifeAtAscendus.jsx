@@ -51,7 +51,7 @@ export default function LifeAtAscendus() {
                         </p>
 
                         <div className="flex flex-col gap-3">
-                            <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-medium leading-[1.2] text-[#0e2b4b]">
+                            <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-medium leading-[1.2] text-[#003056]">
                                 A Place to Grow, Belong
                                 <br className="hidden sm:block" /> and Do Meaningful Work.
                             </h2>

@@ -43,8 +43,8 @@ export default function CxMethodology() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-2 max-w-[767px] mb-10 sm:mb-[50px]"
             >
-                <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Unified Customer Engagement</p>
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SAP CX <span className="text-[#2D8EC5]">Methodology</span></h2>
+                <p className="text-[#5189C5] text-base sm:text-lg font-normal">Unified Customer Engagement</p>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SAP CX <span className="text-[#5189C5]">Methodology</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Best practices for customer experience excellence, from first workshop to continuous improvement.
                 </p>
@@ -65,7 +65,7 @@ export default function CxMethodology() {
                         transition={{ duration: 0.5, delay: index * 0.08 }}
                         className="relative flex lg:flex-col gap-5 lg:gap-6"
                     >
-                        <span className="relative z-10 flex size-11 shrink-0 items-center justify-center bg-[linear-gradient(to_top_right,#0A2B3E,#003756)] text-white rounded-ui-sm">
+                        <span className="relative z-10 flex size-11 shrink-0 items-center justify-center bg-[linear-gradient(to_top_right,#00223D,#003056)] text-white rounded-ui-sm">
                             <step.icon aria-hidden="true" strokeWidth={1.5} className="size-6" />
                         </span>
                         <div className="flex flex-col gap-2 min-w-0">

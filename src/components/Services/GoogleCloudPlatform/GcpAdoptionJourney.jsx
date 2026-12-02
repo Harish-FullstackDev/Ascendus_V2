@@ -52,7 +52,7 @@ export default function GcpAdoptionJourney() {
             {/* Below lg: stacked numbered cards. The five-column strip needs the
                 full desktop width to keep its copy readable. */}
             <div className="flex lg:hidden flex-col items-start sm:items-center gap-2 text-left sm:text-center self-start sm:self-auto px-8 sm:px-[64px]">
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Take You to <span className="text-[#2D8EC5]">Google Cloud</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Take You to <span className="text-[#5189C5]">Google Cloud</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">{SUBHEADING}</p>
             </div>
 
@@ -66,7 +66,7 @@ export default function GcpAdoptionJourney() {
                         transition={{ duration: 0.4, delay: index * 0.06 }}
                         className="flex gap-4 bg-[#F5F6F6] px-5 py-4 rounded-ui-md"
                     >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#00447A] text-sm font-semibold text-white rounded-ui-sm">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#004174] text-sm font-semibold text-white rounded-ui-sm">
                             {index + 1}
                         </div>
                         <div className="flex flex-col gap-1">
@@ -122,7 +122,7 @@ export default function GcpAdoptionJourney() {
                                         setHovered(index);
                                     }}
                                     onBlur={() => setIsPaused(false)}
-                                    className={`relative h-full w-full flex flex-col items-center justify-center text-center gap-3 px-4 xl:px-8 overflow-hidden transition-colors duration-500 ease-in-out ${isActive ? "bg-[#0A3A52]" : "bg-white"}`}
+                                    className={`relative h-full w-full flex flex-col items-center justify-center text-center gap-3 px-4 xl:px-8 overflow-hidden transition-colors duration-500 ease-in-out ${isActive ? "bg-[#003056]" : "bg-white"}`}
                                 >
                                     <motion.h3
                                         layout

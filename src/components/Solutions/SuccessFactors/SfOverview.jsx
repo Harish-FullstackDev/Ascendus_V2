@@ -26,7 +26,7 @@ export default function SfOverview() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col items-start sm:items-center gap-4 max-w-[900px] mx-auto text-left sm:text-center self-start sm:self-auto px-8"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SAP <span className="text-[#2D8EC5]">SuccessFactors</span></h2>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SAP <span className="text-[#5189C5]">SuccessFactors</span></h2>
                     <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         Welcome to SAP SuccessFactors, your cloud-based solution for efficient HR management. SuccessFactors
                         is a cloud-based human capital management (HCM) software solution offering a comprehensive suite of
@@ -44,7 +44,7 @@ export default function SfOverview() {
                     className="relative flex flex-col items-stretch lg:flex-row lg:items-center gap-8 lg:gap-[14px] px-8 sm:px-0 sm:pl-[10px] sm:pr-[64px] pt-10 sm:pt-[64px]"
                 >
                     {/* Navy accent bar on the section's left edge, spanning the text block */}
-                    <div className="hidden sm:block absolute left-0 top-[64px] bottom-0 w-[9px] bg-[#1c5f85]" />
+                    <div className="hidden sm:block absolute left-0 top-[64px] bottom-0 w-[9px] bg-[#005192]" />
 
                     <div className="flex flex-col gap-8 w-full lg:flex-1 sm:pl-[54px] lg:pr-16">
                         {HIGHLIGHTS.map((item) => (

@@ -46,7 +46,7 @@ export default function DontSeeAMatchingRole() {
                     </Link>
                 </div>
 
-                <div className="relative aspect-[555/265] w-full overflow-hidden rounded-[12px] bg-[#091b34] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)] lg:max-w-[555px]">
+                <div className="relative aspect-[555/265] w-full overflow-hidden rounded-[12px] bg-[#00223D] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)] lg:max-w-[555px]">
                     <Image
                         src={teamPhoto}
                         alt=""

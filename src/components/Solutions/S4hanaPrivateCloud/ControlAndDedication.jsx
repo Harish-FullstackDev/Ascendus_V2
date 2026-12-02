@@ -27,7 +27,7 @@ export default function ControlAndDedication() {
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] text-left sm:text-center self-start sm:self-auto"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Dedicated Infrastructure, <span className="text-[#2D8EC5]">Complete Control</span>
+                    Dedicated Infrastructure, <span className="text-[#5189C5]">Complete Control</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     One environment, one organization: the private edition keeps your ERP isolated from other
@@ -55,7 +55,7 @@ export default function ControlAndDedication() {
                     className="flex flex-col gap-8 sm:gap-20 w-full sm:flex-1 sm:self-center"
                 >
                     {POINTS.map((point) => (
-                        <div key={point.title} className="flex flex-col gap-3 border-l-[3px] border-[#2d8ec5] pl-5">
+                        <div key={point.title} className="flex flex-col gap-3 border-l-[3px] border-[#5189C5] pl-5">
                             <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{point.title}</h3>
                             <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">{point.desc}</p>
                         </div>

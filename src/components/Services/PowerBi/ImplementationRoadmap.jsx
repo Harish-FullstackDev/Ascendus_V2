@@ -54,7 +54,7 @@ export default function ImplementationRoadmap() {
                 since the desktop pair lives inside the hidden banner block. */}
             <div className="flex lg:hidden flex-col items-start sm:items-center gap-2 text-left sm:text-center self-start sm:self-auto px-8 sm:px-[64px]">
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Our Power BI <span className="text-[#2D8EC5]">Implementation Roadmap</span>
+                    Our Power BI <span className="text-[#5189C5]">Implementation Roadmap</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Five steps from scattered spreadsheets to trusted, shared reporting
@@ -71,7 +71,7 @@ export default function ImplementationRoadmap() {
                         transition={{ duration: 0.4, delay: index * 0.06 }}
                         className="flex gap-4 bg-[#F5F6F6] px-5 py-4 rounded-ui-md"
                     >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#00447A] text-sm font-semibold text-white rounded-ui-sm">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#004174] text-sm font-semibold text-white rounded-ui-sm">
                             {index + 1}
                         </div>
                         <div className="flex flex-col gap-1">
@@ -91,7 +91,7 @@ export default function ImplementationRoadmap() {
                 <Image src={roadmapBg} alt="" fill className="object-cover" />
                 <div className="absolute top-6 sm:top-10 left-1/2 -translate-x-1/2 text-center text-white z-20 px-4 sm:px-0">
                     <h2 className="text-2xl sm:text-[28px] font-medium">
-                        Our Power BI <span className="text-[#68C2F2]">Implementation Roadmap</span>
+                        Our Power BI <span className="text-[#8BB0DA]">Implementation Roadmap</span>
                     </h2>
 
                     <p className="mt-2 sm:mt-2 max-w-3xl text-sm sm:text-lg ">
@@ -137,7 +137,7 @@ export default function ImplementationRoadmap() {
                                         setHovered(index);
                                     }}
                                     onBlur={() => setIsPaused(false)}
-                                    className={`relative h-full w-full flex flex-col items-center justify-center text-center gap-3 px-4 lg:px-8 overflow-hidden transition-colors duration-500 ease-in-out ${isActive ? "bg-[#0A3A52]" : "bg-white"
+                                    className={`relative h-full w-full flex flex-col items-center justify-center text-center gap-3 px-4 lg:px-8 overflow-hidden transition-colors duration-500 ease-in-out ${isActive ? "bg-[#003056]" : "bg-white"
                                         }`}
                                 >
                                     <motion.h3

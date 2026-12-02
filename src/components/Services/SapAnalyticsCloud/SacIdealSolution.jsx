@@ -13,10 +13,10 @@ export default function SacIdealSolution() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[45%] shrink-0"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Simplify, Analyze, Succeed.</p>
+                    <p className="text-[#5189C5] text-base sm:text-lg font-normal">Simplify, Analyze, Succeed.</p>
                     <p className="text-[#55595E] text-base sm:text-lg font-normal">Unlock data-driven insights to drive success.</p>
                     <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-medium leading-normal">
-                        Why Is SAC the <span className="text-[#2D8EC5]">Ideal Solution</span> for Data Analytics in Your Business?
+                        Why Is SAC the <span className="text-[#5189C5]">Ideal Solution</span> for Data Analytics in Your Business?
                     </h2>
                 </motion.div>
 

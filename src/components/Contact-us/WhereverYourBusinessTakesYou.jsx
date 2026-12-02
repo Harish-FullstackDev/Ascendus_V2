@@ -95,7 +95,7 @@ export default function WhereverYourBusinessTakesYou() {
                 <p className="text-[14px] font-semibold uppercase tracking-[0.7px] text-[#0061af] leading-4">
                     Our Locations
                 </p>
-                <h2 className="mt-4 text-[26px] sm:text-[32px] font-medium text-[#0a3a52] leading-[1.2]">
+                <h2 className="mt-4 text-[26px] sm:text-[32px] font-medium text-[#003056] leading-[1.2]">
                     Wherever Your Business Takes You
                 </h2>
                 <p className="mt-3 pt-[2px] text-base font-normal text-[#415773] leading-[1.5]">

@@ -25,7 +25,7 @@ export default function StayUpdated() {
                 className="relative flex w-full flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
             >
                 <div className="flex flex-col gap-3 lg:w-[397px] lg:shrink-0">
-                    <p className="text-[14px] font-semibold uppercase leading-4 tracking-[0.7px] text-[#68c2f2]">
+                    <p className="text-[14px] font-semibold uppercase leading-4 tracking-[0.7px] text-[#8BB0DA]">
                         Why Our Services
                     </p>
                     <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-medium leading-[1.2] text-white">

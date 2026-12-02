@@ -5,7 +5,7 @@ import bandPhoto from "@/assets/Solutions/S4hanaPublicCloud/statement-band.webp"
 
 export default function FitToStandardStatement() {
     return (
-        <section className="relative w-full min-h-[300px] sm:min-h-[340px] overflow-hidden bg-[#0A2B3E]">
+        <section className="relative w-full min-h-[300px] sm:min-h-[340px] overflow-hidden bg-[#00223D]">
             {/* Fixed background image */}
             <div
                 className="absolute inset-0 parallax-bg"

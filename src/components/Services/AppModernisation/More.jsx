@@ -56,8 +56,8 @@ export function Stack() {
                         {STACK.map((r) => (
                             <li key={r.layer} className="grid grid-cols-1 gap-1 border-b border-[#EEF1F4] px-5 py-4 last:border-0 md:grid-cols-[160px_1fr_48px_1fr] md:items-center md:gap-4">
                                 <span className="text-sm font-medium text-[#2E3033]">{r.layer}</span>
-                                <span className="text-base text-[#8A5300]">{r.from}</span>
-                                <ArrowRight aria-hidden className="hidden size-5 text-[#2D8EC5] md:block" />
+                                <span className="text-base text-[#1A3454]">{r.from}</span>
+                                <ArrowRight aria-hidden className="hidden size-5 text-[#5189C5] md:block" />
                                 <AnimatePresence mode="wait" initial={false}>
                                     <motion.span key={`${r.layer}-${r.to[h]}`} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease }} className="text-base font-medium text-[#0061AF]">
                                         <span className="text-[#8A9099] md:hidden">To: </span>{r.to[h]}
@@ -102,7 +102,7 @@ export function Industries() {
                             </div>
                             <div className="flex flex-col justify-center gap-2 p-5">
                                 <h3 className="text-lg font-medium text-[#2E3033]">{x.name}</h3>
-                                <p className="text-sm text-[#8A5300]"><span className="text-[#8A9099]">Legacy: </span>{x.legacy}</p>
+                                <p className="text-sm text-[#1A3454]"><span className="text-[#8A9099]">Legacy: </span>{x.legacy}</p>
                                 <p className="text-sm text-[#0061AF]"><span className="text-[#8A9099]">After: </span>{x.now}</p>
                             </div>
                         </li>
@@ -141,17 +141,17 @@ export function Continuity() {
                 </div>
                 <div className="overflow-x-auto pb-2">
                     <div className="flex min-w-[800px] flex-col gap-3">
-                        <div className="flex items-center gap-3 rounded-[6px] bg-[#E7F4EC] px-4 py-2 text-sm font-medium text-[#1C7A4A]">
-                            <span aria-hidden className="h-[3px] flex-1 rounded-full bg-[#1C7A4A]" />
+                        <div className="flex items-center gap-3 rounded-[6px] bg-[#EEF6F1] px-4 py-2 text-sm font-medium text-[#00794C]">
+                            <span aria-hidden className="h-[3px] flex-1 rounded-full bg-[#00794C]" />
                             Business running normally throughout
-                            <span aria-hidden className="h-[3px] flex-1 rounded-full bg-[#1C7A4A]" />
+                            <span aria-hidden className="h-[3px] flex-1 rounded-full bg-[#00794C]" />
                         </div>
                         <div className="grid grid-cols-6 gap-3">
                             {STAGES.map((s, i) => (
-                                <button key={s.name} type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} aria-pressed={i === sel} className={`flex min-h-[120px] flex-col gap-2 rounded-[8px] border p-4 text-left transition-colors ${i === sel ? "border-[#004174] bg-[#004174] text-white" : "border-[#D3DAE2] bg-white text-[#2E3033] hover:border-[#2D8EC5]"}`}>
+                                <button key={s.name} type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} aria-pressed={i === sel} className={`flex min-h-[120px] flex-col gap-2 rounded-[8px] border p-4 text-left transition-colors ${i === sel ? "border-[#004174] bg-[#004174] text-white" : "border-[#D3DAE2] bg-white text-[#2E3033] hover:border-[#5189C5]"}`}>
                                     <span className={`text-sm tabular-nums ${i === sel ? "text-white/70" : "text-[#8A9099]"}`}>Stage {i + 1}</span>
                                     <span className="text-base font-medium leading-snug">{s.name}</span>
-                                    {s.rollback && <span className={`mt-auto flex items-center gap-1.5 text-xs ${i === sel ? "text-white/80" : "text-[#1C5F85]"}`}><RotateCcw aria-hidden className="size-3.5" /> Rollback ready</span>}
+                                    {s.rollback && <span className={`mt-auto flex items-center gap-1.5 text-xs ${i === sel ? "text-white/80" : "text-[#005192]"}`}><RotateCcw aria-hidden className="size-3.5" /> Rollback ready</span>}
                                 </button>
                             ))}
                         </div>

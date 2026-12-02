@@ -5,7 +5,7 @@ import { m as motion, AnimatePresence } from "framer-motion";
 import PhoneTabDots, { phoneSwipeProps } from "@/components/CommonComponents/PhoneTabPager";
 import { LuBlocks, LuDatabase, LuLifeBuoy, LuTrendingUp, LuUsers } from "react-icons/lu";
 
-// No photos. The panel is a quiet navy field (#0A2B3E to #003756) with two
+// No photos. The panel is a quiet navy field (#00223D to #003056) with two
 // restrained touches, different from the hairline-frame cards above:
 // - a watermark: the active benefit's Lucide icon (same set as the rest of the
 //   site), drawn large in a thin faint line in the panel's bottom-right corner
@@ -74,7 +74,7 @@ export default function MigrationBenefits() {
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[1074px] text-left sm:text-center self-start sm:self-auto"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Key Benefits of <span className="text-[#2D8EC5]">ERP Migration</span> to Microsoft
+                    Key Benefits of <span className="text-[#5189C5]">ERP Migration</span> to Microsoft
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     What a well-run migration delivers, from the first data load to long after go-live.
@@ -99,7 +99,7 @@ export default function MigrationBenefits() {
                             }}
                             onClick={() => setActive(index)}
                             className={`text-left border-l-[3px] flex items-center min-h-12 py-2 px-3.5 transition-colors ${index === active
-                                ? "border-[#2d8ec5] text-black"
+                                ? "border-[#5189C5] text-black"
                                 : "border-[#6c6c6c] text-[#6c6c6c] opacity-70"
                                 }`}
                         >
@@ -111,7 +111,7 @@ export default function MigrationBenefits() {
                 {/* Navy panel */}
                 <div className="w-full lg:flex-1 min-w-0">
                     {/* 798:446 from sm up; on phones the panel fits its copy (sizer) plus the dots, and a swipe changes the tab. */}
-                    <motion.div {...phoneSwipeProps(go)} className="relative w-full sm:aspect-[798/446] overflow-hidden bg-[linear-gradient(to_bottom_right,#0A2B3E,#003756_60%,#00447A)] rounded-ui-lg lg:rounded-r-none">
+                    <motion.div {...phoneSwipeProps(go)} className="relative w-full sm:aspect-[798/446] overflow-hidden bg-[linear-gradient(to_bottom_right,#00223D,#003056_60%,#004174)] rounded-ui-lg lg:rounded-r-none">
                     {/* Phone sizer: every tab's copy stacked invisibly in one grid cell,
                         plus room for the dots, so the panel is as tall as the longest tab
                         and never jumps or overlaps when the tab changes. */}
@@ -192,7 +192,7 @@ export default function MigrationBenefits() {
                                     initial={{ scaleX: 0 }}
                                     animate={{ scaleX: 1 }}
                                     transition={{ duration: INTERVAL / 1000, ease: "linear" }}
-                                    className="h-full origin-left bg-[#2D8EC5]"
+                                    className="h-full origin-left bg-[#5189C5]"
                                 />
                             )}
                         </div>

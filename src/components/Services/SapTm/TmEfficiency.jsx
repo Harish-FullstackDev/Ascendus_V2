@@ -41,7 +41,7 @@ export default function TmEfficiency() {
                 className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-16"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    How Can SAP T&amp;M Help Increase <span className="text-[#2D8EC5]">Project Efficiency?</span>
+                    How Can SAP T&amp;M Help Increase <span className="text-[#5189C5]">Project Efficiency?</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal leading-relaxed">
                     SAP T&amp;M enhances project efficiency by automating the tracking of time and materials. With
@@ -66,8 +66,8 @@ export default function TmEfficiency() {
                             {item.label}
                         </span>
                         <div className="flex flex-col gap-3 border-t border-[#a4a7a5] pt-5">
-                            {/* Same 40px / 1.5 stroke / #1C5F85 Lucide icon as every supporting icon on the site. */}
-                            <item.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#1C5F85]" />
+                            {/* Same 40px / 1.5 stroke / #005192 Lucide icon as every supporting icon on the site. */}
+                            <item.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#005192]" />
                             <h3 className="text-[#2E3033] text-lg sm:text-xl font-medium pt-2">{item.title}</h3>
                             <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>
                         </div>

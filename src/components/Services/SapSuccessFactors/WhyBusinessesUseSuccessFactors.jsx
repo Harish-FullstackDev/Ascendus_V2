@@ -19,7 +19,7 @@ export default function WhyBusinessesUseSuccessFactors() {
                     className="flex flex-col items-start sm:items-center gap-2 max-w-[860px] mx-auto text-left sm:text-center px-8"
                 >
                     <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                        Why Do Businesses Use <span className="text-[#2D8EC5]">SuccessFactors?</span>
+                        Why Do Businesses Use <span className="text-[#5189C5]">SuccessFactors?</span>
                     </h2>
                     <ul className={`${INTRO_TAGS_CLASS} sm:justify-center pt-2`}>
                         {CREDENTIALS.map((item) => (
@@ -39,11 +39,11 @@ export default function WhyBusinessesUseSuccessFactors() {
                 >
                     {/* Navy accent bar spans the text block's height instead of a fixed
                         value, so it tracks the copy at every breakpoint. */}
-                    <div className="hidden sm:block absolute left-0 top-[64px] bottom-0 w-[9px] bg-[#1c5f85]" />
+                    <div className="hidden sm:block absolute left-0 top-[64px] bottom-0 w-[9px] bg-[#005192]" />
 
                     <div className="flex flex-col items-start text-left gap-5 w-full lg:flex-1 sm:pl-[54px] lg:pr-20">
                         <h3 className="text-[#2E3033] text-lg sm:text-2xl font-medium">
-                            HR Strategy Aligned With <span className="text-[#2D8EC5]">Business Goals</span>
+                            HR Strategy Aligned With <span className="text-[#5189C5]">Business Goals</span>
                         </h3>
                         <div className="text-[#55595E] text-base sm:text-lg font-normal leading-relaxed flex flex-col gap-4">
                             <p>

@@ -31,7 +31,7 @@ function PatternDrawing({ i }) {
             <text x={x + 48} y={y + 22} textAnchor="middle" fontSize="12" fill={dark ? "#FFFFFF" : "#2E3033"}>{label}</text>
         </g>
     );
-    const line = (d, dash) => <path key={d} d={d} fill="none" stroke="#2D8EC5" strokeWidth="1.75" strokeDasharray={dash ? "5 4" : "0"} />;
+    const line = (d, dash) => <path key={d} d={d} fill="none" stroke="#5189C5" strokeWidth="1.75" strokeDasharray={dash ? "5 4" : "0"} />;
     return (
         <svg viewBox="0 0 420 200" className="h-auto w-full font-switzer" role="img" aria-label={PATTERNS[i].name}>
             {i === 0 && [line("M120 50 L300 150"), line("M120 150 L300 50"), line("M120 50 H300"), box(24, 32, "Web shop"), box(24, 132, "CRM"), box(300, 32, "SAP"), box(300, 132, "Warehouse")]}
@@ -174,7 +174,7 @@ export function Delivery() {
                                     <span className="flex flex-1 flex-col gap-1.5">
                                         <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                                             <span className={`text-xl font-medium transition-colors ${on ? "text-[#0061AF]" : "text-[#2E3033]"}`}>{s.name}</span>
-                                            <span className="rounded-[4px] border border-[#D3DAE2] bg-[#F8FAFC] px-2 py-0.5 text-xs text-[#1C5F85]">{s.out}</span>
+                                            <span className="rounded-[4px] border border-[#D3DAE2] bg-[#F8FAFC] px-2 py-0.5 text-xs text-[#005192]">{s.out}</span>
                                         </span>
                                         <span className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                                             <span className="overflow-hidden text-base font-light leading-[1.5] text-[#55595E]">{s.text}</span>

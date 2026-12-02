@@ -40,7 +40,7 @@ export default function RolloutScenarios() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-center gap-2 max-w-[767px] mx-auto text-center mb-14 sm:mb-16"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Typical <span className="text-[#2D8EC5]">Rollout Scenarios</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Typical <span className="text-[#5189C5]">Rollout Scenarios</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The situations where a rollout, rather than a fresh implementation, is the right way to grow SAP.
                 </p>
@@ -60,7 +60,7 @@ export default function RolloutScenarios() {
                         // together and they stay aligned.
                         className="group relative flex flex-col sm:grid sm:row-span-2 sm:grid-rows-subgrid sm:gap-4 sm:content-start mt-[38px] sm:mt-10 sm:px-6 xl:px-8 sm:pt-20 sm:pb-10 border border-[#7f7f7f]/40 bg-white text-center transition-shadow duration-300 hover:shadow-xl rounded-ui-md"
                     >
-                        <div className="absolute -top-[38px] sm:-top-12 left-1/2 -translate-x-1/2 w-24 h-[76px] sm:w-[120px] sm:h-[94px] bg-[#0A3A52] flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105 rounded-ui-sm">
+                        <div className="absolute -top-[38px] sm:-top-12 left-1/2 -translate-x-1/2 w-24 h-[76px] sm:w-[120px] sm:h-[94px] bg-[#003056] flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105 rounded-ui-sm">
                             <Image src={card.icon} alt="" width={40} height={40} className="size-8 sm:size-10" />
                         </div>
                         <div className="flex flex-col flex-1 gap-4 px-6 pt-14 pb-8 sm:contents">

@@ -255,7 +255,7 @@ function Milestone({ m, i }) {
                 <Fill />
                 <div className="flex items-start justify-between gap-4">
                     <span className={`grid size-11 place-items-center rounded-ui-sm text-sm font-medium ${badge(1)}`}>{m.id}</span>
-                    <span className={`rounded-[4px] bg-[#E7F4EC] px-2 py-0.5 text-xs font-medium text-[#1C7A4A] ${t(3)} group-hover:bg-white/15 group-hover:text-white`}>
+                    <span className={`rounded-[4px] bg-[#EEF6F1] px-2 py-0.5 text-xs font-medium text-[#00794C] ${t(3)} group-hover:bg-white/15 group-hover:text-white`}>
                         {m.state}
                     </span>
                 </div>
@@ -504,7 +504,7 @@ export function FirstConversation() {
                                 const on = ticked.includes(i);
                                 return (
                                     <li key={b.item} className="flex min-h-[60px] items-center gap-3 border-b border-dashed border-[#E2E7EC] last:border-0">
-                                        <Check aria-hidden strokeWidth={2.25} className={`size-4 shrink-0 transition-opacity duration-300 ${on ? "text-[#1C7A4A] opacity-100" : "opacity-0"}`} />
+                                        <Check aria-hidden strokeWidth={2.25} className={`size-4 shrink-0 transition-opacity duration-300 ${on ? "text-[#00794C] opacity-100" : "opacity-0"}`} />
                                         <AnimatePresence mode="wait" initial={false}>
                                             {on ? (
                                                 <motion.span key="on" initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease }} className="text-base leading-[1.4] text-[#2E3033]">

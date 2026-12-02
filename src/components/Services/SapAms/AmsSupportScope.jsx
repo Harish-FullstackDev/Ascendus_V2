@@ -31,7 +31,7 @@ export default function AmsSupportScope() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 w-full sm:w-auto max-w-[767px] text-left sm:text-center sm:px-[64px] self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">What Our <span className="text-[#2D8EC5]">SAP AMS</span> Covers</h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">What Our <span className="text-[#5189C5]">SAP AMS</span> Covers</h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     One support agreement spanning the functional, technical and system layers of your SAP landscape.
                 </p>

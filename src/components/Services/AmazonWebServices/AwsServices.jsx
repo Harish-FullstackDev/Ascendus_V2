@@ -109,7 +109,7 @@ export default function AwsServices() {
                     className="flex flex-col gap-2 w-full lg:w-fit shrink-0 lg:pt-8"
                 >
                     <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium lg:whitespace-nowrap">
-                        Unlocking <span className="text-[#2D8EC5] whitespace-nowrap">Business Potential</span>
+                        Unlocking <span className="text-[#5189C5] whitespace-nowrap">Business Potential</span>
                         <br />
                         with AWS at Ascendus
                     </h2>
@@ -143,9 +143,9 @@ export default function AwsServices() {
                                 // card to the tallest, so longer copy never spills out.
                                 className="snap-start shrink-0 w-[260px] sm:w-[335px] min-h-[300px] sm:min-h-[380px] bg-white border border-black/[0.35] shadow-[0px_2px_4px_0px_rgba(0,0,0,0.25)] flex flex-col items-center text-center px-6 sm:px-7 py-7 sm:py-8 rounded-ui-md"
                             >
-                                <card.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 mb-5 text-[#1C5F85]" />
+                                <card.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 mb-5 text-[#005192]" />
                                 <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{card.title}</h3>
-                                <p className="text-[#2D8EC5] text-sm sm:text-base font-normal mt-1">{card.subtitle}</p>
+                                <p className="text-[#5189C5] text-sm sm:text-base font-normal mt-1">{card.subtitle}</p>
                                 <p className="text-[#55595E] text-base sm:text-lg font-normal mt-5">{card.desc}</p>
                             </motion.div>
                         ))}
@@ -159,10 +159,10 @@ export default function AwsServices() {
                             aria-valuemin={0}
                             aria-valuemax={100}
                             aria-valuenow={Math.round(progress * 100)}
-                            className="flex-1 h-1.5 bg-[#1C5F85]/15 overflow-hidden"
+                            className="flex-1 h-1.5 bg-[#005192]/15 overflow-hidden"
                         >
                             <div
-                                className="h-full bg-[#1C5F85]"
+                                className="h-full bg-[#005192]"
                                 style={{ width: `${progress * 100}%` }}
                             />
                         </div>

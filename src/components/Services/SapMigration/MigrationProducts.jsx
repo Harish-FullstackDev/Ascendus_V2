@@ -53,7 +53,7 @@ export default function MigrationProducts() {
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-14"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Ascendus&apos;s Principal Products for a <span className="text-[#2D8EC5]">Smooth Transition</span>
+                    Ascendus&apos;s Principal Products for a <span className="text-[#5189C5]">Smooth Transition</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The workstreams that carry your data, applications, and people safely onto the new SAP landscape.
@@ -70,7 +70,7 @@ export default function MigrationProducts() {
                         transition={{ duration: 0.4, delay: (index % 3) * 0.08 }}
                         className="group relative flex flex-col gap-4 sm:gap-5 border-r border-b border-[#E2E5EA] p-6 sm:p-8 lg:p-10 transition-colors duration-300 hover:bg-[#f5f6f6]"
                     >
-                        <span className="absolute left-0 top-0 h-[3px] w-0 bg-[#2d8ec5] transition-all duration-500 group-hover:w-full" />
+                        <span className="absolute left-0 top-0 h-[3px] w-0 bg-[#5189C5] transition-all duration-500 group-hover:w-full" />
                         <Image src={item.icon} alt="" width={48} height={48} className="size-8 sm:size-10" />
                         <h3 className="text-[#2E3033] text-xl sm:text-2xl font-medium">{item.title}</h3>
                         <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>

@@ -47,7 +47,7 @@ export default function RolloutApproach() {
                         transition={{ duration: 0.4, delay: index * 0.06 }}
                         className="flex gap-4 bg-[#F5F6F6] px-5 py-4 rounded-ui-md"
                     >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#00447A] text-sm font-semibold text-white rounded-ui-sm">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#004174] text-sm font-semibold text-white rounded-ui-sm">
                             {index + 1}
                         </div>
                         <div className="flex flex-col gap-1">
@@ -62,7 +62,7 @@ export default function RolloutApproach() {
                 <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
                 <div className="absolute top-6 sm:top-10 left-1/2 -translate-x-1/2 text-center text-white z-20 px-4 sm:px-0">
                     <h2 className="text-2xl sm:text-[28px] font-medium">
-                        Our <span className="text-[#68C2F2]">Rollout</span> Approach
+                        Our <span className="text-[#8BB0DA]">Rollout</span> Approach
                     </h2>
 
                     <p className="mt-2 sm:mt-2 max-w-3xl text-sm sm:text-lg ">
@@ -103,7 +103,7 @@ export default function RolloutApproach() {
                                         setHovered(index);
                                     }}
                                     onBlur={() => setIsPaused(false)}
-                                    className={`relative h-full w-full flex flex-col items-center justify-center text-center gap-3 px-4 lg:px-8 overflow-hidden transition-colors duration-500 ease-in-out ${isActive ? "bg-[#0A3A52]" : "bg-white"
+                                    className={`relative h-full w-full flex flex-col items-center justify-center text-center gap-3 px-4 lg:px-8 overflow-hidden transition-colors duration-500 ease-in-out ${isActive ? "bg-[#003056]" : "bg-white"
                                         }`}
                                 >
                                     <motion.h3

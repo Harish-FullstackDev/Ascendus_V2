@@ -28,7 +28,7 @@ const PageClient = ({ job, otherJobs }) => {
                     </>
                 ) : (
                     <section className="flex w-full flex-col items-center gap-4 px-6 py-16 text-center sm:px-[64px]">
-                        <h1 className="text-2xl font-medium leading-[1.2] text-[#0e2b4b]">Job Not Found</h1>
+                        <h1 className="text-2xl font-medium leading-[1.2] text-[#003056]">Job Not Found</h1>
                         <p className="max-w-[480px] text-base leading-[1.5] text-[#415773]">
                             This position may have been filled or is no longer accepting applications.
                         </p>

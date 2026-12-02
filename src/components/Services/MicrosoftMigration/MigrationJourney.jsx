@@ -38,7 +38,7 @@ export default function MigrationJourney() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[841px] text-left sm:text-center self-start sm:self-auto px-8"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Our <span className="text-[#2D8EC5]">Migration Journey</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Our <span className="text-[#5189C5]">Migration Journey</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Five stages that move your business to Microsoft without disrupting it.
                 </p>
@@ -55,7 +55,7 @@ export default function MigrationJourney() {
                         transition={{ duration: 0.4, delay: index * 0.06 }}
                         className="flex gap-4 bg-[#F5F6F6] px-5 py-4 rounded-ui-md"
                     >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#00447A] text-sm font-semibold text-white rounded-ui-sm">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#004174] text-sm font-semibold text-white rounded-ui-sm">
                             {index + 1}
                         </div>
                         <div className="flex flex-col gap-1">
@@ -84,7 +84,7 @@ export default function MigrationJourney() {
                                     setIsPaused(true);
                                     setHoveredIndex(index);
                                 }}
-                                className={`relative flex-1 flex flex-col items-center justify-center gap-5 px-4 text-left transition-colors duration-300 ${isHovered ? "bg-[#00447A]/80 cursor-pointer" : "cursor-pointer"
+                                className={`relative flex-1 flex flex-col items-center justify-center gap-5 px-4 text-left transition-colors duration-300 ${isHovered ? "bg-[#004174]/80 cursor-pointer" : "cursor-pointer"
                                     }`}
                             >
                                 <h3 className="text-white text-xl font-medium w-full max-w-[240px]">{step.title}</h3>

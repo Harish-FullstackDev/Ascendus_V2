@@ -14,7 +14,7 @@ export default function ProcurementOverview() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-4 w-full sm:flex-1"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SSM <span className="text-[#2D8EC5]">Procurement</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SSM <span className="text-[#5189C5]">Procurement</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     Revolutionize your procurement journey with SAP SSM (Supply Spend Management), the ultimate ERP
                     solution engineered to revolutionize how your organization manages spending.

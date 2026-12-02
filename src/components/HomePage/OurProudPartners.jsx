@@ -106,7 +106,7 @@ export default function OurProudPartners() {
                 {/* Same size, weight and accent as the FAQ heading below ("Actually Ask"). */}
                 <h2 className="text-2xl sm:text-[28px] font-medium text-center max-w-[818px]">
                     <span className="text-[#2E3033]">Our Proud </span>
-                    <span className="text-[#2D8EC5]">Partners</span>
+                    <span className="text-[#5189C5]">Partners</span>
                 </h2>
 
                 <PartnerLogoMarquee />

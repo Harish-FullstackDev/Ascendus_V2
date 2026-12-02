@@ -7,7 +7,7 @@ const OUTCOMES = ["Unified customer data", "Automated workflows", "Personalized 
 
 export default function WhyCx() {
     return (
-        <section className="relative w-full bg-[#1c5f85] px-8 py-10 sm:px-[64px] sm:py-16 overflow-hidden">
+        <section className="relative w-full bg-[#005192] px-8 py-10 sm:px-[64px] sm:py-16 overflow-hidden">
             {/* Fixed-attachment photo with a bottom-up gradient so the statement reads over it. */}
             <div
                 className="absolute inset-0 parallax-bg"
@@ -25,11 +25,11 @@ export default function WhyCx() {
                     className="flex flex-col gap-2 w-full lg:w-[38%] shrink-0"
                 >
                     <h2 className="text-white text-2xl sm:text-[28px] font-medium">Why SAP CX for Business Success?</h2>
-                    <div className="mt-4 h-px w-16 bg-[#2d8ec5]" />
+                    <div className="mt-4 h-px w-16 bg-[#5189C5]" />
                     <ul className="flex flex-col gap-3 pt-6">
                         {OUTCOMES.map((item) => (
                             <li key={item} className="flex items-center gap-3 text-white/90 text-base sm:text-lg font-normal">
-                                <span className="size-2 shrink-0 bg-[#2d8ec5]" />
+                                <span className="size-2 shrink-0 bg-[#5189C5]" />
                                 {item}
                             </li>
                         ))}

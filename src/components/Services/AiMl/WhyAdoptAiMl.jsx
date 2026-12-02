@@ -5,7 +5,7 @@ import bgImage from "@/assets/Services/AiMl/why-adopt-bg.webp";
 
 export default function WhyAdoptAiMl() {
     return (
-        <section className="relative w-full px-8 py-10 sm:px-[64px] sm:py-16 flex flex-col gap-8 sm:gap-10 overflow-hidden bg-[#0A2B3E]">
+        <section className="relative w-full px-8 py-10 sm:px-[64px] sm:py-16 flex flex-col gap-8 sm:gap-10 overflow-hidden bg-[#00223D]">
             {/* Fixed-attachment background from sm up (iOS Safari ignores bg-fixed, so phones
                 get a plain cover image), with a left-to-right dark gradient so the
                 left-aligned text stays legible while the image shows through on the right. */}

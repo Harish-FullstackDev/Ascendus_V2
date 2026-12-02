@@ -31,7 +31,7 @@ export default function WhyFico() {
                             transition={{ duration: 0.6 }}
                             className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
-                            Why Choose <span className="text-[#2D8EC5]">Finance and Controlling?</span>
+                            Why Choose <span className="text-[#5189C5]">Finance and Controlling?</span>
                         </motion.h2>
 
                         <motion.p
@@ -48,7 +48,7 @@ export default function WhyFico() {
                     {/* Middle rule — stretches with the list instead of a fixed height, so
                         it always spans the reasons however long their copy runs. */}
                     <div className="hidden lg:flex justify-center px-10 self-stretch">
-                        <div className="w-0.5 h-full bg-[#2D8EC5]" />
+                        <div className="w-0.5 h-full bg-[#5189C5]" />
                     </div>
 
                     <motion.div

@@ -27,7 +27,7 @@ const CARDS = [
     },
 ];
 
-// Same card as Google Cloud Platform's services: navy (#0A2B3E to #003756), the
+// Same card as Google Cloud Platform's services: navy (#00223D to #003056), the
 // area's Lucide icon (same set as the rest of the site) centred just below the
 // title in a fine line. When a card opens, a soft deep-blue lift rises from the
 // foot and the icon redraws itself stroke by stroke and brightens; the
@@ -37,7 +37,7 @@ const DRAW_KEYFRAMES = "@keyframes ariba-draw { to { stroke-dashoffset: 0; } }";
 
 function CardBackground({ isActive }) {
     return (
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top_right,#0A2B3E,#003756)]">
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top_right,#00223D,#003056)]">
             <div
                 className={`absolute inset-0 bg-[linear-gradient(to_top,rgba(28,95,133,0.45),rgba(28,95,133,0)_70%)] transition-opacity duration-700 ease-out ${isActive ? "opacity-100" : "opacity-0"
                     }`}
@@ -84,7 +84,7 @@ export default function AribaSolutions() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-center gap-2 max-w-[767px] mx-auto text-center mb-10 sm:mb-[50px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium"><span className="text-[#2D8EC5]">Source-to-Pay</span> with SAP Ariba</h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium"><span className="text-[#5189C5]">Source-to-Pay</span> with SAP Ariba</h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The procurement areas we implement and connect on the SAP Ariba platform.
                 </p>

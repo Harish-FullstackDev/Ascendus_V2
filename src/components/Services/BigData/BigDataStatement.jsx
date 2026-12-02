@@ -22,7 +22,7 @@ export default function BigDataStatement() {
                             transition={{ duration: 0.6 }}
                             className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
-                            Analyze, Adapt, <span className="text-[#2D8EC5]">Achieve</span>
+                            Analyze, Adapt, <span className="text-[#5189C5]">Achieve</span>
                         </motion.h2>
 
                         <motion.p
@@ -37,7 +37,7 @@ export default function BigDataStatement() {
                         </motion.p>
                     </div>
                     <div className="hidden lg:flex justify-center px-10">
-                        <div className="w-0.5 h-40 bg-[#2D8EC5]" />
+                        <div className="w-0.5 h-40 bg-[#5189C5]" />
                     </div>
                     <motion.div
                         initial={{ opacity: 0, x: 20 }}

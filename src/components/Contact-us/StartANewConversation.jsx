@@ -63,7 +63,7 @@ export default function StartANewConversation() {
                 <p className="text-[14px] font-semibold uppercase tracking-[0.7px] text-[#0061af] leading-4">
                     For Prospective Customers
                 </p>
-                <h2 className="mt-4 text-[26px] sm:text-[32px] font-medium text-[#0e2b4b] leading-[1.2]">
+                <h2 className="mt-4 text-[26px] sm:text-[32px] font-medium text-[#003056] leading-[1.2]">
                     Start a New Conversation
                 </h2>
                 <p className="mt-3 pt-[2px] text-base font-normal text-[#415773] leading-[1.5]">
@@ -105,7 +105,7 @@ export default function StartANewConversation() {
                                 that is the hover state, so it is bound to hover here
                                 rather than baked into a single card. */}
                             <span className="mt-6 inline-flex items-center py-[2px] text-base font-normal text-[#0061af]">
-                                <span className="border-b-[0.5px] border-transparent transition-colors duration-300 group-hover:border-[#2d8ec5]">
+                                <span className="border-b-[0.5px] border-transparent transition-colors duration-300 group-hover:border-[#5189C5]">
                                     {card.linkLabel}
                                 </span>
                                 <Image

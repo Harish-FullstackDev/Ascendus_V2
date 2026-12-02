@@ -5,7 +5,7 @@ import bandPhoto from "@/assets/Services/MicrosoftRollout/statement-band.webp";
 
 export default function RolloutStatement() {
     return (
-        <section className="relative w-full min-h-[340px] flex overflow-hidden bg-[#0A2B3E]">
+        <section className="relative w-full min-h-[340px] flex overflow-hidden bg-[#00223D]">
             <div
                 className="absolute inset-0 parallax-bg"
                 style={{ "--parallax-bg": `url(${bandPhoto.src})` }}
@@ -29,7 +29,7 @@ export default function RolloutStatement() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                    className="flex flex-col gap-5 border-l-2 border-[#2d8ec5] pl-5 sm:pl-8"
+                    className="flex flex-col gap-5 border-l-2 border-[#5189C5] pl-5 sm:pl-8"
                 >
                     <p className="text-white/90 text-lg sm:text-2xl font-normal leading-[1.45]">
                         Microsoft Rollout Services offer a systematic implementation strategy designed to meet your

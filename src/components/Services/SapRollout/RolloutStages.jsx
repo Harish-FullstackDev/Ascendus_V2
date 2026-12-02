@@ -60,7 +60,7 @@ export default function RolloutStages() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-center gap-2 max-w-[767px] mx-auto text-center mb-10 sm:mb-16 px-8 sm:px-[64px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Stages Involved in <span className="text-[#2D8EC5]">Rollout</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Stages Involved in <span className="text-[#5189C5]">Rollout</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The stages that take each new site from preparation to a stable, continuously improving system.
                 </p>
@@ -90,7 +90,7 @@ export default function RolloutStages() {
                         >
                             <div
                                 aria-hidden
-                                className={`absolute inset-0 bg-[#0A3A52] transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0"}`}
+                                className={`absolute inset-0 bg-[#003056] transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0"}`}
                             />
                             <div className="relative flex flex-col gap-4 sm:gap-6">
                                 {/* Every title reserves two lines (2 x 1.25em leading) from sm up, so the

@@ -44,7 +44,7 @@ export default function WhyMigrateToMicrosoftErp() {
                 className="flex flex-col gap-4 w-full lg:flex-1 min-w-0 lg:self-start"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Why Migrate to <span className="text-[#2D8EC5]">Microsoft ERP</span> for Your Business?
+                    Why Migrate to <span className="text-[#5189C5]">Microsoft ERP</span> for Your Business?
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Migrating to Microsoft ERP solutions streamlines operations, integrates data, and enhances

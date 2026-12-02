@@ -37,7 +37,7 @@ export function MarketBand() {
                             <span key={i} className="relative aspect-[1/2] overflow-hidden rounded-[4px] bg-[#E2E7EC]">
                                 {i < 4 && (
                                     <motion.span
-                                        className="absolute inset-0 origin-bottom bg-[#2D8EC5]"
+                                        className="absolute inset-0 origin-bottom bg-[#5189C5]"
                                         initial={false}
                                         animate={{ scaleY: on ? 1 : 0 }}
                                         transition={{ duration: 0.7, ease, delay: on && !reduce ? 0.15 + i * 0.12 : 0 }}
@@ -55,7 +55,7 @@ export function MarketBand() {
                             href="https://www.alaraby.co.uk/sites/default/files/2026-11/061126-Enterprise-Survey-MENA.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-fit text-sm text-[#55595E] underline decoration-[#C9CFD6] underline-offset-4 transition-colors hover:text-[#0061AF] hover:decoration-[#2D8EC5]"
+                            className="w-fit text-sm text-[#55595E] underline decoration-[#C9CFD6] underline-offset-4 transition-colors hover:text-[#0061AF] hover:decoration-[#5189C5]"
                         >
                             GSMA Intelligence, Enterprise Survey for GCC and MENA, November 2026
                         </a>
@@ -65,7 +65,7 @@ export function MarketBand() {
                 <div className="flex flex-col gap-8 lg:col-span-7 lg:pt-3">
                     <div className="flex flex-col gap-3">
                         <h2 className="text-2xl font-semibold leading-tight text-[#2E3033] sm:text-[28px]">
-                            Legacy Integration Is Slowing <span className="text-[#2D8EC5]">Transformation Across the Region</span>
+                            Legacy Integration Is Slowing <span className="text-[#5189C5]">Transformation Across the Region</span>
                         </h2>
                         <p className="max-w-[640px] text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">
                             Technology integration rose in importance in the 2026 findings. It is the work SAP BTP is built
@@ -137,7 +137,7 @@ export function DeliveryRoute() {
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <h2 className="text-2xl font-semibold leading-tight text-[#2E3033] sm:text-[28px]">
-                        How an SAP BTP <span className="text-[#2D8EC5]">Engagement Runs</span>
+                        How an SAP BTP <span className="text-[#5189C5]">Engagement Runs</span>
                     </h2>
                     <p className="max-w-[560px] text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">
                         A structured route from business challenge to business change, in three phases and eight steps.
@@ -161,7 +161,7 @@ export function DeliveryRoute() {
                                         number += 1;
                                         return (
                                             <li key={stop.name} className="group grid grid-cols-[36px_1fr] gap-3 border-t border-[#E2E7EC] py-5">
-                                                <span className="pt-0.5 text-base tabular-nums text-[#2D8EC5]">
+                                                <span className="pt-0.5 text-base tabular-nums text-[#5189C5]">
                                                     {String(number).padStart(2, "0")}
                                                 </span>
                                                 <div className="flex flex-col gap-1">
@@ -184,7 +184,7 @@ export function DeliveryRoute() {
                         <ul className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:flex lg:flex-1 lg:flex-wrap lg:justify-between">
                             {AGREED.map((item) => (
                                 <li key={item} className="flex items-center gap-2.5 text-base text-[#2E3033]">
-                                    <Check aria-hidden strokeWidth={2} className="size-4 shrink-0 text-[#1C5F85]" />
+                                    <Check aria-hidden strokeWidth={2} className="size-4 shrink-0 text-[#005192]" />
                                     {item}
                                 </li>
                             ))}

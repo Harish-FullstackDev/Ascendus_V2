@@ -40,7 +40,7 @@ export default function AwsSecurity() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[900px] text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Security Built Into <span className="text-[#2D8EC5]">Every AWS Workload</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Security Built Into <span className="text-[#5189C5]">Every AWS Workload</span></h2>
                 {/* ~1150px of text: a 680px cap plus text-balance splits it into two
                     even lines on desktop. */}
                 <p className="text-[#55595E] text-base sm:text-lg font-normal max-w-[680px] text-balance">

@@ -32,7 +32,7 @@ const SEGMENTS = [
 // ellipse, which CSS cannot; unrotated it reads the same. Past the last stop
 // (54%) the card holds #00223d.
 const ACTIVE_GRADIENT =
-    "radial-gradient(ellipse 83% 542.7% at 96.2% 18.1%, #006B9A 0%, #00476C 27%, #003454 40.6%, #00223D 54.1%)";
+    "radial-gradient(ellipse 83% 542.7% at 96.2% 18.1%, #005192 0%, #004174 27%, #003056 40.6%, #00223D 54.1%)";
 
 // Same sliding highlight as the Services category cards: one shared layoutId,
 // so framer-motion moves the dark card across the panel instead of
@@ -60,7 +60,7 @@ export default function ChooseWhatFitsYourNeed({ onSelect, selected = "prospecti
                 <p className="text-[14px] font-semibold uppercase tracking-[0.7px] text-[#0061af] leading-4">
                     How can we help?
                 </p>
-                <h2 className="mt-4 text-[26px] sm:text-[32px] font-medium text-[#0e2b4b] leading-[1.2]">
+                <h2 className="mt-4 text-[26px] sm:text-[32px] font-medium text-[#003056] leading-[1.2]">
                     Choose What Fits Your Need
                 </h2>
                 {/* Figma sets the supporting line in two measured lines
@@ -127,14 +127,14 @@ export default function ChooseWhatFitsYourNeed({ onSelect, selected = "prospecti
                             <span className="relative z-[2] block min-w-0 md:flex-1 md:self-stretch">
                                 <span
                                     className={`block text-base font-medium leading-[1.2] transition-colors md:text-lg ${FOREGROUND_TIMING} ${
-                                        isSelected ? "text-[#f8f8f8]" : "text-[#0e2b4b]"
+                                        isSelected ? "text-[#f8f8f8]" : "text-[#003056]"
                                     }`}
                                 >
                                     {segment.title}
                                 </span>
                                 <span
                                     className={`mt-2 block max-w-[399px] text-xs font-normal leading-[1.4] transition-colors md:mt-3 md:text-sm ${FOREGROUND_TIMING} ${
-                                        isSelected ? "text-[#f8f8f8]" : "text-[#0e2b4b]"
+                                        isSelected ? "text-[#f8f8f8]" : "text-[#003056]"
                                     }`}
                                 >
                                     {segment.description}

@@ -5,7 +5,7 @@ import bgPhoto from "@/assets/Services/RoboticProcessAutomation/why-rpa-bg.webp"
 export default function WhyRpa() {
     return (
         // min-h instead of a fixed height so the quote plus its supporting line never clip.
-        <section className="relative w-full min-h-[300px] sm:min-h-[380px] overflow-hidden bg-[#0A3A52]">
+        <section className="relative w-full min-h-[300px] sm:min-h-[380px] overflow-hidden bg-[#003056]">
             {/* Fixed background from sm up; iOS Safari ignores bg-fixed, so phones get a plain cover image */}
             <div
                 className="absolute inset-0 parallax-bg"

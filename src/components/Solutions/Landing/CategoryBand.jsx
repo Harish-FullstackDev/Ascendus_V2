@@ -17,11 +17,11 @@ function ServiceCard({ card, onGrey }) {
                 }`}
         >
             {card.group && (
-                <p className="text-xs uppercase tracking-[0.18em] text-[#2d8ec5]">{card.group}</p>
+                <p className="text-xs uppercase tracking-[0.18em] text-[#5189C5]">{card.group}</p>
             )}
             <h3 className="text-[#2E3033] text-xl font-medium">{card.title}</h3>
             <p className="text-[#55595E] text-base font-normal">{card.desc}</p>
-            <span className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-[#2d8ec5]">
+            <span className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-[#5189C5]">
                 Explore
                 <svg viewBox="0 0 24 24" fill="none" className="size-5 transition-transform duration-300 group-hover:translate-x-1">
                     <path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -40,7 +40,7 @@ export default function CategoryBand({ category, index }) {
 
     const intro = (
         <>
-            <h2 className="text-[#2d8ec5] text-2xl sm:text-[28px] font-medium">{category.title}</h2>
+            <h2 className="text-[#5189C5] text-2xl sm:text-[28px] font-medium">{category.title}</h2>
             <div className="flex flex-col gap-4">
                 {category.paragraphs.map((p) => (
                     <p key={p.slice(0, 24)} className="text-[#55595E] text-base sm:text-lg font-normal">{p}</p>

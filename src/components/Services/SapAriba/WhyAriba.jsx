@@ -8,10 +8,10 @@ const CREDENTIALS = ["SAP Ariba Methodology", "Streamlined Supplier Collaboratio
 
 export default function WhyAriba() {
     return (
-        <section className="relative w-full bg-[#1c5f85] px-8 py-10 sm:px-[64px] sm:py-16 flex flex-col gap-8 sm:gap-10 overflow-hidden">
+        <section className="relative w-full bg-[#005192] px-8 py-10 sm:px-[64px] sm:py-16 flex flex-col gap-8 sm:gap-10 overflow-hidden">
             {/* Fixed-attachment photo with a left-to-right gradient. The gradient is nested
                 inside the bg div (no negative z-index), because a negative-z child would paint
-                behind this section's own #1c5f85 fallback and disappear. */}
+                behind this section's own #005192 fallback and disappear. */}
             <div
                 className="absolute inset-0 parallax-bg"
                 style={{ "--parallax-bg": `url(${bgImage.src})` }}

@@ -48,7 +48,7 @@ const Card = ({ icon: Icon, title, desc, index }) => (
         className="flex flex-col gap-4"
     >
         <div className="relative size-8 sm:size-10 shrink-0">
-            <Icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#1C5F85]" />
+            <Icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#005192]" />
         </div>
         <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{title}</h3>
         <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.4]">{desc}</p>
@@ -69,7 +69,7 @@ const PhoneItem = ({ icon: Icon, title, desc, index }) => (
             {/* Icon on a rail line, then title and description (as in CRM's How We Deliver) */}
             <div className="flex items-center gap-3">
                 <div className="relative size-8 shrink-0">
-                    <Icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#1C5F85]" />
+                    <Icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#005192]" />
                 </div>
                 <div className="h-px flex-1 bg-[#d3dae2]" />
             </div>
@@ -126,7 +126,7 @@ export default function BusinessCentralFeatures() {
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Dynamics 365 <span className="text-[#2D8EC5]">Business Central</span> Features
+                    Dynamics 365 <span className="text-[#5189C5]">Business Central</span> Features
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     One connected application for finance, sales, supply chain, projects, and reporting.

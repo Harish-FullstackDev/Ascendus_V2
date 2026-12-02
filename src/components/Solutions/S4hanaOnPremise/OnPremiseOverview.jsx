@@ -15,7 +15,7 @@ export default function OnPremiseOverview() {
                 className="flex flex-col gap-4 w-full sm:flex-1"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    SAP&apos;s Next-Generation ERP,<br className="hidden lg:inline" /> Running on Your <span className="text-[#2D8EC5]">Own Infrastructure</span>
+                    SAP&apos;s Next-Generation ERP,<br className="hidden lg:inline" /> Running on Your <span className="text-[#5189C5]">Own Infrastructure</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     S/4HANA On-Premises is a deployment option of SAP&apos;s next-generation enterprise resource

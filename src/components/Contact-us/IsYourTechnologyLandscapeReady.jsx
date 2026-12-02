@@ -40,7 +40,7 @@ export default function IsYourTechnologyLandscapeReady() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="w-full lg:w-[448px] lg:shrink-0"
                 >
-                    <p className="flex h-8 items-center text-[14px] font-semibold uppercase tracking-[0.7px] text-[#68c2f2] leading-4">
+                    <p className="flex h-8 items-center text-[14px] font-semibold uppercase tracking-[0.7px] text-[#8BB0DA] leading-4">
                         Solution
                     </p>
                     <h2 className="mt-3 text-[26px] sm:text-[32px] font-medium text-white leading-[1.2]">
@@ -53,7 +53,7 @@ export default function IsYourTechnologyLandscapeReady() {
 
                     <Link
                         href="#tell-us-what-youre-looking-to-achieve"
-                        className="mt-6 inline-flex h-12 items-center gap-2.5 rounded-[8px] bg-[#0061af] px-[28px] text-base font-normal text-white transition-colors duration-300 hover:bg-[#004e8c]"
+                        className="mt-6 inline-flex h-12 items-center gap-2.5 rounded-[8px] bg-[#0061af] px-[28px] text-base font-normal text-white transition-colors duration-300 hover:bg-[#005192]"
                     >
                         Request an Assessment
                         <Image src={arrowButtonIcon} alt="" className="w-4 h-4" />

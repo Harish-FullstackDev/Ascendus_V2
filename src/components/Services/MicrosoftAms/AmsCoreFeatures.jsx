@@ -47,7 +47,7 @@ export default function AmsCoreFeatures() {
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[900px] text-left sm:text-center self-start sm:self-auto"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Exploring the <span className="text-[#2D8EC5]">Core Features</span> of Application &amp; Management Services
+                    Exploring the <span className="text-[#5189C5]">Core Features</span> of Application &amp; Management Services
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Microsoft Application &amp; Management Services enable businesses to optimize processes, manage
@@ -70,7 +70,7 @@ export default function AmsCoreFeatures() {
                             }`}
                     >
                         <div className="flex items-center gap-3">
-                            <item.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 text-[#1C5F85]" />
+                            <item.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 text-[#005192]" />
                             <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                         </div>
                         <div className="flex flex-col gap-4 sm:gap-5">

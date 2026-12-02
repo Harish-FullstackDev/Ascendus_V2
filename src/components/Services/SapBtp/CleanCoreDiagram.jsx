@@ -141,7 +141,7 @@ export default function CleanCoreDiagram() {
                 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-8" aria-live="polite">
                     {NOTES[state].map((note) => (
                         <li key={note} className="flex items-start gap-3 text-base text-[#55595E]">
-                            <span aria-hidden className={`mt-[9px] size-[7px] shrink-0 rounded-full ${withBtp ? "bg-[#2D8EC5]" : "bg-[#E08A12]"}`} />
+                            <span aria-hidden className={`mt-[9px] size-[7px] shrink-0 rounded-full ${withBtp ? "bg-[#5189C5]" : "bg-[#E08A12]"}`} />
                             {note}
                         </li>
                     ))}
@@ -188,7 +188,7 @@ export default function CleanCoreDiagram() {
                             <motion.path
                                 d={d}
                                 fill="none"
-                                stroke="#2D8EC5"
+                                stroke="#5189C5"
                                 strokeWidth={i === L.ordered.length ? 3 : 1.5}
                                 initial={false}
                                 animate={{ pathLength: withBtp ? 1 : 0, opacity: withBtp ? 1 : 0 }}
@@ -202,11 +202,11 @@ export default function CleanCoreDiagram() {
 
                     {/* The platform layer */}
                     <motion.g initial={false} animate={{ opacity: withBtp ? 1 : 0, y: withBtp ? 0 : 12 }} transition={t(withBtp ? 0.1 : 0)}>
-                        <rect x={L.btp.x} y={L.btp.y} width={L.btp.w} height={L.btp.h} rx="12" fill="#EAF4FB" stroke="#2D8EC5" strokeOpacity="0.7" />
+                        <rect x={L.btp.x} y={L.btp.y} width={L.btp.w} height={L.btp.h} rx="12" fill="#ECF2F9" stroke="#5189C5" strokeOpacity="0.7" />
                         <text x={L.btp.x + 20} y={L.btp.y + 26} fill="#0061AF" fontSize={L.size.module} fontWeight="600">SAP BTP</text>
                         {L.modules.map((m) => (
                             <g key={m.label}>
-                                <rect x={m.x} y={m.y} width={m.w} height={m.h} rx="8" fill="#ffffff" stroke="#CFE3F1" />
+                                <rect x={m.x} y={m.y} width={m.w} height={m.h} rx="8" fill="#ffffff" stroke="#D5E2F2" />
                                 <text x={m.x + m.tx} y={m.y + m.ty} fill="#2E3033" fontSize={L.size.module}>{m.label}</text>
                             </g>
                         ))}
@@ -254,7 +254,7 @@ export default function CleanCoreDiagram() {
                         const at = withBtp ? b.btp : b.today;
                         return (
                             <motion.g key={i} initial={false} animate={{ x: at.x, y: at.y }} transition={t(0.15 + i * 0.06)}>
-                                <motion.rect initial={false} animate={{ width: at.w }} transition={t(0.15 + i * 0.06)} height="22" rx="4" fill={withBtp ? "#2D8EC5" : "#F2A93C"} />
+                                <motion.rect initial={false} animate={{ width: at.w }} transition={t(0.15 + i * 0.06)} height="22" rx="4" fill={withBtp ? "#5189C5" : "#F2A93C"} />
                                 <text x="7" y="15" fontSize={L.size.block} fill={withBtp ? "#ffffff" : "#00223D"}>{withBtp ? "Ext" : "Custom"}</text>
                             </motion.g>
                         );

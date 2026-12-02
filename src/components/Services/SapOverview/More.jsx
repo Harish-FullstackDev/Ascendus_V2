@@ -87,7 +87,7 @@ export function Benefits({ bg }) {
                                                 <ArrowRight strokeWidth={1.75} className="size-5 rotate-90 text-[#2D8EC5] md:rotate-0" />
                                             </span>
                                             <p className="flex items-start gap-3 rounded-ui-sm border border-[#B9D3E8] bg-[#F7FAFC] px-4 py-4 text-base leading-[1.5] text-[#2E3033]">
-                                                <Check aria-hidden strokeWidth={2} className="mt-0.5 size-5 shrink-0 text-[#1C7A4A]" />
+                                                <Check aria-hidden strokeWidth={2} className="mt-0.5 size-5 shrink-0 text-[#00794C]" />
                                                 {change.to}
                                             </p>
                                         </motion.li>

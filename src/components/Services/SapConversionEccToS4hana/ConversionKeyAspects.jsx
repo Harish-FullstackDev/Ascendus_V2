@@ -30,7 +30,7 @@ export default function ConversionKeyAspects() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-center gap-2 text-center max-w-[767px] mx-auto mb-10 sm:mb-16"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Key Aspects of the <span className="text-[#2D8EC5]">Conversion</span> at Ascendus</h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Key Aspects of the <span className="text-[#5189C5]">Conversion</span> at Ascendus</h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Every workstream a conversion touches, covered by one team from planning to post-go-live.
                 </p>
@@ -49,7 +49,7 @@ export default function ConversionKeyAspects() {
                 {ASPECTS.map((item) => (
                     <li
                         key={item}
-                        className="flex items-center justify-center bg-white border border-[#d3dae2] hover:border-[#2d8ec5] px-3 py-2 sm:px-4 sm:py-3 transition-colors duration-300 rounded-ui-sm"
+                        className="flex items-center justify-center bg-white border border-[#d3dae2] hover:border-[#5189C5] px-3 py-2 sm:px-4 sm:py-3 transition-colors duration-300 rounded-ui-sm"
                     >
                         <span className="text-[#55595E] text-sm sm:text-xl font-normal text-center">{item}</span>
                     </li>

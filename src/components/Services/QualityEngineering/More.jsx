@@ -56,7 +56,7 @@ export function Automation() {
                                 initial={false}
                                 animate={{ width: `${widths[i]}%` }}
                                 transition={{ duration: 0.6, ease }}
-                                className={`flex min-h-[76px] items-center justify-center rounded-[6px] px-3 text-center text-sm font-medium transition-colors sm:text-base ${i === sel ? "bg-[#004174] text-white" : cone && i === 0 ? "bg-[#F2D6AE] text-[#6B4A1A]" : "bg-white text-[#2E3033] hover:bg-[#E8F1FA]"}`}
+                                className={`flex min-h-[76px] items-center justify-center rounded-[6px] px-3 text-center text-sm font-medium transition-colors sm:text-base ${i === sel ? "bg-[#004174] text-white" : cone && i === 0 ? "bg-[#C9D0D8] text-[#1A3454]" : "bg-white text-[#2E3033] hover:bg-[#ECF2F9]"}`}
                             >
                                 {cone && i === 0 ? "Manual testing through the screen" : l.name}
                             </motion.button>
@@ -155,9 +155,9 @@ export function Methodology() {
                     <div className="grid min-w-[760px] grid-cols-6 gap-3">
                         {FLOW.map((f, i) => (
                             <button key={f.phase} type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} aria-pressed={i === sel} className="group flex flex-col gap-3 text-left">
-                                <span className={`flex min-h-12 items-center rounded-[6px] px-4 text-base font-medium transition-colors ${i === sel ? "bg-[#004174] text-white" : "bg-[#F3F6F9] text-[#2E3033] group-hover:bg-[#E8F1FA]"}`}>{f.phase}</span>
-                                <span aria-hidden className={`mx-4 h-6 w-px transition-colors ${i === sel ? "bg-[#2D8EC5]" : "bg-[#C9CFD6]"}`} />
-                                <span className={`min-h-[96px] rounded-[6px] border p-4 text-sm leading-[1.5] transition-colors ${i === sel ? "border-[#2D8EC5] bg-[#E8F1FA] text-[#2E3033]" : "border-[#D3DAE2] bg-white text-[#55595E]"}`}>{f.qa}</span>
+                                <span className={`flex min-h-12 items-center rounded-[6px] px-4 text-base font-medium transition-colors ${i === sel ? "bg-[#004174] text-white" : "bg-[#F3F6F9] text-[#2E3033] group-hover:bg-[#ECF2F9]"}`}>{f.phase}</span>
+                                <span aria-hidden className={`mx-4 h-6 w-px transition-colors ${i === sel ? "bg-[#5189C5]" : "bg-[#C9CFD6]"}`} />
+                                <span className={`min-h-[96px] rounded-[6px] border p-4 text-sm leading-[1.5] transition-colors ${i === sel ? "border-[#5189C5] bg-[#ECF2F9] text-[#2E3033]" : "border-[#D3DAE2] bg-white text-[#55595E]"}`}>{f.qa}</span>
                             </button>
                         ))}
                     </div>

@@ -47,7 +47,7 @@ export default function ProcurementJourney() {
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[760px] mx-auto text-left sm:text-center self-start sm:self-auto"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    The Procurement Journey, <span className="text-[#2D8EC5]">End to End</span>
+                    The Procurement Journey, <span className="text-[#5189C5]">End to End</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     How SAP SSM carries each purchase from requisition to payment on a single, unified platform.
@@ -65,11 +65,11 @@ export default function ProcurementJourney() {
                         className="group relative flex flex-col gap-2 sm:gap-4 pt-6 max-sm:pt-0 border-t max-sm:border-t-0 border-[#c9cdd1]"
                     >
                         {/* Accent rule grows across the top border on hover */}
-                        <span className="max-sm:hidden absolute left-0 -top-px h-[2px] w-16 bg-[#2d8ec5] transition-all duration-500 ease-out group-hover:w-full" />
+                        <span className="max-sm:hidden absolute left-0 -top-px h-[2px] w-16 bg-[#5189C5] transition-all duration-500 ease-out group-hover:w-full" />
                         <div className="flex max-sm:flex-col sm:items-center gap-3 sm:gap-4">
                             {/* Phones: icon on a rail line, then the title, as in "How We Deliver SAP CRM". */}
                             <div className="flex items-center gap-3">
-                                <step.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#1C5F85]" />
+                                <step.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#005192]" />
                                 <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                             </div>
                             <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{step.title}</h3>

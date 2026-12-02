@@ -6,7 +6,7 @@ import PhoneTabDots, { phoneSwipeProps } from "@/components/CommonComponents/Pho
 import { LuGraduationCap, LuIdCard, LuTarget, LuUserPlus } from "react-icons/lu";
 
 // Same panel as Microsoft Migration's key benefits: a quiet navy field
-// (#0A2B3E to #003756) with the active item's Lucide icon (same set as the rest
+// (#00223D to #003056) with the active item's Lucide icon (same set as the rest
 // of the site) drawn large in a thin, faint line as a watermark in the bottom
 // right corner (the copy sits top left), laid out like SAP Migration's
 // "How a Migration Runs" (panel runs to the right edge on desktop),
@@ -63,7 +63,7 @@ export default function SuccessFactorsModules() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 w-full sm:w-auto max-w-[1074px] text-left sm:text-center"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">From Hire to <span className="text-[#2D8EC5]">Retire</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">From Hire to <span className="text-[#5189C5]">Retire</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The SAP SuccessFactors capabilities we implement, configure, and integrate.
                 </p>
@@ -86,7 +86,7 @@ export default function SuccessFactorsModules() {
                             }}
                             onClick={() => setActive(index)}
                             className={`text-left border-l-[3px] flex items-center min-h-12 px-3.5 transition-colors ${index === active
-                                ? "border-[#2d8ec5] text-black"
+                                ? "border-[#5189C5] text-black"
                                 : "border-[#6c6c6c] text-[#6c6c6c] opacity-70"
                                 }`}
                         >
@@ -119,7 +119,7 @@ export default function SuccessFactorsModules() {
                             </div>
                         ))}
                     </div>
-                    <div className="absolute inset-0 bg-[linear-gradient(to_bottom_right,#0A2B3E,#003756_60%,#00447A)]">
+                    <div className="absolute inset-0 bg-[linear-gradient(to_bottom_right,#00223D,#003056_60%,#004174)]">
                         {/* Faint deep-blue rise behind the copy, for depth. */}
                         {/* Depth, as in What SAP SuccessFactors Offers: a deep-blue rise from the foot,
                             brand-blue light from the bottom-right corner behind the icon, and one
@@ -180,7 +180,7 @@ export default function SuccessFactorsModules() {
                                     initial={{ scaleX: 0 }}
                                     animate={{ scaleX: 1 }}
                                     transition={{ duration: INTERVAL / 1000, ease: "linear" }}
-                                    className="h-full origin-left bg-[#2D8EC5]"
+                                    className="h-full origin-left bg-[#5189C5]"
                                 />
                             )}
                         </div>

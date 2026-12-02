@@ -19,8 +19,8 @@ export default function TmIndustries() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] text-left sm:text-center self-start sm:self-auto sm:px-8"
             >
-                <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Where T&amp;M fits best</p>
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Built for <span className="text-[#2D8EC5]">Project-Driven</span> Businesses</h2>
+                <p className="text-[#5189C5] text-base sm:text-lg font-normal">Where T&amp;M fits best</p>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Built for <span className="text-[#5189C5]">Project-Driven</span> Businesses</h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Organizations whose revenue depends on accurately recording and billing time and materials.
                 </p>

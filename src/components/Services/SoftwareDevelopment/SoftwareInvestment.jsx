@@ -86,7 +86,7 @@ export default function SoftwareInvestment() {
                 className="flex flex-col items-start sm:items-center gap-4 text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16 w-full"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Why Invest in <span className="text-[#2D8EC5]">Software Development</span> for Your Business?
+                    Why Invest in <span className="text-[#5189C5]">Software Development</span> for Your Business?
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal max-w-[960px] text-balance">
                     Custom software gives your business solutions built around its own needs, automating processes,

@@ -83,7 +83,7 @@ export default function FutureFocusedInsights({
                             <h3 className="font-switzer text-base font-medium text-[#55595E]">{item.text}</h3>
                             <button
                                 type="button"
-                                className="flex items-center justify-between w-[118px] text-[#2d8ec5] text-base font-light"
+                                className="flex items-center justify-between w-[118px] text-[#5189C5] text-base font-light"
                             >
                                 Read More
                                 <Image src={insightsArrow} alt="" width={25} height={25} />

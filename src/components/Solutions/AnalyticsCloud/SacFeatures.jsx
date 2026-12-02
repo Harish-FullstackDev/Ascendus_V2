@@ -6,7 +6,7 @@ import { m as motion, AnimatePresence, useInView } from "framer-motion";
 import { LuCalendarRange, LuChartColumn, LuPlug, LuTrendingUp, LuUsers } from "react-icons/lu";
 import circleIcon from "@/assets/Solutions/CustomerRelationshipManagement/accordion-toggle-circle.svg";
 
-// No photos: the left panel is navy (#0A2B3E to #003756, soft deep-blue rise)
+// No photos: the left panel is navy (#00223D to #003056, soft deep-blue rise)
 // laid out like the S/4HANA On-Premise roadmap banners: the active feature's
 // key points (drawn from its description) ease in on the left while its Lucide
 // icon (same set as the rest of the site) sketches itself stroke by stroke on
@@ -102,7 +102,7 @@ export default function SacFeatures() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Features of <span className="text-[#2D8EC5]">Analytics Cloud</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Features of <span className="text-[#5189C5]">Analytics Cloud</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The capabilities that take your data from source to decision.
                 </p>
@@ -125,15 +125,15 @@ export default function SacFeatures() {
                                 aria-expanded={isOpen}
                             >
                                 <span className="flex items-center gap-4 min-w-0">
-                                    <tab.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#1C5F85]" />
+                                    <tab.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#005192]" />
                                     <span className="font-switzer text-[#2E3033] text-lg font-medium">{tab.label}</span>
                                 </span>
                                 <span className="relative shrink-0 size-8 flex items-center justify-center">
                                     <Image src={circleIcon} alt="" fill sizes="32px" className="object-contain" />
-                                    <span className="absolute w-[14px] h-[2px] bg-[#2D8EC5] rounded-full" />
+                                    <span className="absolute w-[14px] h-[2px] bg-[#5189C5] rounded-full" />
                                     {/* Vertical line rotates to turn + into − on open */}
                                     <motion.span
-                                        className="absolute w-[2px] h-[14px] bg-[#2D8EC5] rounded-full"
+                                        className="absolute w-[2px] h-[14px] bg-[#5189C5] rounded-full"
                                         animate={{ rotate: isOpen ? 90 : 0 }}
                                         transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
                                     />
@@ -152,12 +152,12 @@ export default function SacFeatures() {
                                         <div className="flex flex-col gap-4 pb-6 pr-2">
                                             <h3 className="text-[#2E3033] text-base font-medium">{tab.title}</h3>
                                             <p className="text-[#55595E] text-base font-normal leading-[1.5]">{tab.desc}</p>
-                                            <div className="bg-[#f3f6f9] border-l-[3px] border-[#2d8ec5] px-4 py-3 rounded-ui-md">
+                                            <div className="bg-[#f3f6f9] border-l-[3px] border-[#5189C5] px-4 py-3 rounded-ui-md">
                                                 <p className="font-switzer text-[#2E3033] text-base font-semibold">Highlights</p>
                                                 <ul className="mt-1 flex flex-col gap-1">
                                                     {tab.points.map((point) => (
                                                         <li key={point} className="flex items-center gap-3 text-[#55595E] text-base font-normal">
-                                                            <span className="size-1.5 shrink-0 bg-[#2D8EC5]" />
+                                                            <span className="size-1.5 shrink-0 bg-[#5189C5]" />
                                                             {point}
                                                         </li>
                                                     ))}
@@ -186,8 +186,8 @@ export default function SacFeatures() {
                             aria-pressed={index === active}
                             className={`shrink-0 whitespace-nowrap border px-5 py-2 text-center text-base font-semibold transition-colors rounded-ui-sm ${
                                 index === active
-                                    ? "bg-[linear-gradient(to_top_right,#0A2B3E,#003756)] border-[#003756] text-white"
-                                    : "bg-white border-[#d3d5d8] text-[#55595E] hover:border-[#2d8ec5] hover:text-[#2d8ec5]"
+                                    ? "bg-[linear-gradient(to_top_right,#00223D,#003056)] border-[#003056] text-white"
+                                    : "bg-white border-[#d3d5d8] text-[#55595E] hover:border-[#5189C5] hover:text-[#5189C5]"
                             }`}
                         >
                             {tab.label}
@@ -197,7 +197,7 @@ export default function SacFeatures() {
             </div>
 
             <div className="hidden sm:flex flex-col lg:flex-row lg:items-stretch gap-0 w-full bg-[#f5f6f6] rounded-ui-lg">
-                <div className="relative w-full lg:w-[55%] aspect-[16/10] lg:aspect-auto lg:min-h-[420px] shrink-0 overflow-hidden bg-[linear-gradient(to_top_right,#0A2B3E,#003756)] rounded-ui-lg">
+                <div className="relative w-full lg:w-[55%] aspect-[16/10] lg:aspect-auto lg:min-h-[420px] shrink-0 overflow-hidden bg-[linear-gradient(to_top_right,#00223D,#003056)] rounded-ui-lg">
                     <style>{DRAW_KEYFRAMES}</style>
                     <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(28,95,133,0.4),rgba(28,95,133,0)_65%)]" />
                     <AnimatePresence mode="wait">
@@ -227,7 +227,7 @@ export default function SacFeatures() {
                                         transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 + i * 0.2 }}
                                         className="flex items-center gap-3 text-white/80 text-base sm:text-lg font-normal"
                                     >
-                                        <span className="size-1.5 shrink-0 bg-[#2D8EC5]" />
+                                        <span className="size-1.5 shrink-0 bg-[#5189C5]" />
                                         {point}
                                     </motion.li>
                                 ))}

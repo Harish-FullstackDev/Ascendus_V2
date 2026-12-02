@@ -142,12 +142,12 @@ export function Challenges() {
                                         className="grid grid-cols-1 overflow-hidden rounded-ui-md border border-[#E2E7EC] lg:grid-cols-[minmax(0,1fr)_112px_minmax(0,1fr)] lg:overflow-visible lg:rounded-none lg:border-0"
                                     >
                                         {/* Email */}
-                                        <div className={`flex flex-col items-start gap-2 px-4 py-3 transition-colors duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-3 lg:min-h-[64px] lg:border-b lg:border-[#EEF1F4] lg:px-0 lg:py-0 ${on ? "bg-[#FDF8F1] lg:bg-transparent" : ""}`}>
+                                        <div className={`flex flex-col items-start gap-2 px-4 py-3 transition-colors duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-3 lg:min-h-[64px] lg:border-b lg:border-[#EEF1F4] lg:px-0 lg:py-0 ${on ? "bg-[#F1F3F5] lg:bg-transparent" : ""}`}>
                                             <div className="min-w-0">
                                                 <p className="text-sm font-medium text-[#2E3033]">{p.from}</p>
                                                 <p className="text-sm text-[#55595E] sm:truncate">{p.subject}</p>
                                             </div>
-                                            <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[4px] border px-2 py-0.5 text-xs font-medium transition-colors duration-300 ${on ? "border-[#E8D3B5] bg-[#FDF8F1] text-[#8A5300]" : "border-[#D3DAE2] bg-white text-[#55595E]"}`}>
+                                            <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[4px] border px-2 py-0.5 text-xs font-medium transition-colors duration-300 ${on ? "border-[#C9D0D8] bg-[#F1F3F5] text-[#1A3454]" : "border-[#D3DAE2] bg-white text-[#55595E]"}`}>
                                                 <p.TagIcon aria-hidden strokeWidth={1.75} className="size-3.5" />
                                                 {p.tag}
                                             </span>
@@ -183,7 +183,7 @@ export function Challenges() {
                                                                 whileInView={{ width: `${p.bar}%` }}
                                                                 viewport={{ once: true }}
                                                                 transition={{ duration: 0.9, ease }}
-                                                                className="block h-full rounded-full bg-[#1C7A4A]"
+                                                                className="block h-full rounded-full bg-[#00794C]"
                                                                 style={reduce ? { width: `${p.bar}%` } : undefined}
                                                             />
                                                         </span>

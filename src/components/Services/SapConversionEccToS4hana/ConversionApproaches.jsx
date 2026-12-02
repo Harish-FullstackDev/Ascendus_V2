@@ -19,7 +19,7 @@ const APPROACHES = [
     {
         title: "Greenfield",
         desc: "A Greenfield implementation builds a new SAP system from scratch, allowing organizations to replace legacy systems or implement SAP for the first time. The system is designed and configured around the organization’s business requirements, promoting a fresh start and best practices.",
-        color: "#3E9B5C",
+        color: "#008E59",
     },
 ];
 
@@ -36,7 +36,7 @@ export default function ConversionApproaches() {
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[1074px] mx-auto text-left sm:text-center mb-10 sm:mb-16"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Greenfield vs Brownfield <span className="text-[#2D8EC5]">Transformation Approaches</span>
+                    Greenfield vs Brownfield <span className="text-[#5189C5]">Transformation Approaches</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     Some enterprises, for instance those running earlier editions of SAP software with few components

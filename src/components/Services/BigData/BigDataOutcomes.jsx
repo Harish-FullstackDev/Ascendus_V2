@@ -36,7 +36,7 @@ export default function BigDataOutcomes() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-2 max-w-[767px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">What <span className="text-[#2D8EC5]">Big Data</span> Delivers</h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">What <span className="text-[#5189C5]">Big Data</span> Delivers</h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The outcomes a well-built Big Data platform gives your teams every day.
                 </p>
@@ -50,10 +50,10 @@ export default function BigDataOutcomes() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: 0.45, delay: index * 0.08 }}
-                        className="group bg-white flex flex-col gap-5 px-6 py-8 border-b-[3px] border-transparent transition-[border-color,box-shadow] duration-300 hover:border-[#2d8ec5] hover:shadow-xl rounded-ui-md"
+                        className="group bg-white flex flex-col gap-5 px-6 py-8 border-b-[3px] border-transparent transition-[border-color,box-shadow] duration-300 hover:border-[#5189C5] hover:shadow-xl rounded-ui-md"
                     >
                         <div className="relative size-8 sm:size-10 shrink-0 transition-transform duration-300 group-hover:-translate-y-1">
-                            <item.icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#1C5F85]" />
+                            <item.icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#005192]" />
                         </div>
                         <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{item.title}</h3>
                         <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>

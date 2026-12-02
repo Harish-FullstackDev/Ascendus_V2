@@ -20,7 +20,7 @@ export default function HowRpaTransforms() {
                             transition={{ duration: 0.6 }}
                             className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
-                            How RPA <span className="text-[#2D8EC5]">Transforms</span> Your Business
+                            How RPA <span className="text-[#5189C5]">Transforms</span> Your Business
                         </motion.h2>
 
                         <motion.p
@@ -36,7 +36,7 @@ export default function HowRpaTransforms() {
 
                     {/* Middle Line */}
                     <div className="hidden lg:flex justify-center px-10">
-                        <div className="w-0.5 h-full min-h-40 bg-[#2D8EC5]" />
+                        <div className="w-0.5 h-full min-h-40 bg-[#5189C5]" />
                     </div>
 
                     {/* Right */}

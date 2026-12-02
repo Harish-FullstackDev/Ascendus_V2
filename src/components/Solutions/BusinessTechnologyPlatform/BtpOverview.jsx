@@ -13,8 +13,8 @@ export default function BtpOverview() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[38%] shrink-0"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">SAP BTP</p>
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Business <span className="text-[#2D8EC5]">Technology Platform</span></h2>
+                    <p className="text-[#5189C5] text-base sm:text-lg font-normal">SAP BTP</p>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Business <span className="text-[#5189C5]">Technology Platform</span></h2>
                 </motion.div>
 
                 <motion.div

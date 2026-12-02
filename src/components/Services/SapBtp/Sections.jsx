@@ -44,7 +44,7 @@ export function HeroText() {
                 </nav>
                 <div className="mt-3 h-px w-full bg-white/40" />
                 <h1 className="mt-6 text-[28px] font-medium capitalize leading-tight text-white sm:text-4xl lg:text-5xl">
-                    Extend Your SAP Landscape with <span className="text-[#68C2F2]">Purpose-Built</span> Innovation.
+                    Extend Your SAP Landscape with <span className="text-[#8BB0DA]">Purpose-Built</span> Innovation.
                 </h1>
                 <p className="mt-6 max-w-[680px] text-base font-normal leading-relaxed text-white/90 sm:text-xl">
                     Point-to-point integrations, core customisation and manual workflows slow SAP down. We assess where
@@ -115,7 +115,7 @@ export function Statement({ text = STATEMENT, accent = "without" }) {
                         <span
                             key={i}
                             className="transition-colors duration-300"
-                            style={{ color: on ? (isAccent ? "#2D8EC5" : "#2E3033") : "rgba(46,48,51,0.42)" }}
+                            style={{ color: on ? (isAccent ? "#5189C5" : "#2E3033") : "rgba(46,48,51,0.42)" }}
                         >
                             {word}
                             {i < words.length - 1 ? " " : ""}
@@ -135,7 +135,7 @@ export function CleanCore() {
             <div className="flex flex-col gap-10">
                 <div className="flex max-w-[760px] flex-col gap-3">
                     <h2 className="text-2xl font-medium text-[#2E3033] sm:text-[32px] leading-tight">
-                        Keep the Core Clean. <span className="text-[#2D8EC5]">Build Beside It.</span>
+                        Keep the Core Clean. <span className="text-[#5189C5]">Build Beside It.</span>
                     </h2>
                     <p className="text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">
                         The same six connections, drawn twice. Switch views to see what moves out of SAP S/4HANA when
@@ -183,7 +183,7 @@ export function Matrix() {
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <h2 className="max-w-[640px] text-2xl font-medium leading-tight text-[#2E3033] sm:text-[32px]">
-                        Four Problems a <span className="text-[#2D8EC5]">BTP Assessment</span> Starts With
+                        Four Problems a <span className="text-[#5189C5]">BTP Assessment</span> Starts With
                     </h2>
                     <p className="max-w-[520px] text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">
                         We assess where platform services can support integration, extension, workflow or application needs
@@ -229,7 +229,7 @@ const CAPABILITIES = [
 
 function ToggleIcon({ open }) {
     return (
-        <span aria-hidden className="relative grid size-8 shrink-0 place-items-center rounded-full border border-[#2D8EC5] text-[#2D8EC5] transition-colors duration-300 group-hover:bg-[#2D8EC5] group-hover:text-white">
+        <span aria-hidden className="relative grid size-8 shrink-0 place-items-center rounded-full border border-[#5189C5] text-[#5189C5] transition-colors duration-300 group-hover:bg-[#5189C5] group-hover:text-white">
             <span className="absolute h-[1.5px] w-3 bg-current" />
             <span className={`absolute h-3 w-[1.5px] bg-current transition-transform duration-300 ${open ? "scale-y-0" : "scale-y-100"}`} />
         </span>
@@ -252,7 +252,7 @@ export function Capabilities({
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-6 lg:col-span-5">
                     <h2 className="text-2xl font-medium leading-tight text-[#2E3033] sm:text-[32px]">
-                        {title}<span className="text-[#2D8EC5]">{highlight}</span>
+                        {title}<span className="text-[#5189C5]">{highlight}</span>
                     </h2>
                     <div className="relative hidden aspect-[4/3] w-full overflow-hidden rounded-ui-lg bg-[#565656] sm:block">
                         <Image

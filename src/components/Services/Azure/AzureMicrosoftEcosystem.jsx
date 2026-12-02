@@ -46,7 +46,7 @@ export default function AzureMicrosoftEcosystem() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16 px-8 sm:px-[64px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Azure at the Heart of Your <span className="text-[#2D8EC5]">Microsoft Estate</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Azure at the Heart of Your <span className="text-[#5189C5]">Microsoft Estate</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Azure works most effectively when it is connected to the Microsoft tools your teams already use.
                 </p>
@@ -77,7 +77,7 @@ export default function AzureMicrosoftEcosystem() {
                         >
                             <div
                                 aria-hidden
-                                className={`absolute inset-0 bg-[#0A3A52] transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0"}`}
+                                className={`absolute inset-0 bg-[#003056] transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0"}`}
                             />
                             <div className="relative flex flex-col gap-8 sm:gap-16">
                                 {/* Every title reserves two lines (2 x 1.25em leading) from sm up,

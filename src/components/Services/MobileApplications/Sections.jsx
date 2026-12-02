@@ -80,14 +80,14 @@ export function FieldGap() {
                             >
                                 {steps.map(({ Icon, place, what, issue }, i) => (
                                     <li key={what} className="flex gap-4 lg:flex-col lg:gap-4 lg:pr-6">
-                                        <span className={`relative z-10 grid size-12 shrink-0 place-items-center rounded-[10px] border ${app ? "border-[#2D8EC5] bg-[#E8F1FA] text-[#0061AF]" : "border-[#D3DAE2] bg-white text-[#1C5F85]"}`}>
+                                        <span className={`relative z-10 grid size-12 shrink-0 place-items-center rounded-[10px] border ${app ? "border-[#5189C5] bg-[#ECF2F9] text-[#0061AF]" : "border-[#D3DAE2] bg-white text-[#005192]"}`}>
                                             <Icon aria-hidden strokeWidth={1.75} className="size-6" />
                                         </span>
                                         <div className="flex flex-col gap-1.5">
                                             <span className="text-sm text-[#8A9099]">{place}</span>
                                             <span className="text-base font-medium leading-snug text-[#2E3033] sm:text-lg">{what}</span>
                                             {issue && (
-                                                <span className="mt-1 w-fit rounded-[4px] border border-[#E8D3B5] bg-[#FDF8F1] px-2 py-0.5 text-xs font-medium text-[#8A5300]">{issue}</span>
+                                                <span className="mt-1 w-fit rounded-[4px] border border-[#C9D0D8] bg-[#F1F3F5] px-2 py-0.5 text-xs font-medium text-[#1A3454]">{issue}</span>
                                             )}
                                         </div>
                                     </li>
@@ -103,7 +103,7 @@ export function FieldGap() {
                         ].map(([k, v]) => (
                             <div key={k} className="flex flex-col gap-1 bg-white p-4 sm:p-5">
                                 <dt className="text-sm text-[#55595E]">{k}</dt>
-                                <dd className={`text-xl font-medium transition-colors duration-300 ${app ? "text-[#1C7A4A]" : "text-[#8A5300]"}`}>{v}</dd>
+                                <dd className={`text-xl font-medium transition-colors duration-300 ${app ? "text-[#00794C]" : "text-[#1A3454]"}`}>{v}</dd>
                             </div>
                         ))}
                     </dl>
@@ -239,7 +239,7 @@ function Screen({ step }) {
             <div className="flex items-center justify-between bg-[#00223D] px-4 pb-3 pt-8 text-white">
                 <span className="text-sm font-medium">Jobs</span>
                 {step === 2 ? (
-                    <span className="flex items-center gap-1 text-[11px] text-[#F2D6AE]"><WifiOff className="size-3.5" /> Offline</span>
+                    <span className="flex items-center gap-1 text-[11px] text-[#C9D0D8]"><WifiOff className="size-3.5" /> Offline</span>
                 ) : (
                     <span className="text-[11px] text-white/70">10:24</span>
                 )}
@@ -263,19 +263,19 @@ function Screen({ step }) {
                         )}
                         {step === 1 && (
                             <>
-                                <div className="grid aspect-square place-items-center rounded-[10px] border-2 border-dashed border-[#2D8EC5] bg-white">
+                                <div className="grid aspect-square place-items-center rounded-[10px] border-2 border-dashed border-[#5189C5] bg-white">
                                     <QrCode className="size-16 text-[#00223D]" strokeWidth={1.25} />
                                 </div>
                                 <div className="rounded-[10px] bg-white p-3 text-[13px]">
                                     <p className="font-medium">Asset CH-02, chiller</p>
                                     <p className="text-[#8A9099]">Last service: 14 August, filter replaced</p>
-                                    <p className="mt-2 flex items-center gap-1 text-[#1C7A4A]"><MapPin className="size-3.5" /> Checked in on site</p>
+                                    <p className="mt-2 flex items-center gap-1 text-[#00794C]"><MapPin className="size-3.5" /> Checked in on site</p>
                                 </div>
                             </>
                         )}
                         {step === 2 && (
                             <>
-                                <div className="rounded-[10px] bg-[#FDF3E3] p-2.5 text-[12px] text-[#8A5300]">No signal. Saved on this phone, will sync later.</div>
+                                <div className="rounded-[10px] bg-[#F1F3F5] p-2.5 text-[12px] text-[#1A3454]">No signal. Saved on this phone, will sync later.</div>
                                 <div className="rounded-[10px] bg-white p-3">
                                     {[["Supply temperature", "6.8 °C"], ["Return temperature", "12.1 °C"], ["Refrigerant pressure", "OK"], ["Unusual noise", "No"]].map(([a, b]) => (
                                         <div key={a} className={row}><span>{a}</span><span className="font-medium tabular-nums">{b}</span></div>
@@ -303,11 +303,11 @@ function Screen({ step }) {
                         )}
                         {step === 4 && (
                             <>
-                                <div className="flex items-center gap-2 rounded-[10px] bg-[#E7F4EC] p-3 text-[13px] text-[#1C7A4A]"><RefreshCw className="size-4" /> Synced with SAP Plant Maintenance</div>
+                                <div className="flex items-center gap-2 rounded-[10px] bg-[#EEF6F1] p-3 text-[13px] text-[#00794C]"><RefreshCw className="size-4" /> Synced with SAP Plant Maintenance</div>
                                 <div className="rounded-[10px] bg-white p-3 text-[13px]">
                                     <div className={row}><span>Maintenance order</span><span className="tabular-nums">4100023</span></div>
                                     <div className={row}><span>Status</span><Tag tone="green">Closed</Tag></div>
-                                    <div className={row}><span>Report sent to customer</span><Check className="size-4 text-[#1C7A4A]" /></div>
+                                    <div className={row}><span>Report sent to customer</span><Check className="size-4 text-[#00794C]" /></div>
                                 </div>
                             </>
                         )}
@@ -359,7 +359,7 @@ export function JobFlow() {
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                     <ol className="relative flex flex-col lg:col-span-6">
                         <span aria-hidden className="absolute bottom-0 left-[15px] top-0 hidden w-px bg-[#E2E7EC] lg:block" />
-                        <span aria-hidden className="absolute left-[15px] top-0 hidden w-px bg-[#2D8EC5] transition-[height] duration-500 lg:block" style={{ height: `${((active + 0.5) / JOB_STEPS.length) * 100}%` }} />
+                        <span aria-hidden className="absolute left-[15px] top-0 hidden w-px bg-[#5189C5] transition-[height] duration-500 lg:block" style={{ height: `${((active + 0.5) / JOB_STEPS.length) * 100}%` }} />
                         {JOB_STEPS.map((s, i) => {
                             const on = i === active;
                             return (
@@ -371,11 +371,11 @@ export function JobFlow() {
                                     data-index={i}
                                     className="relative flex flex-col gap-5 pb-14 last:pb-0 lg:min-h-[46vh] lg:flex-row lg:items-center lg:gap-6 lg:pb-0"
                                 >
-                                    <span className={`relative z-10 hidden size-8 shrink-0 place-items-center rounded-[6px] border text-sm tabular-nums transition-colors duration-500 lg:grid ${i <= active ? "border-[#2D8EC5] bg-[#2D8EC5] text-white" : "border-[#D3DAE2] bg-white text-[#8A9099]"}`}>
+                                    <span className={`relative z-10 hidden size-8 shrink-0 place-items-center rounded-[6px] border text-sm tabular-nums transition-colors duration-500 lg:grid ${i <= active ? "border-[#5189C5] bg-[#5189C5] text-white" : "border-[#D3DAE2] bg-white text-[#8A9099]"}`}>
                                         {i + 1}
                                     </span>
                                     <div className="flex flex-col gap-3">
-                                        <p className="text-sm text-[#2D8EC5] lg:hidden">Step {i + 1} of {JOB_STEPS.length}</p>
+                                        <p className="text-sm text-[#5189C5] lg:hidden">Step {i + 1} of {JOB_STEPS.length}</p>
                                         <h3 className={`text-xl font-medium transition-colors duration-500 sm:text-2xl ${on ? "text-[#2E3033]" : "text-[#2E3033] lg:text-[#8A9099]"}`}>{s.title}</h3>
                                         <p className={`max-w-[460px] text-base font-light leading-[1.6] transition-colors duration-500 sm:text-lg ${on ? "text-[#55595E]" : "text-[#55595E] lg:text-[#A4A9B0]"}`}>{s.text}</p>
                                     </div>

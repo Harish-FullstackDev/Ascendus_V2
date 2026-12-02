@@ -22,9 +22,9 @@ export default function CyberOverview() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="w-full lg:flex-1 lg:min-w-0 lg:max-w-[700px] flex flex-col gap-2"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Connect, Innovate, Succeed.</p>
+                    <p className="text-[#5189C5] text-base sm:text-lg font-normal">Connect, Innovate, Succeed.</p>
                     <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-medium leading-normal">
-                        <span className="text-[#2D8EC5]">Proactive Defense</span> Against Evolving Threats
+                        <span className="text-[#5189C5]">Proactive Defense</span> Against Evolving Threats
                     </h2>
 
                     <p className="text-base sm:text-lg text-[#55595E] font-normal leading-relaxed">

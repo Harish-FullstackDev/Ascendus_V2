@@ -22,9 +22,9 @@ export default function MigrationOverview() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="w-full lg:flex-1 lg:min-w-0 lg:max-w-[700px] flex flex-col gap-2"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Migrate and Moderate.</p>
+                    <p className="text-[#5189C5] text-base sm:text-lg font-normal">Migrate and Moderate.</p>
                     <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-medium leading-normal">
-                        Why <span className="text-[#2D8EC5]">Migration</span> in SAP?
+                        Why <span className="text-[#5189C5]">Migration</span> in SAP?
                     </h2>
 
                     <div className="flex flex-col gap-4 pt-2 text-base sm:text-lg text-[#55595E] font-normal leading-relaxed">

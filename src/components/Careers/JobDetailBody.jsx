@@ -37,7 +37,7 @@ export default function JobDetailBody({ job, otherJobs }) {
             <div className="grid w-full gap-12 lg:grid-cols-[minmax(0,776fr)_minmax(0,470fr)] lg:gap-4">
                 <div className="flex flex-col gap-6 lg:border-r-[0.5px] lg:border-[#8695a7] lg:pr-14">
                     <div className="flex flex-col gap-4">
-                        <h2 className="text-[18px] font-medium leading-[1.2] text-[#0e2b4b]">Job Summary</h2>
+                        <h2 className="text-[18px] font-medium leading-[1.2] text-[#003056]">Job Summary</h2>
                         <p className="text-[14px] leading-[1.4] text-[#415773]">{job.aboutJob}</p>
                     </div>
 

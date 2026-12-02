@@ -22,7 +22,7 @@ export default function JobListingCard({ job }) {
     return (
         <article className="flex flex-col gap-4 rounded-[12px] bg-[#f7f7f7] p-6">
             <div className="flex flex-col gap-4 border-b-[0.5px] border-[#8695a7] pb-2 sm:min-h-[67px] sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-col gap-[6px] capitalize text-[#0e2b4b]">
+                <div className="flex flex-col gap-[6px] capitalize text-[#003056]">
                     <h2 className="text-2xl font-medium leading-[1.2]">
                         <Link href={href} className="transition-colors hover:text-[#0061af]">
                             {job.title}
@@ -43,7 +43,7 @@ export default function JobListingCard({ job }) {
                         type="button"
                         aria-pressed={saved}
                         onClick={toggleSaved}
-                        className="flex items-center gap-1 text-[14px] leading-[1.4] text-[#0e2b4b] transition-opacity hover:opacity-70"
+                        className="flex items-center gap-1 text-[14px] leading-[1.4] text-[#003056] transition-opacity hover:opacity-70"
                     >
                         <Image src={saved ? iconBookmarkFilled : iconBookmark} alt="" width={24} height={24} />
                         {saved ? "Saved" : "Save"}

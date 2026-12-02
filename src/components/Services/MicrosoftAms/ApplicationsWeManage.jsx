@@ -49,7 +49,7 @@ export default function ApplicationsWeManage() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16 px-8 sm:px-[64px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Applications <span className="text-[#2D8EC5]">We Manage</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Applications <span className="text-[#5189C5]">We Manage</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     One support team across the Microsoft platforms your business runs on.
                 </p>
@@ -79,7 +79,7 @@ export default function ApplicationsWeManage() {
                         >
                             <div
                                 aria-hidden
-                                className={`absolute inset-0 bg-[#0A3A52] transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0"}`}
+                                className={`absolute inset-0 bg-[#003056] transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0"}`}
                             />
                             <div className="relative lg:mt-10 flex flex-col gap-8 sm:gap-16">
                                 <h3 className="font-switzer text-xl sm:text-2xl font-medium">{col.title}</h3>

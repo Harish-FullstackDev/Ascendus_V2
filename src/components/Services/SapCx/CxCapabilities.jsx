@@ -23,11 +23,11 @@ const STEPS = [
 ];
 
 // No photos: same card row and the same single gradient as the SuccessFactors
-// Methodology section (navy #0A2B3E bottom-left, under the description, to
-// #00447A top-right). Every card looks the same on desktop and mobile; the open
+// Methodology section (navy #00223D bottom-left, under the description, to
+// #004174 top-right). Every card looks the same on desktop and mobile; the open
 // card is told apart only by growing.
 function CardBackground() {
-    return <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top_right,#0A2B3E,#00447A)]" />;
+    return <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top_right,#00223D,#004174)]" />;
 }
 
 export default function CxCapabilities() {
@@ -58,7 +58,7 @@ export default function CxCapabilities() {
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center mb-10 sm:mb-[50px]"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    One Unified <span className="text-[#2D8EC5]">Customer Experience</span>
+                    One Unified <span className="text-[#5189C5]">Customer Experience</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     SAP CX brings sales, marketing, commerce, and service together in a single solution.

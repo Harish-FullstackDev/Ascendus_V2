@@ -47,7 +47,7 @@ const DRAW_KEYFRAMES = "@keyframes rollout-draw { to { stroke-dashoffset: 0; } }
 
 function FeaturePanel({ feature }) {
     return (
-        <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-[linear-gradient(to_top_right,#0A2B3E,#003756)] rounded-ui-lg">
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-[linear-gradient(to_top_right,#00223D,#003056)] rounded-ui-lg">
             <style>{DRAW_KEYFRAMES}</style>
             <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(28,95,133,0.4),rgba(28,95,133,0)_65%)]" />
 
@@ -87,8 +87,8 @@ export default function RolloutFeatures() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-2 max-w-[767px] mb-8 sm:mb-12"
             >
-                <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Plan, Deploy, Succeed.</p>
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Key Features of <span className="text-[#2D8EC5]">Microsoft Rollout</span> Services</h2>
+                <p className="text-[#5189C5] text-base sm:text-lg font-normal">Plan, Deploy, Succeed.</p>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Key Features of <span className="text-[#5189C5]">Microsoft Rollout</span> Services</h2>
             </motion.div>
 
             <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-stretch">
@@ -113,7 +113,7 @@ export default function RolloutFeatures() {
                                     <motion.span
                                         animate={{ rotate: isOpen ? 45 : 0 }}
                                         transition={{ duration: 0.3 }}
-                                        className="text-[#2d8ec5] text-2xl font-normal leading-none shrink-0"
+                                        className="text-[#5189C5] text-2xl font-normal leading-none shrink-0"
                                         aria-hidden="true"
                                     >
                                         +

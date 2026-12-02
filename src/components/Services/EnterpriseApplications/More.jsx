@@ -43,7 +43,7 @@ export function Architecture() {
                                     onClick={() => setSel(i)}
                                     onMouseEnter={() => setSel(i)}
                                     aria-pressed={i === sel}
-                                    className={`flex flex-col gap-3 rounded-[8px] border p-4 text-left transition-colors sm:flex-row sm:items-center sm:justify-between ${i === sel ? "border-[#004174] bg-[#004174] text-white" : "border-[#D3DAE2] bg-white text-[#2E3033] hover:border-[#2D8EC5]"}`}
+                                    className={`flex flex-col gap-3 rounded-[8px] border p-4 text-left transition-colors sm:flex-row sm:items-center sm:justify-between ${i === sel ? "border-[#004174] bg-[#004174] text-white" : "border-[#D3DAE2] bg-white text-[#2E3033] hover:border-[#5189C5]"}`}
                                 >
                                     <span className="text-base font-medium sm:w-[180px] sm:shrink-0">{l.name}</span>
                                     <span className="flex flex-wrap gap-2">
@@ -52,7 +52,7 @@ export function Architecture() {
                                         ))}
                                     </span>
                                 </button>
-                                {i < LAYERS.length - 1 && <span aria-hidden className="mx-auto h-3 w-px bg-[#9CC4E6]" />}
+                                {i < LAYERS.length - 1 && <span aria-hidden className="mx-auto h-3 w-px bg-[#AFC9E6]" />}
                             </div>
                         ))}
                     </div>
@@ -157,7 +157,7 @@ export function Lifecycle() {
         const i = LOOP.indexOf(s);
         const on = i === sel;
         return (
-            <button type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} aria-pressed={on} className={`relative z-10 flex min-h-14 flex-1 items-center gap-3 rounded-[8px] border px-4 text-left text-base font-medium transition-colors ${on ? "border-[#004174] bg-[#004174] text-white" : "border-[#D3DAE2] bg-white text-[#2E3033] hover:border-[#2D8EC5]"}`}>
+            <button type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} aria-pressed={on} className={`relative z-10 flex min-h-14 flex-1 items-center gap-3 rounded-[8px] border px-4 text-left text-base font-medium transition-colors ${on ? "border-[#004174] bg-[#004174] text-white" : "border-[#D3DAE2] bg-white text-[#2E3033] hover:border-[#5189C5]"}`}>
                 <span className={`text-sm tabular-nums ${on ? "text-white/70" : "text-[#8A9099]"}`}>{i + 1}</span>
                 {s.name}
             </button>
@@ -173,7 +173,7 @@ export function Lifecycle() {
                     </div>
                     <div className="relative flex flex-col gap-6 rounded-ui-lg bg-[#F3F6F9] p-5 sm:p-8">
                         {/* the loop track */}
-                        <span aria-hidden className="absolute inset-x-12 bottom-[52px] top-[52px] hidden rounded-[10px] border-2 border-dashed border-[#9CC4E6] sm:block" />
+                        <span aria-hidden className="absolute inset-x-12 bottom-[52px] top-[52px] hidden rounded-[10px] border-2 border-dashed border-[#AFC9E6] sm:block" />
                         <div className="grid grid-cols-2 gap-3 sm:flex">{top.map((s) => <Node key={s.name} s={s} />)}</div>
                         <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-row-reverse sm:px-[12%]">{bottom.map((s) => <Node key={s.name} s={s} />)}</div>
                     </div>

@@ -62,7 +62,7 @@ export default function SuccessFactorsCorePillars() {
                 className="flex flex-col items-start sm:items-center gap-2 w-full sm:w-auto max-w-[900px] text-left sm:text-center"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Our <span className="text-[#2D8EC5]">Core Pillars</span> of SuccessFactors at Ascendus
+                    Our <span className="text-[#5189C5]">Core Pillars</span> of SuccessFactors at Ascendus
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     How we deliver SAP SuccessFactors, from the first workshop to long-term support.
@@ -83,7 +83,7 @@ export default function SuccessFactorsCorePillars() {
                             }`}
                     >
                         <div className="flex items-center gap-3">
-                            <item.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 text-[#1C5F85]" />
+                            <item.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 text-[#005192]" />
                             <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                         </div>
                         <div className="flex flex-col gap-4">

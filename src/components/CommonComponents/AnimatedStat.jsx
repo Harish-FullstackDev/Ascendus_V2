@@ -44,7 +44,7 @@ export default function AnimatedStat({ value }) {
     }, [isInView, number]);
 
     return (
-        <p ref={ref} className="font-urbane text-[#2d8ec5] text-[28px] font-medium leading-normal">
+        <p ref={ref} className="font-urbane text-[#5189C5] text-[28px] font-medium leading-normal">
             {prefix}
             {display.toFixed(decimals)}
             {suffix}

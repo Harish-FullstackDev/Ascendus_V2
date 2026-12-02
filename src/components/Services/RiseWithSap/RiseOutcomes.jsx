@@ -29,7 +29,7 @@ export default function RiseOutcomes() {
                             transition={{ duration: 0.6 }}
                             className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
-                            What Your <span className="text-[#2D8EC5]">Business Gains</span>
+                            What Your <span className="text-[#5189C5]">Business Gains</span>
                         </motion.h2>
 
                         <motion.p
@@ -46,7 +46,7 @@ export default function RiseOutcomes() {
                     {/* Middle rule — stretches with the list instead of a fixed height, so it
                         always matches however many points the right column holds. */}
                     <div className="hidden lg:flex justify-center self-stretch px-10">
-                        <div className="w-0.5 h-full bg-[#2D8EC5]" />
+                        <div className="w-0.5 h-full bg-[#5189C5]" />
                     </div>
 
                     <motion.div

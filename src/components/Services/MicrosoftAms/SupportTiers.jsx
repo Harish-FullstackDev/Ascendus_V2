@@ -64,7 +64,7 @@ export default function SupportTiers() {
                     className="flex max-w-[772px] flex-col items-center gap-2 text-center"
                 >
                     <h2 className="text-2xl font-medium text-[#2E3033] sm:text-[28px]">
-                        A <span className="text-[#2D8EC5]">Tiered Support</span> Model
+                        A <span className="text-[#5189C5]">Tiered Support</span> Model
                     </h2>
                     <p className="text-base font-normal text-[#55595E] sm:text-lg">
                         Every request lands with the right level of expertise, from first contact to root-cause fix.

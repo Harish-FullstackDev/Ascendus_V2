@@ -46,7 +46,7 @@ export default function GrowFaq() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full xl:w-[32%] shrink-0"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Frequently <span className="text-[#2D8EC5]">Asked Questions</span></h2>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Frequently <span className="text-[#5189C5]">Asked Questions</span></h2>
                     <p className="text-[#55595E] text-base sm:text-lg font-normal max-w-[840px] leading-[1.4]">
                         Common questions from businesses considering GROW with SAP.
                     </p>
@@ -70,11 +70,11 @@ export default function GrowFaq() {
                                         <Image src={circleIcon} alt="" fill sizes="(min-width: 640px) 37px, 32px" className="object-contain" />
 
                                         {/* Horizontal line */}
-                                        <span className="absolute w-[14px] h-[2px] bg-[#2D8EC5] rounded-full" />
+                                        <span className="absolute w-[14px] h-[2px] bg-[#5189C5] rounded-full" />
 
                                         {/* Vertical line: rotates to turn + into − on open */}
                                         <motion.span
-                                            className="absolute w-[2px] h-[14px] bg-[#2D8EC5] rounded-full"
+                                            className="absolute w-[2px] h-[14px] bg-[#5189C5] rounded-full"
                                             animate={{ rotate: isOpen ? 90 : 0 }}
                                             transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
                                         />

@@ -4,7 +4,7 @@ import bandPhoto from "@/assets/Services/SapAms/quality-band.webp";
 
 export default function AmsQualityPrinciple() {
     return (
-        <section className="relative w-full min-h-[220px] sm:min-h-[371px] overflow-hidden bg-[#0A2B3E] flex">
+        <section className="relative w-full min-h-[220px] sm:min-h-[371px] overflow-hidden bg-[#00223D] flex">
             {/* Fixed background image, darkened from the left so the white quote stays legible */}
             <div
                 className="absolute inset-0 parallax-bg"

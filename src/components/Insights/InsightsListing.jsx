@@ -85,8 +85,8 @@ export default function InsightsListing({
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 text-sm border transition-all cursor-pointer rounded-ui-sm ${activeCategory === cat
-                  ? "bg-[#2d8ec5] border-[#2d8ec5] text-white shadow-md shadow-[#2d8ec5]/20"
-                  : "bg-white border-neutral-200 text-neutral-600 hover:border-[#2d8ec5]/40 hover:text-[#2d8ec5]"
+                  ? "bg-[#5189C5] border-[#5189C5] text-white shadow-md shadow-[#5189C5]/20"
+                  : "bg-white border-neutral-200 text-neutral-600 hover:border-[#5189C5]/40 hover:text-[#5189C5]"
                   }`}
               >
                 {cat}
@@ -97,7 +97,7 @@ export default function InsightsListing({
 
         {loading ? (
           <div className="flex items-center justify-center py-40">
-            <div className="w-12 h-12 border-4 border-[#2d8ec5]/20 border-t-[#2d8ec5] rounded-full animate-spin" />
+            <div className="w-12 h-12 border-4 border-[#5189C5]/20 border-t-[#5189C5] rounded-full animate-spin" />
           </div>
         ) : filteredItems.length === 0 ? (
           <div className="text-center py-40 border border-dashed border-neutral-200 rounded-ui-lg p-8 bg-white">
@@ -122,7 +122,7 @@ export default function InsightsListing({
               >
 
                 <CardContainer className="inter-var w-full h-full" containerClassName="py-0 flex-grow">
-                  <CardBody className="bg-[#F5F6F6] rounded-ui-md relative shadow-md hover:shadow-2xl group/card dark:hover:shadow-2xl dark:hover:shadow-[#2d8ec5]/[0.1] dark:bg-neutral-900 dark:border-neutral-850 border-neutral-100 w-full h-full rounded-none p-6 border flex flex-col justify-between">
+                  <CardBody className="bg-[#F5F6F6] rounded-ui-md relative shadow-md hover:shadow-2xl group/card dark:hover:shadow-2xl dark:hover:shadow-[#5189C5]/[0.1] dark:bg-neutral-900 dark:border-neutral-850 border-neutral-100 w-full h-full rounded-none p-6 border flex flex-col justify-between">
 
                     <div className="flex flex-col flex-grow">
                       <CardItem translateZ="0" className="w-full mt-4 relative">
@@ -132,7 +132,7 @@ export default function InsightsListing({
                           alt=""
                         />
 
-                        {/* <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#2d8ec5]/90 text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
+                        {/* <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#5189C5]/90 text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
                           {item.type}
                         </span> */}
                       </CardItem>
@@ -146,7 +146,7 @@ export default function InsightsListing({
                       </CardItem>
                       <CardItem
                         translateZ="0"
-                        className="text-xs font-semibold text-[#2d8ec5] uppercase tracking-wider block mt-4 mb-2"
+                        className="text-xs font-semibold text-[#5189C5] uppercase tracking-wider block mt-4 mb-2"
                       >
                         {item.category}
                       </CardItem>
@@ -168,7 +168,7 @@ export default function InsightsListing({
                       <CardItem
                         translateZ={20}
                         as="div"
-                        className="w-8 h-8 rounded-full bg-[#2d8ec5]/10 text-[#2d8ec5] flex items-center justify-center group-hover/card:bg-[#2d8ec5]/10 group-hover/card:text-black transition-all duration-350 transform group-hover/card:translate-x-0.5"
+                        className="w-8 h-8 rounded-full bg-[#5189C5]/10 text-[#5189C5] flex items-center justify-center group-hover/card:bg-[#5189C5]/10 group-hover/card:text-black transition-all duration-350 transform group-hover/card:translate-x-0.5"
                       >
                         <ArrowRight className="w-4 h-4" />
                       </CardItem>

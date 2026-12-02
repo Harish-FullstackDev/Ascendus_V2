@@ -14,8 +14,8 @@ import "./service-index.css";
 // is the link.
 //
 // Hover / keyboard focus: the row itself never moves. A #00223D fill wipes
-// in from the left between the divider ends, a #2D8EC5 hairline draws along
-// the divider, the text turns light (name in the site's #2D8EC5 highlight),
+// in from the left between the divider ends, a #5189C5 hairline draws along
+// the divider, the text turns light (name in the site's #5189C5 highlight),
 // the name eases right and the arrow eases left so both clear the fill's
 // edges, and the arrow swaps (the old one leaves right, a new one arrives).
 // Colours follow the wipe with small delays so no text is ever light on the
@@ -36,9 +36,9 @@ function Row({ item }) {
             >
                 <span aria-hidden className="si-fill absolute inset-0 bg-[#00223D]" />
                 <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-[#C9CFD6]" />
-                <span aria-hidden className="si-line absolute inset-x-0 bottom-0 h-px bg-[#2D8EC5]" />
+                <span aria-hidden className="si-line absolute inset-x-0 bottom-0 h-px bg-[#5189C5]" />
 
-                <h3 className="si-title relative col-start-1 row-start-1 text-xl font-medium leading-snug text-[#2D8EC5] sm:text-2xl">
+                <h3 className="si-title relative col-start-1 row-start-1 text-xl font-medium leading-snug text-[#5189C5] sm:text-2xl">
                     {item.name}
                 </h3>
                 <p className="si-text relative col-start-1 row-start-2 max-w-[68ch] text-base font-light leading-[1.6] text-[#55595E] sm:text-lg lg:col-start-2 lg:row-start-1">
@@ -47,10 +47,10 @@ function Row({ item }) {
 
                 {/* Arrow: eases in from the right edge and swaps. */}
                 <span aria-hidden className="si-arrow relative col-start-2 row-start-1 mt-1 flex size-8 overflow-hidden lg:col-start-3 lg:mt-0">
-                    <ArrowRight strokeWidth={1.5} className="si-arrow-out absolute inset-0 m-auto size-6 text-[#2D8EC5]" />
-                    <ArrowRight strokeWidth={1.5} className="si-arrow-in absolute inset-0 m-auto size-6 text-[#2D8EC5]" />
+                    <ArrowRight strokeWidth={1.5} className="si-arrow-out absolute inset-0 m-auto size-6 text-[#5189C5]" />
+                    <ArrowRight strokeWidth={1.5} className="si-arrow-in absolute inset-0 m-auto size-6 text-[#5189C5]" />
                 </span>
-                <span aria-hidden className="si-ring pointer-events-none absolute inset-0 opacity-0 ring-2 ring-inset ring-[#2D8EC5]" />
+                <span aria-hidden className="si-ring pointer-events-none absolute inset-0 opacity-0 ring-2 ring-inset ring-[#5189C5]" />
             </Link>
         </li>
     );

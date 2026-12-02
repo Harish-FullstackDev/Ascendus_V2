@@ -36,14 +36,14 @@ const itemVariants = {
 
 // Same card as the About Us "What Shapes How We Deliver" principles: resting
 // card is primary/700 (#004174); the open card (hover or autoplay) fades to the
-// navy gradient (#0A2B3E to #003756) and a single faint light sweep crosses it
+// navy gradient (#00223D to #003056) and a single faint light sweep crosses it
 // as it opens. The sweep snaps back with no transition when the card closes, so
 // it never plays backwards.
 function CardBackground({ isActive }) {
     return (
         <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-[#004174] rounded-ui-md">
             <div
-                className={`absolute inset-0 bg-[linear-gradient(to_top_right,#0A2B3E,#003756)] transition-opacity duration-500 ease-out ${isActive ? "opacity-100" : "opacity-0"}`}
+                className={`absolute inset-0 bg-[linear-gradient(to_top_right,#00223D,#003056)] transition-opacity duration-500 ease-out ${isActive ? "opacity-100" : "opacity-0"}`}
             />
             <div
                 className={`absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-[linear-gradient(to_right,transparent,rgba(255,255,255,0.08),transparent)] transition-transform ease-out ${isActive ? "translate-x-[300%] duration-[1400ms]" : "translate-x-0 duration-0"}`}
@@ -77,7 +77,7 @@ export default function MigrationScenarios() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="text-left sm:text-center max-w-3xl mx-auto"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Migration Scenarios <span className="text-[#2D8EC5]">We Deliver</span></h2>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Migration Scenarios <span className="text-[#5189C5]">We Deliver</span></h2>
                     <p className="mt-2 text-[#55595E] text-base sm:text-lg font-normal">
                         Migrate, Modernize, Thrive. Wherever your landscape starts, the move is planned around your data and your processes.
                     </p>

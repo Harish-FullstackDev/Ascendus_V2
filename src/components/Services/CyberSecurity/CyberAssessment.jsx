@@ -48,8 +48,8 @@ export default function CyberAssessment() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[36%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Security Self-Assessment</p>
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Where Does Your <span className="text-[#2D8EC5]">Security</span> Stand?</h2>
+                    <p className="text-[#5189C5] text-base sm:text-lg font-normal">Security Self-Assessment</p>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Where Does Your <span className="text-[#5189C5]">Security</span> Stand?</h2>
                     <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         The questions every business should be able to answer, and how each gap is closed.
                     </p>
@@ -67,10 +67,10 @@ export default function CyberAssessment() {
                                     aria-expanded={isOpen}
                                 >
                                     <span className="min-w-0 font-switzer text-[#2E3033] text-lg sm:text-xl font-medium">{item.title}</span>
-                                    <span className="relative shrink-0 size-8 rounded-full border border-[#2D8EC5] flex items-center justify-center">
-                                        <span className="absolute w-[12px] h-[2px] bg-[#2D8EC5] rounded-full" />
+                                    <span className="relative shrink-0 size-8 rounded-full border border-[#5189C5] flex items-center justify-center">
+                                        <span className="absolute w-[12px] h-[2px] bg-[#5189C5] rounded-full" />
                                         <motion.span
-                                            className="absolute w-[2px] h-[12px] bg-[#2D8EC5] rounded-full"
+                                            className="absolute w-[2px] h-[12px] bg-[#5189C5] rounded-full"
                                             animate={{ rotate: isOpen ? 90 : 0 }}
                                             transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
                                         />

@@ -38,7 +38,7 @@ export default function BtpStrengths() {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex flex-col gap-2"
                     >
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Where SAP BTP Makes <span className="text-[#2D8EC5]">the Difference</span></h2>
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Where SAP BTP Makes <span className="text-[#5189C5]">the Difference</span></h2>
                         <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             Two strengths that sit at the heart of the platform.
                         </p>
@@ -51,7 +51,7 @@ export default function BtpStrengths() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.3 }}
                             transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 + index * 0.08 }}
-                            className="flex flex-col gap-3 border-l-[3px] border-[#2d8ec5] pl-5 sm:pl-6"
+                            className="flex flex-col gap-3 border-l-[3px] border-[#5189C5] pl-5 sm:pl-6"
                         >
                             <h3 className="font-switzer text-[#2E3033] text-lg sm:text-2xl font-medium">{item.title}</h3>
                             <p className="text-[#55595E] text-base sm:text-lg font-normal text-pretty">{item.desc}</p>

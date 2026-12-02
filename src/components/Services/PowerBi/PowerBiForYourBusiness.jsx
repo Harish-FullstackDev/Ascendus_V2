@@ -16,7 +16,7 @@ export default function PowerBiForYourBusiness() {
                     className="flex flex-col items-center gap-2 max-w-[760px] mx-auto text-center px-8"
                 >
                     <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                        Why <span className="text-[#2D8EC5]">Power BI</span> for Your Business?
+                        Why <span className="text-[#5189C5]">Power BI</span> for Your Business?
                     </h2>
                     <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         Intuitive, integrated business intelligence for a data-driven world.
@@ -31,11 +31,11 @@ export default function PowerBiForYourBusiness() {
                     className="relative flex flex-col items-center sm:items-stretch lg:flex-row lg:items-center gap-8 lg:gap-12 px-8 sm:pl-[64px] sm:pr-[64px] pt-10 sm:pt-16"
                 >
                     {/* Navy accent bar pinned to the viewport edge; it spans the text block only */}
-                    <div className="hidden sm:block absolute left-0 top-10 sm:top-16 bottom-0 w-[9px] bg-[#1c5f85]" />
+                    <div className="hidden sm:block absolute left-0 top-10 sm:top-16 bottom-0 w-[9px] bg-[#005192]" />
 
                     <div className="flex flex-col items-center text-center sm:items-start sm:text-left gap-5 w-full lg:flex-1 min-w-0">
                         <h3 className="text-[#2E3033] text-base sm:text-2xl font-medium">
-                            Business Intelligence That <span className="text-[#2D8EC5]">Connects Everything</span>
+                            Business Intelligence That <span className="text-[#5189C5]">Connects Everything</span>
                         </h3>
                         <div className="text-[#55595E] text-base sm:text-lg font-normal leading-relaxed flex flex-col gap-4">
                             <p>

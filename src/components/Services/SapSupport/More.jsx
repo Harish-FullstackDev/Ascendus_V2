@@ -13,7 +13,7 @@ const pad = "px-8 sm:px-[64px]";
 
 // Playbook section 10: "ongoing support differs from project delivery". The
 // three models that apply to support, in the site's scenario-card style
-// (Azure, AI/ML): white card, #0A3A52 icon tile riding the top edge. Icons are
+// (Azure, AI/ML): white card, #003056 icon tile riding the top edge. Icons are
 // the site's own (Contact page set), turned white for the dark tile.
 const MODELS = [
     {
@@ -41,7 +41,7 @@ export function EngagementModels() {
         <section className={`w-full bg-white ${pad} py-16 sm:py-20`}>
             <div className="mx-auto mb-14 flex max-w-[767px] flex-col gap-2 text-left sm:mb-20 sm:text-center">
                 <h2 className="text-2xl font-semibold text-[#2E3033] sm:text-[28px]">
-                    Choose How <span className="text-[#2D8EC5]">Support Is Delivered</span>
+                    Choose How <span className="text-[#5189C5]">Support Is Delivered</span>
                 </h2>
                 <p className="text-base font-light text-[#55595E] sm:text-lg">
                     Different needs call for different engagement structures. We discuss scope, skills, governance and
@@ -55,7 +55,7 @@ export function EngagementModels() {
                         key={model.title}
                         className="group relative flex flex-col rounded-ui-md border border-[#7f7f7f]/40 bg-white px-6 pb-8 pt-16 text-center transition-shadow duration-300 hover:shadow-xl sm:px-8 sm:pt-20"
                     >
-                        <span className="absolute -top-[38px] left-1/2 flex h-[76px] w-24 -translate-x-1/2 items-center justify-center rounded-ui-sm bg-[#0A3A52] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105 sm:-top-12 sm:h-[94px] sm:w-[120px]">
+                        <span className="absolute -top-[38px] left-1/2 flex h-[76px] w-24 -translate-x-1/2 items-center justify-center rounded-ui-sm bg-[#003056] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105 sm:-top-12 sm:h-[94px] sm:w-[120px]">
                             <Image src={model.icon} alt="" className="size-8 brightness-0 invert sm:size-10" />
                         </span>
                         <h3 className="text-xl font-semibold text-[#2E3033] sm:text-2xl">{model.title}</h3>
@@ -107,7 +107,7 @@ export function Governance() {
                 <div className="flex flex-col gap-8 lg:col-span-7">
                     <div className="flex flex-col gap-3">
                         <h2 className="text-2xl font-semibold leading-tight text-[#2E3033] sm:text-[28px]">
-                            How Support <span className="text-[#2D8EC5]">Stays Accountable</span>
+                            How Support <span className="text-[#5189C5]">Stays Accountable</span>
                         </h2>
                         <p className="max-w-[640px] text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">
                             Support needs decision rights, controls, testing discipline and transparent reporting. We set
@@ -119,7 +119,7 @@ export function Governance() {
                     <ul className="grid grid-cols-1 gap-x-10 border-t border-[#C9CFD6] sm:grid-cols-2">
                         {GOVERNANCE.map((item) => (
                             <li key={item.name} className="group flex gap-4 border-b border-[#C9CFD6] py-5">
-                                <CircleCheck aria-hidden strokeWidth={1.5} className="mt-0.5 size-6 shrink-0 text-[#2D8EC5] transition-transform duration-300 group-hover:scale-110" />
+                                <CircleCheck aria-hidden strokeWidth={1.5} className="mt-0.5 size-6 shrink-0 text-[#5189C5] transition-transform duration-300 group-hover:scale-110" />
                                 <div className="flex flex-col gap-1">
                                     <h3 className="text-lg font-medium text-[#2E3033]">{item.name}</h3>
                                     <p className="text-base font-light leading-[1.5] text-[#55595E]">{item.text}</p>

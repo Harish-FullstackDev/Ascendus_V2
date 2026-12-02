@@ -64,7 +64,7 @@ export function Challenges() {
                                 </button>
                             ))}
                         </div>
-                        <p aria-live="polite" className="w-fit rounded-ui-sm bg-[#E8F1FA] px-4 py-2 text-sm text-[#2E3033]">
+                        <p aria-live="polite" className="w-fit rounded-ui-sm bg-[#ECF2F9] px-4 py-2 text-sm text-[#2E3033]">
                             <span className="font-medium">Ready to work:</span>{" "}
                             <span className="font-medium text-[#0061AF]">{connected ? "Day 1" : "Day 5"}</span>
                             {connected && <span className="text-[#55595E]"> (was Day 5)</span>}
@@ -92,7 +92,7 @@ export function Challenges() {
                                                     initial={false}
                                                     animate={{ left: `${start * col}%`, width: `${(end - start) * col}%` }}
                                                     transition={{ duration: 0.7, ease, delay: i * 0.05 }}
-                                                    className={`absolute inset-y-1.5 flex items-center overflow-hidden rounded-[6px] px-3 text-sm font-medium text-white ${l.lead ? "bg-[#2D8EC5]" : "bg-[#1C5F85]"}`}
+                                                    className={`absolute inset-y-1.5 flex items-center overflow-hidden rounded-[6px] px-3 text-sm font-medium text-white ${l.lead ? "bg-[#5189C5]" : "bg-[#005192]"}`}
                                                 >
                                                     <span className="truncate">{l.task}</span>
                                                 </motion.div>
@@ -110,7 +110,7 @@ export function Challenges() {
                         const Icon = p.icon;
                         return (
                             <li key={p.title} className="flex gap-5 rounded-ui-lg border border-[#E2E7EC] bg-white p-5 sm:p-6">
-                                <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-ui-sm bg-[#E8F1FA] text-[#0061AF]">
+                                <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-ui-sm bg-[#ECF2F9] text-[#0061AF]">
                                     <Icon strokeWidth={1.75} className="size-6" />
                                 </span>
                                 <div className="flex flex-col gap-1.5">
@@ -169,7 +169,7 @@ export function Ownership() {
                                         <div className="flex flex-col gap-1">
                                             <div className="flex items-start justify-between gap-3">
                                                 <h3 className="text-xl font-medium leading-snug text-[#2E3033] sm:text-2xl">{o.team}</h3>
-                                                <Icon aria-hidden strokeWidth={1.75} className="mt-1.5 size-5 shrink-0 text-[#1C5F85]" />
+                                                <Icon aria-hidden strokeWidth={1.75} className="mt-1.5 size-5 shrink-0 text-[#005192]" />
                                             </div>
                                             <span className="text-xs font-medium uppercase tracking-[0.06em] text-[#0061AF]">Owns</span>
                                         </div>
@@ -189,7 +189,7 @@ export function Ownership() {
                                         whileInView={{ scaleY: 1 }}
                                         viewport={{ once: true }}
                                         transition={{ duration: 0.4, ease, delay: 0.5 + i * 0.08 }}
-                                        className="mx-auto hidden h-8 w-px origin-top bg-[#2D8EC5] lg:block"
+                                        className="mx-auto hidden h-8 w-px origin-top bg-[#5189C5] lg:block"
                                     />
                                 </motion.li>
                             );
@@ -200,7 +200,7 @@ export function Ownership() {
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, ease, delay: 0.8 }}
-                        className="mt-5 flex items-center justify-center gap-3 rounded-ui-lg bg-[#E8F1FA] px-5 py-5 text-center text-base font-medium text-[#00223D] lg:mt-0"
+                        className="mt-5 flex items-center justify-center gap-3 rounded-ui-lg bg-[#ECF2F9] px-5 py-5 text-center text-base font-medium text-[#00223D] lg:mt-0"
                     >
                         <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-[#0061AF]">
                             <ShieldCheck strokeWidth={1.75} className="size-5" />
@@ -306,7 +306,7 @@ export function Access() {
                                 return (
                                     <li key={f.k} className="flex items-center justify-between gap-4 border-b border-[#EEF1F4] px-5 py-3.5 last:border-0">
                                         <span className="flex items-center gap-2 text-sm text-[#55595E]">
-                                            {ok ? <Eye aria-hidden className="size-4 text-[#1C5F85]" /> : <EyeOff aria-hidden className="size-4 text-[#A4A9B0]" />}
+                                            {ok ? <Eye aria-hidden className="size-4 text-[#005192]" /> : <EyeOff aria-hidden className="size-4 text-[#A4A9B0]" />}
                                             {f.k}
                                         </span>
                                         <motion.span key={`${role}-${f.k}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className={`text-right text-sm font-medium ${ok ? "text-[#2E3033]" : "text-[#A4A9B0]"}`}>

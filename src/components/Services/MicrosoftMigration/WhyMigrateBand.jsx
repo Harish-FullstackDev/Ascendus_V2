@@ -5,9 +5,9 @@ import bgImage from "@/assets/Services/MicrosoftMigration/why-migrate-band.webp"
 
 export default function WhyMigrateBand() {
     return (
-        <section className="relative w-full bg-[#1c5f85] px-8 py-10 sm:px-[64px] sm:py-16 flex flex-col gap-8 sm:gap-10 overflow-hidden">
+        <section className="relative w-full bg-[#005192] px-8 py-10 sm:px-[64px] sm:py-16 flex flex-col gap-8 sm:gap-10 overflow-hidden">
             {/* Fixed-attachment photo with a left-to-right dark gradient for the left-aligned
-                copy; bg-[#1c5f85] stays underneath as the fallback while the image loads.
+                copy; bg-[#005192] stays underneath as the fallback while the image loads.
                 No negative z-index — on a section with its own background-color a negative-z
                 child paints behind that background and disappears. */}
             <div

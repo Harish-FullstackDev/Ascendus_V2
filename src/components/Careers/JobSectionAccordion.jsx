@@ -20,7 +20,7 @@ export default function JobSectionAccordion({ title, items, text }) {
                 onClick={() => setOpen((value) => !value)}
                 className="flex h-14 w-full cursor-pointer items-center justify-between gap-4 p-3 text-left"
             >
-                <span className="text-[18px] font-medium leading-[1.2] text-[#0e2b4b]">{title}</span>
+                <span className="text-[18px] font-medium leading-[1.2] text-[#003056]">{title}</span>
                 <span aria-hidden="true" className="relative size-[26px] shrink-0 rounded bg-[#afc9e6]">
                     <span className="absolute left-1/2 top-1/2 h-[1.625px] w-[13px] -translate-x-1/2 -translate-y-1/2 bg-[#0061af]" />
                     <span

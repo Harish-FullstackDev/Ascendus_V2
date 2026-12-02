@@ -277,7 +277,7 @@ function Outcome({ outcome, emphasis = false, state = "idle" }) {
     return (
         <div className={`flex h-full flex-col gap-4 rounded-ui-md p-5 transition-[opacity,box-shadow,transform] duration-500 sm:p-6 ${state === "off" ? "opacity-35" : ""} ${state === "on" ? "-translate-y-1 shadow-[0_16px_36px_-16px_rgba(0,34,61,0.45)] ring-2 ring-[#2D8EC5] ring-offset-2" : ""} ${emphasis ? "bg-[#00223D] text-white" : "border border-[#C9CFD6] bg-white text-[#2E3033]"}`}>
             <div className="flex items-center gap-3">
-                <CircleCheck aria-hidden strokeWidth={1.75} className={`size-6 shrink-0 ${emphasis ? "text-[#68C2F2]" : "text-[#1C7A4A]"}`} />
+                <CircleCheck aria-hidden strokeWidth={1.75} className={`size-6 shrink-0 ${emphasis ? "text-[#68C2F2]" : "text-[#00794C]"}`} />
                 <h3 className="text-xl font-medium">{outcome.name}</h3>
             </div>
             <p className={`text-base leading-[1.5] ${emphasis ? "text-white/85" : "text-[#55595E]"}`}>{outcome.text}</p>
@@ -414,7 +414,7 @@ function Horizons({ title, lead, steps, axis, caption, bg }) {
                                     style={{ backgroundColor: tone.bg, color: tone.text }}
                                 >
                                     <span className={`inline-flex items-center gap-1.5 self-start rounded-[4px] px-2.5 py-1 text-sm font-medium ${index === 2 ? "bg-white/15 text-white" : "bg-white text-[#00223D]"}`}>
-                                        {index < here && <CircleCheck aria-hidden strokeWidth={2} className="size-4 text-[#1C7A4A]" />}
+                                        {index < here && <CircleCheck aria-hidden strokeWidth={2} className="size-4 text-[#00794C]" />}
                                         {badge(index)}
                                     </span>
                                     <div className="flex items-baseline justify-between gap-4">

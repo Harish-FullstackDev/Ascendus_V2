@@ -32,7 +32,7 @@ const ITEMS = [
 ];
 
 // No photos: the same banner as S/4HANA On-Premise's delivery roadmap. A navy
-// banner (#0A2B3E to #003756) with the outcome's key points (drawn from its own
+// banner (#00223D to #003056) with the outcome's key points (drawn from its own
 // description) easing in on the left and its Lucide icon (same set as the rest
 // of the site) sketching itself stroke by stroke on the right, while one faint
 // light band passes across and a soft deep-blue lift settles in. Plays once,
@@ -45,7 +45,7 @@ function OutcomeBanner({ item }) {
     const Icon = item.icon;
 
     return (
-        <div ref={ref} className="relative aspect-[512/200] w-full overflow-hidden bg-[linear-gradient(to_top_right,#0A2B3E,#003756)] rounded-ui-lg">
+        <div ref={ref} className="relative aspect-[512/200] w-full overflow-hidden bg-[linear-gradient(to_top_right,#00223D,#003056)] rounded-ui-lg">
             <div
                 aria-hidden="true"
                 className={`absolute inset-0 bg-[linear-gradient(to_top,rgba(28,95,133,0.45),rgba(28,95,133,0)_70%)] transition-opacity duration-[1500ms] ease-out ${inView ? "opacity-100" : "opacity-0"}`}
@@ -61,7 +61,7 @@ function OutcomeBanner({ item }) {
                         className={`flex items-center gap-3 text-white/80 text-sm sm:text-xl lg:text-base xl:text-xl 2xl:text-2xl font-normal transition-all duration-700 ease-out ${inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}
                         style={{ transitionDelay: inView ? `${500 + i * 220}ms` : "0ms" }}
                     >
-                        <span className="size-1.5 shrink-0 bg-[#2D8EC5]" />
+                        <span className="size-1.5 shrink-0 bg-[#5189C5]" />
                         {point}
                     </li>
                 ))}
@@ -105,7 +105,7 @@ export default function RolloutOutcomes() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex max-w-[772px] flex-col items-center gap-2 text-center"
                 >
-                    <h2 className="text-2xl font-medium text-[#2E3033] sm:text-[28px]">What a <span className="text-[#2D8EC5]">Well-Run Rollout</span> Delivers</h2>
+                    <h2 className="text-2xl font-medium text-[#2E3033] sm:text-[28px]">What a <span className="text-[#5189C5]">Well-Run Rollout</span> Delivers</h2>
                     <p className="text-base font-normal text-[#55595E] sm:text-lg">
                         The outcomes a standardized, template-based deployment is designed to produce.
                     </p>

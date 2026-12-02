@@ -38,7 +38,7 @@ export default function ScmPillars() {
                         className="flex flex-col gap-2"
                     >
                         <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                            Connected Today, <span className="text-[#2D8EC5]">Optimized for Tomorrow</span>
+                            Connected Today, <span className="text-[#5189C5]">Optimized for Tomorrow</span>
                         </h2>
                         <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             The two strengths SAP SCM brings to every link in the supply chain.
@@ -52,7 +52,7 @@ export default function ScmPillars() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.3 }}
                             transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 + index * 0.1 }}
-                            className="group flex bg-white border-l-2 border-[#2d8ec5] px-6 py-6 sm:px-8 sm:py-8 transition-shadow duration-300 hover:shadow-lg rounded-ui-lg"
+                            className="group flex bg-white border-l-2 border-[#5189C5] px-6 py-6 sm:px-8 sm:py-8 transition-shadow duration-300 hover:shadow-lg rounded-ui-lg"
                         >
                             <div className="flex flex-col gap-2 min-w-0">
                                 <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{pillar.title}</h3>

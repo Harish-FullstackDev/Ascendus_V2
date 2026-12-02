@@ -86,7 +86,7 @@ export default function LetsBuildWhatsNext() {
                         </p>
                         {/* Figma breaks the heading after "What's" (232:581) so
                             it sits over two lines beside the card row. */}
-                        <h2 className="text-2xl sm:text-[32px] font-medium text-[#0e2b4b] leading-[1.2]">
+                        <h2 className="text-2xl sm:text-[32px] font-medium text-[#003056] leading-[1.2]">
                             Let&apos;s Build What&apos;s
                             <br className="hidden lg:block" /> Next
                         </h2>
@@ -105,7 +105,7 @@ export default function LetsBuildWhatsNext() {
                         what puts the button at its 40px height. */}
                     <Link
                         href="/ascendus-partner/"
-                        className="group inline-flex items-center gap-2 rounded-[8px] bg-[#0061af] px-3 py-2 text-base font-normal text-white shadow-[0px_1px_1px_rgba(0,0,0,0.05)] transition-colors duration-300 hover:bg-[#004c8a]"
+                        className="group inline-flex items-center gap-2 rounded-[8px] bg-[#0061af] px-3 py-2 text-base font-normal text-white shadow-[0px_1px_1px_rgba(0,0,0,0.05)] transition-colors duration-300 hover:bg-[#005192]"
                     >
                         Become a Partner
                         <Image
@@ -136,7 +136,7 @@ export default function LetsBuildWhatsNext() {
                                 treatment so the row reads as a set. The icon sits
                                 alone at the top, with title and description
                                 travelling together at the bottom. */}
-                            <span className="flex size-10 shrink-0 items-center justify-center rounded-[8px] bg-[#eff6ff]">
+                            <span className="flex size-10 shrink-0 items-center justify-center rounded-[8px] bg-[#ECF2F9]">
                                 <Image src={card.icon} alt="" className="size-6" />
                             </span>
 

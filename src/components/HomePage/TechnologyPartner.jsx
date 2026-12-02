@@ -50,7 +50,7 @@ const FULL_TEXT = WORDS.map((w) => w.text).join(" ");
 const WORD_SPREAD = 4;
 const DIM_COLOR = [199, 204, 209]; // #c7ccd1
 const FINAL_COLOR = [74, 85, 104]; // #4a5568
-const HIGHLIGHT_COLOR = [45, 142, 197]; // #2d8ec5
+const HIGHLIGHT_COLOR = [45, 142, 197]; // #5189C5
 
 function mixColor(a, b, t) {
     const clamped = Math.min(1, Math.max(0, t));
@@ -151,7 +151,7 @@ export default function TechnologyPartner() {
                         {/* Same size, weight and accent as the other home headings. */}
                         <h3 className="font-switzer text-xl sm:text-[28px] font-medium leading-[1.4]">
                             <span className="text-[#2E3033]">Built for </span>
-                            <span className="text-[#2D8EC5]">Enterprise Execution</span>
+                            <span className="text-[#5189C5]">Enterprise Execution</span>
                         </h3>
                         <p className="capitalize text-[#4a5568] text-lg font-normal leading-[1.6] tracking-[0.18px]">
                             We bring SAP, cloud, data, AI, and digital solutions together to help businesses

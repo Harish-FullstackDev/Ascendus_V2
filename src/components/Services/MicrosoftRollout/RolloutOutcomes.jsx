@@ -23,7 +23,7 @@ export default function RolloutOutcomes() {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex flex-col gap-2"
                     >
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">What a <span className="text-[#2D8EC5]">Well-Run Rollout</span> Delivers</h2>
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">What a <span className="text-[#5189C5]">Well-Run Rollout</span> Delivers</h2>
                     </motion.div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
@@ -34,7 +34,7 @@ export default function RolloutOutcomes() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, amount: 0.3 }}
                                 transition={{ duration: 0.4, delay: index * 0.08 }}
-                                className="flex flex-col gap-2 bg-[#f3f6f9] p-6 border-l-[3px] border-[#2d8ec5] rounded-ui-md"
+                                className="flex flex-col gap-2 bg-[#f3f6f9] p-6 border-l-[3px] border-[#5189C5] rounded-ui-md"
                             >
                                 <h3 className="text-[#2E3033] text-lg sm:text-xl font-medium">{item.title}</h3>
                                 <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.desc}</p>

@@ -115,13 +115,13 @@ export function Challenges() {
                         <figcaption className="flex items-center gap-3">
                             <Tag tone="amber">Before</Tag>
                             <span className="text-sm text-[#55595E]">Legacy core ERP</span>
-                            <TriangleAlert aria-hidden strokeWidth={1.75} className="ml-auto size-5 text-[#B26A00]" />
+                            <TriangleAlert aria-hidden strokeWidth={1.75} className="ml-auto size-5 text-[#2A4361]" />
                         </figcaption>
                         <LegacyScreen />
                         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                             {BEFORE_ISSUES.map((t) => (
                                 <li key={t} className="flex items-center gap-2.5 rounded-[6px] bg-[#EEF0F4] px-3 py-2 text-sm text-[#2E3033]">
-                                    <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[#B26A00]" />
+                                    <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[#2A4361]" />
                                     {t}
                                 </li>
                             ))}
@@ -200,7 +200,7 @@ function Artefact({ i }) {
                 <div className="grid grid-cols-6 gap-2">
                     {steps.map(([s, pain]) => (
                         <div key={s} className="flex flex-col items-center gap-2 text-center">
-                            <span className={`h-16 w-full rounded-[4px] ${pain === 2 ? "bg-[#F9D9D6]" : pain === 1 ? "bg-[#FFF1C2]" : "bg-[#DDF0DF]"}`} />
+                            <span className={`h-16 w-full rounded-[4px] ${pain === 2 ? "bg-[#F9D9D6]" : pain === 1 ? "bg-[#FFF1C2]" : "bg-[#D9EBE0]"}`} />
                             <span className="text-xs leading-tight text-[#2E3033] sm:text-sm">{s}</span>
                         </div>
                     ))}
@@ -248,7 +248,7 @@ function Artefact({ i }) {
                 </div>
                 <div className="flex flex-col gap-3">
                     <p className="text-xs text-[#55595E]">Colour</p>
-                    <div className="flex gap-2">{["#00223D", "#0061AF", "#2D8EC5", "#1C7A4A", "#B26A00", "#F3F6F9"].map((c) => <span key={c} className="size-9 rounded-[6px] border border-[#E2E7EC]" style={{ background: c }} />)}</div>
+                    <div className="flex gap-2">{["#00223D", "#0061AF", "#2D8EC5", "#00794C", "#2A4361", "#F3F6F9"].map((c) => <span key={c} className="size-9 rounded-[6px] border border-[#E2E7EC]" style={{ background: c }} />)}</div>
                     <p className="text-xs text-[#55595E]">Amount</p>
                     <p className="text-2xl font-medium tabular-nums text-[#2E3033]">SAR 61,900</p>
                 </div>
@@ -262,11 +262,11 @@ function Artefact({ i }) {
                 <thead><tr className="text-left text-xs text-[#55595E]"><th className="py-1.5 font-normal">Participant</th><th className="py-1.5 font-normal">Approved the invoice</th><th className="py-1.5 font-normal">Time</th></tr></thead>
                 <tbody>
                     {rows.map(([p, ok, t]) => (
-                        <tr key={p} className="border-t border-[#EEF1F4]"><td className="py-2">{p}</td><td className="py-2">{ok ? <Check className="size-4 text-[#1C7A4A]" strokeWidth={2.5} /> : <span className="text-[#8A5300]">No</span>}</td><td className="py-2 tabular-nums text-[#55595E]">{t}</td></tr>
+                        <tr key={p} className="border-t border-[#EEF1F4]"><td className="py-2">{p}</td><td className="py-2">{ok ? <Check className="size-4 text-[#00794C]" strokeWidth={2.5} /> : <span className="text-[#1A3454]">No</span>}</td><td className="py-2 tabular-nums text-[#55595E]">{t}</td></tr>
                     ))}
                 </tbody>
             </table>
-            <p className="rounded-[6px] bg-[#FDF3E3] p-3 text-sm text-[#6B4A1A]">Finding: P4 missed &ldquo;Ask a question&rdquo;. Next round: label it as the way to reject or query.</p>
+            <p className="rounded-[6px] bg-[#F1F3F5] p-3 text-sm text-[#1A3454]">Finding: P4 missed &ldquo;Ask a question&rdquo;. Next round: label it as the way to reject or query.</p>
         </div>
     );
 }
@@ -405,9 +405,9 @@ export function Outcomes() {
                             ))}
                             <text x="-8" y="4" fontSize="11" textAnchor="end" fill="#8A9099">Easy</text>
                             <text x="-8" y={H + 4} fontSize="11" textAnchor="end" fill="#8A9099">Hard</text>
-                            <motion.path d={linePath(vals, W, H)} initial={false} animate={{ d: linePath(vals, W, H) }} transition={{ duration: 0.7, ease }} fill="none" stroke={after ? "#0061AF" : "#B26A00"} strokeWidth="2.5" strokeLinejoin="round" />
+                            <motion.path d={linePath(vals, W, H)} initial={false} animate={{ d: linePath(vals, W, H) }} transition={{ duration: 0.7, ease }} fill="none" stroke={after ? "#0061AF" : "#2A4361"} strokeWidth="2.5" strokeLinejoin="round" />
                             {vals.map((v, i) => (
-                                <motion.rect key={i} initial={false} animate={{ x: i * (W / (vals.length - 1)) - 5, y: H - (v / 100) * H - 5 }} transition={{ duration: 0.7, ease }} width="10" height="10" rx="2" fill="#FFFFFF" stroke={after ? "#0061AF" : "#B26A00"} strokeWidth="2" />
+                                <motion.rect key={i} initial={false} animate={{ x: i * (W / (vals.length - 1)) - 5, y: H - (v / 100) * H - 5 }} transition={{ duration: 0.7, ease }} width="10" height="10" rx="2" fill="#FFFFFF" stroke={after ? "#0061AF" : "#2A4361"} strokeWidth="2" />
                             ))}
                             {JOURNEY.map((s, i) => (
                                 <text key={s} x={i * (W / (JOURNEY.length - 1))} y={H + 36} fontSize="12" textAnchor="middle" fill="#55595E">{s}</text>

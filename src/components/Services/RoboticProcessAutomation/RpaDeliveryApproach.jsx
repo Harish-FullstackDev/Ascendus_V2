@@ -43,7 +43,7 @@ export default function RpaDeliveryApproach() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-4 w-full lg:w-[43%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Deliver <span className="text-[#2D8EC5]">RPA</span></h2>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Deliver <span className="text-[#5189C5]">RPA</span></h2>
                     <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         A staged approach that proves value on the right processes before automation scales across
                         the business.

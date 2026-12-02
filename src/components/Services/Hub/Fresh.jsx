@@ -28,7 +28,7 @@ export function ServiceLink({ service, className = "" }) {
     return (
         <Link
             href={service.href}
-            className={`inline-flex min-h-9 items-center rounded-ui-sm border border-[#2d8ec5]/50 bg-white px-3 py-1 text-sm text-[#1c5f85] transition-colors duration-300 hover:border-[#2D8EC5] hover:bg-[#2D8EC5] hover:text-white ${className}`}
+            className={`inline-flex min-h-9 items-center rounded-ui-sm border border-[#5189C5]/50 bg-white px-3 py-1 text-sm text-[#005192] transition-colors duration-300 hover:border-[#5189C5] hover:bg-[#5189C5] hover:text-white ${className}`}
         >
             {service.name}
         </Link>
@@ -72,10 +72,10 @@ export function SymptomCheck({ title, lead, items, services, bg }) {
                                         type="button"
                                         aria-pressed={on}
                                         onClick={() => toggle(item.title)}
-                                        className={`flex h-full w-full flex-col gap-3 rounded-ui-lg border p-5 text-left transition-[border-color,background-color,box-shadow] duration-300 sm:p-6 ${on ? "border-[#0061AF] bg-[#F7FAFC] shadow-[0px_10px_28px_rgba(10,58,82,0.10)]" : "border-[#D5DBE1] bg-white hover:border-[#2D8EC5]"}`}
+                                        className={`flex h-full w-full flex-col gap-3 rounded-ui-lg border p-5 text-left transition-[border-color,background-color,box-shadow] duration-300 sm:p-6 ${on ? "border-[#0061AF] bg-[#F7FAFC] shadow-[0px_10px_28px_rgba(10,58,82,0.10)]" : "border-[#D5DBE1] bg-white hover:border-[#5189C5]"}`}
                                     >
                                         <span className="flex w-full items-start justify-between gap-4">
-                                            <Icon aria-hidden strokeWidth={1.25} className="size-8 text-[#2D8EC5] sm:size-10" />
+                                            <Icon aria-hidden strokeWidth={1.25} className="size-8 text-[#5189C5] sm:size-10" />
                                             <span className={`flex size-6 shrink-0 items-center justify-center rounded-[6px] border-2 transition-colors duration-300 ${on ? "border-[#0061AF] bg-[#0061AF]" : "border-[#C9CFD6] bg-white"}`}>
                                                 {on && <Check aria-hidden strokeWidth={3} className="size-4 text-white" />}
                                             </span>
@@ -114,7 +114,7 @@ export function SymptomCheck({ title, lead, items, services, bg }) {
                                                     <span>{s.name}</span>
                                                     <span className="flex shrink-0 items-center gap-2 text-sm text-[#55595E]">
                                                         {s.hits} {s.hits === 1 ? "match" : "matches"}
-                                                        <ArrowRight aria-hidden strokeWidth={1.5} className="size-4 text-[#2D8EC5] transition-transform group-hover:translate-x-1" />
+                                                        <ArrowRight aria-hidden strokeWidth={1.5} className="size-4 text-[#5189C5] transition-transform group-hover:translate-x-1" />
                                                     </span>
                                                 </Link>
                                             </motion.li>
@@ -165,7 +165,7 @@ export function BeforeAfter({ title, lead, rows, bg }) {
                     {rows.map((row, i) => (
                         <li
                             key={row.area}
-                            className={`grid grid-cols-1 gap-2 rounded-ui-lg border p-5 transition-[background-color,border-color] duration-500 sm:grid-cols-[160px_1fr] sm:items-center sm:gap-6 sm:p-6 ${after ? "border-[#B9D3E8] bg-white" : "border-[#D5DBE1] bg-[#F3F6F9]"}`}
+                            className={`grid grid-cols-1 gap-2 rounded-ui-lg border p-5 transition-[background-color,border-color] duration-500 sm:grid-cols-[160px_1fr] sm:items-center sm:gap-6 sm:p-6 ${after ? "border-[#AFC9E6] bg-white" : "border-[#D5DBE1] bg-[#F3F6F9]"}`}
                         >
                             <p className="text-base font-medium text-[#2E3033]">{row.area}</p>
                             <div className="grid">
@@ -178,7 +178,7 @@ export function BeforeAfter({ title, lead, rows, bg }) {
                                             className={`col-start-1 row-start-1 flex items-start gap-3 text-base leading-[1.55] transition-[opacity,transform] duration-500 ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"} ${k === 1 ? "text-[#2E3033]" : "font-light text-[#55595E]"}`}
                                             style={{ transitionDelay: show ? `${i * 60}ms` : "0ms" }}
                                         >
-                                            {k === 1 && <Check aria-hidden strokeWidth={2} className="mt-1 size-4 shrink-0 text-[#1C7A4A]" />}
+                                            {k === 1 && <Check aria-hidden strokeWidth={2} className="mt-1 size-4 shrink-0 text-[#00794C]" />}
                                             {text}
                                         </p>
                                     );
@@ -432,10 +432,10 @@ export function RoadmapTimeline({ title, lead, steps, bg }) {
                                     <span className={`relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border-2 text-sm font-medium transition-colors duration-500 ${lit ? "border-[#0061AF] bg-[#0061AF] text-white" : "border-[#C9CFD6] bg-white text-[#55595E]"}`}>
                                         {i + 1}
                                     </span>
-                                    <div className={`flex flex-1 flex-col gap-2 rounded-ui-lg border bg-white p-5 transition-[border-color,box-shadow] duration-500 sm:p-6 ${lit ? "border-[#B9D3E8] shadow-[0px_10px_28px_rgba(10,58,82,0.08)]" : "border-[#E2E7EC]"}`}>
+                                    <div className={`flex flex-1 flex-col gap-2 rounded-ui-lg border bg-white p-5 transition-[border-color,box-shadow] duration-500 sm:p-6 ${lit ? "border-[#AFC9E6] shadow-[0px_10px_28px_rgba(10,58,82,0.08)]" : "border-[#E2E7EC]"}`}>
                                         <h3 className="text-xl font-medium text-[#2E3033]">{step.name}</h3>
                                         <p className="text-base font-light leading-[1.6] text-[#55595E]">{step.text}</p>
-                                        <p className="mt-1 inline-flex items-center gap-2 self-start rounded-[4px] bg-[#ECF2F9] px-2.5 py-1 text-sm text-[#1C5F85]">
+                                        <p className="mt-1 inline-flex items-center gap-2 self-start rounded-[4px] bg-[#ECF2F9] px-2.5 py-1 text-sm text-[#005192]">
                                             You receive: {step.output}
                                         </p>
                                     </div>

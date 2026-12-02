@@ -12,7 +12,7 @@ export default function BlogPostHero({ blog, copied, onShare, onShareEmail, onSh
                 <div className="lg:col-span-6 flex flex-col justify-center space-y-4 lg:pl-4">
                     <Link
                         href="/blog"
-                        className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-500 hover:text-[#2d8ec5] transition-colors mb-2 sm:mb-5 self-start"
+                        className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-500 hover:text-[#5189C5] transition-colors mb-2 sm:mb-5 self-start"
                     >
                         <ArrowLeft className="w-4 h-4" /> Back to Blogs
                     </Link>
@@ -21,7 +21,7 @@ export default function BlogPostHero({ blog, copied, onShare, onShareEmail, onSh
                     </h1>
                     <div className="flex items-center gap-6 pt-6 border-t border-slate-100 dark:border-neutral-850 mt-6 text-slate-500 dark:text-neutral-400">
                         <div className="flex items-center gap-2">
-                            <div className="w-10 h-10 rounded-full bg-[#2d8ec5]/10 flex items-center justify-center text-[#2d8ec5]">
+                            <div className="w-10 h-10 rounded-full bg-[#5189C5]/10 flex items-center justify-center text-[#5189C5]">
                                 <User className="w-5 h-5" />
                             </div>
                             <div>
@@ -30,7 +30,7 @@ export default function BlogPostHero({ blog, copied, onShare, onShareEmail, onSh
                             </div>
                         </div>
                         <div className="flex items-center gap-2">
-                            <div className="w-10 h-10 rounded-full bg-[#2d8ec5]/10 flex items-center justify-center text-[#2d8ec5]">
+                            <div className="w-10 h-10 rounded-full bg-[#5189C5]/10 flex items-center justify-center text-[#5189C5]">
                                 <Calendar className="w-5 h-5" />
                             </div>
                             <div>
@@ -55,14 +55,14 @@ export default function BlogPostHero({ blog, copied, onShare, onShareEmail, onSh
                             <button
                                 onClick={onShareEmail}
                                 aria-label="Share via Email"
-                                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-[#2d8ec5] hover:text-white text-slate-600 dark:bg-neutral-800 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer"
+                                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-[#5189C5] hover:text-white text-slate-600 dark:bg-neutral-800 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer"
                             >
                                 <Mail className="w-4 h-4" />
                             </button>
                             <button
                                 onClick={onShareWhatsApp}
                                 aria-label="Share on WhatsApp"
-                                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-[#2d8ec5] hover:text-white text-slate-600 dark:bg-neutral-800 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer"
+                                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-[#5189C5] hover:text-white text-slate-600 dark:bg-neutral-800 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer"
                             >
                                 <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
                                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
@@ -72,7 +72,7 @@ export default function BlogPostHero({ blog, copied, onShare, onShareEmail, onSh
                             <button
                                 onClick={onShareLinkedIn}
                                 aria-label="Share on LinkedIn"
-                                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-[#2d8ec5] hover:text-white text-slate-600 dark:bg-neutral-800 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer"
+                                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-[#5189C5] hover:text-white text-slate-600 dark:bg-neutral-800 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer"
                             >
                                 <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
                                     <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.446-2.136 2.94v5.666H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.114 20.452H3.56V9h3.554v11.452z" />
@@ -81,7 +81,7 @@ export default function BlogPostHero({ blog, copied, onShare, onShareEmail, onSh
                             <button
                                 onClick={onShare}
                                 aria-label="Copy link"
-                                className="relative w-9 h-9 rounded-full bg-slate-100 hover:bg-[#2d8ec5] hover:text-white text-slate-600 dark:bg-neutral-800 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer"
+                                className="relative w-9 h-9 rounded-full bg-slate-100 hover:bg-[#5189C5] hover:text-white text-slate-600 dark:bg-neutral-800 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer"
                             >
                                 {copied ? <Check className="w-4 h-4" /> : <Link2 className="w-4 h-4" />}
                             </button>

@@ -10,7 +10,7 @@ export default function WhyGcp() {
                 left-aligned copy stays legible. The gradient is nested inside the bg
                 div and the text blocks are `relative`, so no negative z-index is needed. */}
             <div
-                className="absolute inset-0 parallax-bg bg-[#1c5f85]"
+                className="absolute inset-0 parallax-bg bg-[#005192]"
                 style={{ "--parallax-bg": `url(${bgImage.src})` }}
             >
                 <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-black/30" />

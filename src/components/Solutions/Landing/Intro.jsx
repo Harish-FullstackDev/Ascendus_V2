@@ -17,7 +17,7 @@ export default function Intro() {
             >
                 <div className="flex flex-col gap-4">
                     <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium capitalize">
-                        {INTRO.title} <span className="text-[#2d8ec5]">{INTRO.titleAccent}</span> {INTRO.titleAfter}
+                        {INTRO.title} <span className="text-[#5189C5]">{INTRO.titleAccent}</span> {INTRO.titleAfter}
                     </h2>
                     <p className="text-[#55595E] text-base sm:text-lg font-normal max-w-[720px]">{INTRO.body}</p>
                 </div>
@@ -27,10 +27,10 @@ export default function Intro() {
                         <li key={category.id} className="border-b last:border-b-0 border-[#d9dcdf]">
                             <a
                                 href={`#${category.id}`}
-                                className="group flex items-center justify-between gap-4 py-4 text-[#2E3033] transition-colors hover:text-[#2d8ec5]"
+                                className="group flex items-center justify-between gap-4 py-4 text-[#2E3033] transition-colors hover:text-[#5189C5]"
                             >
                                 <span className="text-lg sm:text-xl font-medium">{category.title}</span>
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-5 shrink-0 text-[#55595E] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#2d8ec5]">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-5 shrink-0 text-[#55595E] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#5189C5]">
                                     <path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                 </svg>
                             </a>

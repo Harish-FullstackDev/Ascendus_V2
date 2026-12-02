@@ -59,7 +59,7 @@ export default function JobDetailHero({ job }) {
                         looks the job up by its slug and handles sign-in itself. */}
                     <a
                         href={`${HRMS_PORTAL_URL}/jobs/${encodeURIComponent(job.slug)}/apply`}
-                        className="group flex h-11 w-[264px] items-center justify-center gap-1 rounded-[8px] bg-[#f8f8f8] text-[18px] font-medium leading-[1.2] text-[#0e2b4b] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-white"
+                        className="group flex h-11 w-[264px] items-center justify-center gap-1 rounded-[8px] bg-[#f8f8f8] text-[18px] font-medium leading-[1.2] text-[#003056] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-white"
                     >
                         Apply for this Position
                         <Image

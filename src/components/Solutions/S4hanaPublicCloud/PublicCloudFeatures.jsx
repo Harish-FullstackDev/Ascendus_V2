@@ -6,7 +6,7 @@ import PhoneTabDots, { phoneSwipeProps } from "@/components/CommonComponents/Pho
 import { LuChartColumn, LuCpu, LuRocket, LuScaling, LuUsers } from "react-icons/lu";
 
 // No photos. Laid out like SAP Migration's "How a Migration Runs": tabs on the
-// left, and a navy panel (#0A2B3E to #003756, soft deep-blue rise) running to
+// left, and a navy panel (#00223D to #003056, soft deep-blue rise) running to
 // the right edge on desktop, with the active feature's title and description at
 // the top left and its Lucide icon (same set as the rest of the site) in the
 // bottom-right corner, faint and sketching itself stroke by stroke on every
@@ -73,7 +73,7 @@ export default function PublicCloudFeatures() {
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[1074px] text-left sm:text-center self-start sm:self-auto"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Features in <span className="text-[#2D8EC5]">S/4HANA Public Cloud</span>
+                    Features in <span className="text-[#5189C5]">S/4HANA Public Cloud</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The capabilities that set the public cloud edition apart.
@@ -96,7 +96,7 @@ export default function PublicCloudFeatures() {
                             onMouseLeave={() => setIsPaused(false)}
                             onClick={() => setActive(index)}
                             className={`text-left border-l-[3px] flex items-center min-h-12 px-3.5 transition-colors ${index === active
-                                ? "border-[#2d8ec5] text-black"
+                                ? "border-[#5189C5] text-black"
                                 : "border-[#6c6c6c] text-[#6c6c6c] opacity-70"
                                 }`}
                         >
@@ -108,7 +108,7 @@ export default function PublicCloudFeatures() {
                 {/* Navy panel: copy top left, self-drawing icon bottom right */}
                 <div className="w-full lg:flex-1 lg:min-w-0">
                     {/* A swipe changes the tab on phones. */}
-                    <motion.div {...phoneSwipeProps(go)} className="relative w-full min-h-[320px] lg:min-h-[420px] lg:h-full overflow-hidden bg-[linear-gradient(to_top_right,#0A2B3E,#003756)] rounded-ui-lg lg:rounded-r-none">
+                    <motion.div {...phoneSwipeProps(go)} className="relative w-full min-h-[320px] lg:min-h-[420px] lg:h-full overflow-hidden bg-[linear-gradient(to_top_right,#00223D,#003056)] rounded-ui-lg lg:rounded-r-none">
                         <style>{DRAW_KEYFRAMES}</style>
                         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(28,95,133,0.4),rgba(28,95,133,0)_65%)]" />
 
@@ -159,7 +159,7 @@ export default function PublicCloudFeatures() {
                                     initial={{ scaleX: 0 }}
                                     animate={{ scaleX: 1 }}
                                     transition={{ duration: INTERVAL / 1000, ease: "linear" }}
-                                    className="h-full origin-left bg-[#2D8EC5]"
+                                    className="h-full origin-left bg-[#5189C5]"
                                 />
                             )}
                         </div>

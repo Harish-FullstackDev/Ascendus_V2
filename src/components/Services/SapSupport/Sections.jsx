@@ -44,7 +44,7 @@ export function HeroText() {
                 </nav>
                 <div className="mt-3 h-px w-full bg-white/40" />
                 <h1 className="mt-6 text-[28px] font-medium capitalize leading-tight text-white sm:text-4xl lg:text-5xl">
-                    Support the Systems Your Business <span className="text-[#68C2F2]">Depends On.</span>
+                    Support the Systems Your Business <span className="text-[#8BB0DA]">Depends On.</span>
                 </h1>
                 <p className="mt-6 max-w-[680px] text-base font-normal leading-relaxed text-white/90 sm:text-xl">
                     Recurring incidents, unresolved defects, limited documentation and support gaps. We put structure
@@ -96,7 +96,7 @@ export function Problems() {
                     <div className="flex flex-col gap-6 lg:sticky lg:top-28">
                         <div className="flex flex-col gap-3">
                             <h2 className="text-2xl font-medium leading-tight text-[#2E3033] sm:text-[32px]">
-                                Where SAP Support <span className="text-[#2D8EC5]">Starts to Slip</span>
+                                Where SAP Support <span className="text-[#5189C5]">Starts to Slip</span>
                             </h2>
                             <p className="text-base font-light leading-[1.5] text-[#55595E] sm:text-lg">
                                 Four signs that support is reacting to SAP rather than running it.
@@ -121,7 +121,7 @@ export function Problems() {
                             className={`group flex flex-col gap-4 border-b border-[#C9CFD6] py-8 sm:py-10 ${index % 2 === 0 ? "sm:pr-10" : "sm:border-l sm:pl-10"
                                 }`}
                         >
-                            <Icon aria-hidden strokeWidth={1.25} className="size-8 text-[#2D8EC5] transition-transform duration-300 group-hover:-translate-y-0.5 sm:size-10" />
+                            <Icon aria-hidden strokeWidth={1.25} className="size-8 text-[#5189C5] transition-transform duration-300 group-hover:-translate-y-0.5 sm:size-10" />
                             <h3 className="text-xl font-medium text-[#2E3033] sm:text-2xl">{title}</h3>
                             <p className="text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">{text}</p>
                         </li>
@@ -134,7 +134,7 @@ export function Problems() {
 
 // What support covers: the six capabilities in three rhythms of work, one
 // light card per rhythm in the site's own card language (the Contact page's
-// "Already an Ascendus customer" cards): white face, #D3DAE2 border, #1C5F85
+// "Already an Ascendus customer" cards): white face, #D3DAE2 border, #005192
 // line icons on a pale #ECF2F9 tile, #0061AF item titles.
 const COVERAGE = [
     {
@@ -199,7 +199,7 @@ export function Coverage() {
             <div className="flex flex-col gap-10 sm:gap-14">
                 <div className="mx-auto flex max-w-[767px] flex-col gap-2 text-left sm:text-center">
                     <h2 className="text-2xl font-semibold text-[#2E3033] sm:text-[28px]">
-                        What SAP Support <span className="text-[#2D8EC5]">and Maintenance Covers</span>
+                        What SAP Support <span className="text-[#5189C5]">and Maintenance Covers</span>
                     </h2>
                     <p className="text-base font-light text-[#55595E] sm:text-lg">
                         Six capabilities in three rhythms: some respond when SAP stops, some follow the business as it
@@ -227,7 +227,7 @@ export function Coverage() {
                                 onMouseEnter={take}
                                 onFocus={take}
                                 className={`relative flex flex-col overflow-hidden rounded-ui-lg border bg-white outline-offset-4 transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${isActive
-                                    ? "-translate-y-[3px] border-[#2D8EC5] shadow-[0px_10px_28px_rgba(10,58,82,0.14)]"
+                                    ? "-translate-y-[3px] border-[#5189C5] shadow-[0px_10px_28px_rgba(10,58,82,0.14)]"
                                     : "border-[#D3DAE2] shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
                                     }`}
                             >
@@ -242,7 +242,7 @@ export function Coverage() {
                                     {card.items.map(({ icon: Icon, name, text }) => (
                                         <div key={name} className="flex gap-4 border-t border-[#E2E7EC] py-5 last:pb-0">
                                             <span className="flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-[#ECF2F9]">
-                                                <Icon aria-hidden strokeWidth={1.75} className="size-7 text-[#1C5F85]" />
+                                                <Icon aria-hidden strokeWidth={1.75} className="size-7 text-[#005192]" />
                                             </span>
                                             <div className="flex flex-col gap-1">
                                                 <h4 className="text-lg font-medium leading-[1.3] text-[#0061AF]">{name}</h4>
@@ -260,7 +260,7 @@ export function Coverage() {
                                         initial={{ scaleX: 0 }}
                                         animate={{ scaleX: 1 }}
                                         transition={{ duration: AUTOPLAY_MS / 1000, ease: "linear" }}
-                                        className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[#2D8EC5]"
+                                        className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[#5189C5]"
                                     />
                                 )}
                             </li>

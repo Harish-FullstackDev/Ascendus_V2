@@ -16,9 +16,9 @@ export default function CxOverview() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="w-full lg:flex-1 lg:min-w-0 lg:max-w-[700px] flex flex-col gap-2"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Simplify, Automate, Delight.</p>
+                    <p className="text-[#5189C5] text-base sm:text-lg font-normal">Simplify, Automate, Delight.</p>
                     <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-medium leading-normal">
-                        What Makes SAP CX the <span className="text-[#2D8EC5]">Right Choice</span> for Your Business?
+                        What Makes SAP CX the <span className="text-[#5189C5]">Right Choice</span> for Your Business?
                     </h2>
                     <p className="text-[#2E3033] text-base sm:text-lg font-normal pt-1">
                         Enhance customer engagement and satisfaction.

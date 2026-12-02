@@ -84,20 +84,20 @@ function VideoIcon() {
 }
 
 const chipClass =
-    "inline-flex items-center gap-1.5 rounded-[6px] bg-[#f1f3f5] px-2.5 py-1 text-[14px] leading-[1.4] text-[#0e2b4b]";
+    "inline-flex items-center gap-1.5 rounded-[6px] bg-[#f1f3f5] px-2.5 py-1 text-[14px] leading-[1.4] text-[#003056]";
 
 // Shown only when the application carries a scheduled interview
 // ({ title, when, link }), which the recruiter side will supply.
 function InterviewPanel({ interview }) {
     return (
-        <div className="flex flex-col gap-4 rounded-[12px] border border-[#d6e3f3] bg-[#eef3fb] p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 rounded-[12px] border border-[#D5E2F2] bg-[#ECF2F9] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3.5">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-[8px] bg-[#0061af]">
                     <VideoIcon />
                 </span>
                 <div className="flex flex-col gap-0.5">
                     <p className="text-[12px] leading-[1.4] text-[#0061af]">Meeting Link Ready</p>
-                    <p className="text-[18px] font-medium leading-[1.2] text-[#0e2b4b]">
+                    <p className="text-[18px] font-medium leading-[1.2] text-[#003056]">
                         Upcoming Interview: {interview.title}
                     </p>
                     <p className="text-[14px] leading-[1.4] text-[#415773]">{interview.when}</p>
@@ -122,14 +122,14 @@ function ProgressPanel({ stageIndex }) {
     const next = STAGES[stageIndex + 1];
 
     return (
-        <div className="flex flex-col gap-3 rounded-[8px] bg-[#eef3fb] p-4">
+        <div className="flex flex-col gap-3 rounded-[8px] bg-[#ECF2F9] p-4">
             <div className="flex items-center justify-between gap-4 text-[14px] leading-[1.4]">
-                <p className="text-[#0e2b4b]">Application Progress</p>
+                <p className="text-[#003056]">Application Progress</p>
                 <p className="text-[#0061af]">
                     Stage {stageIndex + 1} of {STAGES.length}
                 </p>
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#dbe5f0]">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#D5E2F2]">
                 <div
                     className="h-full rounded-full bg-[#0061af]"
                     style={{ width: `${((stageIndex + 1) / STAGES.length) * 100}%` }}
@@ -160,8 +160,8 @@ function ApplicationCard({ application, job, onWithdraw }) {
             <div className="flex flex-col gap-2">
                 <div className="flex flex-wrap items-center gap-2 text-[14px] leading-[1.4]">
                     {active ? (
-                        <span className="inline-flex items-center gap-2 rounded-full bg-[#d9efe3] px-3 py-1 text-[#00a05a]">
-                            <span className="size-1.5 rounded-full bg-[#00a05a]" aria-hidden />
+                        <span className="inline-flex items-center gap-2 rounded-full bg-[#D9EBE0] px-3 py-1 text-[#00794C]">
+                            <span className="size-1.5 rounded-full bg-[#00794C]" aria-hidden />
                             Stage {stageIndex + 1} of {STAGES.length}: {application.status}
                         </span>
                     ) : (
@@ -177,7 +177,7 @@ function ApplicationCard({ application, job, onWithdraw }) {
                     )}
                 </div>
 
-                <h2 className="text-2xl font-medium leading-[1.2] text-[#0e2b4b]">
+                <h2 className="text-2xl font-medium leading-[1.2] text-[#003056]">
                     {job ? (
                         <Link href={`/careers/${job.slug}/`} className="transition-colors hover:text-[#0061af]">
                             {application.position}
@@ -250,7 +250,7 @@ function ApplicationCard({ application, job, onWithdraw }) {
                         onClick={() => {
                             if (window.confirm(`Withdraw your application for ${application.position}?`)) onWithdraw();
                         }}
-                        className="inline-flex h-7 items-center rounded-[4px] bg-[#eef3fb] px-2.5 text-[14px] leading-[1.4] text-[#0061af] transition-colors hover:bg-[#dbe5f0]"
+                        className="inline-flex h-7 items-center rounded-[4px] bg-[#ECF2F9] px-2.5 text-[14px] leading-[1.4] text-[#0061af] transition-colors hover:bg-[#D5E2F2]"
                     >
                         Withdraw
                     </button>
@@ -302,7 +302,7 @@ export default function MyApplications() {
                                 onClick={() => setTab(item.key)}
                                 className={`border-b-2 px-1 py-4 text-[18px] leading-[1.2] transition-colors ${
                                     selected
-                                        ? "border-[#0e2b4b] font-medium text-[#0e2b4b]"
+                                        ? "border-[#003056] font-medium text-[#003056]"
                                         : "border-transparent text-[#8695a7] hover:text-[#415773]"
                                 }`}
                             >

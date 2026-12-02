@@ -17,7 +17,7 @@ export default function FicoCoreStrengths() {
                     className="flex flex-col items-start sm:items-center gap-2 max-w-[620px] mx-auto text-left sm:text-center self-start sm:self-auto"
                 >
                     <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                        Where SAP FICO Makes <span className="text-[#2D8EC5]">the Difference</span>
+                        Where SAP FICO Makes <span className="text-[#5189C5]">the Difference</span>
                     </h2>
                     <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         One connected finance function, from the posting of a transaction to the report that explains it.
@@ -32,7 +32,7 @@ export default function FicoCoreStrengths() {
                     className="flex flex-col lg:flex-row items-center gap-8 lg:gap-[100px]"
                 >
                     <div className="flex flex-col gap-5 w-full">
-                        <h3 className="text-[#2E3033] text-base sm:text-2xl font-medium"><span className="text-[#2D8EC5]">Integration</span></h3>
+                        <h3 className="text-[#2E3033] text-base sm:text-2xl font-medium"><span className="text-[#5189C5]">Integration</span></h3>
                         <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             SAP FICO integrates FI and CO for smooth financial data flow, real-time visibility,
                             accurate reporting, and enhanced decision-making, ensuring cohesive financial management
@@ -58,7 +58,7 @@ export default function FicoCoreStrengths() {
                     </div>
                     <div className="flex flex-col gap-5 w-full">
                         <h3 className="text-[#2E3033] text-base sm:text-2xl font-medium">
-                            Comprehensive <span className="text-[#2D8EC5]">Financial Reporting</span> &amp; Analysis
+                            Comprehensive <span className="text-[#5189C5]">Financial Reporting</span> &amp; Analysis
                         </h3>
                         <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             SAP FICO enables detailed financial reporting, variance analysis, and profitability

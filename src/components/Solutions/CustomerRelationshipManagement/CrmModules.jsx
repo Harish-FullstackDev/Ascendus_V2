@@ -62,8 +62,8 @@ export default function CrmModules() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[32%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Core Modules</p>
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Modules of <span className="text-[#2D8EC5]">Customer Relationship Management</span></h2>
+                    <p className="text-[#5189C5] text-base sm:text-lg font-normal">Core Modules</p>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Modules of <span className="text-[#5189C5]">Customer Relationship Management</span></h2>
                     <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         Sales, marketing, service, commerce, interactions, and analytics, connected around one view of
                         the customer.
@@ -82,18 +82,18 @@ export default function CrmModules() {
                                     aria-expanded={isOpen}
                                 >
                                     <span className="flex items-center gap-4 sm:gap-6 min-w-0">
-                                        <item.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#1C5F85]" />
+                                        <item.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#005192]" />
                                         <span className="font-switzer text-[#2E3033] text-lg sm:text-2xl font-medium">{item.title}</span>
                                     </span>
                                     <span className="relative shrink-0 size-8 sm:size-[37px] flex items-center justify-center">
                                         <Image src={circleIcon} alt="" fill sizes="(min-width: 640px) 37px, 32px" className="object-contain" />
 
                                         {/* Horizontal line */}
-                                        <span className="absolute w-[14px] h-[2px] bg-[#2D8EC5] rounded-full" />
+                                        <span className="absolute w-[14px] h-[2px] bg-[#5189C5] rounded-full" />
 
                                         {/* Vertical line: rotates to turn + into − on open */}
                                         <motion.span
-                                            className="absolute w-[2px] h-[14px] bg-[#2D8EC5] rounded-full"
+                                            className="absolute w-[2px] h-[14px] bg-[#5189C5] rounded-full"
                                             animate={{ rotate: isOpen ? 90 : 0 }}
                                             transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
                                         />
@@ -111,7 +111,7 @@ export default function CrmModules() {
                                         >
                                             <div className="flex flex-col gap-4 pb-6 sm:pl-[68px] pr-2 sm:pr-16">
                                                 <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">{item.desc}</p>
-                                                <div className="bg-white border-l-[3px] border-[#2d8ec5] px-4 py-3 sm:px-5 sm:py-4 rounded-ui-lg">
+                                                <div className="bg-white border-l-[3px] border-[#5189C5] px-4 py-3 sm:px-5 sm:py-4 rounded-ui-lg">
                                                     <p className="font-switzer text-[#2E3033] text-base sm:text-lg font-medium">Benefits</p>
                                                     <p className="text-[#55595E] text-base sm:text-lg font-normal">{item.benefits}</p>
                                                 </div>

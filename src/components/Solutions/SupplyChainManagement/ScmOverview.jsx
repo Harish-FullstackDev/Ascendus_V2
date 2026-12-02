@@ -27,7 +27,7 @@ export default function ScmOverview() {
                             transition={{ duration: 0.6 }}
                             className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
-                            Supply <span className="text-[#2D8EC5]">Chain Management</span>
+                            Supply <span className="text-[#5189C5]">Chain Management</span>
                         </motion.h2>
 
                         <motion.p
@@ -35,7 +35,7 @@ export default function ScmOverview() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.1 }}
-                            className="text-[#2d8ec5] text-base sm:text-lg font-normal"
+                            className="text-[#5189C5] text-base sm:text-lg font-normal"
                         >
                             From raw material sourcing to customer delivery
                         </motion.p>
@@ -56,7 +56,7 @@ export default function ScmOverview() {
                         </motion.p>
                     </div>
                     <div className="hidden lg:flex justify-center px-10">
-                        <div className="w-0.5 h-80 bg-[#2D8EC5]" />
+                        <div className="w-0.5 h-80 bg-[#5189C5]" />
                     </div>
                     <motion.div
                         initial={{ opacity: 0, x: 20 }}

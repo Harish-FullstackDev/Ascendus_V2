@@ -7,7 +7,7 @@ export default function PerformanceMeetsReliability() {
     return (
         // min-h rather than a fixed height, so the quote can wrap on narrow screens
         // without being clipped by overflow-hidden.
-        <section className="relative w-full min-h-[300px] sm:min-h-[340px] overflow-hidden bg-[#0A2B3E]">
+        <section className="relative w-full min-h-[300px] sm:min-h-[340px] overflow-hidden bg-[#00223D]">
             {/* Fixed background image */}
             <div
                 className="absolute inset-0 parallax-bg"

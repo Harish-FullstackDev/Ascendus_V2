@@ -25,7 +25,7 @@ export default function RpaOverview() {
                     className="w-full lg:flex-1 lg:min-w-0 lg:max-w-[700px] flex flex-col gap-2"
                 >
                     <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-medium leading-normal">
-                        Automation That Drives <span className="text-[#2D8EC5]">Operational Excellence</span>
+                        Automation That Drives <span className="text-[#5189C5]">Operational Excellence</span>
                     </h2>
 
                     <p className="text-base sm:text-lg text-[#55595E] font-normal leading-relaxed">

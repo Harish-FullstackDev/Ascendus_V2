@@ -71,13 +71,13 @@ export default function BuildSkills() {
                         >
                             <Image src={card.icon} alt="" className="size-12" />
 
-                            <h3 className="text-[18px] font-medium leading-[1.2] text-[#0e2b4b]">
+                            <h3 className="text-[18px] font-medium leading-[1.2] text-[#003056]">
                                 {card.title[0]}
                                 <br />
                                 {card.title[1]}
                             </h3>
 
-                            <p className={`text-[14px] leading-[1.4] text-[#0e2b4b] ${card.bodyWidth}`}>
+                            <p className={`text-[14px] leading-[1.4] text-[#003056] ${card.bodyWidth}`}>
                                 {card.description}
                             </p>
                         </div>

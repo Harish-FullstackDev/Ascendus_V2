@@ -35,7 +35,7 @@ function SavedJobCard({ job, onUnsave }) {
     return (
         <article className="flex flex-col gap-4 rounded-[12px] bg-[#f7f7f7] px-6 py-7 transition-shadow duration-300 hover:shadow-[0px_8px_20px_-8px_rgba(0,48,86,0.25)]">
             <div className="flex flex-col gap-4 border-b border-[#c9d0d8] pb-2 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-col gap-[6px] capitalize text-[#0e2b4b]">
+                <div className="flex flex-col gap-[6px] capitalize text-[#003056]">
                     <h2 className="text-2xl font-medium leading-[1.2]">
                         <Link href={`/careers/${job.slug}/`} className="transition-colors hover:text-[#0061af]">
                             {job.title}
@@ -58,7 +58,7 @@ function SavedJobCard({ job, onUnsave }) {
                         aria-pressed="true"
                         aria-label={`Remove ${job.title} from saved jobs`}
                         onClick={onUnsave}
-                        className="flex items-center gap-1 text-[14px] leading-[1.4] text-[#0e2b4b] transition-colors hover:text-[#0061af]"
+                        className="flex items-center gap-1 text-[14px] leading-[1.4] text-[#003056] transition-colors hover:text-[#0061af]"
                     >
                         <BookmarkIcon />
                         Saved
@@ -70,7 +70,7 @@ function SavedJobCard({ job, onUnsave }) {
                 <p className="line-clamp-1 text-base capitalize leading-[1.5] text-[#415773]">{job.aboutJob}</p>
             )}
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-base capitalize leading-[1.5] text-[#0e2b4b]">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-base capitalize leading-[1.5] text-[#003056]">
                 {job.location && (
                     <Meta
                         icon={

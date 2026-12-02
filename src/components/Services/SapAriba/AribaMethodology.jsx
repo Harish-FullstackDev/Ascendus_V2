@@ -42,7 +42,7 @@ export default function AribaMethodology() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[43%] shrink-0 lg:sticky lg:top-28"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SAP Ariba <span className="text-[#2D8EC5]">Methodology</span></h2>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SAP Ariba <span className="text-[#5189C5]">Methodology</span></h2>
                     <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         Five phases that move procurement from assessment to a live, supplier-connected platform.
                     </p>
@@ -61,7 +61,7 @@ export default function AribaMethodology() {
                                 {/* Mobile: icon on a rail line, then title and description (as in CRM's How We Deliver) */}
                                 <div className="flex items-center gap-3 shrink-0 max-sm:w-full">
                                     <div className="relative size-8 sm:size-10 shrink-0">
-                                        <phase.icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#1C5F85]" />
+                                        <phase.icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#005192]" />
                                     </div>
                                     <div className="sm:hidden h-px flex-1 bg-[#d3dae2]" />
                                 </div>

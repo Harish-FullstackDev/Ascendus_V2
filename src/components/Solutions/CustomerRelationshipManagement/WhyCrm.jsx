@@ -21,7 +21,7 @@ export default function WhyCrm() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col items-start sm:items-center gap-2 max-w-[1074px] text-left sm:text-center self-start sm:self-auto"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Why Choose <span className="text-[#2D8EC5]">Customer Relationship Management?</span></h2>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Why Choose <span className="text-[#5189C5]">Customer Relationship Management?</span></h2>
                     <p className="text-[#55595E] text-base sm:text-lg font-normal">
                         What SAP CRM adds to the way you win and keep customers.
                     </p>
@@ -54,7 +54,7 @@ export default function WhyCrm() {
                                 </div>
                                 <div className={`relative w-[139px] h-[2px] ${index === GAINS.length - 1 ? "max-sm:hidden" : ""}`}>
                                     <div className="absolute left-0 top-1/2 w-full h-px -translate-y-1/2 bg-[#3d3d4e]/40" />
-                                    <div className="absolute left-0 top-1/2 w-full h-[2px] -translate-y-1/2 origin-left bg-[#2D8EC5] scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                                    <div className="absolute left-0 top-1/2 w-full h-[2px] -translate-y-1/2 origin-left bg-[#5189C5] scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100" />
                                 </div>
                             </motion.div>
                         ))}

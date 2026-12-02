@@ -30,7 +30,7 @@ function Hairline({ isActive, className, axis, delay }) {
     const scale = axis === "x" ? (isActive ? "scale-x-100" : "scale-x-0") : isActive ? "scale-y-100" : "scale-y-0";
     return (
         <span
-            className={`absolute bg-[#2D8EC5]/80 transition-transform duration-700 ease-out ${scale} ${className}`}
+            className={`absolute bg-[#5189C5]/80 transition-transform duration-700 ease-out ${scale} ${className}`}
             style={{ transitionDelay: isActive ? delay : "0ms" }}
         />
     );
@@ -38,7 +38,7 @@ function Hairline({ isActive, className, axis, delay }) {
 
 function CardBackground({ isActive }) {
     return (
-        <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-[linear-gradient(to_top_right,#0A2B3E,#003756)] rounded-ui-lg">
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-[linear-gradient(to_top_right,#00223D,#003056)] rounded-ui-lg">
             <div
                 className={`absolute inset-0 bg-[linear-gradient(to_top,rgba(28,95,133,0.45),rgba(28,95,133,0)_70%)] transition-opacity duration-700 ease-out ${isActive ? "opacity-100" : "opacity-0"
                     }`}
@@ -58,7 +58,7 @@ function CardBackground({ isActive }) {
 function IntroText() {
     return (
         <>
-            <h2 className="text-[#2E3033] text-xl sm:text-2xl font-medium">Any ERP to <span className="text-[#2D8EC5]">Microsoft</span></h2>
+            <h2 className="text-[#2E3033] text-xl sm:text-2xl font-medium">Any ERP to <span className="text-[#5189C5]">Microsoft</span></h2>
             <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.4]">
                 Wherever your data lives today, the migration is planned around your systems, your history, and
                 your cutover window.

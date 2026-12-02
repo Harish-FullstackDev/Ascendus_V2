@@ -96,7 +96,7 @@ export function Platforms() {
                                 </div>
                                 <div className="flex flex-col gap-3 px-5 pb-5 pt-3">
                                     <p className="text-2xl font-medium tabular-nums">SAR 61,900</p>
-                                    <p className="flex items-center gap-2 text-sm"><Check className="size-4 text-[#1C7A4A]" strokeWidth={2.5} /> Matches purchase order</p>
+                                    <p className="flex items-center gap-2 text-sm"><Check className="size-4 text-[#00794C]" strokeWidth={2.5} /> Matches purchase order</p>
                                     <div className="flex gap-2 pt-1">
                                         <span className={`flex min-h-10 flex-1 items-center justify-center text-sm font-medium ${l.primary}`}>Approve</span>
                                         <span className={`flex min-h-10 flex-1 items-center justify-center text-sm font-medium ${l.secondary}`}>Ask a question</span>

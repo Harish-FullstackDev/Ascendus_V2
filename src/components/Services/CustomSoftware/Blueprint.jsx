@@ -106,7 +106,7 @@ function Diagram({ step }) {
 
             {/* Problem */}
             <Layer show={step >= 0}>
-                <rect x="0.5" y="0.5" width="699" height="56" rx="6" fill={step === 0 ? "#E8F1FA" : "#F3F6F9"} stroke={step === 0 ? "#2D8EC5" : "#D3DAE2"} style={{ transition: "all 500ms" }} />
+                <rect x="0.5" y="0.5" width="699" height="56" rx="6" fill={step === 0 ? "#ECF2F9" : "#F3F6F9"} stroke={step === 0 ? "#5189C5" : "#D3DAE2"} style={{ transition: "all 500ms" }} />
                 <text x="18" y="24" fontSize="12" fill="#55595E">Problem</text>
                 <text x="18" y="44" fontSize="15" fontWeight="500" fill="#2E3033">{PROBLEM}</text>
             </Layer>
@@ -127,14 +127,14 @@ function Diagram({ step }) {
             {/* Workflow */}
             <Layer show={step >= 2}>
                 {EDGES.map((d, i) => (
-                    <motion.path key={d} d={d} fill="none" stroke="#2D8EC5" strokeWidth="1.5" {...draw(step >= 2, EDGE_DELAY[i])} />
+                    <motion.path key={d} d={d} fill="none" stroke="#5189C5" strokeWidth="1.5" {...draw(step >= 2, EDGE_DELAY[i])} />
                 ))}
                 {/* Each arrowhead arrives as its line finishes drawing */}
                 {HEADS.map((h, i) => (
                     <motion.path
                         key={i}
                         d={head(h)}
-                        fill="#2D8EC5"
+                        fill="#5189C5"
                         initial={false}
                         animate={{ opacity: step >= 2 ? 1 : 0 }}
                         transition={{ duration: 0.15, delay: step >= 2 && !reduce ? EDGE_DELAY[i] + 0.4 : 0 }}
@@ -167,7 +167,7 @@ function Diagram({ step }) {
                 ))}
                 {SYSTEMS.map((s) => (
                     <g key={s.label}>
-                        <rect x={SYS.x} y={s.cy - SYS.h / 2} width={SYS.w} height={SYS.h} rx="4" fill={step === 3 ? "#E8F1FA" : "#FFFFFF"} stroke={step === 3 ? "#2D8EC5" : "#C9CFD6"} style={{ transition: "all 500ms" }} />
+                        <rect x={SYS.x} y={s.cy - SYS.h / 2} width={SYS.w} height={SYS.h} rx="4" fill={step === 3 ? "#ECF2F9" : "#FFFFFF"} stroke={step === 3 ? "#5189C5" : "#C9CFD6"} style={{ transition: "all 500ms" }} />
                         <text x={SYS.x + 10} y={s.cy - 3} fontSize="12" fontWeight="500" fill="#2E3033">{s.label}</text>
                         <text x={SYS.x + 10} y={s.cy + 14} fontSize="11" fill="#55595E">{s.sub}</text>
                     </g>
@@ -192,7 +192,7 @@ function PhoneLayer({ step }) {
     const box = "rounded-ui-sm border border-[#D3DAE2] bg-white p-4";
     if (step === 0) {
         return (
-            <div className={`${box} border-[#2D8EC5] bg-[#E8F1FA]`}>
+            <div className={`${box} border-[#5189C5] bg-[#ECF2F9]`}>
                 <p className="text-sm text-[#55595E]">Problem</p>
                 <p className="mt-1 text-base font-medium text-[#2E3033]">{PROBLEM}</p>
             </div>
@@ -288,10 +288,10 @@ export default function Blueprint() {
                                     className="flex flex-col gap-4 border-t border-[#E2E7EC] py-8 first:border-0 first:pt-0 lg:min-h-[46vh] lg:justify-center lg:border-0 lg:py-0"
                                 >
                                     <div className="flex items-baseline gap-4">
-                                        <span className={`text-sm tabular-nums transition-colors duration-500 ${on ? "text-[#2D8EC5]" : "text-[#2D8EC5] lg:text-[#A4A9B0]"}`}>
+                                        <span className={`text-sm tabular-nums transition-colors duration-500 ${on ? "text-[#5189C5]" : "text-[#5189C5] lg:text-[#A4A9B0]"}`}>
                                             Layer {i + 1}
                                         </span>
-                                        <span aria-hidden className={`hidden h-px flex-1 origin-left bg-[#2D8EC5] transition-transform duration-700 lg:block ${on ? "scale-x-100" : "scale-x-0"}`} />
+                                        <span aria-hidden className={`hidden h-px flex-1 origin-left bg-[#5189C5] transition-transform duration-700 lg:block ${on ? "scale-x-100" : "scale-x-0"}`} />
                                     </div>
                                     <h3 className={`text-xl font-medium transition-colors duration-500 sm:text-2xl ${on ? "text-[#2E3033]" : "text-[#2E3033] lg:text-[#8A9099]"}`}>
                                         {s.title}

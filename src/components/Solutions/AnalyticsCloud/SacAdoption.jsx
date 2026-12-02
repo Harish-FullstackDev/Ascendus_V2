@@ -40,7 +40,7 @@ export default function SacAdoption() {
                     className="flex flex-col gap-6 w-full lg:w-[45%] shrink-0 lg:sticky lg:top-28"
                 >
                     <div className="flex flex-col gap-2">
-                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Bring <br className="sm:hidden" />SAP Analytics Cloud <span className="text-[#2D8EC5]">to Life</span></h2>
+                        <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Bring <br className="sm:hidden" />SAP Analytics Cloud <span className="text-[#5189C5]">to Life</span></h2>
                         <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             From the first data connection to insight shared across the organization.
                         </p>
@@ -65,7 +65,7 @@ export default function SacAdoption() {
                             {index < STEPS.length - 1 && (
                                 <span aria-hidden="true" className="absolute left-5 sm:left-6 top-5 sm:top-6 bottom-0 w-px bg-[#d3dae2]" />
                             )}
-                            <span className="relative z-10 flex items-center justify-center size-10 sm:size-12 shrink-0 bg-white border-[1.25px] sm:border-[1.5px] border-[#2d8ec5] text-[#2d8ec5] rounded-ui-sm">
+                            <span className="relative z-10 flex items-center justify-center size-10 sm:size-12 shrink-0 bg-white border-[1.25px] sm:border-[1.5px] border-[#5189C5] text-[#5189C5] rounded-ui-sm">
                                 <step.icon aria-hidden="true" strokeWidth={1.5} className="size-5 sm:size-6" />
                             </span>
                             <div className="flex flex-col gap-2 min-w-0 pt-1 sm:pt-2">

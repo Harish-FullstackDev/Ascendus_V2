@@ -14,7 +14,7 @@ export default function SacOverview() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-4 w-full lg:flex-1 min-w-0"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Analytics <span className="text-[#2D8EC5]">Cloud</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Analytics <span className="text-[#5189C5]">Cloud</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     SAP Analytics Cloud is SAP&apos;s cloud-based solution for data analysis and visualization. It
                     integrates data from SAP and non-SAP sources, enabling businesses to uncover insights and make

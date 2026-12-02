@@ -13,7 +13,7 @@ const POINTS = [
 
 export default function WhyCyber() {
     return (
-        <section className="relative w-full min-h-[360px] flex overflow-hidden bg-[#0A2B3E]">
+        <section className="relative w-full min-h-[360px] flex overflow-hidden bg-[#00223D]">
             <div
                 className="absolute inset-0 parallax-bg"
                 style={{ "--parallax-bg": `url(${bgImage.src})` }}
@@ -49,7 +49,7 @@ export default function WhyCyber() {
                     {POINTS.map((point) => (
                         <li
                             key={point}
-                            className="border-l-[3px] border-[#2d8ec5] bg-white/10 backdrop-blur-sm px-4 py-3 text-white text-base sm:text-lg font-normal rounded-ui-sm"
+                            className="border-l-[3px] border-[#5189C5] bg-white/10 backdrop-blur-sm px-4 py-3 text-white text-base sm:text-lg font-normal rounded-ui-sm"
                         >
                             {point}
                         </li>

@@ -19,7 +19,7 @@ export default function GcpOverview() {
                 className="flex flex-col gap-4 w-full lg:flex-1"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Migrate, Innovate, Accelerate with <span className="text-[#2D8EC5]">Google Cloud Platform</span>
+                    Migrate, Innovate, Accelerate with <span className="text-[#5189C5]">Google Cloud Platform</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     Google Cloud Platform redefines IT with modern infrastructure, real-time insights, and

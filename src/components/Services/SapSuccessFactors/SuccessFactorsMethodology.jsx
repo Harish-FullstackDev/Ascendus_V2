@@ -4,10 +4,10 @@ import { useState, useEffect, useRef } from "react";
 import { m as motion } from "framer-motion";
 
 // No photos: every phase card shares one gradient from the site's blue ramp,
-// navy #0A2B3E at the bottom-left (under the description) to #00447A at the
+// navy #00223D at the bottom-left (under the description) to #004174 at the
 // top-right, so all four cards look the same on desktop and mobile. SAP CX's
 // One Unified Customer Experience uses the same card.
-const CARD_GRADIENT = "bg-[linear-gradient(to_top_right,#0A2B3E,#00447A)]";
+const CARD_GRADIENT = "bg-[linear-gradient(to_top_right,#00223D,#004174)]";
 
 const STEPS = [
     {
@@ -61,7 +61,7 @@ export default function SuccessFactorsMethodology() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center mb-10 sm:mb-[50px]"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SAP SuccessFactors <span className="text-[#2D8EC5]">Methodology</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">SAP SuccessFactors <span className="text-[#5189C5]">Methodology</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Four phases that take your HR processes from design to a live, continuously improving system.
                 </p>

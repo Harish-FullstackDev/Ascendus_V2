@@ -103,9 +103,9 @@ export default function TmKeyFactors() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16 w-full"
             >
-                <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Optimize, Track, Succeed.</p>
+                <p className="text-[#5189C5] text-base sm:text-lg font-normal">Optimize, Track, Succeed.</p>
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Key Factors That Enhance <span className="text-[#2D8EC5]">Project Efficiency</span> at Ascendus Through T&amp;M
+                    Key Factors That Enhance <span className="text-[#5189C5]">Project Efficiency</span> at Ascendus Through T&amp;M
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Six capabilities that keep every project measured, costed, and billed accurately.

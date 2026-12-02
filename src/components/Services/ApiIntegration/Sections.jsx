@@ -39,7 +39,7 @@ function SapMark({ gradientId, ...props }) {
             <defs>
                 <linearGradient id={gradientId} x1="11" y1="0" x2="11" y2="10.88" gradientUnits="userSpaceOnUse">
                     <stop offset="0" stopColor="#00AAEE" />
-                    <stop offset="1" stopColor="#0055AA" />
+                    <stop offset="1" stopColor="#0061AF" />
                 </linearGradient>
             </defs>
             <path fill={`url(#${gradientId})`} d="M22.01,0H0v10.88h11.12" />
@@ -80,8 +80,8 @@ export function Challenges() {
                                 const on = hover === s.problem;
                                 return (
                                     <motion.g key={s.name} {...fade(i * 0.14)}>
-                                        <path d={s.d} fill="none" stroke={on ? "#8A5300" : "#B26A00"} strokeWidth={on ? 2 : 1.5} strokeDasharray="5 4" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "stroke 160ms, stroke-width 160ms" }} />
-                                        <polygon points={s.head} fill={on ? "#8A5300" : "#B26A00"} style={{ transition: "fill 160ms" }} />
+                                        <path d={s.d} fill="none" stroke={on ? "#1A3454" : "#2A4361"} strokeWidth={on ? 2 : 1.5} strokeDasharray="5 4" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "stroke 160ms, stroke-width 160ms" }} />
+                                        <polygon points={s.head} fill={on ? "#1A3454" : "#2A4361"} style={{ transition: "fill 160ms" }} />
                                     </motion.g>
                                 );
                             })}
@@ -89,8 +89,8 @@ export function Challenges() {
                             {/* The warehouse link breaks */}
                             <motion.g {...fade(0.62)}>
                                 <rect x="432" y="117" width="20" height="22" fill="#fff" />
-                                <path d="M436 122 L448 134 M448 122 L436 134" stroke="#8A5300" strokeWidth="1.75" strokeLinecap="round" />
-                                <text x="458" y="132" fontSize="12" fontWeight="600" fill="#8A5300">Fails at 2 a.m.</text>
+                                <path d="M436 122 L448 134 M448 122 L436 134" stroke="#1A3454" strokeWidth="1.75" strokeLinecap="round" />
+                                <text x="458" y="132" fontSize="12" fontWeight="600" fill="#1A3454">Fails at 2 a.m.</text>
                             </motion.g>
 
                             {/* Problem tags on each link */}
@@ -98,8 +98,8 @@ export function Challenges() {
                                 const on = hover === s.problem;
                                 return (
                                     <g key={`tag-${s.name}`}>
-                                        <rect x={s.tag.x - s.tag.w / 2} y={s.tag.y - 12} width={s.tag.w} height="24" rx="4" fill="#FDF8F1" stroke={on ? "#B26A00" : "#E8D3B5"} style={{ transition: "stroke 160ms" }} />
-                                        <text x={s.tag.x} y={s.tag.y + 4} textAnchor="middle" fontSize="12" fontWeight="500" fill="#8A5300">{PROBLEMS[s.problem][0]}</text>
+                                        <rect x={s.tag.x - s.tag.w / 2} y={s.tag.y - 12} width={s.tag.w} height="24" rx="4" fill="#F1F3F5" stroke={on ? "#2A4361" : "#C9D0D8"} style={{ transition: "stroke 160ms" }} />
+                                        <text x={s.tag.x} y={s.tag.y + 4} textAnchor="middle" fontSize="12" fontWeight="500" fill="#1A3454">{PROBLEMS[s.problem][0]}</text>
                                     </g>
                                 );
                             })}
@@ -114,7 +114,7 @@ export function Challenges() {
                                 const on = hover === s.problem;
                                 return (
                                     <g key={`card-${s.name}`} onMouseEnter={() => setHover(s.problem)} onMouseLeave={() => setHover(-1)}>
-                                        <rect x={s.x} y={s.y} width={CARD.w} height={CARD.h} rx="8" fill={on ? "#FFFDF7" : "#fff"} stroke={on ? "#B26A00" : "#E2E6EC"} style={{ transition: "fill 180ms, stroke 180ms" }} />
+                                        <rect x={s.x} y={s.y} width={CARD.w} height={CARD.h} rx="8" fill={on ? "#F1F3F5" : "#fff"} stroke={on ? "#2A4361" : "#E2E6EC"} style={{ transition: "fill 180ms, stroke 180ms" }} />
                                         <text x={s.x + 18} y={s.y + 32} fontSize="15" fontWeight="500" fill="#2E3033">{s.name}</text>
                                         <text x={s.x + 18} y={s.y + 52} fontSize="12" fill="#55595E">{s.via}</text>
                                     </g>
@@ -139,9 +139,9 @@ export function Challenges() {
                                             <span className="text-right text-xs text-[#55595E]">{s.via}</span>
                                         </div>
                                         <div className="flex flex-wrap items-center gap-2">
-                                            <span className="rounded-[4px] border border-[#E8D3B5] bg-[#FDF8F1] px-2 py-1 text-xs font-medium text-[#8A5300]">{PROBLEMS[s.problem][0]}</span>
+                                            <span className="rounded-[4px] border border-[#C9D0D8] bg-[#F1F3F5] px-2 py-1 text-xs font-medium text-[#1A3454]">{PROBLEMS[s.problem][0]}</span>
                                             {s.breaks && (
-                                                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#8A5300]">
+                                                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1A3454]">
                                                     <X aria-hidden strokeWidth={2} className="size-3.5" />
                                                     Fails at 2 a.m.
                                                 </span>
@@ -156,7 +156,7 @@ export function Challenges() {
                     <ul className="flex flex-col border-t border-[#E2E7EC] lg:col-span-4">
                         {PROBLEMS.map(([t, d], i) => (
                             <li key={t} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(-1)} className="flex flex-col gap-1 border-b border-[#E2E7EC] py-4">
-                                <h3 className={`text-lg font-medium transition-colors ${hover === i ? "text-[#8A5300]" : "text-[#2E3033]"}`}>{t}</h3>
+                                <h3 className={`text-lg font-medium transition-colors ${hover === i ? "text-[#1A3454]" : "text-[#2E3033]"}`}>{t}</h3>
                                 <p className="text-base font-light leading-[1.5] text-[#55595E]">{d}</p>
                             </li>
                         ))}
@@ -203,7 +203,7 @@ export function Mapping() {
                             {MAP.map((m, i) => (
                                 <li key={m.from}>
                                     <button type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} aria-pressed={i === sel} className={`grid w-full grid-cols-[1fr_auto_1fr] items-center gap-x-3 rounded-[6px] px-2 py-3 text-left transition-colors ${i === sel ? "bg-[#F3F7FB]" : "hover:bg-[#F8FAFC]"}`}>
-                                        <code className={`font-mono text-[13px] ${i === sel ? "text-[#0061AF]" : "text-[#1C5F85]"}`}>{m.from}</code>
+                                        <code className={`font-mono text-[13px] ${i === sel ? "text-[#0061AF]" : "text-[#005192]"}`}>{m.from}</code>
                                         <span className="flex w-10 items-center justify-center"><ArrowRight aria-hidden className={`size-4 transition-colors ${i === sel ? "text-[#0061AF]" : "text-[#A4A9B0]"}`} /></span>
                                         <span className="flex flex-col gap-0.5">
                                             <span className="text-sm font-medium text-[#2E3033]">{m.to}</span>
@@ -328,7 +328,7 @@ export function Resilience() {
                             {s.events.map(([t, e], i) => (
                                 <motion.li key={e} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease, delay: i * 0.25 }} className="grid grid-cols-[72px_1fr] gap-4 border-b border-[#EEF1F4] py-3 text-sm last:border-0">
                                     <span className="font-mono tabular-nums text-[#55595E]">{t}</span>
-                                    <span className={/failed|not responding|down/i.test(e) ? "text-[#8A5300]" : "text-[#2E3033]"}>{e}</span>
+                                    <span className={/failed|not responding|down/i.test(e) ? "text-[#1A3454]" : "text-[#2E3033]"}>{e}</span>
                                 </motion.li>
                             ))}
                         </ol>

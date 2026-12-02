@@ -47,7 +47,7 @@ export default function GrowWhoItsFor() {
                             mouse out); a brand-blue line draws left to right over the resting underline. */}
                         <span
                             aria-hidden="true"
-                            className="absolute left-0 right-0 -bottom-px h-0.5 bg-[#2D8EC5] origin-left scale-x-0 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 motion-reduce:transition-none"
+                            className="absolute left-0 right-0 -bottom-px h-0.5 bg-[#5189C5] origin-left scale-x-0 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 motion-reduce:transition-none"
                         />
                     </motion.div>
                 ))}

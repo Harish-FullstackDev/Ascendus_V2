@@ -395,7 +395,7 @@ const Form = () => {
                 disabled={isSubmitting}
                 className={`flex items-center gap-2 bg-[#0061af] text-white font-medium py-2 px-6 transition duration-200 ease-in-out rounded-ui-sm ${isSubmitting
                   ? 'opacity-80 cursor-not-allowed'
-                  : 'hover:bg-[#00447A]'
+                  : 'hover:bg-[#004174]'
                   }`}
               >
                 {isSubmitting ? (
@@ -412,7 +412,7 @@ const Form = () => {
               {/* <button
                 type="button"
                 onClick={() => setShowCalendly(true)}
-                className="flex items-center gap-2 bg-[#0061af] text-white font-medium py-2 px-6 transition duration-200 ease-in-out hover:bg-[#00447A] rounded-ui-sm"
+                className="flex items-center gap-2 bg-[#0061af] text-white font-medium py-2 px-6 transition duration-200 ease-in-out hover:bg-[#004174] rounded-ui-sm"
               >
                 Schedule a Call
               </button> */}
@@ -426,11 +426,11 @@ const Form = () => {
         <div
           role={notification.severity === 'error' ? 'alert' : 'status'}
           className={`fixed right-4 top-4 z-[1400] flex max-w-[calc(100vw-2rem)] items-start gap-3 rounded-ui-sm px-4 py-3 text-sm text-white shadow-lg sm:max-w-md ${{
-            success: 'bg-[#2e7d32]',
+            success: 'bg-[#00794C]',
             error: 'bg-[#d32f2f]',
             warning: 'bg-[#ed6c02]',
-            info: 'bg-[#0288d1]',
-          }[notification.severity] || 'bg-[#0288d1]'}`}
+            info: 'bg-[#5189C5]',
+          }[notification.severity] || 'bg-[#5189C5]'}`}
         >
           <span className="flex-1 leading-[1.5]">{notification.message}</span>
           <button

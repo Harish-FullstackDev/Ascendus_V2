@@ -61,7 +61,7 @@ export default function WhyChooseAms() {
                     className="relative w-full lg:flex-1 lg:max-w-[800px] self-center bg-white shadow-[2px_2px_46px_rgba(0,0,0,0.15)] flex flex-col justify-center gap-6 px-8 sm:px-12 py-10 sm:py-12 lg:rounded-ui-lg"
                 >
                     <h3 className="text-[#2E3033] text-xl sm:text-2xl font-medium">
-                        Reasons for Choosing <span className="text-[#2D8EC5]">AMS</span> for Your Business
+                        Reasons for Choosing <span className="text-[#5189C5]">AMS</span> for Your Business
                     </h3>
                     <ul className="list-disc pl-5 text-base sm:text-lg font-normal leading-[1.5] text-[#55595E] sm:pl-6 flex flex-col gap-3">
                         {REASONS.map((reason) => (

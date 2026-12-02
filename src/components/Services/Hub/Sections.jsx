@@ -198,7 +198,7 @@ export function Outcomes({ title, lead, rows, bg }) {
                                     {row.before}
                                 </p>
                                 <p className="flex items-start gap-3 px-6 pb-5 pt-2 text-base leading-[1.6] text-[#2E3033] md:col-span-5 md:py-5 md:bg-[#F7FAFC]">
-                                    <Check aria-hidden strokeWidth={2} className="mt-1 size-4 shrink-0 text-[#1C7A4A]" />
+                                    <Check aria-hidden strokeWidth={2} className="mt-1 size-4 shrink-0 text-[#00794C]" />
                                     {row.after}
                                 </p>
                             </li>

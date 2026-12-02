@@ -35,8 +35,8 @@ const PHASES = {
     },
     p2: {
         name: "Phase 2 additions",
-        box: "border-[#9CC7E4] bg-[#D3E7F4] text-[#00223D]",
-        swatch: "border border-[#9CC7E4] bg-[#D3E7F4]",
+        box: "border-[#AFC9E6] bg-[#D5E2F2] text-[#00223D]",
+        swatch: "border border-[#AFC9E6] bg-[#D5E2F2]",
     },
 };
 
@@ -92,7 +92,7 @@ function F({ id, className = "", children }) {
             ref={fieldRef(id)}
             onPointerEnter={() => setActive(id)}
             onPointerLeave={() => setActive(null)}
-            className={`relative rounded-[6px] border transition-[border-color,background-color,opacity,box-shadow] duration-300 ${on ? "border-[#0061AF] bg-[#EAF4FB] shadow-[0_4px_14px_rgba(0,97,175,0.18)]" : "border-[#E1E6EB] bg-white"} ${dim ? "opacity-55" : "opacity-100"} ${className}`}
+            className={`relative rounded-[6px] border transition-[border-color,background-color,opacity,box-shadow] duration-300 ${on ? "border-[#0061AF] bg-[#ECF2F9] shadow-[0_4px_14px_rgba(0,97,175,0.18)]" : "border-[#E1E6EB] bg-white"} ${dim ? "opacity-55" : "opacity-100"} ${className}`}
         >
             <span aria-hidden className="absolute -left-2.5 -top-2.5 flex size-5 items-center justify-center rounded-full bg-[#00223D] text-[10px] font-medium text-white md:hidden">
                 {numberOf(id)}
@@ -275,7 +275,7 @@ function Label({ field, side }) {
             onPointerLeave={() => setActive(null)}
             onFocus={() => setActive(field.id)}
             onBlur={() => setActive(null)}
-            className={`rounded-ui-sm border px-3 py-2.5 text-sm font-medium leading-snug outline-none transition-[opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-[#2D8EC5] focus-visible:ring-offset-2 ${PHASES[field.phase].box} ${on ? `scale-[1.04] opacity-100 shadow-[0_10px_24px_rgba(0,34,61,0.18)] ${side === "left" ? "origin-right" : "origin-left"}` : dim ? "opacity-35" : "opacity-60"}`}
+            className={`rounded-ui-sm border px-3 py-2.5 text-sm font-medium leading-snug outline-none transition-[opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-[#5189C5] focus-visible:ring-offset-2 ${PHASES[field.phase].box} ${on ? `scale-[1.04] opacity-100 shadow-[0_10px_24px_rgba(0,34,61,0.18)] ${side === "left" ? "origin-right" : "origin-left"}` : dim ? "opacity-35" : "opacity-60"}`}
         >
             {field.label}
         </li>
@@ -390,7 +390,7 @@ export default function InvoiceAnatomy({ title, lead, caption, cta, bg }) {
 
                 <Trace.Provider value={{ active, setActive, labelRef, fieldRef, numberOf }}>
                     <figure className={`flex flex-col gap-4 rounded-ui-lg border border-[#D5DBE1] ${panelBg} p-5 sm:p-8 xl:col-span-8`}>
-                        <p className="self-center rounded-ui-sm border border-[#C9CFD6] bg-white px-3 py-1 text-sm font-medium text-[#1C5F85]">Example, illustrative</p>
+                        <p className="self-center rounded-ui-sm border border-[#C9CFD6] bg-white px-3 py-1 text-sm font-medium text-[#005192]">Example, illustrative</p>
 
                         <div ref={wrap} className="relative grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)_minmax(0,1fr)] md:gap-10">
                             <ol className="relative z-10 hidden flex-col justify-around gap-4 self-stretch md:flex">

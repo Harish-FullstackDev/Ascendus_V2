@@ -210,7 +210,7 @@ export function OutcomeTabs({ title, lead, rows, bg }) {
                                 </span>
                             </span>
                             <motion.div initial={{ x: 12 }} animate={{ x: 0 }} transition={{ duration: 0.4, ease }} className="flex flex-col gap-3 rounded-ui-lg border border-[#B9D3E8] bg-white p-6 shadow-[0px_10px_28px_rgba(10,58,82,0.08)] sm:p-8">
-                                <p className="flex items-center gap-2 text-sm text-[#1C7A4A]">
+                                <p className="flex items-center gap-2 text-sm text-[#00794C]">
                                     <Check aria-hidden strokeWidth={2.25} className="size-4" /> What the work aims for
                                 </p>
                                 <p className="text-xl leading-[1.45] text-[#2E3033] sm:text-2xl">{row.after}</p>

@@ -44,7 +44,7 @@ function ServiceCard({ item, large }) {
                 <Image src={azureLogo} alt="Microsoft Azure logo" fill sizes="144px" className="object-contain object-left" />
             </div>
             <div className="flex flex-col gap-1">
-                <p className="text-[#2D8EC5] text-sm sm:text-base font-normal">{item.title}</p>
+                <p className="text-[#5189C5] text-sm sm:text-base font-normal">{item.title}</p>
                 {item.note && <p className="text-[#55595E] text-sm font-normal">{item.note}</p>}
             </div>
             <p className={`text-[#55595E] font-normal leading-[1.4] ${large ? "text-base sm:text-lg xl:text-2xl" : "text-base"}`}>
@@ -89,7 +89,7 @@ export default function AzureServices() {
                 className="flex flex-col items-center gap-2 max-w-[880px] text-center px-8 sm:px-[64px]"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Improving Business Operations at Ascendus with <span className="text-[#2D8EC5]">Azure Services</span>
+                    Improving Business Operations at Ascendus with <span className="text-[#5189C5]">Azure Services</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.4]">
                     The Azure services we design, deploy, and manage across compute, data, containers, identity, and
@@ -112,7 +112,7 @@ export default function AzureServices() {
                                 onMouseEnter={() => setActiveIndex(index)}
                                 onClick={() => setActiveIndex(index)}
                                 aria-pressed={isActive}
-                                className={`text-left w-full py-[10px] px-[15px] border-l-[3px] transition-colors ${isActive ? "border-[#2d8ec5]" : "border-[#6c6c6c]/60"}`}
+                                className={`text-left w-full py-[10px] px-[15px] border-l-[3px] transition-colors ${isActive ? "border-[#5189C5]" : "border-[#6c6c6c]/60"}`}
                             >
                                 <h3
                                     className={`font-switzer text-base sm:text-xl xl:text-2xl font-medium leading-[1.4] transition-colors ${isActive ? "text-[#10161d]" : "text-[#6c6c6c]/70"}`}
@@ -130,7 +130,7 @@ export default function AzureServices() {
                         mirroring the desktop overlay. From sm up the box keeps its 825:587
                         shape with the card absolutely placed. */}
                     {/* Phones: swipe to change item; pb-12 leaves photo below the card for the dots. */}
-                    <motion.div {...phoneSwipeProps(go)} className="relative bg-[#1c5f85] w-full overflow-hidden pt-[28%] pl-[10%] pr-[6%] pb-12 sm:p-0 sm:aspect-[825/587] rounded-ui-lg lg:rounded-r-none">
+                    <motion.div {...phoneSwipeProps(go)} className="relative bg-[#005192] w-full overflow-hidden pt-[28%] pl-[10%] pr-[6%] pb-12 sm:p-0 sm:aspect-[825/587] rounded-ui-lg lg:rounded-r-none">
                         <Image src={panelImage} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
                         {/* Every item is rendered in the same grid cell, so the card is
                             always as tall as the longest one and keeps its size when the

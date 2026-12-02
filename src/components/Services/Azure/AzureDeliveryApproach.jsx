@@ -68,7 +68,7 @@ export default function AzureDeliveryApproach() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[818px] text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Deliver on <span className="text-[#2D8EC5]">Azure</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Deliver on <span className="text-[#5189C5]">Azure</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     Stages aligned with Microsoft&apos;s Cloud Adoption Framework, from first assessment to an
                     estate that keeps improving.

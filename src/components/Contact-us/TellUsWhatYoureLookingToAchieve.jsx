@@ -29,7 +29,7 @@ export default function TellUsWhatYoureLookingToAchieve() {
                 <p className="text-[14px] font-semibold uppercase tracking-[0.7px] text-[#0061af] leading-4">
                     General Enquiry
                 </p>
-                <h2 className="mt-4 text-[26px] sm:text-[32px] font-medium text-[#0e2b4b] leading-[1.2]">
+                <h2 className="mt-4 text-[26px] sm:text-[32px] font-medium text-[#003056] leading-[1.2]">
                     Tell Us What You&apos;re Looking to Achieve
                 </h2>
                 <p className="mt-3 pt-[2px] text-base font-normal text-[#415773] leading-[1.5]">
@@ -84,7 +84,7 @@ export default function TellUsWhatYoureLookingToAchieve() {
                         className="flex flex-col gap-4 rounded-[16px] bg-[#00223d] p-6"
                         style={{
                             backgroundImage:
-                                "radial-gradient(ellipse 76.8% 438.9% at 88.7% 32.5%, #006B9A 0%, #00476C 34%, #003454 51%, #00223D 68%)",
+                                "radial-gradient(ellipse 76.8% 438.9% at 88.7% 32.5%, #005192 0%, #004174 34%, #003056 51%, #00223D 68%)",
                         }}
                     >
                         {/* The revised design drops the headset icon that used to

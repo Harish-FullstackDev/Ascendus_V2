@@ -45,7 +45,7 @@ export default function LifeAtAscendusHighlights() {
                 className="flex w-full flex-col gap-8"
             >
                 <div className="flex max-w-[873px] flex-col gap-2">
-                    <h2 className="text-2xl font-medium capitalize leading-[1.2] text-[#0e2b4b]">Ascendus</h2>
+                    <h2 className="text-2xl font-medium capitalize leading-[1.2] text-[#003056]">Ascendus</h2>
                     <p className="text-sm leading-[1.4] text-[#415773]">
                         At Ascendus, we believe great work happens when people feel valued, inspired, and empowered. We
                         foster a collaborative environment where ideas are welcomed, creativity is encouraged, and every
@@ -72,7 +72,7 @@ export default function LifeAtAscendusHighlights() {
                             </div>
 
                             <div className="flex flex-1 flex-col gap-5 bg-[#f1f3f5] px-6 py-8">
-                                <h3 className="text-2xl font-medium capitalize leading-[1.2] text-[#0e2b4b]">
+                                <h3 className="text-2xl font-medium capitalize leading-[1.2] text-[#003056]">
                                     {card.title}
                                 </h3>
                                 <p className={`text-sm leading-[1.4] text-[#415773] ${card.bodyWidth ?? "max-w-[301px]"}`}>

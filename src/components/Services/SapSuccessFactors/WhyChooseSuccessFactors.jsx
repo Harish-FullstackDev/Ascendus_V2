@@ -32,7 +32,7 @@ export default function WhyChooseSuccessFactors() {
                         className="flex flex-col gap-2"
                     >
                         <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                            Why Choose <span className="text-[#2D8EC5]">SAP SuccessFactors</span> for Your Business?
+                            Why Choose <span className="text-[#5189C5]">SAP SuccessFactors</span> for Your Business?
                         </h2>
                         <p className="text-[#55595E] text-base sm:text-lg font-normal">
                             Transform and optimize your operations.

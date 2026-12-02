@@ -39,7 +39,7 @@ export default function SoftwareLifecycle() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Our Software <span className="text-[#2D8EC5]">Development Lifecycle</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Our Software <span className="text-[#5189C5]">Development Lifecycle</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     An agile, DevOps-driven approach that takes software from idea to dependable production use.
                 </p>
@@ -61,10 +61,10 @@ export default function SoftwareLifecycle() {
                             className="relative grid grid-cols-[40px_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_80px_minmax(0,1fr)] gap-x-5 lg:gap-x-0 pb-8 last:pb-0 lg:pb-10"
                         >
                             {index < STEPS.length - 1 && (
-                                <span className="absolute top-5 bottom-0 left-[19px] lg:left-1/2 w-px bg-[#2d8ec5]/40" aria-hidden />
+                                <span className="absolute top-5 bottom-0 left-[19px] lg:left-1/2 w-px bg-[#5189C5]/40" aria-hidden />
                             )}
                             <div className="col-start-1 row-start-1 lg:col-start-2 flex justify-center">
-                                <span className="relative z-10 flex size-10 items-center justify-center bg-[#0A3A52] text-white text-sm sm:text-base font-semibold rounded-ui-sm">
+                                <span className="relative z-10 flex size-10 items-center justify-center bg-[#003056] text-white text-sm sm:text-base font-semibold rounded-ui-sm">
                                     {String(index + 1).padStart(2, "0")}
                                 </span>
                             </div>

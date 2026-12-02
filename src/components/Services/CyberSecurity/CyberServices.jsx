@@ -105,7 +105,7 @@ export default function CyberServices() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex flex-col gap-2 w-full lg:w-[340px] shrink-0 lg:pt-8"
                 >
-                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Top Cybersecurity Services Keeping Ascendus's <span className="text-[#2D8EC5]">Data Safe</span></h2>
+                    <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Top Cybersecurity Services Keeping Ascendus's <span className="text-[#5189C5]">Data Safe</span></h2>
                     <p className="text-[#55595E] text-xl font-normal">
                         Layered protection across threats, networks, devices, identities, data, and recovery.
                     </p>
@@ -160,10 +160,10 @@ export default function CyberServices() {
                             aria-valuemin={0}
                             aria-valuemax={100}
                             aria-valuenow={Math.round(progress * 100)}
-                            className="flex-1 h-1.5 bg-[#1C5F85]/15 overflow-hidden"
+                            className="flex-1 h-1.5 bg-[#005192]/15 overflow-hidden"
                         >
                             <div
-                                className="h-full bg-[#1C5F85]"
+                                className="h-full bg-[#005192]"
                                 style={{ width: `${progress * 100}%` }}
                             />
                         </div>

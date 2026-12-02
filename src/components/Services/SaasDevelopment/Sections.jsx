@@ -73,7 +73,7 @@ function V1Meta({ className = "" }) {
     return (
         <span className={`flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm ${className}`}>
             <span className="tabular-nums text-[#55595E]">{V1.length} of {TOTAL} features</span>
-            <span className="font-medium text-[#1C7A4A]">Enough to prove the idea</span>
+            <span className="font-medium text-[#00794C]">Enough to prove the idea</span>
         </span>
     );
 }
@@ -262,12 +262,12 @@ export function AfterLaunch() {
                         <span aria-hidden className="absolute bottom-0 left-[11px] top-0 w-px bg-[#C9CFD6] md:hidden" />
                         {MOMENTS.map((m, i) => (
                             <li key={m.at} className="relative flex flex-col gap-3 pl-10 md:pl-0">
-                                <div className={`relative min-h-[176px] rounded-ui-md border bg-white p-5 transition-colors duration-500 ${built ? "border-[#BFDCCB]" : "border-[#E8D3B5]"}`}>
+                                <div className={`relative min-h-[176px] rounded-ui-md border bg-white p-5 transition-colors duration-500 ${built ? "border-[#B7D8C4]" : "border-[#C9D0D8]"}`}>
                                     <div className="flex items-center gap-2">
                                         {built ? (
-                                            <Check aria-hidden strokeWidth={2.25} className="size-4 text-[#1C7A4A]" />
+                                            <Check aria-hidden strokeWidth={2.25} className="size-4 text-[#00794C]" />
                                         ) : (
-                                            <AlertTriangle aria-hidden strokeWidth={2} className="size-4 text-[#B26A00]" />
+                                            <AlertTriangle aria-hidden strokeWidth={2} className="size-4 text-[#2A4361]" />
                                         )}
                                         <span className="text-sm font-medium text-[#2E3033]">{m.topic}</span>
                                     </div>
@@ -284,9 +284,9 @@ export function AfterLaunch() {
                                         </motion.p>
                                     </AnimatePresence>
                                 </div>
-                                <span aria-hidden className={`mx-auto hidden h-6 w-px md:block ${built ? "bg-[#1C7A4A]" : "border-l border-dashed border-[#B26A00]"}`} />
+                                <span aria-hidden className={`mx-auto hidden h-6 w-px md:block ${built ? "bg-[#00794C]" : "border-l border-dashed border-[#2A4361]"}`} />
                                 <div className="flex items-center gap-3 md:justify-center">
-                                    <span aria-hidden className={`absolute left-[5px] grid size-[13px] place-items-center rounded-[3px] border-2 bg-white md:static ${built ? "border-[#1C7A4A]" : "border-[#B26A00]"}`} />
+                                    <span aria-hidden className={`absolute left-[5px] grid size-[13px] place-items-center rounded-[3px] border-2 bg-white md:static ${built ? "border-[#00794C]" : "border-[#2A4361]"}`} />
                                     <span className="text-sm tabular-nums text-[#55595E]">Customer {m.at}</span>
                                 </div>
                             </li>
@@ -306,8 +306,8 @@ export function AfterLaunch() {
 
 const TENANTS = [
     { name: "Retail group", color: "#004174" },
-    { name: "Hospital network", color: "#1C5F85" },
-    { name: "Contractor", color: "#2D8EC5" },
+    { name: "Hospital network", color: "#005192" },
+    { name: "Contractor", color: "#5189C5" },
 ];
 
 const MODELS = [
@@ -370,12 +370,12 @@ function TenancyDiagram({ model }) {
             ))}
             <rect x="40" y="150" width="640" height="60" rx="6" fill="#004174" />
             <text x="360" y="178" textAnchor="middle" fontSize="16" fontWeight="500" fill="#FFFFFF">One application, one codebase</text>
-            <text x="360" y="197" textAnchor="middle" fontSize="12" fill="#BFD6EA">Every request knows which customer it belongs to</text>
+            <text x="360" y="197" textAnchor="middle" fontSize="12" fill="#D5E2F2">Every request knows which customer it belongs to</text>
 
             <AnimatePresence mode="wait" initial={false}>
                 {model.id === "shared" && (
                     <motion.g key="shared" {...fade}>
-                        <line x1="360" x2="360" y1="210" y2="272" stroke="#2D8EC5" strokeWidth="1.5" />
+                        <line x1="360" x2="360" y1="210" y2="272" stroke="#5189C5" strokeWidth="1.5" />
                         <rect x="200" y="272" width="320" height="112" rx="6" fill="#FFFFFF" stroke="#C9CFD6" />
                         <text x="216" y="294" fontSize="12" fill="#55595E">One database, shared tables</text>
                         {[0, 1, 2, 0, 2, 1, 0].map((c, r) => (
@@ -387,7 +387,7 @@ function TenancyDiagram({ model }) {
                 )}
                 {model.id === "schema" && (
                     <motion.g key="schema" {...fade}>
-                        <line x1="360" x2="360" y1="210" y2="262" stroke="#2D8EC5" strokeWidth="1.5" />
+                        <line x1="360" x2="360" y1="210" y2="262" stroke="#5189C5" strokeWidth="1.5" />
                         <rect x="130" y="262" width="460" height="124" rx="6" fill="#FFFFFF" stroke="#C9CFD6" />
                         <text x="146" y="284" fontSize="12" fill="#55595E">One database</text>
                         {TENANTS.map((t, i) => (
@@ -405,7 +405,7 @@ function TenancyDiagram({ model }) {
                     <motion.g key="database" {...fade}>
                         {TENANTS.map((t, i) => (
                             <g key={t.name}>
-                                <path d={`M360 210 V236 H${130 + i * 230} V272`} fill="none" stroke="#2D8EC5" strokeWidth="1.5" />
+                                <path d={`M360 210 V236 H${130 + i * 230} V272`} fill="none" stroke="#5189C5" strokeWidth="1.5" />
                                 <rect x={40 + i * 230} y="272" width="180" height="112" rx="6" fill="#FFFFFF" stroke={t.color} strokeWidth="1.5" />
                                 <text x={56 + i * 230} y="296" fontSize="12" fill="#2E3033">{t.name}</text>
                                 <text x={56 + i * 230} y="312" fontSize="11" fill="#55595E">Own database</text>
@@ -579,7 +579,7 @@ export function Discovery() {
                             {OUTPUTS.map(({ Icon, name }) => (
                                 <li key={name} className="flex items-center gap-3 rounded-ui-sm border border-[#D3DAE2] bg-white p-3">
                                     <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#ECF2F9]">
-                                        <Icon aria-hidden strokeWidth={1.75} className="size-5 text-[#1C5F85]" />
+                                        <Icon aria-hidden strokeWidth={1.75} className="size-5 text-[#005192]" />
                                     </span>
                                     <span className="text-sm font-medium leading-snug text-[#2E3033]">{name}</span>
                                 </li>

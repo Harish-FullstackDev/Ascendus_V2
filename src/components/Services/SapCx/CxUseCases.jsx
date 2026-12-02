@@ -30,7 +30,7 @@ export default function CxUseCases() {
                             transition={{ duration: 0.6 }}
                             className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
-                            Where SAP CX Makes <span className="text-[#2D8EC5]">a Difference</span>
+                            Where SAP CX Makes <span className="text-[#5189C5]">a Difference</span>
                         </motion.h2>
 
                         <motion.p
@@ -46,7 +46,7 @@ export default function CxUseCases() {
 
                     {/* Middle Line */}
                     <div className="hidden lg:flex justify-center px-10">
-                        <div className="w-0.5 h-60 bg-[#2D8EC5]" />
+                        <div className="w-0.5 h-60 bg-[#5189C5]" />
                     </div>
 
                     {/* Right */}

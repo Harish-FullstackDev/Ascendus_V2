@@ -54,7 +54,7 @@ const DEPENDENTS = [
 ];
 
 const SEVERITY = {
-    Critical: { bar: "bg-[#B26A00]", tag: "amber" },
+    Critical: { bar: "bg-[#2A4361]", tag: "amber" },
     High: { bar: "bg-[#E2B66B]", tag: "grey" },
 };
 
@@ -240,7 +240,7 @@ export function Challenges() {
                                                         <ul className="flex flex-col gap-2 pb-4 pl-6 pr-4 sm:pr-5">
                                                             {f.evidence.map((e) => (
                                                                 <li key={e} className="flex gap-3 rounded-[6px] bg-[#F8FAFC] px-3 py-2 text-sm text-[#2E3033]">
-                                                                    <span aria-hidden className="mt-[9px] h-px w-3 shrink-0 bg-[#B26A00]" />{e}
+                                                                    <span aria-hidden className="mt-[9px] h-px w-3 shrink-0 bg-[#2A4361]" />{e}
                                                                 </li>
                                                             ))}
                                                         </ul>
@@ -381,7 +381,7 @@ export function Phased() {
                             <div className="flex h-[266px] sm:h-[176px] xl:h-[150px] xl:[@media(max-height:800px)]:h-[128px]">
                                 {/* The 12px gutter and padding ride on the old block, so
                                     they close with it. */}
-                                <motion.div initial={false} animate={{ width: `${ph.oldW}%`, marginRight: ph.oldW && ph.newer.length ? 12 : 0, paddingLeft: ph.oldW ? 12 : 0, paddingRight: ph.oldW ? 12 : 0, opacity: ph.oldW ? 1 : 0 }} transition={{ duration: 0.7, ease }} className="flex shrink-0 items-center justify-center overflow-hidden rounded-[8px] bg-[#F2D6AE] text-center text-sm font-medium text-[#6B4A1A]">
+                                <motion.div initial={false} animate={{ width: `${ph.oldW}%`, marginRight: ph.oldW && ph.newer.length ? 12 : 0, paddingLeft: ph.oldW ? 12 : 0, paddingRight: ph.oldW ? 12 : 0, opacity: ph.oldW ? 1 : 0 }} transition={{ duration: 0.7, ease }} className="flex shrink-0 items-center justify-center overflow-hidden rounded-[8px] bg-[#C9D0D8] text-center text-sm font-medium text-[#1A3454]">
                                     <span>Old application</span>
                                 </motion.div>
                                 <div className="relative flex min-w-0 flex-1 flex-wrap content-start gap-2 overflow-hidden">
@@ -393,7 +393,7 @@ export function Phased() {
                                     </AnimatePresence>
                                 </div>
                             </div>
-                            <div className="flex items-center gap-3 rounded-[6px] bg-[#E7F4EC] px-4 py-2.5 text-sm text-[#1C7A4A]"><Check aria-hidden className="size-4" strokeWidth={2.5} /> Warehouses operating normally</div>
+                            <div className="flex items-center gap-3 rounded-[6px] bg-[#EEF6F1] px-4 py-2.5 text-sm text-[#00794C]"><Check aria-hidden className="size-4" strokeWidth={2.5} /> Warehouses operating normally</div>
                         </div>
                         <div ref={note} className="min-h-[4.5em] sm:min-h-[3em] xl:min-h-[1.5em]">
                             <AnimatePresence mode="wait" initial={false}>

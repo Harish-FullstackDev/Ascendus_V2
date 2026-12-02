@@ -5,9 +5,9 @@ import bgImage from "@/assets/Services/MicrosoftDynamics365/agility-band.webp";
 
 export default function AgilityMeetsIntelligence() {
     return (
-        <section className="relative w-full bg-[#1c5f85] px-8 py-10 sm:px-[64px] sm:py-16 flex flex-col gap-8 sm:gap-10 overflow-hidden">
+        <section className="relative w-full bg-[#005192] px-8 py-10 sm:px-[64px] sm:py-16 flex flex-col gap-8 sm:gap-10 overflow-hidden">
             {/* Fixed-attachment photo with a left-to-right dark gradient so the left-aligned
-                copy stays legible. bg-[#1c5f85] is the fallback while the image loads (and the
+                copy stays legible. bg-[#005192] is the fallback while the image loads (and the
                 band still reads as intended where bg-fixed is ignored, e.g. iOS Safari). */}
             <div
                 className="absolute inset-0 parallax-bg"

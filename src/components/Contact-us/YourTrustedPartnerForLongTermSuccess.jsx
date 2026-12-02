@@ -37,7 +37,7 @@ export default function YourTrustedPartnerForLongTermSuccess() {
                     <p className="text-[14px] font-semibold uppercase tracking-[0.7px] text-[#0061af] leading-4">
                         Built for Enterprise Engagement
                     </p>
-                    <h2 className="mt-4 text-[26px] sm:text-[32px] font-medium text-[#0a3a52] leading-[1.2]">
+                    <h2 className="mt-4 text-[26px] sm:text-[32px] font-medium text-[#003056] leading-[1.2]">
                         Your Trusted Partner for
                         <br className="hidden sm:block" /> Long Term Success
                     </h2>
@@ -58,7 +58,7 @@ export default function YourTrustedPartnerForLongTermSuccess() {
                             className="p-2"
                         >
                             <Image src={pillar.icon} alt="" className="w-12 h-12" />
-                            <h3 className="mt-3 text-lg font-medium text-[#0a3a52] leading-[1.2]">{pillar.title}</h3>
+                            <h3 className="mt-3 text-lg font-medium text-[#003056] leading-[1.2]">{pillar.title}</h3>
                             <p className="mt-3 text-sm font-normal text-[#64748b] leading-[1.4]">
                                 {pillar.description}
                             </p>

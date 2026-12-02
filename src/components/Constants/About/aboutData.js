@@ -2,12 +2,12 @@ export const statCards = [
   {
     percent: "95%",
     text: "Customer satisfaction rate, reflecting our dedication",
-    className: "bg-gradient-to-br from-[#a9c6de] to-[#1e5c86] text-black",
+    className: "bg-gradient-to-br from-[#AFC9E6] to-[#005192] text-black",
   },
   {
     percent: "95%",
     text: "Customer satisfaction rate, reflecting our dedication",
-    className: "bg-gradient-to-br from-[#2e3033] via-[#0f3a52] to-[#1a5578] text-white",
+    className: "bg-gradient-to-br from-[#2e3033] via-[#003056] to-[#005192] text-white",
   },
   {
     percent: "95%",

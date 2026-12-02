@@ -47,7 +47,7 @@ export default function IotServices() {
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[900px] mx-auto text-left sm:text-center self-start sm:self-auto"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    IoT Services Driving <br className="sm:hidden" />Ascendus&apos;s <span className="text-[#2D8EC5]">Digital Transformation</span>
+                    IoT Services Driving <br className="sm:hidden" />Ascendus&apos;s <span className="text-[#5189C5]">Digital Transformation</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The ways connected devices and their data put your operations to work.
@@ -65,8 +65,8 @@ export default function IotServices() {
                         className="group relative flex flex-col gap-4 border-r border-b border-[#E2E5EA] px-6 sm:px-8 py-8 sm:py-10 overflow-hidden transition-colors duration-300 hover:bg-[#f5f6f6]"
                     >
                         {/* Top accent that draws in on hover */}
-                        <span className="absolute top-0 left-0 h-[3px] w-full bg-[#2d8ec5] origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100" />
-                        <service.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 text-[#1C5F85]" />
+                        <span className="absolute top-0 left-0 h-[3px] w-full bg-[#5189C5] origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                        <service.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 text-[#005192]" />
                         <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium">{service.title}</h3>
                         <p className="text-[#55595E] text-base sm:text-lg font-normal">{service.desc}</p>
                     </motion.div>

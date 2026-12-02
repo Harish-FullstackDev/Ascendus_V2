@@ -4,7 +4,7 @@ import buildingPhoto from "@/assets/Solutions/HumanCapitalManagement/Intelligent
 
 export default function HcmStatement() {
     return (
-        <section className="relative w-full min-h-[300px] sm:min-h-[340px] flex overflow-hidden bg-[#1c5f85]">
+        <section className="relative w-full min-h-[300px] sm:min-h-[340px] flex overflow-hidden bg-[#005192]">
             {/* Fixed background image with a left-to-right gradient for legibility */}
             <div
                 className="absolute inset-0 parallax-bg"

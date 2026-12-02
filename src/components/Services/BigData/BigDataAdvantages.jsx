@@ -14,11 +14,11 @@ export default function BigDataAdvantages() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-4 w-full sm:flex-1"
             >
-                <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">
+                <p className="text-[#5189C5] text-base sm:text-lg font-normal">
                     Insights, predictions, and data-driven decisions from information at scale.
                 </p>
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Advantages of <span className="text-[#2D8EC5]">Big Data</span> for Your Business
+                    Advantages of <span className="text-[#5189C5]">Big Data</span> for Your Business
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     Big Data allows businesses to harness vast amounts of information to uncover insights, predict

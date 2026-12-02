@@ -31,7 +31,7 @@ export default function SecurityLayers() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] text-left sm:text-center self-start sm:self-auto px-8"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How a Private Cloud Landscape Is <span className="text-[#2D8EC5]">Secured</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How a Private Cloud Landscape Is <span className="text-[#5189C5]">Secured</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The layers of protection we put around a dedicated SAP S/4HANA environment.
                 </p>

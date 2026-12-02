@@ -27,7 +27,7 @@ export default function PublicCloudEssentials() {
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[880px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16 sm:px-[64px] lg:px-0"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Cloud ERP Built to Move at <span className="text-[#2D8EC5]">Your Pace</span>
+                    Cloud ERP Built to Move at <span className="text-[#5189C5]">Your Pace</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Embark on a journey towards digital transformation with SAP S/4HANA Public Cloud, the agile and

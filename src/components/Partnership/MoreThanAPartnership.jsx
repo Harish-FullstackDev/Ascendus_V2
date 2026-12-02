@@ -92,7 +92,7 @@ export default function MoreThanAPartnership() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="relative aspect-[717/380] min-h-[280px] w-full overflow-hidden rounded-[12px] bg-[#091b34] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)] lg:max-w-[717px]"
+                    className="relative aspect-[717/380] min-h-[280px] w-full overflow-hidden rounded-[12px] bg-[#00223D] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)] lg:max-w-[717px]"
                 >
                     <Image src={summitImage} alt="" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 60vw" />
 

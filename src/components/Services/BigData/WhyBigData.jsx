@@ -20,14 +20,14 @@ export default function WhyBigData() {
                             transition={{ duration: 0.6 }}
                             className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
-                            Why <span className="text-[#2D8EC5]">Big Data?</span>
+                            Why <span className="text-[#5189C5]">Big Data?</span>
                         </motion.h2>
                         <motion.p
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.1 }}
-                            className="text-[#2d8ec5] text-base sm:text-lg font-normal"
+                            className="text-[#5189C5] text-base sm:text-lg font-normal"
                         >
                             Leverage and Evolve with Big Data.
                         </motion.p>
@@ -35,7 +35,7 @@ export default function WhyBigData() {
 
                     {/* Middle line */}
                     <div className="hidden lg:flex justify-center px-10 xl:px-16">
-                        <div className="w-0.5 h-full bg-[#2D8EC5]" />
+                        <div className="w-0.5 h-full bg-[#5189C5]" />
                     </div>
 
                     {/* Right */}

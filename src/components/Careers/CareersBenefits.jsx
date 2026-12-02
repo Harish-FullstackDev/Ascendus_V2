@@ -54,7 +54,7 @@ export default function CareersBenefits() {
                 className="flex w-full flex-col gap-8 px-6 py-10 sm:px-[64px]"
             >
                 <div className="flex max-w-[740px] flex-col gap-2">
-                    <h2 className="text-2xl font-medium capitalize leading-[1.2] text-[#0e2b4b]">
+                    <h2 className="text-2xl font-medium capitalize leading-[1.2] text-[#003056]">
                         Benefits That Help You Thrive and Grow
                     </h2>
                     <p className="text-sm leading-[1.4] text-[#415773]">
@@ -81,7 +81,7 @@ export default function CareersBenefits() {
                             className="row-span-3 grid grid-rows-subgrid gap-y-0 rounded-[8px] bg-white px-6 py-8 lg:min-h-[calc(26.9vw_-_34.4px)]"
                         >
                             <div className="mb-8">{icon}</div>
-                            <h3 className="mb-6 whitespace-pre-line text-2xl font-medium capitalize leading-[1.2] text-[#0e2b4b]">
+                            <h3 className="mb-6 whitespace-pre-line text-2xl font-medium capitalize leading-[1.2] text-[#003056]">
                                 {title}
                             </h3>
                             <p className="text-sm leading-5 text-[#415773]">{body}</p>

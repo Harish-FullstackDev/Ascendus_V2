@@ -24,7 +24,7 @@ export function Heading({ children, accent, after = "", className = "" }) {
     return (
         <h2 className={`text-2xl font-medium leading-tight text-[#2E3033] sm:text-[32px] ${className}`}>
             {children}
-            <span className="text-[#2D8EC5]">{accent}</span>
+            <span className="text-[#5189C5]">{accent}</span>
             {after}
         </h2>
     );
@@ -41,7 +41,7 @@ export function ServiceChips({ ids, className = "" }) {
                 <li key={id}>
                     <Link
                         href={SERVICES[id].href}
-                        className="inline-flex min-h-9 items-center rounded-ui-sm border border-[#2d8ec5]/50 bg-white px-3 py-1 text-sm text-[#1c5f85] transition-colors duration-300 hover:border-[#2D8EC5] hover:bg-[#2D8EC5] hover:text-white"
+                        className="inline-flex min-h-9 items-center rounded-ui-sm border border-[#5189C5]/50 bg-white px-3 py-1 text-sm text-[#005192] transition-colors duration-300 hover:border-[#5189C5] hover:bg-[#5189C5] hover:text-white"
                     >
                         {SERVICES[id].name}
                     </Link>
@@ -82,7 +82,7 @@ export function HeroText() {
                 </nav>
                 <div className="mt-3 h-px w-full bg-white/40" />
                 <h1 className="mt-6 text-[28px] font-medium capitalize leading-tight text-white sm:text-4xl lg:text-5xl">
-                    Transform Your Enterprise <span className="text-[#68C2F2]">with SAP.</span>
+                    Transform Your Enterprise <span className="text-[#8BB0DA]">with SAP.</span>
                 </h1>
                 <p className="mt-6 max-w-[680px] text-base font-normal leading-relaxed text-white/90 sm:text-xl">
                     Your ERP should help the business operate with clarity, control and agility. Ascendus supports SAP
@@ -125,7 +125,7 @@ export function Problems({ bg }) {
                                 key={problem.title}
                                 className={`group flex flex-col gap-4 border-b border-[#C9CFD6] py-8 sm:py-10 sm:pr-10 ${index % 3 !== 0 ? "lg:border-l lg:pl-10" : ""} ${index % 2 === 1 ? "sm:max-lg:border-l sm:max-lg:pl-10" : ""}`}
                             >
-                                <Icon aria-hidden strokeWidth={1.25} className="size-8 text-[#2D8EC5] transition-transform duration-300 group-hover:-translate-y-0.5 sm:size-10" />
+                                <Icon aria-hidden strokeWidth={1.25} className="size-8 text-[#5189C5] transition-transform duration-300 group-hover:-translate-y-0.5 sm:size-10" />
                                 <h3 className="text-xl font-medium text-[#2E3033] sm:text-2xl">{problem.title}</h3>
                                 <p className="text-base font-light leading-[1.6] text-[#55595E] sm:text-lg">{problem.text}</p>
                             </li>
@@ -181,7 +181,7 @@ export function Lifecycle({ bg }) {
                                         className={`group flex flex-col gap-3 ${i === 0 ? "items-start" : i === STAGES.length - 1 ? "items-end" : "items-center"}`}
                                     >
                                         <span
-                                            className={`flex size-11 items-center justify-center rounded-full border-2 text-sm font-medium transition-colors duration-300 ${isActive ? "border-[#0061AF] bg-[#0061AF] text-white" : done ? "border-[#0061AF] bg-white text-[#0061AF]" : "border-[#C9CFD6] bg-white text-[#55595E] group-hover:border-[#2D8EC5]"}`}
+                                            className={`flex size-11 items-center justify-center rounded-full border-2 text-sm font-medium transition-colors duration-300 ${isActive ? "border-[#0061AF] bg-[#0061AF] text-white" : done ? "border-[#0061AF] bg-white text-[#0061AF]" : "border-[#C9CFD6] bg-white text-[#55595E] group-hover:border-[#5189C5]"}`}
                                         >
                                             {done ? <Check aria-hidden strokeWidth={2.25} className="size-5" /> : i + 1}
                                         </span>

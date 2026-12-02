@@ -27,7 +27,7 @@ export default function WhyProcurement() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[900px] text-left sm:text-center self-start sm:self-auto sm:px-8"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Why Choose <span className="text-[#2D8EC5]">SAP Supply Spend Management?</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Why Choose <span className="text-[#5189C5]">SAP Supply Spend Management?</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal text-balance">
                     Every category of spend, one view of it, and a platform that connects to the systems you already run.
                 </p>

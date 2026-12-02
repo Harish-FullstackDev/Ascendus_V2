@@ -120,8 +120,8 @@ const PROCESS = [
 
 // Legend swatches mirror the card feet exactly.
 const FOOT_IN = "h-1 bg-[#004174]";
-const FOOT_OUT = "h-1 bg-[repeating-linear-gradient(90deg,#B26A00_0_6px,transparent_6px_10px)]";
-const STEM = "w-[2px] bg-[repeating-linear-gradient(180deg,#B26A00_0_4px,transparent_4px_7px)]";
+const FOOT_OUT = "h-1 bg-[repeating-linear-gradient(90deg,#2A4361_0_6px,transparent_6px_10px)]";
+const STEM = "w-[2px] bg-[repeating-linear-gradient(180deg,#2A4361_0_4px,transparent_4px_7px)]";
 
 export function PackageGap() {
     const reduce = useReducedMotion();
@@ -193,26 +193,26 @@ export function PackageGap() {
                                     {/* Phone rail marker */}
                                     <span
                                         aria-hidden
-                                        className={`absolute left-[8px] top-[29px] grid size-[15px] place-items-center rounded-[3px] border xl:hidden ${p.covered ? "border-[#004174] bg-[#004174]" : "border-dashed border-[#B26A00] bg-white"}`}
+                                        className={`absolute left-[8px] top-[29px] grid size-[15px] place-items-center rounded-[3px] border xl:hidden ${p.covered ? "border-[#004174] bg-[#004174]" : "border-dashed border-[#2A4361] bg-white"}`}
                                     />
 
                                     <motion.div
                                         {...rise(t)}
-                                        className={`relative flex flex-col overflow-hidden rounded-ui-sm border bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] xl:h-[132px] ${p.covered ? "border-[#D3DAE2]" : "border-[#E8D3B5]"}`}
+                                        className={`relative flex flex-col overflow-hidden rounded-ui-sm border bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] xl:h-[132px] ${p.covered ? "border-[#D3DAE2]" : "border-[#C9D0D8]"}`}
                                     >
                                         <div className="flex flex-1 flex-col gap-3 p-4 xl:gap-0 xl:justify-between">
                                             <div className="flex items-start justify-between gap-2">
                                                 {/* Step icon on the site's pale tile (Contact page style). */}
                                                 <span
                                                     aria-hidden
-                                                    className={`grid size-10 shrink-0 place-items-center rounded-[10px] ${p.covered ? "bg-[#ECF2F9] text-[#1C5F85]" : "bg-[#FBF0E1] text-[#B26A00]"}`}
+                                                    className={`grid size-10 shrink-0 place-items-center rounded-[10px] ${p.covered ? "bg-[#ECF2F9] text-[#1C5F85]" : "bg-[#C9D0D8] text-[#2A4361]"}`}
                                                 >
                                                     <p.StepIcon strokeWidth={1.75} className="size-5" />
                                                 </span>
                                                 {p.covered ? (
                                                     <Check aria-hidden strokeWidth={2} className="size-4 text-[#004174]" />
                                                 ) : (
-                                                    <CornerRightDown aria-hidden strokeWidth={2} className="size-4 text-[#B26A00]" />
+                                                    <CornerRightDown aria-hidden strokeWidth={2} className="size-4 text-[#2A4361]" />
                                                 )}
                                             </div>
                                             <span className="text-base font-medium leading-snug text-[#2E3033]">{p.step}</span>
@@ -229,13 +229,13 @@ export function PackageGap() {
                                             />
                                             <motion.div
                                                 {...drop(0.9 + t)}
-                                                className="flex w-full flex-col gap-1.5 rounded-ui-sm border border-[#E8D3B5] bg-[#FDF8F1] p-3"
+                                                className="flex w-full flex-col gap-1.5 rounded-ui-sm border border-[#C9D0D8] bg-[#F1F3F5] p-3"
                                             >
-                                                <span className="flex items-center gap-2 text-sm font-medium leading-snug text-[#6B4A1A]">
-                                                    <p.Icon strokeWidth={1.75} className="size-4 shrink-0 text-[#B26A00]" />
+                                                <span className="flex items-center gap-2 text-sm font-medium leading-snug text-[#1A3454]">
+                                                    <p.Icon strokeWidth={1.75} className="size-4 shrink-0 text-[#2A4361]" />
                                                     {p.via}
                                                 </span>
-                                                <span className="text-[13px] font-light leading-snug text-[#6B4A1A]/85">{p.cost}</span>
+                                                <span className="text-[13px] font-light leading-snug text-[#1A3454]/85">{p.cost}</span>
                                             </motion.div>
                                         </div>
                                     )}
@@ -307,17 +307,16 @@ export function Workaround() {
                 <div className="flex flex-col gap-4">
                     <div className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-[minmax(0,1fr)_32px_minmax(0,1fr)] sm:gap-0 lg:grid-cols-[minmax(0,1fr)_48px_minmax(0,1fr)]">
                         {/* Today */}
-                        <div className="flex flex-col overflow-hidden rounded-ui-lg border border-[#E2E6EC] border-t-[3px] border-t-[#B26A00] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.025)]">
+                        <div className="flex flex-col overflow-hidden rounded-ui-lg border border-[#E2E6EC] border-t-[3px] border-t-[#2A4361] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.025)]">
                             <div className="flex items-center border-b border-[#EEF1F5] px-5 py-4 sm:min-h-16 sm:px-6">
-                                <span className="inline-flex items-center gap-2 rounded-full border border-[#F1D9A8] bg-[#FDF6E9] px-3 py-1 text-[13px] font-medium text-[#7A4A08]">
-                                    <span aria-hidden className="size-[7px] shrink-0 rounded-full bg-[#B26A00]" />
+                                <span className="inline-flex items-center gap-2 rounded-full border border-[#C9D0D8] bg-[#F1F3F5] px-3 py-1 text-[13px] font-medium text-[#1A3454]">
                                     Today
                                 </span>
                             </div>
                             <ul className="flex flex-1 flex-col">
                                 {SIGNS.map((s, i) => (
-                                    <motion.li key={s.title} {...rise(i)} className={`${signRow} hover:bg-[#FFFCF5]`}>
-                                        <s.Icon aria-hidden strokeWidth={1.5} className="size-[18px] shrink-0 text-[#B26A00]" />
+                                    <motion.li key={s.title} {...rise(i)} className={`${signRow} hover:bg-[#F1F3F5]`}>
+                                        <s.Icon aria-hidden strokeWidth={1.5} className="size-[18px] shrink-0 text-[#2A4361]" />
                                         <div className="flex flex-col gap-0.5">
                                             <h3 className="text-[15px] font-medium leading-snug text-[#2E3033]">{s.title}</h3>
                                             <p className="text-sm font-light leading-[1.45] text-[#55595E]">{s.text}</p>
@@ -332,17 +331,16 @@ export function Workaround() {
                         </div>
 
                         {/* In the application */}
-                        <div className="flex flex-col overflow-hidden rounded-ui-lg border border-[#E2E6EC] border-t-[3px] border-t-[#1C7A4A] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.025)] transition-[transform,box-shadow,border-color] duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] hover:border-[#B7E0C6] hover:border-t-[#1C7A4A] hover:shadow-[0_8px_22px_rgba(15,23,42,0.07),0_2px_6px_rgba(15,23,42,0.04)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div className="flex flex-col overflow-hidden rounded-ui-lg border border-[#E2E6EC] border-t-[3px] border-t-[#00794C] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.025)] transition-[transform,box-shadow,border-color] duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] hover:border-[#B7D8C4] hover:border-t-[#00794C] hover:shadow-[0_8px_22px_rgba(15,23,42,0.07),0_2px_6px_rgba(15,23,42,0.04)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                             <div className="flex items-center border-b border-[#EEF1F5] px-5 py-4 sm:min-h-16 sm:px-6">
-                                <span className="inline-flex items-center gap-2 rounded-full border border-[#B7E0C6] bg-[#E7F4EC] px-3 py-1 text-[13px] font-medium text-[#14583A]">
-                                    <span aria-hidden className="size-[7px] shrink-0 rounded-full bg-[#1C7A4A]" />
+                                <span className="inline-flex items-center gap-2 rounded-full border border-[#B7D8C4] bg-[#EEF6F1] px-3 py-1 text-[13px] font-medium text-[#00623D]">
                                     In an application built for the process
                                 </span>
                             </div>
                             <ul className="flex flex-1 flex-col">
                                 {SIGNS.map((s, i) => (
                                     <motion.li key={s.title} {...rise(i)} className={`${signRow} hover:bg-[#F6FBF8]`}>
-                                        <Check aria-hidden strokeWidth={1.75} className="size-[18px] shrink-0 text-[#1C7A4A]" />
+                                        <Check aria-hidden strokeWidth={1.75} className="size-[18px] shrink-0 text-[#00794C]" />
                                         <p className="text-[15px] font-normal leading-snug text-[#2E3033]">
                                             <span className="sr-only">{s.title}: </span>
                                             {s.fixed}

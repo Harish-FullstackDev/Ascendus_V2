@@ -18,9 +18,9 @@ export default function WhyImplementAms() {
                 className="flex flex-col gap-4 w-full sm:flex-1"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Why Implement <span className="text-[#2D8EC5]">Application Management Services?</span>
+                    Why Implement <span className="text-[#5189C5]">Application Management Services?</span>
                 </h2>
-                <p className="text-[#2d8ec5] text-lg sm:text-xl font-normal">Reduce, Secure, Enhance.</p>
+                <p className="text-[#5189C5] text-lg sm:text-xl font-normal">Reduce, Secure, Enhance.</p>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.5]">
                     SAP AMS reduces costs, mitigates risks, and ensures smooth operations with tailored support and
                     maintenance for efficient SAP technology management.

@@ -97,9 +97,9 @@ export function HeroText({ crumb, title, accent, after = ".", intro, primary, se
 export function Tag({ tone = "blue", children, className = "" }) {
     const tones = {
         blue: "bg-[#E8F1FA] text-[#0061AF]",
-        green: "bg-[#E7F4EC] text-[#1C7A4A]",
+        green: "bg-[#EEF6F1] text-[#00794C]",
         grey: "bg-[#EEF0F3] text-[#55595E]",
-        amber: "bg-[#FDF3E3] text-[#8A5300]",
+        amber: "bg-[#F1F3F5] text-[#1A3454]",
     };
     return <span className={`inline-block whitespace-nowrap rounded-[4px] px-2 py-0.5 text-xs font-medium ${tones[tone]} ${className}`}>{children}</span>;
 }

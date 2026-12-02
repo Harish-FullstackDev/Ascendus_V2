@@ -12,7 +12,7 @@ export default function AuthorSection() {
 
                     <div className="text-center mb-12">
                         <h2 className="text-2xl sm:text-[28px] font-medium text-[#2E3033]">
-                            Meet Our <span className="text-[#2D8EC5]">Authors</span>
+                            Meet Our <span className="text-[#5189C5]">Authors</span>
                         </h2>
                         <p className="text-[#55595E] text-base sm:text-lg font-normal mt-3 max-w-2xl mx-auto">
                             Our experts share practical insights on AI, ERP, CRM,
@@ -40,7 +40,7 @@ export default function AuthorSection() {
                                     <h3 className="text-xl font-medium text-[#2E3033]">
                                         {author.name}
                                     </h3>
-                                    <p className="text-base sm:text-lg text-[#2d8ec5] font-normal">
+                                    <p className="text-base sm:text-lg text-[#5189C5] font-normal">
                                         {author.role}
                                     </p>
                                 </div>

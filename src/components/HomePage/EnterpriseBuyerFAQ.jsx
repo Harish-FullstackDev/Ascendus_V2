@@ -55,7 +55,7 @@ export default function EnterpriseBuyerFAQ() {
             >
                 <h2 className="text-2xl sm:text-[28px] font-medium">
                     <span className="text-[#2E3033]">Questions Enterprise Buyers </span>
-                    <span className="text-[#2D8EC5]">Actually Ask</span>
+                    <span className="text-[#5189C5]">Actually Ask</span>
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal leading-[1.4] max-w-[954px]">
                     Straight answers on timelines, existing landscapes, compliance, and how we work alongside your
@@ -79,9 +79,9 @@ export default function EnterpriseBuyerFAQ() {
                                 </span>
                                 <span className="relative shrink-0 size-8 sm:size-[37px] flex items-center justify-center">
                                     <Image src={circleIcon} alt="" fill sizes="(min-width: 640px) 37px, 32px" className="object-contain" />
-                                    <span className="absolute w-[14px] h-[2px] bg-[#2D8EC5] rounded-full" />
+                                    <span className="absolute w-[14px] h-[2px] bg-[#5189C5] rounded-full" />
                                     <motion.span
-                                        className="absolute w-[2px] h-[14px] bg-[#2D8EC5] rounded-full"
+                                        className="absolute w-[2px] h-[14px] bg-[#5189C5] rounded-full"
                                         animate={{ rotate: isOpen ? 90 : 0 }}
                                         transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
                                     />

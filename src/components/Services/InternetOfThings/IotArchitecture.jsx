@@ -28,7 +28,7 @@ const LAYERS = [
 
 function Arrow() {
     return (
-        <svg viewBox="0 0 24 24" fill="none" className="size-6 text-[#2d8ec5]" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" className="size-6 text-[#5189C5]" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
     );
@@ -44,7 +44,7 @@ export default function IotArchitecture() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How a <span className="text-[#2D8EC5]">Connected Ecosystem</span> Works</h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How a <span className="text-[#5189C5]">Connected Ecosystem</span> Works</h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Four layers that take a signal from a device to a decision.
                 </p>
@@ -59,11 +59,11 @@ export default function IotArchitecture() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.3 }}
                             transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="group flex-1 min-w-0 bg-white border border-[#E2E5EA] flex flex-col gap-4 px-6 py-8 transition-[border-color,box-shadow] duration-300 hover:border-[#2d8ec5] hover:shadow-xl rounded-ui-md"
+                            className="group flex-1 min-w-0 bg-white border border-[#E2E5EA] flex flex-col gap-4 px-6 py-8 transition-[border-color,box-shadow] duration-300 hover:border-[#5189C5] hover:shadow-xl rounded-ui-md"
                         >
                             <div className="flex items-center justify-between">
                                 <div className="relative size-8 sm:size-10 shrink-0">
-                                    <layer.icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#1C5F85]" />
+                                    <layer.icon aria-hidden="true" strokeWidth={1.5} className="size-full text-[#005192]" />
                                 </div>
                             </div>
                             <h3 className="font-switzer text-[#2E3033] text-xl font-medium">{layer.title}</h3>

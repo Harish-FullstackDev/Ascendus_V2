@@ -29,9 +29,9 @@ export default function SoftwareIntro() {
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                     className="w-full lg:flex-1 lg:min-w-0 flex flex-col gap-2"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Develop, Innovate, Excel.</p>
+                    <p className="text-[#5189C5] text-base sm:text-lg font-normal">Develop, Innovate, Excel.</p>
                     <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-medium leading-normal">
-                        Cutting-Edge <span className="text-[#2D8EC5]">Software Solutions</span> for Your Business
+                        Cutting-Edge <span className="text-[#5189C5]">Software Solutions</span> for Your Business
                     </h2>
                     <p className="pt-2 text-base sm:text-lg text-[#55595E] font-normal leading-relaxed">
                         Software Development delivers cutting-edge solutions, surpassing traditional methods with

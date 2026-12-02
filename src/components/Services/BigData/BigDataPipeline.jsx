@@ -13,7 +13,7 @@ const ITEMS = [
 
 const ROTATE_INTERVAL = 4500;
 
-// No photos. The left panel is navy (#0A2B3E to #003756) with a soft deep-blue
+// No photos. The left panel is navy (#00223D to #003056) with a soft deep-blue
 // rise. The active stage's Lucide icon (same set as the rest of the site) sits
 // centred in a fine line and draws itself stroke by stroke on every change (the
 // pen-sketch motion used on other pages), with the stage name set lightly below.
@@ -47,12 +47,12 @@ export default function BigDataPipeline() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[780px] mx-auto text-left sm:text-center self-start sm:self-auto"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">The Big <span className="text-[#2D8EC5]">Data Pipeline</span></h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">The Big <span className="text-[#5189C5]">Data Pipeline</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">How data moves from raw sources to trusted, analysis-ready information.</p>
             </motion.div>
 
             <div className="flex flex-col lg:flex-row max-w-screen mx-auto lg:h-[500px] pt-16 md:pt-16">
-                <div className="relative hidden lg:block w-full lg:h-full lg:w-[35%] shrink-0 overflow-hidden bg-[linear-gradient(to_top_right,#0A2B3E,#003756)]">
+                <div className="relative hidden lg:block w-full lg:h-full lg:w-[35%] shrink-0 overflow-hidden bg-[linear-gradient(to_top_right,#00223D,#003056)]">
                     <style>{DRAW_KEYFRAMES}</style>
                     <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(28,95,133,0.4),rgba(28,95,133,0)_65%)]" />
 
@@ -86,7 +86,7 @@ export default function BigDataPipeline() {
                             initial={{ scaleY: 0 }}
                             animate={{ scaleY: 1 }}
                             transition={{ duration: ROTATE_INTERVAL / 1000, ease: "linear" }}
-                            className="w-full h-full origin-top bg-[#2D8EC5]"
+                            className="w-full h-full origin-top bg-[#5189C5]"
                         />
                     </div>
                 </div>
@@ -108,7 +108,7 @@ export default function BigDataPipeline() {
                                     {isActive && (
                                         <motion.div
                                             layoutId="pipeline-active-highlight"
-                                            className="absolute inset-0 bg-[#E8EBEF] border-l-[12px] border-l-[#1C5F85]"
+                                            className="absolute inset-0 bg-[#E8EBEF] border-l-[12px] border-l-[#005192]"
                                             transition={{ duration: 0.55, ease: [0.4, 0, 0.2, 1] }}
                                         />
                                     )}

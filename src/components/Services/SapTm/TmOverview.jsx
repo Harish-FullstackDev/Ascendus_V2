@@ -29,10 +29,10 @@ export default function TmOverview() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="w-full lg:flex-1 lg:min-w-0 flex flex-col gap-2"
                 >
-                    <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">
+                    <p className="text-[#5189C5] text-base sm:text-lg font-normal">
                         Enhance and streamline project operations.
                     </p>
-                    <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-medium leading-normal">Why <span className="text-[#2D8EC5]">SAP T&amp;M?</span></h2>
+                    <h2 className="text-2xl sm:text-[28px] text-[#2E3033] font-medium leading-normal">Why <span className="text-[#5189C5]">SAP T&amp;M?</span></h2>
 
                     <div className="flex flex-col gap-4 pt-2 text-base sm:text-lg text-[#55595E] font-normal leading-relaxed">
                         <p>

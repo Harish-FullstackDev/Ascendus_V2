@@ -20,7 +20,7 @@ export default function WhyChoosePowerBi() {
                             transition={{ duration: 0.6 }}
                             className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
-                            Why Choose <span className="text-[#2D8EC5]">Power BI?</span>
+                            Why Choose <span className="text-[#5189C5]">Power BI?</span>
                         </motion.h2>
 
                         <motion.p
@@ -51,7 +51,7 @@ export default function WhyChoosePowerBi() {
 
                     {/* Middle Line — height follows the row instead of a fixed h-60 */}
                     <div className="hidden lg:flex justify-center self-stretch px-10">
-                        <div className="w-0.5 h-full min-h-[160px] bg-[#2D8EC5]" />
+                        <div className="w-0.5 h-full min-h-[160px] bg-[#5189C5]" />
                     </div>
 
                     {/* Right */}

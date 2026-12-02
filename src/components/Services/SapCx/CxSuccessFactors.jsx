@@ -64,7 +64,7 @@ export default function CxSuccessFactors() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[767px] mx-auto text-left sm:text-center"
             >
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Our Key <span className="text-[#2D8EC5]">Success Factors</span> with SAP CX</h2>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">Our Key <span className="text-[#5189C5]">Success Factors</span> with SAP CX</h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     What we bring to every SAP CX engagement to strengthen customer relationships.
                 </p>
@@ -81,12 +81,12 @@ export default function CxSuccessFactors() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: 0.4, delay: (index % 4) * 0.08 }}
-                        className={`group bg-white border flex flex-col gap-4 p-6 sm:p-8 transition-colors duration-300 hover:border-[#2d8ec5] rounded-ui-md ${isLit ? "border-[#2d8ec5]" : "border-[#E2E5EA]"}`}
+                        className={`group bg-white border flex flex-col gap-4 p-6 sm:p-8 transition-colors duration-300 hover:border-[#5189C5] rounded-ui-md ${isLit ? "border-[#5189C5]" : "border-[#E2E5EA]"}`}
                     >
-                        <item.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 text-[#1C5F85]" />
+                        <item.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 text-[#005192]" />
                         <h3 className="font-switzer text-[#2E3033] text-lg sm:text-xl font-medium">{item.title}</h3>
                         <p className="text-[#55595E] text-base font-normal leading-relaxed">{item.desc}</p>
-                        <div className={`mt-auto h-[2px] bg-[#2d8ec5] transition-all duration-300 group-hover:w-full ${isLit ? "w-full" : "w-10"}`} />
+                        <div className={`mt-auto h-[2px] bg-[#5189C5] transition-all duration-300 group-hover:w-full ${isLit ? "w-full" : "w-10"}`} />
                     </motion.div>
                     );
                 })}

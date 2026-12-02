@@ -133,7 +133,7 @@ export function TenantConsole() {
                                     <div className="p-5">
                                         <p className="text-sm text-[#55595E]">Sign-in</p>
                                         <p className="mt-1 font-medium text-[#2E3033]">{t.signIn.label}</p>
-                                        <p className="mt-0.5 text-sm text-[#1C7A4A]">{t.signIn.note}</p>
+                                        <p className="mt-0.5 text-sm text-[#00794C]">{t.signIn.note}</p>
                                     </div>
                                     <div className="p-5">
                                         <p className="text-sm text-[#55595E]">Subscription</p>
@@ -227,21 +227,21 @@ export function Releases() {
                                     turns green; the stub out fills once Staging passes. */}
                                 <span className="absolute inset-x-0 top-5 h-[2px] bg-[#D5DBE1]">
                                     <span className="absolute inset-y-0 left-0 w-1/4 overflow-hidden">
-                                        <span className={`absolute inset-y-0 left-0 bg-[#1C7A4A] transition-[width] duration-300 ease-out ${gatesPassed >= 1 ? "w-full" : "w-0"}`} />
+                                        <span className={`absolute inset-y-0 left-0 bg-[#00794C] transition-[width] duration-300 ease-out ${gatesPassed >= 1 ? "w-full" : "w-0"}`} />
                                     </span>
                                     <span className="absolute inset-y-0 right-0 w-1/4 overflow-hidden">
-                                        <span className={`absolute inset-y-0 left-0 bg-[#1C7A4A] transition-[width] duration-300 ease-out ${gatesPassed >= 2 ? "w-full" : "w-0"}`} />
+                                        <span className={`absolute inset-y-0 left-0 bg-[#00794C] transition-[width] duration-300 ease-out ${gatesPassed >= 2 ? "w-full" : "w-0"}`} />
                                     </span>
                                 </span>
                                 <span className="absolute left-1/4 right-1/4 top-5 h-[2px]">
                                     <span
-                                        className={`absolute inset-y-0 left-0 bg-[#1C7A4A] ${gatesPassed >= 1 ? "w-full" : "w-0"}`}
+                                        className={`absolute inset-y-0 left-0 bg-[#00794C] ${gatesPassed >= 1 ? "w-full" : "w-0"}`}
                                         style={gatesPassed === 1 ? { transition: `width ${RELEASE_STEP_MS}ms linear` } : undefined}
                                     />
                                     <span className="absolute left-1/2 top-1/2 grid size-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#D5DBE1] bg-white">
                                         <ChevronRight
                                             strokeWidth={2}
-                                            className={`size-3 transition-colors duration-300 ${gatesPassed >= 1 ? "text-[#1C7A4A]" : "text-[#8A9099]"}`}
+                                            className={`size-3 transition-colors duration-300 ${gatesPassed >= 1 ? "text-[#00794C]" : "text-[#8A9099]"}`}
                                             style={gatesPassed === 1 ? { transitionDelay: `${RELEASE_STEP_MS / 2}ms` } : undefined}
                                         />
                                     </span>
@@ -250,7 +250,7 @@ export function Releases() {
                                     const done = gatesPassed > i;
                                     return (
                                         <div key={gate.name} className="relative flex flex-col items-center gap-3 text-center">
-                                            <span className={`grid size-10 place-items-center rounded-full border-2 transition-[background-color,border-color,transform] duration-500 ${done ? "scale-100 border-[#1C7A4A] bg-[#1C7A4A] text-white" : "scale-95 border-[#C9CFD6] bg-white text-transparent"}`}>
+                                            <span className={`grid size-10 place-items-center rounded-full border-2 transition-[background-color,border-color,transform] duration-500 ${done ? "scale-100 border-[#00794C] bg-[#00794C] text-white" : "scale-95 border-[#C9CFD6] bg-white text-transparent"}`}>
                                                 <Check strokeWidth={2.5} className="size-5" />
                                             </span>
                                             <div className="flex flex-col gap-0.5">

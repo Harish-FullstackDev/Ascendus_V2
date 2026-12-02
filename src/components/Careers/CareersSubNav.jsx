@@ -21,7 +21,7 @@ export default function CareersSubNav() {
 
     return (
         <div className="w-full border-b border-[#afc9e6] bg-[#f8f8f8] px-6 pb-6 pt-8 sm:px-[64px]">
-            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 whitespace-nowrap sm:gap-x-8 text-base capitalize leading-[1.5] text-[#0e2b4b]">
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 whitespace-nowrap sm:gap-x-8 text-base capitalize leading-[1.5] text-[#003056]">
                 {TABS.map((tab) => {
                     const isCurrent = tab.href === current;
                     const className = `underline-offset-4 transition-colors hover:text-[#0061af] ${isCurrent ? "underline" : ""}`;

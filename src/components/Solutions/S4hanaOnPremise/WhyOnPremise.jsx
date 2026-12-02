@@ -31,7 +31,7 @@ export default function WhyOnPremise() {
                             transition={{ duration: 0.6 }}
                             className="text-2xl sm:text-[28px] font-medium text-[#2E3033]"
                         >
-                            Why Choose <span className="text-[#2D8EC5]">S/4HANA On-Premises?</span>
+                            Why Choose <span className="text-[#5189C5]">S/4HANA On-Premises?</span>
                         </motion.h2>
 
                         <motion.p
@@ -47,7 +47,7 @@ export default function WhyOnPremise() {
 
                     {/* Middle rule stretches with the row instead of a fixed h-60 */}
                     <div className="hidden lg:flex justify-center self-stretch px-10">
-                        <div className="w-0.5 h-full min-h-[200px] bg-[#2D8EC5]" />
+                        <div className="w-0.5 h-full min-h-[200px] bg-[#5189C5]" />
                     </div>
 
                     {/* Right */}

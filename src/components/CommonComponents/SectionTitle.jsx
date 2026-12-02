@@ -24,7 +24,7 @@ export default function SectionTitle({ title, highlight, subtitle, dark = false,
                 ) : (
                     <>
                         {title.slice(0, at)}
-                        <span className={dark ? "text-[#00ACEC]" : "text-[#2D8EC5]"}>{highlight}</span>
+                        <span className={dark ? "text-[#00ACEC]" : "text-[#5189C5]"}>{highlight}</span>
                         {title.slice(at + highlight.length)}
                     </>
                 )}

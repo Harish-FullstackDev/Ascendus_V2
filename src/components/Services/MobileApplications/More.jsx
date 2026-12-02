@@ -61,14 +61,14 @@ export function OfflineSync() {
                             <div>
                                 <div className="mb-[18px] flex items-center justify-between gap-2.5 md:flex-col md:items-start md:gap-1.5 lg:flex-row lg:items-center">
                                     <h3 className="text-[15px] font-medium text-[#2E3033]">Technician&apos;s phone</h3>
-                                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium text-[#8A5300]">
+                                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium text-[#1A3454]">
                                         <SignalOff />
                                         No signal
                                     </span>
                                 </div>
                                 <ul className="mb-[18px] flex flex-col gap-2.5">
                                     {SAVED.map((s) => (
-                                        <li key={s} className="rounded-[6px] border border-[#F1D9A8] bg-[#FDF6E9] px-3.5 py-3 text-sm font-medium leading-snug text-[#6B4A1A]">
+                                        <li key={s} className="rounded-[6px] border border-[#C9D0D8] bg-[#F1F3F5] px-3.5 py-3 text-sm font-medium leading-snug text-[#1A3454]">
                                             {s}
                                         </li>
                                     ))}
@@ -79,10 +79,10 @@ export function OfflineSync() {
 
                         {/* Waits for signal: a broken amber link */}
                         <div className="flex flex-col items-center justify-center py-4 md:px-1.5 md:py-0">
-                            <span className="mb-2 text-center text-[11px] font-medium text-[#8A5300] md:mb-2.5 lg:whitespace-nowrap lg:text-xs">Waits for signal</span>
+                            <span className="mb-2 text-center text-[11px] font-medium text-[#1A3454] md:mb-2.5 lg:whitespace-nowrap lg:text-xs">Waits for signal</span>
                             <div aria-hidden className="flex h-11 flex-col items-center justify-center gap-2.5 md:h-auto md:w-full md:flex-row md:gap-3.5">
-                                <span className="h-4 w-0 border-l-[1.5px] border-dashed border-[#B26A00] md:h-0 md:w-auto md:flex-1 md:border-l-0 md:border-t-[1.5px]" />
-                                <span className="h-4 w-0 border-l-[1.5px] border-dashed border-[#B26A00] md:h-0 md:w-auto md:flex-1 md:border-l-0 md:border-t-[1.5px]" />
+                                <span className="h-4 w-0 border-l-[1.5px] border-dashed border-[#2A4361] md:h-0 md:w-auto md:flex-1 md:border-l-0 md:border-t-[1.5px]" />
+                                <span className="h-4 w-0 border-l-[1.5px] border-dashed border-[#2A4361] md:h-0 md:w-auto md:flex-1 md:border-l-0 md:border-t-[1.5px]" />
                             </div>
                         </div>
 
@@ -93,7 +93,7 @@ export function OfflineSync() {
 
                         {/* Delivered: fans out to each system */}
                         <div className="relative hidden h-[274px] items-center justify-center md:flex">
-                            <span className="absolute left-1/2 top-2.5 z-10 w-[104px] -translate-x-1/2 bg-white px-1 py-0.5 text-center text-[11px] font-medium leading-snug text-[#1C7A4A] lg:w-[140px] lg:text-xs">
+                            <span className="absolute left-1/2 top-2.5 z-10 w-[104px] -translate-x-1/2 bg-white px-1 py-0.5 text-center text-[11px] font-medium leading-snug text-[#00794C] lg:w-[140px] lg:text-xs">
                                 Delivered when signal returns
                             </span>
                             <svg viewBox="0 0 180 274" preserveAspectRatio="none" aria-hidden className="block size-full overflow-visible">
@@ -106,7 +106,7 @@ export function OfflineSync() {
                             </svg>
                         </div>
                         <div aria-hidden className="flex flex-col items-center gap-2 py-3.5 md:hidden">
-                            <span className="text-xs font-medium text-[#1C7A4A]">Delivered when signal returns</span>
+                            <span className="text-xs font-medium text-[#00794C]">Delivered when signal returns</span>
                             <svg viewBox="0 0 16 28" fill="none" stroke="#0061AF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-4">
                                 <path d="M8 2v22" />
                                 <path d="M3.5 19.5L8 24.5l4.5-5" />
@@ -217,7 +217,7 @@ export function FieldUx() {
                                                 {i === 0 && <Badge n={2} className="-start-3 top-3" />}
                                             </div>
                                         ))}
-                                        <div className="relative mt-1 flex min-h-12 items-center gap-2 rounded-[8px] border-2 border-dashed border-[#2D8EC5] px-3 text-[13px] text-[#0061AF]">
+                                        <div className="relative mt-1 flex min-h-12 items-center gap-2 rounded-[8px] border-2 border-dashed border-[#5189C5] px-3 text-[13px] text-[#0061AF]">
                                             <Camera className="size-4" /> {c.photo}
                                             <Badge n={3} className="-end-3 top-3" />
                                         </div>
@@ -291,7 +291,7 @@ export function TestRelease() {
                                             <td className="px-4 py-3 font-medium text-[#2E3033]">{d}</td>
                                             {RESULTS[r].map((v, c) => (
                                                 <td key={c} className="px-2 py-3 text-center">
-                                                    {v === 1 && <Check aria-label="Passed" className="mx-auto size-4 text-[#1C7A4A]" strokeWidth={2.5} />}
+                                                    {v === 1 && <Check aria-label="Passed" className="mx-auto size-4 text-[#00794C]" strokeWidth={2.5} />}
                                                     {v === 0 && <Tag tone="amber">Fixed</Tag>}
                                                     {v === 2 && <Minus aria-label="Not applicable" className="mx-auto size-4 text-[#A4A9B0]" />}
                                                 </td>
@@ -308,7 +308,7 @@ export function TestRelease() {
                         {RELEASE.map((s, i) => (
                             <li key={s.name} className="relative flex gap-4 pb-8 last:pb-0">
                                 {i < RELEASE.length - 1 && <span aria-hidden className="absolute left-[13px] top-8 h-[calc(100%-24px)] w-px bg-[#C9CFD6]" />}
-                                <span className="relative z-10 grid size-7 shrink-0 place-items-center rounded-[6px] border-2 border-[#2D8EC5] bg-white text-xs tabular-nums text-[#0061AF]">{i + 1}</span>
+                                <span className="relative z-10 grid size-7 shrink-0 place-items-center rounded-[6px] border-2 border-[#5189C5] bg-white text-xs tabular-nums text-[#0061AF]">{i + 1}</span>
                                 <div className="flex flex-col gap-1">
                                     <h3 className="text-lg font-medium text-[#2E3033]">{s.name}</h3>
                                     <p className="text-base font-light leading-[1.5] text-[#55595E]">{s.text}</p>
@@ -353,7 +353,7 @@ export function Capabilities() {
                                 <li key={c.name} className="border-b border-[#C9CFD6]">
                                     <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)} className="group flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left">
                                         <span className={`text-lg font-medium transition-colors sm:text-xl ${isOpen ? "text-[#0061AF]" : "text-[#2E3033] group-hover:text-[#0061AF]"}`}>{c.name}</span>
-                                        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-[6px] border border-[#2D8EC5] text-[#2D8EC5] transition-colors group-hover:bg-[#2D8EC5] group-hover:text-white">
+                                        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-[6px] border border-[#5189C5] text-[#5189C5] transition-colors group-hover:bg-[#5189C5] group-hover:text-white">
                                             {isOpen ? <Minus className="size-4" /> : <Plus className="size-4" />}
                                         </span>
                                     </button>

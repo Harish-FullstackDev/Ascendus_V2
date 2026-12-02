@@ -22,7 +22,7 @@ export default function WhyBusinessCentral() {
                 className="flex flex-col gap-4 w-full sm:flex-1 min-w-0"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Why <span className="text-[#2D8EC5]">Dynamics 365 Business Central?</span>
+                    Why <span className="text-[#5189C5]">Dynamics 365 Business Central?</span>
                 </h2>
                 <p className="text-[#2E3033] text-base sm:text-xl font-normal">
                     Optimize and streamline business operations.

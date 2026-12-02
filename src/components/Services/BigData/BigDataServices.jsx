@@ -40,7 +40,7 @@ export default function BigDataServices() {
                 className="flex flex-col items-start sm:items-center gap-2 max-w-[960px] mx-auto text-left sm:text-center self-start sm:self-auto mb-10 sm:mb-16 px-8 sm:px-[64px]"
             >
                 <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">
-                    Unlocking the Power of Core <span className="text-[#2D8EC5]">Big Data</span> Services at Ascendus
+                    Unlocking the Power of Core <span className="text-[#5189C5]">Big Data</span> Services at Ascendus
                 </h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     Six service areas, each built on proven platforms, covering the full journey of your data.
@@ -69,7 +69,7 @@ export default function BigDataServices() {
                                 aria-hidden
                                 className={`absolute inset-0 transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0"}`}
                             >
-                                <div className="absolute inset-0 bg-[#0A3A52]" />
+                                <div className="absolute inset-0 bg-[#003056]" />
                             </div>
                             <div className="relative flex flex-col gap-8 sm:gap-12">
                                 <h3 className="text-2xl sm:text-[28px] font-medium">

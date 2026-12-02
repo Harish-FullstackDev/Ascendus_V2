@@ -36,8 +36,8 @@ export default function CrmApproach() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="flex flex-col gap-2 max-w-[767px]"
             >
-                <p className="text-[#2d8ec5] text-base sm:text-lg font-normal">Our Approach</p>
-                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Deliver <span className="text-[#2D8EC5]">SAP CRM</span></h2>
+                <p className="text-[#5189C5] text-base sm:text-lg font-normal">Our Approach</p>
+                <h2 className="text-[#2E3033] text-2xl sm:text-[28px] font-medium">How We Deliver <span className="text-[#5189C5]">SAP CRM</span></h2>
                 <p className="text-[#55595E] text-base sm:text-lg font-normal">
                     The stages that take customer processes from today&apos;s state to one connected platform.
                 </p>
@@ -55,9 +55,9 @@ export default function CrmApproach() {
                     >
                         {/* Step rail: the stage's Lucide icon on a line that links the stages */}
                         <div className="flex items-center gap-3">
-                            <step.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#1C5F85]" />
+                            <step.icon aria-hidden="true" strokeWidth={1.5} className="size-8 sm:size-10 shrink-0 text-[#005192]" />
                             <div className="h-px flex-1 bg-[#d3dae2] relative overflow-hidden">
-                                <div className="absolute inset-0 origin-left scale-x-0 bg-[#2d8ec5] transition-transform duration-700 ease-in-out group-hover:scale-x-100" />
+                                <div className="absolute inset-0 origin-left scale-x-0 bg-[#5189C5] transition-transform duration-700 ease-in-out group-hover:scale-x-100" />
                             </div>
                         </div>
                         <h3 className="font-switzer text-[#2E3033] text-xl sm:text-2xl font-medium mt-3">{step.title}</h3>
