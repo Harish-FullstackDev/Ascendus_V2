@@ -81,7 +81,9 @@ function connector(s) {
 }
 
 export function Connections() {
-    const [sel, setSel] = useState(0);
+    // Steps through the six systems on its own; pauses while pointer or focus
+    // is inside the drawing, and stays still for reduced-motion users.
+    const { active: sel, setActive: setSel, bind } = useAutoCycle(SYSTEMS.length, 3200);
     const current = SYSTEMS[sel];
 
     return (
@@ -106,7 +108,7 @@ export function Connections() {
                     </figure>
                 </div>
 
-                <div className="flex flex-col gap-6 lg:col-span-8">
+                <div {...bind} className="flex flex-col gap-6 lg:col-span-8">
                     {/* Desktop drawing */}
                     <svg viewBox={`0 0 ${G.w} ${G.h}`} className="hidden h-auto w-full font-switzer md:block" role="group" aria-label="Systems connected to the application">
                         {SYSTEMS.map((s, i) => (

@@ -6,6 +6,7 @@ import { Camera, Check, Minus, Plus } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import uxPhoto from "@/assets/Solutions/Procurement/strategic-sourcing.webp";
 import teamPhoto from "@/assets/Services/EInvoicing/benefits.webp";
+import useAutoCycle from "@/components/Services/Hub/useAutoCycle";
 
 // ---------------------------------------------------------------------------
 // 5. Built for weak signal: API integration with an offline queue, drawn as a
@@ -42,7 +43,7 @@ export function OfflineSync() {
                 viewport: { once: true, amount: 0.5 },
                 transition: { duration: 0.2, delay: 0.36 + i * 0.14 },
             };
-    const card = "rounded-ui-md border border-[#E2E6EC] bg-white transition-colors duration-200 hover:border-[#C9CFD6]";
+    const card = "rounded-ui-md border border-[#D3DAE2] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow,background-color] duration-200 hover:border-[#AFC9E6] hover:shadow-[0_6px_16px_rgba(0,97,175,0.08)]";
 
     return (
         <section className={`${section} bg-white`}>
@@ -52,7 +53,7 @@ export function OfflineSync() {
                     <Lead>Work is saved on the phone first, then delivered to each system once the signal returns.</Lead>
                 </div>
 
-                <div className="rounded-ui-lg border border-[#E2E6EC] bg-white px-4 pb-6 pt-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.025)] md:px-5 md:pb-7 md:pt-6 lg:px-8 lg:pb-[34px] lg:pt-7">
+                <div className="rounded-ui-lg border border-[#E2E6EC] bg-[#F3F6F9] px-4 pb-6 pt-5 md:px-5 md:pb-7 md:pt-6 lg:px-8 lg:pb-[34px] lg:pt-7">
                     <p className="mb-7 text-[13px] font-medium text-[#55595E]">Illustrative example: the technician&apos;s phone</p>
 
                     <div className="grid grid-cols-1 items-center md:grid-cols-[minmax(200px,1.1fr)_minmax(90px,0.6fr)_58px_minmax(120px,0.75fr)_minmax(210px,1.1fr)] lg:grid-cols-[minmax(250px,1.15fr)_minmax(130px,0.75fr)_76px_minmax(170px,0.95fr)_minmax(260px,1.15fr)]">
@@ -87,13 +88,13 @@ export function OfflineSync() {
                         </div>
 
                         {/* API layer */}
-                        <div className="flex items-center justify-center rounded-[8px] border border-[#0061AF] bg-white px-5 py-3.5 md:h-[274px] md:px-2 md:py-3">
+                        <div className="flex items-center justify-center rounded-[8px] border border-[#0061AF] bg-[#ECF2F9] px-5 py-3.5 md:h-[274px] md:px-2 md:py-3">
                             <span className="whitespace-nowrap text-[13px] font-medium tracking-[0.02em] text-[#0061AF] md:rotate-180 md:[writing-mode:vertical-rl]">API layer</span>
                         </div>
 
                         {/* Delivered: fans out to each system */}
                         <div className="relative hidden h-[274px] items-center justify-center md:flex">
-                            <span className="absolute left-1/2 top-2.5 z-10 w-[104px] -translate-x-1/2 bg-white px-1 py-0.5 text-center text-[11px] font-medium leading-snug text-[#00794C] lg:w-[140px] lg:text-xs">
+                            <span className="absolute left-1/2 top-2.5 z-10 w-[104px] -translate-x-1/2 bg-[#F3F6F9] px-1 py-0.5 text-center text-[11px] font-medium leading-snug text-[#00794C] lg:w-[140px] lg:text-xs">
                                 Delivered when signal returns
                             </span>
                             <svg viewBox="0 0 180 274" preserveAspectRatio="none" aria-hidden className="block size-full overflow-visible">
@@ -116,7 +117,7 @@ export function OfflineSync() {
                         {/* Systems */}
                         <ul className="flex flex-col justify-between gap-2.5 md:h-[274px] md:gap-3.5">
                             {TARGETS.map((t) => (
-                                <li key={t.name} className={`${card} flex flex-1 flex-col justify-center gap-1 px-4 py-3.5 md:px-3.5 md:py-3 lg:px-[18px] lg:py-3.5`}>
+                                <li key={t.name} className={`${card} flex flex-1 flex-col justify-center gap-1 border-l-[3px] border-l-[#0061AF] hover:border-l-[#0061AF] px-4 py-3.5 md:px-3.5 md:py-3 lg:px-[18px] lg:py-3.5`}>
                                     <h3 className="text-[15px] font-medium leading-snug text-[#2E3033]">{t.name}</h3>
                                     <p className="text-[13px] leading-snug text-[#55595E]">{t.gets}</p>
                                 </li>
@@ -163,10 +164,13 @@ function Badge({ n, className }) {
 }
 
 export function FieldUx() {
-    const [lang, setLang] = useState("en");
+    const LANGS = ["en", "ar"];
+    const { active: langStep, setActive: setLangStep, bind } = useAutoCycle(LANGS.length, 4000);
+    const lang = LANGS[langStep];
+    const setLang = (k) => setLangStep(LANGS.indexOf(k));
     const c = COPY[lang];
     return (
-        <section className={`${section} bg-[#F3F6F9]`}>
+        <section {...bind} className={`${section} bg-[#F3F6F9]`}>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
                 <div className="flex flex-col gap-8 lg:col-span-4">
                     <div className="flex flex-col gap-3">
@@ -194,7 +198,7 @@ export function FieldUx() {
                             ["en", "English"],
                             ["ar", "العربية"],
                         ].map(([k, label]) => (
-                            <button key={k} type="button" aria-pressed={lang === k} onClick={() => setLang(k)} className={`min-h-10 rounded-[6px] px-4 text-sm font-medium transition-colors ${lang === k ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}>
+                            <button key={k} type="button" aria-pressed={lang === k} onClick={() => setLang(k)} onMouseEnter={() => setLang(k)} onFocus={() => setLang(k)} className={`min-h-10 rounded-[6px] px-4 text-sm font-medium transition-colors ${lang === k ? "bg-[#00223D] text-white" : "cursor-pointer text-[#55595E] hover:bg-[#F1F3F5] hover:text-[#00223D]"}`}>
                                 {label}
                             </button>
                         ))}

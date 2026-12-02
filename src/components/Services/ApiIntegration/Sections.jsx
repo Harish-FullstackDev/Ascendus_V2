@@ -1,8 +1,9 @@
 "use client";
 
 import { useId, useState } from "react";
+import useAutoCycle from "@/components/Services/Hub/useAutoCycle";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, X } from "lucide-react";
+import { ArrowRight, Check, ReceiptText, ShoppingCart, Users, Warehouse, X } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import dataCentrePhoto from "@/assets/Services/MicrosoftMigration/why-migrate-band.webp";
 
@@ -11,7 +12,7 @@ import dataCentrePhoto from "@/assets/Services/MicrosoftMigration/why-migrate-ba
 // the e-invoicing platform.
 
 // ---------------------------------------------------------------------------
-// Business challenges: today's links around SAP ECC. Four systems sit in
+// Business challenges: today's links around SAP S/4HANA. Four systems sit in
 // the corners, each tied to the core by a fragile, dashed link with the
 // problem it causes; the warehouse link breaks at 2 a.m. The links fade in one
 // after another, the break last. Hovering a system or a problem on the right
@@ -19,10 +20,10 @@ import dataCentrePhoto from "@/assets/Services/MicrosoftMigration/why-migrate-ba
 // ---------------------------------------------------------------------------
 
 const SYSTEMS = [
-    { name: "Web shop", via: "Nightly CSV file", x: 0, y: 16, problem: 0, tag: { x: 268, y: 92, w: 142 }, d: "M190 52 H318 V162", head: "318,170 313,160 323,160" },
-    { name: "Warehouse system", via: "Custom script", x: 570, y: 16, problem: 2, tag: { x: 492, y: 92, w: 136 }, d: "M442 170 V52 H562", head: "570,52 560,47 560,57", breaks: true },
-    { name: "CRM", via: "Export, then re-keyed", x: 0, y: 312, problem: 1, tag: { x: 268, y: 296, w: 124 }, d: "M190 348 H318 V238", head: "318,230 313,240 323,240" },
-    { name: "E-invoicing platform", via: "API, no alerts", x: 570, y: 312, problem: 3, tag: { x: 492, y: 296, w: 164 }, d: "M442 230 V348 H562", head: "570,348 560,343 560,353" },
+    { name: "Web shop", icon: ShoppingCart, via: "Nightly CSV file", x: -16, y: 16, problem: 0, tag: { x: 268, y: 92, w: 142 }, d: "M190 52 H318 V162", head: "318,170 313,160 323,160" },
+    { name: "Warehouse system", icon: Warehouse, via: "Custom script", x: 570, y: 16, problem: 2, tag: { x: 492, y: 92, w: 136 }, d: "M442 170 V52 H562", head: "570,52 560,47 560,57", breaks: true },
+    { name: "CRM", icon: Users, via: "Export, then re-keyed", x: -16, y: 312, problem: 1, tag: { x: 268, y: 296, w: 124 }, d: "M190 348 H318 V238", head: "318,230 313,240 323,240" },
+    { name: "E-invoicing platform", icon: ReceiptText, via: "API, no alerts", x: 570, y: 312, problem: 3, tag: { x: 492, y: 296, w: 164 }, d: "M442 230 V348 H562", head: "570,348 560,343 560,353" },
 ];
 const PROBLEMS = [
     ["Manual data transfer", "Files are exported, moved and imported by hand or by fragile schedules."],
@@ -30,9 +31,10 @@ const PROBLEMS = [
     ["Fragile connections", "Scripts written years ago break when either side changes."],
     ["Limited error visibility", "When something fails, nobody is told until a customer calls."],
 ];
-const CARD = { w: 190, h: 72 };
+// Left cards start at x -16 so their right edge still meets the links at 190.
+const CARD = { w: 206, h: 72 };
 
-// SAP logo mark, from the supplied SAP ECC artwork (22 x 10.88 units).
+// SAP logo mark (22 x 10.88 units), paired with the "S/4HANA" wordmark.
 function SapMark({ gradientId, ...props }) {
     return (
         <g {...props}>
@@ -49,8 +51,14 @@ function SapMark({ gradientId, ...props }) {
 }
 
 export function Challenges() {
-    const [hover, setHover] = useState(-1);
+    const STEP = 3200;
+    const { active: hover, setActive: setHover, playing, bind } = useAutoCycle(PROBLEMS.length, STEP);
     const reduce = useReducedMotion();
+    // Dashes on the active link flow toward the arrow head.
+    const flow = (on) =>
+        on && !reduce
+            ? { animate: { strokeDashoffset: [0, -18] }, transition: { duration: 0.9, ease: "linear", repeat: Infinity } }
+            : { animate: { strokeDashoffset: 0 }, transition: { duration: 0 } };
     const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
     const fade = (delay) =>
         reduce
@@ -70,18 +78,18 @@ export function Challenges() {
                     <Lead>Modern business platforms depend on secure and well-governed interfaces.</Lead>
                 </div>
 
-                <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+                <div {...bind} className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
                     <figure className={`flex flex-col gap-5 rounded-ui-lg border border-[#E2E6EC] bg-white p-4 sm:p-6 lg:col-span-8 ${shadow}`}>
                         <figcaption className="text-sm text-[#55595E]">Illustrative example: one night of web shop orders</figcaption>
 
                         {/* Tablet and desktop: hub and spokes */}
-                        <svg viewBox="0 0 760 400" className="mx-auto hidden h-auto w-full max-w-[860px] font-switzer sm:block" role="img" aria-label="Web shop, warehouse system, CRM and e-invoicing platform linked to SAP ECC by files, scripts and manual exports. The warehouse link fails at 2 a.m.">
+                        <svg viewBox="-18 0 796 400" className="mx-auto hidden h-auto w-full max-w-[860px] font-switzer sm:block" role="img" aria-label="Web shop, warehouse system, CRM and e-invoicing platform linked to SAP S/4HANA by files, scripts and manual exports. The warehouse link fails at 2 a.m.">
                             {SYSTEMS.map((s, i) => {
                                 const on = hover === s.problem;
                                 return (
                                     <motion.g key={s.name} {...fade(i * 0.14)}>
-                                        <path d={s.d} fill="none" stroke={on ? "#1A3454" : "#2A4361"} strokeWidth={on ? 2 : 1.5} strokeDasharray="5 4" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "stroke 160ms, stroke-width 160ms" }} />
-                                        <polygon points={s.head} fill={on ? "#1A3454" : "#2A4361"} style={{ transition: "fill 160ms" }} />
+                                        <motion.path d={s.d} fill="none" stroke={on ? "#0061AF" : "#2A4361"} strokeWidth={on ? 2 : 1.5} strokeDasharray="5 4" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "stroke 160ms, stroke-width 160ms" }} {...flow(on)} />
+                                        <polygon points={s.head} fill={on ? "#0061AF" : "#2A4361"} style={{ transition: "fill 160ms" }} />
                                     </motion.g>
                                 );
                             })}
@@ -89,8 +97,13 @@ export function Challenges() {
                             {/* The warehouse link breaks */}
                             <motion.g {...fade(0.62)}>
                                 <rect x="432" y="117" width="20" height="22" fill="#fff" />
-                                <path d="M436 122 L448 134 M448 122 L436 134" stroke="#1A3454" strokeWidth="1.75" strokeLinecap="round" />
-                                <text x="458" y="132" fontSize="12" fontWeight="600" fill="#1A3454">Fails at 2 a.m.</text>
+                                <motion.g
+                                    animate={hover === 2 && !reduce ? { opacity: [1, 0.3, 1] } : { opacity: 1 }}
+                                    transition={hover === 2 && !reduce ? { duration: 1.1, ease: "easeInOut", repeat: Infinity } : { duration: 0.2 }}
+                                >
+                                    <path d="M436 122 L448 134 M448 122 L436 134" stroke="#1A3454" strokeWidth="1.75" strokeLinecap="round" />
+                                    <text x="458" y="132" fontSize="12" fontWeight="600" fill="#1A3454">Fails at 2 a.m.</text>
+                                </motion.g>
                             </motion.g>
 
                             {/* Problem tags on each link */}
@@ -104,19 +117,21 @@ export function Challenges() {
                                 );
                             })}
 
-                            {/* SAP ECC core */}
+                            {/* SAP S/4HANA core */}
                             <rect x="298" y="170" width="164" height="60" rx="8" fill="#fff" stroke="#0061AF" strokeWidth="1.5" />
-                            <SapMark gradientId={`${uid}-sap`} transform="translate(343 191.3) scale(1.6)" />
-                            <text x="385" y="205.5" fontSize="15" fontWeight="700" fill="#0061AF">ECC</text>
+                            <SapMark gradientId={`${uid}-sap`} transform="translate(326 191.3) scale(1.6)" />
+                            <text x="368" y="205.5" fontSize="15" fontWeight="700" fill="#0061AF">S/4HANA</text>
 
                             {/* Systems */}
                             {SYSTEMS.map((s) => {
                                 const on = hover === s.problem;
                                 return (
-                                    <g key={`card-${s.name}`} onMouseEnter={() => setHover(s.problem)} onMouseLeave={() => setHover(-1)}>
-                                        <rect x={s.x} y={s.y} width={CARD.w} height={CARD.h} rx="8" fill={on ? "#F1F3F5" : "#fff"} stroke={on ? "#2A4361" : "#E2E6EC"} style={{ transition: "fill 180ms, stroke 180ms" }} />
-                                        <text x={s.x + 18} y={s.y + 32} fontSize="15" fontWeight="500" fill="#2E3033">{s.name}</text>
-                                        <text x={s.x + 18} y={s.y + 52} fontSize="12" fill="#55595E">{s.via}</text>
+                                    <g key={`card-${s.name}`} onMouseEnter={() => setHover(s.problem)} className="cursor-pointer">
+                                        <rect x={s.x} y={s.y} width={CARD.w} height={CARD.h} rx="8" fill={on ? "#F1F3F5" : "#fff"} stroke={on ? "#0061AF" : "#E2E6EC"} strokeWidth={on ? 1.5 : 1} style={{ transition: "fill 180ms, stroke 180ms" }} />
+                                        <rect x={s.x + 14} y={s.y + 20} width="32" height="32" rx="6" fill={on ? "#0061AF" : "#C9D0D8"} style={{ transition: "fill 180ms" }} />
+                                        <s.icon x={s.x + 21} y={s.y + 27} size={18} strokeWidth={1.75} color={on ? "#fff" : "#1A3454"} aria-hidden style={{ transition: "color 180ms" }} />
+                                        <text x={s.x + 58} y={s.y + 32} fontSize="15" fontWeight="500" fill="#2E3033">{s.name}</text>
+                                        <text x={s.x + 58} y={s.y + 52} fontSize="12" fill="#55595E">{s.via}</text>
                                     </g>
                                 );
                             })}
@@ -128,14 +143,19 @@ export function Challenges() {
                                 <svg viewBox="0 0 22.01 10.88" aria-hidden className="h-4 w-auto">
                                     <SapMark gradientId={`${uid}-sap-m`} />
                                 </svg>
-                                <span className="text-sm font-bold text-[#0061AF]">ECC</span>
-                                <span className="sr-only">SAP ECC</span>
+                                <span aria-hidden className="text-sm font-bold text-[#0061AF]">S/4HANA</span>
+                                <span className="sr-only">SAP S/4HANA</span>
                             </div>
                             <ul className="flex flex-col gap-3">
                                 {SYSTEMS.map((s) => (
-                                    <li key={s.name} className="flex flex-col gap-2.5 rounded-[8px] border border-[#E2E6EC] px-4 py-3.5">
+                                    <li key={s.name} onClick={() => setHover(s.problem)} className={`flex flex-col gap-2.5 rounded-[8px] border px-4 py-3.5 transition-colors duration-200 ${hover === s.problem ? "border-[#0061AF] bg-[#F1F3F5]" : "border-[#E2E6EC] bg-white"}`}>
                                         <div className="flex items-baseline justify-between gap-3">
-                                            <span className="text-[15px] font-medium text-[#2E3033]">{s.name}</span>
+                                            <span className="flex items-center gap-2.5 text-[15px] font-medium text-[#2E3033]">
+                                                <span className={`flex size-7 shrink-0 items-center justify-center rounded-[6px] transition-colors duration-200 ${hover === s.problem ? "bg-[#0061AF] text-white" : "bg-[#C9D0D8] text-[#1A3454]"}`}>
+                                                    <s.icon aria-hidden strokeWidth={1.75} className="size-4" />
+                                                </span>
+                                                {s.name}
+                                            </span>
                                             <span className="text-right text-xs text-[#55595E]">{s.via}</span>
                                         </div>
                                         <div className="flex flex-wrap items-center gap-2">
@@ -154,12 +174,32 @@ export function Challenges() {
                     </figure>
 
                     <ul className="flex flex-col border-t border-[#E2E7EC] lg:col-span-4">
-                        {PROBLEMS.map(([t, d], i) => (
-                            <li key={t} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(-1)} className="flex flex-col gap-1 border-b border-[#E2E7EC] py-4">
-                                <h3 className={`text-lg font-medium transition-colors ${hover === i ? "text-[#1A3454]" : "text-[#2E3033]"}`}>{t}</h3>
-                                <p className="text-base font-light leading-[1.5] text-[#55595E]">{d}</p>
-                            </li>
-                        ))}
+                        {PROBLEMS.map(([t, d], i) => {
+                            const on = hover === i;
+                            return (
+                                <li
+                                    key={t}
+                                    tabIndex={0}
+                                    onMouseEnter={() => setHover(i)}
+                                    onFocus={() => setHover(i)}
+                                    className={`relative flex cursor-pointer flex-col gap-1 border-b border-[#E2E7EC] px-4 py-4 outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0061AF] ${on ? "bg-[#F1F3F5]" : "hover:bg-[#F1F3F5]"}`}
+                                >
+                                    <span aria-hidden className={`absolute inset-y-0 left-0 w-[3px] transition-colors duration-200 ${on ? "bg-[#0061AF]" : "bg-transparent"}`} />
+                                    <h3 className={`text-lg font-medium transition-colors ${on ? "text-[#0061AF]" : "text-[#2E3033]"}`}>{t}</h3>
+                                    <p className="text-base font-light leading-[1.5] text-[#55595E]">{d}</p>
+                                    {on && playing && (
+                                        <motion.span
+                                            key={`${i}-${playing}`}
+                                            aria-hidden
+                                            className="absolute bottom-[-1px] left-0 h-[2px] w-full origin-left bg-[#0061AF]"
+                                            initial={{ scaleX: 0 }}
+                                            animate={{ scaleX: 1 }}
+                                            transition={{ duration: STEP / 1000, ease: "linear" }}
+                                        />
+                                    )}
+                                </li>
+                            );
+                        })}
                     </ul>
                 </div>
             </div>
@@ -181,7 +221,6 @@ const MAP = [
     { from: "items[].qty", to: "Order quantity", rule: "Copied, unit EA", why: "Units are set explicitly so cartons are never read as pieces." },
     { from: "total_incl_vat", to: "Net value and tax", rule: "Split, 15% VAT", why: "SAP and the e-invoicing platform need net and tax separately." },
 ];
-const CAPS = ["API design", "System integration", "Mapping", "Authentication", "Error handling", "Testing", "Monitoring"];
 
 export function Mapping() {
     const [sel, setSel] = useState(1);
@@ -225,13 +264,6 @@ export function Mapping() {
                         </AnimatePresence>
                         <p className="mt-auto border-t border-[#E2E7EC] pt-4 text-sm text-[#55595E]">Every field, owner and rule is agreed with the business before anything is built.</p>
                     </div>
-                </div>
-
-                <div className="flex flex-col gap-3">
-                    <p className="text-sm text-[#55595E]">What we cover</p>
-                    <ul className="flex flex-wrap gap-2">
-                        {CAPS.map((c) => <li key={c} className="rounded-ui-sm border border-[#C9CFD6] bg-white px-4 py-2 text-base font-medium text-[#2E3033]">{c}</li>)}
-                    </ul>
                 </div>
             </div>
         </section>
@@ -300,7 +332,9 @@ const SCENARIOS = [
 const OUTCOMES = ["Data entered once, in one place", "No duplicate customers or orders", "Failures seen in minutes, not days", "Changes to one system without breaking the others"];
 
 export function Resilience() {
-    const [sel, setSel] = useState(1);
+    // Long enough for every event of a situation to play before moving on.
+    const STEP = 5500;
+    const { active: sel, setActive: setSel, playing, bind } = useAutoCycle(SCENARIOS.length, STEP);
     const s = SCENARIOS[sel];
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
@@ -318,10 +352,15 @@ export function Resilience() {
                 </div>
                 <div className="flex flex-col gap-3 lg:col-span-7">
                     <ExampleLabel>Example: one order message, three situations</ExampleLabel>
-                    <div className={`overflow-hidden rounded-ui-lg border border-[#D3DAE2] bg-white ${shadow}`}>
+                    <div {...bind} className={`overflow-hidden rounded-ui-lg border border-[#D3DAE2] bg-white ${shadow}`}>
                         <div role="tablist" aria-label="Situation" className="flex gap-1 overflow-x-auto border-b border-[#E2E7EC] bg-[#F8FAFC] p-2">
                             {SCENARIOS.map((x, i) => (
-                                <button key={x.name} type="button" role="tab" aria-selected={i === sel} onClick={() => setSel(i)} className={`min-h-10 whitespace-nowrap rounded-[6px] px-4 text-sm font-medium transition-colors ${i === sel ? "bg-[#00223D] text-white" : "text-[#2E3033] hover:bg-[#EEF1F4]"}`}>{x.name}</button>
+                                <button key={x.name} type="button" role="tab" aria-selected={i === sel} onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} className={`relative min-h-10 cursor-pointer overflow-hidden whitespace-nowrap rounded-[6px] px-4 text-sm font-medium transition-colors ${i === sel ? "bg-[#00223D] text-white" : "text-[#2E3033] hover:bg-[#E4E7EB]"}`}>
+                                    {x.name}
+                                    {i === sel && playing && (
+                                        <motion.span key={`${i}-${playing}`} aria-hidden className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[#8BB0DA]" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: STEP / 1000, ease: "linear" }} />
+                                    )}
+                                </button>
                             ))}
                         </div>
                         <ol key={sel} className="flex min-h-[280px] flex-col gap-0 p-5">

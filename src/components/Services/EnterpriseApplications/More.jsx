@@ -46,7 +46,7 @@ export function Architecture() {
                                     className={`flex flex-col gap-3 rounded-[8px] border p-4 text-left transition-colors sm:flex-row sm:items-center sm:justify-between ${i === sel ? "border-[#004174] bg-[#004174] text-white" : "border-[#D3DAE2] bg-white text-[#2E3033] hover:border-[#5189C5]"}`}
                                 >
                                     <span className="text-base font-medium sm:w-[180px] sm:shrink-0">{l.name}</span>
-                                    <span className="flex flex-wrap gap-2">
+                                    <span className="flex flex-wrap gap-2 sm:justify-end">
                                         {l.items.map((it) => (
                                             <span key={it} className={`rounded-[4px] px-2.5 py-1 text-xs sm:text-sm ${i === sel ? "bg-white/12 text-white" : "bg-[#F3F6F9] text-[#2E3033]"}`}>{it}</span>
                                         ))}

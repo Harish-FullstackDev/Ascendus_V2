@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Armchair, Banknote, Building2, Check, CircleUserRound, CreditCard, Eye, EyeOff, FileSignature, FileStack, FileText, GraduationCap, Hourglass, IdCard, KeyRound, Landmark, Laptop, LockKeyhole, MonitorSmartphone, Shield, ShieldCheck, UsersRound, Wallet } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import teamPhoto from "@/assets/Services/SapSuccessFactors/intro.webp";
+import useAutoCycle from "@/components/Services/Hub/useAutoCycle";
 
 // Enterprise Application Development (playbook section 45). One example runs
 // down the page: onboarding a new joiner across HR, IT, Facilities, Payroll and
@@ -39,7 +40,11 @@ const MODES = [
 ];
 
 export function Challenges() {
-    const [connected, setConnected] = useState(false);
+    // Flips between Today and Connected on its own; pauses while pointer or
+    // focus is on the timeline, and stays still for reduced-motion users.
+    const { active, setActive, bind } = useAutoCycle(MODES.length, 4000);
+    const connected = MODES[active].v;
+    const setConnected = (v) => setActive(MODES.findIndex((m) => m.v === v));
     const col = 100 / DAYS.length;
     return (
         <section className={`${section} bg-white`}>
@@ -49,7 +54,7 @@ export function Challenges() {
                     <Lead className="max-w-[767px]">Enterprise applications must fit systems, user roles, security and business processes. Follow one new joiner through their first week.</Lead>
                 </div>
 
-                <div className={`flex flex-col rounded-ui-lg border border-[#E2E7EC] bg-white p-5 sm:p-8 ${shadow}`}>
+                <div {...bind} className={`flex flex-col rounded-ui-lg border border-[#E2E7EC] bg-white p-5 sm:p-8 ${shadow}`}>
                     <div className="flex flex-col gap-4 border-b border-[#E2E7EC] pb-6 sm:flex-row sm:items-center sm:justify-between">
                         <div role="group" aria-label="Process" className="grid w-full grid-cols-2 rounded-ui-sm bg-[#F3F6F9] p-1 sm:inline-flex sm:w-fit">
                             {MODES.map((m) => (
@@ -58,7 +63,9 @@ export function Challenges() {
                                     type="button"
                                     aria-pressed={connected === m.v}
                                     onClick={() => setConnected(m.v)}
-                                    className={`min-h-10 rounded-[6px] px-2 py-1.5 text-[13px] font-medium leading-tight transition-colors duration-300 sm:px-4 sm:text-sm ${connected === m.v ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}
+                                    onMouseEnter={() => setConnected(m.v)}
+                                    onFocus={() => setConnected(m.v)}
+                                    className={`min-h-10 cursor-pointer rounded-[6px] px-2 py-1.5 text-[13px] font-medium leading-tight transition-colors duration-300 sm:px-4 sm:text-sm ${connected === m.v ? "bg-[#00223D] text-white" : "text-[#55595E] hover:bg-white hover:text-[#00223D]"}`}
                                 >
                                     {m.label}
                                 </button>
@@ -85,14 +92,14 @@ export function Challenges() {
                                 {LANES.map((l, i) => {
                                     const [start, end] = connected ? l.connected : l.today;
                                     return (
-                                        <li key={l.team} className="grid grid-cols-[132px_1fr] items-center sm:grid-cols-[180px_1fr]">
-                                            <span className="sticky left-0 z-10 self-stretch bg-white pr-3 text-sm font-medium leading-snug text-[#2E3033] sm:pr-4 sm:text-base"><span className="flex h-full items-center">{l.team}</span></span>
-                                            <div className="relative h-11 rounded-ui-sm bg-[#F3F6F9]">
+                                        <li key={l.team} className="group grid grid-cols-[132px_1fr] items-center sm:grid-cols-[180px_1fr]">
+                                            <span className="sticky left-0 z-10 self-stretch bg-white pr-3 text-sm font-medium leading-snug text-[#2E3033] transition-colors duration-200 group-hover:text-[#0061AF] sm:pr-4 sm:text-base"><span className="flex h-full items-center">{l.team}</span></span>
+                                            <div className="relative h-11 rounded-ui-sm bg-[#F3F6F9] transition-colors duration-200 group-hover:bg-[#E4E7EB]">
                                                 <motion.div
                                                     initial={false}
                                                     animate={{ left: `${start * col}%`, width: `${(end - start) * col}%` }}
                                                     transition={{ duration: 0.7, ease, delay: i * 0.05 }}
-                                                    className={`absolute inset-y-1.5 flex items-center overflow-hidden rounded-[6px] px-3 text-sm font-medium text-white ${l.lead ? "bg-[#5189C5]" : "bg-[#005192]"}`}
+                                                    className={`absolute inset-y-1.5 flex items-center overflow-hidden rounded-[6px] px-3 text-sm font-medium text-white ${l.lead ? "bg-[#5189C5] group-hover:bg-[#0061AF]" : "bg-[#005192] group-hover:bg-[#004174]"} transition-colors duration-200`}
                                                 >
                                                     <span className="truncate">{l.task}</span>
                                                 </motion.div>
@@ -109,8 +116,8 @@ export function Challenges() {
                     {PROBLEMS.map((p) => {
                         const Icon = p.icon;
                         return (
-                            <li key={p.title} className="flex gap-5 rounded-ui-lg border border-[#E2E7EC] bg-white p-5 sm:p-6">
-                                <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-ui-sm bg-[#ECF2F9] text-[#0061AF]">
+                            <li key={p.title} className="group flex gap-5 rounded-ui-lg border border-[#E2E7EC] bg-white p-5 transition-[transform,box-shadow,border-color] duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] hover:border-[#AFC9E6] hover:shadow-[0_8px_22px_rgba(15,23,42,0.07),0_2px_6px_rgba(15,23,42,0.04)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6">
+                                <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-ui-sm bg-[#ECF2F9] text-[#0061AF] transition-colors duration-200 group-hover:bg-[#0061AF] group-hover:text-white">
                                     <Icon strokeWidth={1.75} className="size-6" />
                                 </span>
                                 <div className="flex flex-col gap-1.5">
@@ -140,10 +147,12 @@ const OWNERS = [
     { team: "Payroll", icon: Wallet, owns: [["Bank details", Landmark], ["Salary details", Banknote]] },
     { team: "Line Manager", icon: UsersRound, owns: [["Training plan", GraduationCap]] },
 ];
-const CAPS = ["Portals", "Role-based applications", "APIs", "Data interfaces", "Architecture", "Testing", "Maintenance"];
 
 export function Ownership() {
     const reduce = useReducedMotion();
+    // Lights one team at a time; hovering or focusing a card lights it and
+    // pauses the cycle until the pointer or focus leaves the row of cards.
+    const { active, setActive, bind } = useAutoCycle(OWNERS.length, 2800);
     return (
         <section id="ownership" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
@@ -153,9 +162,10 @@ export function Ownership() {
                 </div>
 
                 <div className="flex flex-col">
-                    <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+                    <ul {...bind} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
                         {OWNERS.map((o, i) => {
                             const Icon = o.icon;
+                            const on = i === active;
                             return (
                                 <motion.li
                                     key={o.team}
@@ -163,20 +173,23 @@ export function Ownership() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-60px" }}
                                     transition={{ duration: 0.55, ease, delay: i * 0.08 }}
-                                    className="relative flex flex-col"
+                                    onMouseEnter={() => setActive(i)}
+                                    onFocus={() => setActive(i)}
+                                    tabIndex={0}
+                                    className="relative flex flex-col outline-none [&:focus-visible>div]:ring-2 [&:focus-visible>div]:ring-[#0061AF] [&:focus-visible>div]:ring-offset-2"
                                 >
-                                    <div className={`flex h-full min-h-[200px] flex-col gap-6 rounded-ui-lg border border-[#E2E7EC] bg-white p-5 sm:p-6 ${shadow}`}>
+                                    <div className={`flex h-full min-h-[200px] flex-col gap-6 rounded-ui-lg border p-5 transition-colors duration-300 sm:p-6 ${on ? "border-[#004174] bg-[#004174]" : "border-[#D3DAE2] bg-white"} ${shadow}`}>
                                         <div className="flex flex-col gap-1">
                                             <div className="flex items-start justify-between gap-3">
-                                                <h3 className="text-xl font-medium leading-snug text-[#2E3033] sm:text-2xl">{o.team}</h3>
-                                                <Icon aria-hidden strokeWidth={1.75} className="mt-1.5 size-5 shrink-0 text-[#005192]" />
+                                                <h3 className={`text-xl font-medium leading-snug transition-colors duration-300 sm:text-2xl ${on ? "text-white" : "text-[#2E3033]"}`}>{o.team}</h3>
+                                                <Icon aria-hidden strokeWidth={1.75} className={`mt-1.5 size-5 shrink-0 transition-colors duration-300 ${on ? "text-white/85" : "text-[#005192]"}`} />
                                             </div>
-                                            <span className="text-xs font-medium uppercase tracking-[0.06em] text-[#0061AF]">Owns</span>
+                                            <span className={`text-xs font-medium uppercase tracking-[0.06em] transition-colors duration-300 ${on ? "text-[#D5E2F2]" : "text-[#0061AF]"}`}>Owns</span>
                                         </div>
                                         <ul className="flex flex-col gap-2">
                                             {o.owns.map(([name, ItemIcon]) => (
-                                                <li key={name} className="flex min-h-9 items-center gap-2 rounded-[6px] bg-[#0061AF] px-3 py-1.5 text-sm font-medium text-white">
-                                                    <ItemIcon aria-hidden strokeWidth={2} className="size-4 shrink-0 text-white/85" />
+                                                <li key={name} className={`flex min-h-9 items-center gap-2 rounded-[6px] px-3 py-1.5 text-sm font-medium transition-colors duration-300 ${on ? "bg-white/12 text-white" : "bg-[#F3F6F9] text-[#2E3033]"}`}>
+                                                    <ItemIcon aria-hidden strokeWidth={2} className={`size-4 shrink-0 transition-colors duration-300 ${on ? "text-white/85" : "text-[#005192]"}`} />
                                                     {name}
                                                 </li>
                                             ))}
@@ -200,22 +213,13 @@ export function Ownership() {
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, ease, delay: 0.8 }}
-                        className="mt-5 flex items-center justify-center gap-3 rounded-ui-lg bg-[#ECF2F9] px-5 py-5 text-center text-base font-medium text-[#00223D] lg:mt-0"
+                        className="mt-5 flex items-center justify-center gap-3 rounded-ui-lg border border-[#AFC9E6] bg-white px-5 py-5 text-center text-base font-medium text-[#00223D] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(0,97,175,0.08)] lg:mt-0"
                     >
-                        <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-[#0061AF]">
+                        <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-[#ECF2F9] text-[#0061AF]">
                             <ShieldCheck strokeWidth={1.75} className="size-5" />
                         </span>
                         One version of each record. Every other team reads it, never copies it.
                     </motion.p>
-                </div>
-
-                <div className="flex flex-col gap-3">
-                    <p className="text-sm text-[#55595E]">What we build it with</p>
-                    <ul className="flex flex-wrap gap-2">
-                        {CAPS.map((c) => (
-                            <li key={c} className="rounded-ui-sm border border-[#C9CFD6] bg-white px-4 py-2 text-base font-medium text-[#2E3033]">{c}</li>
-                        ))}
-                    </ul>
                 </div>
             </div>
         </section>
@@ -276,7 +280,9 @@ const FIELDS = [
 const OUTCOMES = ["New joiners productive from day one", "One source of truth for each record", "Access given and removed consistently", "Every change recorded for audit"];
 
 export function Access() {
-    const [role, setRole] = useState(1);
+    // Steps through the roles on its own; hovering or focusing a role shows
+    // it and pauses the cycle until the pointer or focus leaves the record.
+    const { active: role, setActive: setRole, bind } = useAutoCycle(ROLES.length, 3500);
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
@@ -293,11 +299,11 @@ export function Access() {
                 </div>
                 <div className="flex flex-col gap-3 lg:col-span-7">
                     <ExampleLabel>Example: the joiner&apos;s record, by role</ExampleLabel>
-                    <div className={`overflow-hidden rounded-ui-lg border border-[#D3DAE2] bg-white ${shadow}`}>
+                    <div {...bind} className={`overflow-hidden rounded-ui-lg border border-[#D3DAE2] bg-white ${shadow}`}>
                         <div role="tablist" aria-label="View as" className="flex gap-1 overflow-x-auto border-b border-[#E2E7EC] bg-[#F8FAFC] px-3 py-2">
                             <span className="self-center px-2 text-sm text-[#55595E]">View as</span>
                             {ROLES.map((r, i) => (
-                                <button key={r} type="button" role="tab" aria-selected={i === role} onClick={() => setRole(i)} className={`min-h-9 whitespace-nowrap rounded-[6px] px-3 text-sm font-medium transition-colors ${i === role ? "bg-[#00223D] text-white" : "text-[#2E3033] hover:bg-[#EEF1F4]"}`}>{r}</button>
+                                <button key={r} type="button" role="tab" aria-selected={i === role} onClick={() => setRole(i)} onMouseEnter={() => setRole(i)} onFocus={() => setRole(i)} className={`min-h-9 cursor-pointer whitespace-nowrap rounded-[6px] px-3 text-sm font-medium transition-colors ${i === role ? "bg-[#00223D] text-white" : "text-[#2E3033] hover:bg-[#E4E7EB] hover:text-[#00223D]"}`}>{r}</button>
                             ))}
                         </div>
                         <ul>

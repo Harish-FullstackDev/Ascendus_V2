@@ -53,7 +53,9 @@ const CONSOLE = [
 ];
 
 export function TenantConsole() {
-    const [sel, setSel] = useState(0);
+    // Steps through the three customers on its own; hovering or focusing a
+    // customer shows it and pauses the cycle until the pointer leaves the console.
+    const { active: sel, setActive: setSel, bind } = useAutoCycle(CONSOLE.length, 4500);
     const t = CONSOLE[sel];
     return (
         <section className={`${section} bg-white`}>
@@ -72,9 +74,9 @@ export function TenantConsole() {
                             [ShieldCheck, "Roles per customer", "Customer admins manage their own users and permissions."],
                             [ScrollText, "Audit log", "Every change recorded against the customer and the person."],
                         ].map(([Icon, name, text]) => (
-                            <li key={name} className="flex gap-4 border-b border-[#E2E7EC] py-4">
-                                <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#ECF2F9]">
-                                    <Icon aria-hidden strokeWidth={1.75} className="size-5 text-[#1C5F85]" />
+                            <li key={name} className="group flex gap-4 border-b border-[#E2E7EC] px-2 py-4 transition-colors duration-200 hover:bg-[#F1F3F5]">
+                                <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#ECF2F9] transition-colors duration-200 group-hover:bg-[#0061AF]">
+                                    <Icon aria-hidden strokeWidth={1.75} className="size-5 text-[#005192] transition-colors duration-200 group-hover:text-white" />
                                 </span>
                                 <div className="flex flex-col gap-0.5">
                                     <h3 className="text-base font-medium text-[#2E3033] sm:text-lg">{name}</h3>
@@ -87,7 +89,7 @@ export function TenantConsole() {
 
                 <div className="flex flex-col gap-3 lg:col-span-8">
                     <ExampleLabel>Example: the platform&apos;s admin console</ExampleLabel>
-                    <div className={`overflow-hidden rounded-ui-lg border border-[#D3DAE2] bg-white ${shadow}`}>
+                    <div {...bind} className={`overflow-hidden rounded-ui-lg border border-[#D3DAE2] bg-white ${shadow}`}>
                         <div className="flex flex-col gap-3 bg-[#00223D] px-5 py-3 text-white sm:flex-row sm:items-center sm:justify-between">
                             <span className="font-medium">Admin console</span>
                             <div role="tablist" aria-label="Customer" className="flex gap-1 overflow-x-auto">
@@ -98,7 +100,9 @@ export function TenantConsole() {
                                         role="tab"
                                         aria-selected={i === sel}
                                         onClick={() => setSel(i)}
-                                        className={`min-h-9 whitespace-nowrap rounded-[6px] px-3 text-sm transition-colors ${i === sel ? "bg-white text-[#00223D]" : "text-white/75 hover:bg-white/10 hover:text-white"}`}
+                                        onMouseEnter={() => setSel(i)}
+                                        onFocus={() => setSel(i)}
+                                        className={`min-h-9 cursor-pointer whitespace-nowrap rounded-[6px] px-3 text-sm transition-colors ${i === sel ? "bg-white text-[#00223D]" : "text-white/75 hover:bg-white/10 hover:text-white"}`}
                                     >
                                         {c.name}
                                     </button>

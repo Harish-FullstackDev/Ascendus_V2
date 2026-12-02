@@ -234,7 +234,6 @@ const SYSTEMS = [
     { name: "Transport system", what: "Delivery status and ETA", roles: [0, 2, 3] },
     { name: "Payment gateway", what: "Online payment of invoices", roles: [1] },
 ];
-const CAPS = ["Business portals", "Dashboards", "Workflow apps", "APIs", "Responsive interfaces", "Testing"];
 
 export function Journeys() {
     const [role, setRole] = useState(0);
@@ -336,13 +335,6 @@ export function Journeys() {
                             </ul>
                         </div>
                     </div>
-                </div>
-
-                <div className="flex flex-col gap-3">
-                    <p className="text-sm text-[#55595E]">What we build</p>
-                    <ul className="flex flex-wrap gap-2">
-                        {CAPS.map((c) => <li key={c} className="rounded-ui-sm border border-[#C9CFD6] bg-white px-4 py-2 text-base font-medium text-[#2E3033]">{c}</li>)}
-                    </ul>
                 </div>
             </div>
         </section>
