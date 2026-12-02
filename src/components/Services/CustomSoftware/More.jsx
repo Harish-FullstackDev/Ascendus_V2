@@ -192,7 +192,7 @@ const ESCALATION = ["Delivery lead", "Engagement manager", "Steering group"];
 // first), so nothing is ever light on white. Motion is in custom-software.css.
 const card = "gv-card group relative overflow-hidden rounded-ui-lg border border-[#E2E7EC] bg-white shadow-[0px_10px_28px_rgba(10,58,82,0.06)]";
 const t = (d = 1) => `gv-t gv-d${d}`;
-const badge = (d = 1) => `${t(d)} bg-[#00223D] text-white group-hover:bg-white group-hover:text-[#00223D]`;
+const badge = (d = 1) => `${t(d)} bg-[#00223D] text-white group-hover:bg-white group-hover:text-[#005192]`;
 const tint = (d = 1) => `${t(d)} bg-[#F3F6F9] group-hover:bg-white/10`;
 const Fill = () => <span aria-hidden className="gv-fill" />;
 

@@ -77,6 +77,16 @@ const Navbar = () => {
       const currentScrollY = window.scrollY;
       setIsScrolled(currentScrollY > 50);
 
+      // A section holding the page for its own inner scroll (data-scroll-lock
+      // on <html>) has the whole screen: the navbar slides away, and the
+      // page's small corrective moves while held never bring it back. The
+      // baseline follows along so nothing jumps on release.
+      if (document.documentElement.hasAttribute("data-scroll-lock")) {
+        setVisible(false);
+        setLastScrollY(currentScrollY);
+        return;
+      }
+
       // Always show the navbar near the top of the page.
       if (currentScrollY <= 10) {
         setVisible(true);
