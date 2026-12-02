@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Check, ChevronDown } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Braces, Check, ChevronDown, ClipboardList, CloudUpload, CodeXml, ScanSearch, Server } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import reviewPhoto from "@/assets/Services/BigData/advantages.webp";
 
@@ -49,7 +49,7 @@ const FINDINGS = [
 export function Challenges() {
     const [open, setOpen] = useState(0);
     return (
-        <section className={`${section} bg-white`}>
+        <section className={`${section} bg-[#F3F6F9]`}>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-6 lg:col-span-5">
                     <div className="flex flex-col gap-3">
@@ -105,147 +105,51 @@ export function Challenges() {
 }
 
 // ---------------------------------------------------------------------------
-// Solution and capabilities: dependencies and business criticality, assessed
-// module by module. Each module sits on a criticality and condition map with
-// the approach recommended for it; picking one shows what depends on it.
-// ---------------------------------------------------------------------------
-
-const APPROACH = {
-    Retain: "#9CC4E6",
-    Refactor: "#2D8EC5",
-    Rebuild: "#004174",
-    Replace: "#1C7A4A",
-    Retire: "#A4A9B0",
-};
-const MODULES = [
-    { name: "Picking", crit: 94, cond: 26, way: "Refactor", deps: ["Inventory", "Label printing", "SAP interface"], why: "Critical every hour of the day; the logic is sound, the code around it is not." },
-    { name: "Inventory", crit: 70, cond: 8, way: "Rebuild", deps: ["Picking", "Receiving", "Reporting", "SAP interface"], why: "Everything depends on it and its data model blocks every change." },
-    { name: "Receiving", crit: 62, cond: 54, way: "Refactor", deps: ["Inventory"], why: "Works well enough; tidied and moved, not rewritten." },
-    { name: "SAP interface", crit: 82, cond: 42, way: "Replace", deps: ["Inventory", "Picking"], why: "A nightly file becomes APIs, so SAP sees stock as it changes." },
-    { name: "Reporting", crit: 40, cond: 22, way: "Replace", deps: ["Inventory"], why: "Moved to the reporting tools you already license." },
-    { name: "User admin", crit: 20, cond: 8, way: "Retire", deps: [], why: "Sign-in moves to your company identity provider." },
-    { name: "Label printing", crit: 34, cond: 76, way: "Retain", deps: ["Picking"], why: "Recent, stable and supported: left as it is." },
-];
-const CAPS = ["Application assessment", "Architecture review", "Refactoring", "Cloud readiness", "APIs", "Testing"];
-
-export function Assessment() {
-    const [sel, setSel] = useState(0);
-    const m = MODULES[sel];
-    const W = 560;
-    const H = 360;
-    const pos = (x) => ({ x: 40 + (x.cond / 100) * (W - 80), y: 20 + (1 - x.crit / 100) * (H - 70) });
-    return (
-        <section id="assessment" className={`${section} scroll-mt-[68px] bg-[#F3F6F9]`}>
-            <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3">
-                    <Heading accent="Not One Decision" className="max-w-[560px]">Every Module Gets Its Own Decision, </Heading>
-                    <Lead className="max-w-[767px]">We assess dependencies and business criticality before defining a phased roadmap. Pick a module to see its approach and what depends on it.</Lead>
-                </div>
-
-                <div className={`grid grid-cols-1 gap-8 rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 ${shadow}`}>
-                    <div className="flex flex-col gap-3 lg:col-span-7">
-                        <ExampleLabel>Example: the warehouse application&apos;s modules</ExampleLabel>
-                        <svg viewBox={`0 0 ${W} ${H}`} className="hidden h-auto w-full font-switzer sm:block" role="group" aria-label="Modules by business criticality and technical condition">
-                            <rect x="40" y="20" width={W - 80} height={H - 70} fill="#F8FAFC" stroke="#E2E7EC" />
-                            <line x1={W / 2} x2={W / 2} y1="20" y2={H - 50} stroke="#E2E7EC" />
-                            <line x1="40" x2={W - 40} y1={(H - 30) / 2} y2={(H - 30) / 2} stroke="#E2E7EC" />
-                            <text x="40" y={H - 28} fontSize="11" fill="#8A9099">Poor condition</text>
-                            <text x={W - 40} y={H - 28} fontSize="11" textAnchor="end" fill="#8A9099">Good condition</text>
-                            <text x="30" y="30" fontSize="11" textAnchor="end" fill="#8A9099" transform={`rotate(-90 30 30)`}>Critical</text>
-                            <text x={W / 2} y={H - 8} fontSize="12" textAnchor="middle" fill="#55595E">Technical condition</text>
-                            {m.deps.map((d) => {
-                                const t = MODULES.find((x) => x.name === d);
-                                const a = pos(m);
-                                const b = pos(t);
-                                return <motion.line key={`${m.name}-${d}`} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 0.5, ease }} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#2D8EC5" strokeWidth="1.5" strokeDasharray="4 4" />;
-                            })}
-                            {MODULES.map((x, i) => {
-                                const p = pos(x);
-                                const on = i === sel;
-                                return (
-                                    <g key={x.name} role="button" tabIndex={0} aria-pressed={on} aria-label={`${x.name}: ${x.way}`} onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setSel(i))} className="cursor-pointer outline-none">
-                                        <rect x={p.x - 8} y={p.y - 8} width="16" height="16" rx="3" fill={APPROACH[x.way]} stroke={on ? "#00223D" : "#FFFFFF"} strokeWidth={on ? 3 : 2} />
-                                        <text x={p.x + 14} y={p.y + 4} fontSize="13" fontWeight={on ? 600 : 400} fill="#2E3033">{x.name}</text>
-                                    </g>
-                                );
-                            })}
-                        </svg>
-                        <ul className="flex flex-col sm:hidden">
-                            {MODULES.map((x, i) => (
-                                <li key={x.name}>
-                                    <button type="button" onClick={() => setSel(i)} aria-pressed={i === sel} className={`flex min-h-12 w-full items-center gap-3 border-b border-[#EEF1F4] text-left text-sm ${i === sel ? "font-medium text-[#0061AF]" : "text-[#2E3033]"}`}>
-                                        <span aria-hidden className="size-3 shrink-0 rounded-[2px]" style={{ background: APPROACH[x.way] }} />
-                                        <span className="flex-1">{x.name}</span>
-                                        <span className="text-[#55595E]">{x.way}</span>
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
-                        <div className="hidden flex-wrap gap-x-5 gap-y-2 text-sm text-[#55595E] sm:flex">
-                            {Object.entries(APPROACH).map(([k, c]) => (
-                                <span key={k} className="flex items-center gap-2"><span aria-hidden className="size-3 rounded-[2px]" style={{ background: c }} />{k}</span>
-                            ))}
-                        </div>
-                    </div>
-                    <div aria-live="polite" className="flex flex-col gap-4 rounded-ui-md bg-[#F8FAFC] p-5 lg:col-span-5">
-                        <AnimatePresence mode="wait" initial={false}>
-                            <motion.div key={sel} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease }} className="flex flex-col gap-4">
-                                <div className="flex items-center justify-between gap-3">
-                                    <p className="text-xl font-medium text-[#2E3033]">{m.name}</p>
-                                    <span className="rounded-[4px] px-2.5 py-1 text-sm font-medium text-white" style={{ background: m.way === "Retain" || m.way === "Retire" ? "#55595E" : APPROACH[m.way] }}>{m.way}</span>
-                                </div>
-                                <p className="text-base leading-[1.5] text-[#2E3033]">{m.why}</p>
-                                <div>
-                                    <p className="text-sm text-[#55595E]">Depends on or feeds</p>
-                                    <p className="mt-1 text-base text-[#2E3033]">{m.deps.length ? m.deps.join(", ") : "Nothing else: safe to retire first"}</p>
-                                </div>
-                            </motion.div>
-                        </AnimatePresence>
-                    </div>
-                </div>
-
-                <div className="flex flex-col gap-3">
-                    <p className="text-sm text-[#55595E]">What we cover</p>
-                    <ul className="flex flex-wrap gap-2">
-                        {CAPS.map((c) => <li key={c} className="rounded-ui-sm border border-[#C9CFD6] bg-white px-4 py-2 text-base font-medium text-[#2E3033]">{c}</li>)}
-                    </ul>
-                </div>
-            </div>
-        </section>
-    );
-}
-
-// ---------------------------------------------------------------------------
-// Detailed service offerings, with a photograph of an assessment review.
+// Detailed service offerings: a photograph of an assessment review beside the
+// six services, each a card with its icon. Cards rise in one after another.
 // ---------------------------------------------------------------------------
 
 const OFFERINGS = [
-    { name: "Application assessment", text: "Code, architecture, dependencies, risks and running costs, with a recommendation per module." },
-    { name: "Architecture review", text: "A target architecture that fits your landscape, security rules and teams." },
-    { name: "Refactoring", text: "Code restructured and moved to supported technology without changing what the business sees." },
-    { name: "Cloud readiness and migration", text: "What can move, in what order, and to which hosting option." },
-    { name: "API enablement", text: "Legacy functions exposed as APIs, so other systems stop relying on files and database links." },
-    { name: "Testing and cutover", text: "Regression packs built before change, parallel runs and a rehearsed cutover." },
+    { name: "Application assessment", text: "Code, architecture, dependencies, risks and running costs, with a recommendation per module.", Icon: ScanSearch },
+    { name: "Architecture review", text: "A target architecture that fits your landscape, security rules and teams.", Icon: Server },
+    { name: "Refactoring", text: "Code restructured and moved to supported technology without changing what the business sees.", Icon: CodeXml },
+    { name: "Cloud readiness and migration", text: "What can move, in what order, and to which hosting option.", Icon: CloudUpload },
+    { name: "API enablement", text: "Legacy functions exposed as APIs, so other systems stop relying on files and database links.", Icon: Braces },
+    { name: "Testing and cutover", text: "Regression packs built before change, parallel runs and a rehearsed cutover.", Icon: ClipboardList },
 ];
 
 export function Offerings() {
+    const reduce = useReducedMotion();
+    const rise = (i) =>
+        reduce
+            ? {}
+            : {
+                initial: { opacity: 0, y: 10 },
+                whileInView: { opacity: 1, y: 0 },
+                viewport: { once: true, amount: 0.3 },
+                transition: { duration: 0.45, ease, delay: i * 0.07 },
+            };
+
     return (
-        <section className={`${section} bg-white`}>
+        <section id="services" className={`${section} scroll-mt-[68px] bg-white`}>
             <div className="flex flex-col gap-10">
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
-                    <div className="flex flex-col gap-3 lg:col-span-6">
-                        <Heading accent="at the Pace You Can Absorb">Modernisation Services, </Heading>
-                        <Lead>Start with an assessment and a roadmap, or bring us in for one step of a programme already under way.</Lead>
-                    </div>
+                <div className="flex max-w-[720px] flex-col gap-3">
+                    <Heading accent="at the Pace You Can Absorb">Modernisation Services, </Heading>
+                    <Lead className="max-w-[620px]">Start with an assessment and a roadmap, or bring us in for one step of a programme already under way.</Lead>
                 </div>
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-                    <Photo src={reviewPhoto} alt="Two colleagues reviewing assessment findings on paper and laptop" className="aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:min-h-[420px]" />
-                    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7">
-                        {OFFERINGS.map((o) => (
-                            <li key={o.name} className="group flex flex-col gap-2 rounded-ui-md border border-[#D3DAE2] bg-white p-5 transition-colors hover:border-[#2D8EC5]">
-                                <h3 className="text-lg font-medium text-[#2E3033] transition-colors group-hover:text-[#0061AF]">{o.name}</h3>
-                                <p className="text-base font-light leading-[1.5] text-[#55595E]">{o.text}</p>
-                            </li>
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+                    <Photo src={reviewPhoto} alt="Two colleagues reviewing assessment findings on paper and laptop" className="aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:min-h-[480px]" />
+                    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-5">
+                        {OFFERINGS.map(({ name, text, Icon }, i) => (
+                            <motion.li
+                                key={name}
+                                {...rise(i)}
+                                className="group flex flex-col gap-3 rounded-ui-md border border-[#E2E6EC] bg-white p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-[#2D8EC5] hover:shadow-[0_8px_24px_rgba(10,58,82,0.08)]"
+                            >
+                                <Icon aria-hidden strokeWidth={1.6} className="size-6 text-[#0061AF]" />
+                                <h3 className="mt-1 text-lg font-medium text-[#2E3033] transition-colors duration-300 group-hover:text-[#0061AF]">{name}</h3>
+                                <p className="text-base font-light leading-[1.5] text-[#55595E]">{text}</p>
+                            </motion.li>
                         ))}
                     </ul>
                 </div>

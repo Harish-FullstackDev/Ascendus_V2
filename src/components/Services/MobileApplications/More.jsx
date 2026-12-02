@@ -1,124 +1,143 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Camera, Check, Minus, Plus, Wifi, WifiOff } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Camera, Check, Minus, Plus } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import uxPhoto from "@/assets/Solutions/Procurement/strategic-sourcing.webp";
 import teamPhoto from "@/assets/Services/EInvoicing/benefits.webp";
 
 // ---------------------------------------------------------------------------
-// 5. Built for weak signal: API integration with an offline queue. The visitor
-// turns the signal off, completes tasks (they queue on the phone), then turns
-// it back on and watches the queue deliver to each system.
+// 5. Built for weak signal: API integration with an offline queue, drawn as a
+// left-to-right flow. Work waits on the phone (dashed, amber), passes the API
+// layer, then fans out to each system; the blue links draw in once on view.
 // ---------------------------------------------------------------------------
 
-const TASKS = ["Reading: supply 6.8 °C", "Photo: coil condition", "Parts used: filter set", "Customer signature", "Job closed"];
+const SAVED = ["Reading: supply 6.8 °C", "Photo: coil condition"];
 const TARGETS = [
     { name: "SAP Plant Maintenance", gets: "Order status, readings, parts" },
     { name: "Document store", gets: "Photos and the signed report" },
     { name: "Customer portal", gets: "Visit summary for the customer" },
 ];
+const LINKS = ["M 0 137 C 65 137, 85 41, 170 41", "M 0 137 L 170 137", "M 0 137 C 65 137, 85 233, 170 233"];
+const HEADS = ["178,41 169,36 169,46", "178,137 169,132 169,142", "178,233 169,228 169,238"];
 
 export function OfflineSync() {
-    const [signal, setSignal] = useState(false);
-    const [queue, setQueue] = useState([0, 1]);
-    const [sent, setSent] = useState([]);
-    const next = queue.length + sent.length;
-
-    const complete = () => {
-        if (next >= TASKS.length) return;
-        if (signal) setSent((s) => [...s, next]);
-        else setQueue((q) => [...q, next]);
-    };
-    const flip = () => {
-        const on = !signal;
-        setSignal(on);
-        if (on && queue.length) {
-            setSent((s) => [...s, ...queue]);
-            setQueue([]);
-        }
-    };
-    const reset = () => {
-        setSignal(false);
-        setQueue([0, 1]);
-        setSent([]);
-    };
+    const reduce = useReducedMotion();
+    const draw = (i) =>
+        reduce
+            ? {}
+            : {
+                initial: { pathLength: 0 },
+                whileInView: { pathLength: 1 },
+                viewport: { once: true, amount: 0.5 },
+                transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: i * 0.14 },
+            };
+    const head = (i) =>
+        reduce
+            ? {}
+            : {
+                initial: { opacity: 0 },
+                whileInView: { opacity: 1 },
+                viewport: { once: true, amount: 0.5 },
+                transition: { duration: 0.2, delay: 0.36 + i * 0.14 },
+            };
+    const card = "rounded-ui-md border border-[#E2E6EC] bg-white transition-colors duration-200 hover:border-[#C9CFD6]";
 
     return (
         <section className={`${section} bg-white`}>
-            <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3">
-                    <Heading accent="No Signal" className="max-w-[560px]">Connected to Your Systems, Even with </Heading>
-                    <Lead className="max-w-[767px]">
-                        API integration decides whether an app removes duplicate entry or adds to it. Work is saved on the
-                        phone first, then delivered to each system once the signal returns.
-                    </Lead>
+            <div className="flex flex-col gap-10">
+                <div className="flex max-w-[820px] flex-col gap-3">
+                    <Heading accent="No Signal">Connected to Your Systems, Even with </Heading>
+                    <Lead>Work is saved on the phone first, then delivered to each system once the signal returns.</Lead>
                 </div>
 
-                <div className={`grid grid-cols-1 gap-8 rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-8 lg:grid-cols-12 lg:items-center ${shadow}`}>
-                    {/* Phone and its queue */}
-                    <div className="flex flex-col gap-4 lg:col-span-4">
-                        <ExampleLabel>Example: the technician&apos;s phone</ExampleLabel>
-                        <div className="rounded-ui-md border border-[#D3DAE2] bg-[#F8FAFC] p-4">
-                            <div className="flex items-center justify-between text-sm">
-                                <span className="font-medium text-[#2E3033]">Waiting to sync</span>
-                                <span className={`flex items-center gap-1.5 ${signal ? "text-[#1C7A4A]" : "text-[#8A5300]"}`}>
-                                    {signal ? <Wifi className="size-4" /> : <WifiOff className="size-4" />}
-                                    {signal ? "Signal" : "No signal"}
-                                </span>
-                            </div>
-                            <ul className="mt-3 flex min-h-[156px] flex-col gap-2">
-                                <AnimatePresence initial={false}>
-                                    {queue.map((t) => (
-                                        <motion.li key={t} layout initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 40 }} transition={{ duration: 0.4, ease }} className="rounded-[6px] border border-[#E8D3B5] bg-[#FDF8F1] px-3 py-2 text-sm text-[#6B4A1A]">
-                                            {TASKS[t]}
-                                        </motion.li>
-                                    ))}
-                                </AnimatePresence>
-                                {queue.length === 0 && <li className="py-2 text-sm text-[#8A9099]">Nothing waiting. Everything is delivered.</li>}
-                            </ul>
-                        </div>
-                        <div className="flex flex-wrap gap-3">
-                            <button type="button" onClick={flip} aria-pressed={signal} className={`inline-flex min-h-11 items-center gap-2 rounded-ui-sm border px-4 text-sm font-medium transition-colors ${signal ? "border-[#1C7A4A] text-[#1C7A4A]" : "border-[#B26A00] text-[#8A5300]"}`}>
-                                {signal ? <WifiOff className="size-4" /> : <Wifi className="size-4" />}
-                                {signal ? "Lose signal" : "Get signal back"}
-                            </button>
-                            <button type="button" onClick={complete} disabled={next >= TASKS.length} className="inline-flex min-h-11 items-center gap-2 rounded-ui-sm bg-[#0061AF] px-4 text-sm font-medium text-white transition-colors hover:bg-[#004174] disabled:opacity-40">
-                                Complete a task
-                            </button>
-                            {next >= TASKS.length && (
-                                <button type="button" onClick={reset} className="min-h-11 px-2 text-sm text-[#0061AF] underline-offset-4 hover:underline">Start over</button>
-                            )}
-                        </div>
-                    </div>
+                <div className="rounded-ui-lg border border-[#E2E6EC] bg-white px-4 pb-6 pt-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.025)] md:px-5 md:pb-7 md:pt-6 lg:px-8 lg:pb-[34px] lg:pt-7">
+                    <p className="mb-7 text-[13px] font-medium text-[#55595E]">Illustrative example: the technician&apos;s phone</p>
 
-                    {/* Link */}
-                    <div className="flex items-center justify-center lg:col-span-2">
-                        <div className="relative h-16 w-px lg:h-px lg:w-full">
-                            <span aria-hidden className={`absolute inset-0 ${signal ? "bg-[#2D8EC5]" : "border-l border-dashed border-[#C9CFD6] lg:border-l-0 lg:border-t"}`} />
-                            {signal && <span aria-hidden className="ms-pulse absolute left-0 top-0 size-2 -translate-x-[3px] rounded-[2px] bg-[#0061AF] lg:-translate-y-[3px] lg:translate-x-0" />}
-                            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-[4px] border border-[#D3DAE2] bg-white px-2 py-1 text-xs text-[#55595E]">API layer</span>
-                        </div>
-                    </div>
-
-                    {/* Systems */}
-                    <ul className="flex flex-col gap-3 lg:col-span-6">
-                        {TARGETS.map((s) => (
-                            <li key={s.name} className="flex items-center justify-between gap-4 rounded-ui-md border border-[#D3DAE2] p-4">
-                                <div>
-                                    <p className="font-medium text-[#2E3033]">{s.name}</p>
-                                    <p className="text-sm text-[#55595E]">{s.gets}</p>
+                    <div className="grid grid-cols-1 items-center md:grid-cols-[minmax(200px,1.1fr)_minmax(90px,0.6fr)_58px_minmax(120px,0.75fr)_minmax(210px,1.1fr)] lg:grid-cols-[minmax(250px,1.15fr)_minmax(130px,0.75fr)_76px_minmax(170px,0.95fr)_minmax(260px,1.15fr)]">
+                        {/* Technician's phone */}
+                        <div className={`${card} flex flex-col justify-between p-4 md:min-h-[274px] lg:px-5 lg:pb-[18px] lg:pt-5`}>
+                            <div>
+                                <div className="mb-[18px] flex items-center justify-between gap-2.5 md:flex-col md:items-start md:gap-1.5 lg:flex-row lg:items-center">
+                                    <h3 className="text-[15px] font-medium text-[#2E3033]">Technician&apos;s phone</h3>
+                                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium text-[#8A5300]">
+                                        <SignalOff />
+                                        No signal
+                                    </span>
                                 </div>
-                                <motion.span key={sent.length} initial={sent.length ? { scale: 1.25 } : false} animate={{ scale: 1 }} transition={{ duration: 0.4 }} className="shrink-0 text-sm tabular-nums text-[#55595E]">
-                                    <span className="text-lg font-medium text-[#0061AF]">{sent.length}</span> received
-                                </motion.span>
-                            </li>
-                        ))}
-                    </ul>
+                                <ul className="mb-[18px] flex flex-col gap-2.5">
+                                    {SAVED.map((s) => (
+                                        <li key={s} className="rounded-[6px] border border-[#F1D9A8] bg-[#FDF6E9] px-3.5 py-3 text-sm font-medium leading-snug text-[#6B4A1A]">
+                                            {s}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <p className="text-xs font-medium text-[#55595E]">Saved on the phone</p>
+                        </div>
+
+                        {/* Waits for signal: a broken amber link */}
+                        <div className="flex flex-col items-center justify-center py-4 md:px-1.5 md:py-0">
+                            <span className="mb-2 text-center text-[11px] font-medium text-[#8A5300] md:mb-2.5 lg:whitespace-nowrap lg:text-xs">Waits for signal</span>
+                            <div aria-hidden className="flex h-11 flex-col items-center justify-center gap-2.5 md:h-auto md:w-full md:flex-row md:gap-3.5">
+                                <span className="h-4 w-0 border-l-[1.5px] border-dashed border-[#B26A00] md:h-0 md:w-auto md:flex-1 md:border-l-0 md:border-t-[1.5px]" />
+                                <span className="h-4 w-0 border-l-[1.5px] border-dashed border-[#B26A00] md:h-0 md:w-auto md:flex-1 md:border-l-0 md:border-t-[1.5px]" />
+                            </div>
+                        </div>
+
+                        {/* API layer */}
+                        <div className="flex items-center justify-center rounded-[8px] border border-[#0061AF] bg-white px-5 py-3.5 md:h-[274px] md:px-2 md:py-3">
+                            <span className="whitespace-nowrap text-[13px] font-medium tracking-[0.02em] text-[#0061AF] md:rotate-180 md:[writing-mode:vertical-rl]">API layer</span>
+                        </div>
+
+                        {/* Delivered: fans out to each system */}
+                        <div className="relative hidden h-[274px] items-center justify-center md:flex">
+                            <span className="absolute left-1/2 top-2.5 z-10 w-[104px] -translate-x-1/2 bg-white px-1 py-0.5 text-center text-[11px] font-medium leading-snug text-[#1C7A4A] lg:w-[140px] lg:text-xs">
+                                Delivered when signal returns
+                            </span>
+                            <svg viewBox="0 0 180 274" preserveAspectRatio="none" aria-hidden className="block size-full overflow-visible">
+                                {LINKS.map((d, i) => (
+                                    <motion.path key={d} d={d} {...draw(i)} fill="none" stroke="#0061AF" strokeWidth="1.5" strokeLinecap="round" />
+                                ))}
+                                {HEADS.map((p, i) => (
+                                    <motion.polygon key={p} points={p} {...head(i)} fill="#0061AF" />
+                                ))}
+                            </svg>
+                        </div>
+                        <div aria-hidden className="flex flex-col items-center gap-2 py-3.5 md:hidden">
+                            <span className="text-xs font-medium text-[#1C7A4A]">Delivered when signal returns</span>
+                            <svg viewBox="0 0 16 28" fill="none" stroke="#0061AF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-4">
+                                <path d="M8 2v22" />
+                                <path d="M3.5 19.5L8 24.5l4.5-5" />
+                            </svg>
+                        </div>
+
+                        {/* Systems */}
+                        <ul className="flex flex-col justify-between gap-2.5 md:h-[274px] md:gap-3.5">
+                            {TARGETS.map((t) => (
+                                <li key={t.name} className={`${card} flex flex-1 flex-col justify-center gap-1 px-4 py-3.5 md:px-3.5 md:py-3 lg:px-[18px] lg:py-3.5`}>
+                                    <h3 className="text-[15px] font-medium leading-snug text-[#2E3033]">{t.name}</h3>
+                                    <p className="text-[13px] leading-snug text-[#55595E]">{t.gets}</p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
+    );
+}
+
+function SignalOff() {
+    return (
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-[15px] shrink-0">
+            <path d="M2.5 13.5v-2" />
+            <path d="M5.8 13.5v-4.5" />
+            <path d="M9.2 13.5v-7" />
+            <path d="M12.5 13.5v-9.5" />
+            <path d="M2 2l12 12" />
+        </svg>
     );
 }
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import { Bell, Camera, Check, ClipboardList, FileText, Keyboard, MapPin, PenLine, QrCode, Truck, Inbox, Smartphone, Server, WifiOff, RefreshCw } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import techPhoto from "@/assets/Solutions/HumanCapitalManagement/AI_Intelligent_Assistants.webp";
@@ -398,80 +399,95 @@ export function JobFlow() {
 }
 
 // ---------------------------------------------------------------------------
-// 4. Native or cross-platform. The visitor ticks what matters; the balance
-// moves between the two approaches. A starting point, said as one.
+// 4. Native or cross-platform. A balance: a centre spine, with each factor
+// sitting on the side it argues for. Bars slide out from the spine once.
 // ---------------------------------------------------------------------------
 
 const FACTORS = [
-    { text: "Heavy use of the camera, Bluetooth or device sensors", w: -2 },
-    { text: "Must look and behave exactly like each platform", w: -2 },
-    { text: "Demanding graphics or animation", w: -1 },
-    { text: "One team building for iOS and Android", w: 2 },
-    { text: "The same release day on both app stores", w: 1 },
-    { text: "Shares logic with a web application", w: 1 },
+    { text: "Heavy use of camera, Bluetooth or sensors", side: "native" },
+    { text: "One team building for iOS and Android", side: "cross" },
+    { text: "Must look and behave exactly like each platform", side: "native" },
+    { text: "The same release day on both app stores", side: "cross" },
+    { text: "Demanding graphics or animation", side: "native" },
+    { text: "Shares logic with a web application", side: "cross" },
 ];
 
 export function PlatformChoice() {
-    const [on, setOn] = useState([3, 4]);
-    const score = on.reduce((s, i) => s + FACTORS[i].w, 0);
-    const max = 4;
-    const pos = 50 + (Math.max(-max, Math.min(max, score)) / max) * 42;
-    const result = score <= -2 ? "Native iOS and Android apps are likely the better fit." : score >= 2 ? "A cross-platform app is likely the better fit." : "Either can work. The detail of the features will decide.";
-    const toggle = (i) => setOn((o) => (o.includes(i) ? o.filter((x) => x !== i) : [...o, i]));
+    const reduce = useReducedMotion();
+    const slide = (i, native) =>
+        reduce
+            ? {}
+            : {
+                initial: { opacity: 0, x: native ? 18 : -18 },
+                whileInView: { opacity: 1, x: 0 },
+                viewport: { once: true, amount: 0.6 },
+                transition: { duration: 0.4, ease, delay: i * 0.065 },
+            };
 
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
-            <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-3">
-                    <Heading accent="or Cross-Platform" className="max-w-[560px]">Native iOS and Android, </Heading>
-                    <Lead className="max-w-[767px]">
-                        Both are good answers to different questions. Tick what matters for your app and see which way it
-                        leans. It is where our conversation starts, not where it ends.
-                    </Lead>
+            <div className="flex flex-col gap-10">
+                <div className="flex max-w-[820px] flex-col gap-3">
+                    <Heading accent="or Cross-Platform">Native iOS and Android, </Heading>
+                    <Lead>Both are good answers to different questions. This is where our conversation starts, not where it ends.</Lead>
                 </div>
-                <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-                    <ul className="flex flex-col border-t border-[#C9CFD6] lg:col-span-6">
-                        {FACTORS.map((f, i) => {
-                            const checked = on.includes(i);
-                            return (
-                                <li key={f.text} className="border-b border-[#C9CFD6]">
-                                    <label className="group flex min-h-14 cursor-pointer items-center gap-4 py-3">
-                                        <input type="checkbox" checked={checked} onChange={() => toggle(i)} className="peer sr-only" />
-                                        <span aria-hidden className={`grid size-6 shrink-0 place-items-center rounded-[4px] border-2 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[#0061AF] peer-focus-visible:ring-offset-2 ${checked ? "border-[#0061AF] bg-[#0061AF] text-white" : "border-[#A4A9B0] bg-white group-hover:border-[#0061AF]"}`}>
-                                            {checked && <Check strokeWidth={3} className="size-3.5" />}
-                                        </span>
-                                        <span className={`text-base sm:text-lg ${checked ? "text-[#2E3033]" : "text-[#55595E]"}`}>{f.text}</span>
-                                    </label>
-                                </li>
-                            );
-                        })}
-                    </ul>
 
-                    <div className={`flex flex-col justify-center gap-8 rounded-ui-lg border border-[#D3DAE2] bg-white p-6 sm:p-8 lg:col-span-6 ${shadow}`}>
-                        <div className="flex justify-between text-sm font-medium text-[#2E3033] sm:text-base">
-                            <span>Native</span>
-                            <span>Cross-platform</span>
-                        </div>
-                        <div className="relative h-10">
-                            <span aria-hidden className="absolute inset-x-0 top-1/2 h-px bg-[#C9CFD6]" />
-                            {[0, 25, 50, 75, 100].map((t) => (
-                                <span key={t} aria-hidden className="absolute top-1/2 h-3 w-px -translate-y-1/2 bg-[#C9CFD6]" style={{ left: `${t}%` }} />
-                            ))}
-                            <motion.span aria-hidden animate={{ left: `${pos}%` }} transition={{ type: "spring", stiffness: 160, damping: 20 }} className="absolute top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-ui-sm bg-[#0061AF] text-white shadow-[0_4px_12px_rgba(0,34,61,0.3)]">
-                                <Smartphone className="size-5" />
-                            </motion.span>
-                        </div>
-                        <p aria-live="polite" className="text-xl font-medium leading-snug text-[#2E3033]">{result}</p>
-                        <div className="grid grid-cols-1 gap-4 border-t border-[#E2E7EC] pt-6 sm:grid-cols-2">
-                            <div>
-                                <p className="font-medium text-[#2E3033]">Native</p>
-                                <p className="mt-1 text-sm leading-[1.5] text-[#55595E]">Swift for iOS, Kotlin for Android. Full device access, two codebases.</p>
+                <div className="flex flex-col gap-7">
+                    <div className="rounded-ui-lg border border-[#E2E6EC] bg-white px-[18px] py-[22px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.025)] sm:px-6 sm:py-7 lg:px-10 lg:pb-8 lg:pt-9">
+                        {/* Column headers */}
+                        <div className="mb-[18px] grid grid-cols-1 gap-4 sm:mb-[22px] sm:grid-cols-2 sm:gap-8 lg:gap-12">
+                            <div className="sm:text-right">
+                                <h3 className="mb-1.5 text-xl font-medium text-[#2E3033]">Native</h3>
+                                <p className="text-sm leading-[1.45] text-[#55595E]">Swift for iOS, Kotlin for Android. Full device access, two codebases.</p>
                             </div>
                             <div>
-                                <p className="font-medium text-[#2E3033]">Cross-platform</p>
-                                <p className="mt-1 text-sm leading-[1.5] text-[#55595E]">One codebase for both stores, such as Flutter or React Native.</p>
+                                <h3 className="mb-1.5 text-xl font-medium text-[#0061AF]">Cross-platform</h3>
+                                <p className="text-sm leading-[1.45] text-[#55595E]">One codebase for both stores, such as Flutter or React Native.</p>
                             </div>
                         </div>
+
+                        {/* Balance beam and fulcrum */}
+                        <div aria-hidden className="relative mb-2 hidden h-[18px] items-center sm:flex">
+                            <span className="h-px w-full bg-[#C9CFD6]" />
+                            <svg viewBox="0 0 14 10" className="absolute left-1/2 top-1/2 h-2.5 w-3.5 -translate-x-1/2 -translate-y-1/4 text-[#8A9099]">
+                                <path d="M7 1L13 9H1L7 1Z" fill="#fff" stroke="currentColor" strokeWidth="1.3" />
+                            </svg>
+                        </div>
+
+                        <div className="relative pb-[18px] pt-1 sm:pb-6 sm:pt-4">
+                            <span aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px -translate-x-1/2 bg-[#C9CFD6] sm:block" />
+                            <ul className="flex flex-col gap-2.5 sm:gap-3.5">
+                                {FACTORS.map((f, i) => {
+                                    const native = f.side === "native";
+                                    return (
+                                        <li key={f.text} className="grid grid-cols-1 items-center sm:grid-cols-2">
+                                            <div className={`flex ${native ? "sm:col-start-1 sm:justify-end sm:pr-3.5 lg:pr-5" : "sm:col-start-2 sm:justify-start sm:pl-3.5 lg:pl-5"}`}>
+                                                <motion.div
+                                                    {...slide(i, native)}
+                                                    className={`flex w-full flex-col items-start gap-1 rounded-[6px] border border-[#0061AF] px-3.5 py-3 text-sm font-medium leading-snug transition-colors duration-200 sm:min-h-[52px] sm:max-w-[440px] sm:flex-row sm:items-center lg:px-[18px] lg:text-[15px] ${native ? "bg-white text-[#2E3033] hover:bg-[#F8FAFC] sm:justify-end sm:text-right" : "bg-[#0061AF] text-white hover:border-[#004174] hover:bg-[#004174] sm:justify-start"}`}
+                                                >
+                                                    <span className={`text-[11px] font-medium uppercase tracking-[0.04em] sm:sr-only ${native ? "text-[#0061AF]" : "text-white"}`}>
+                                                        {native ? "Native" : "Cross-platform"}
+                                                        <span className="sr-only">: </span>
+                                                    </span>
+                                                    <span>{f.text}</span>
+                                                </motion.div>
+                                            </div>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
+
+                        <p className="mt-2 border-t border-[#EEF1F5] pt-5 text-left text-[15px] font-medium text-[#2E3033] sm:text-center">
+                            Tell us what matters. We help you choose.
+                        </p>
+                    </div>
+
+                    <div className="flex justify-center">
+                        <Link href="/contact/" className="inline-flex min-h-12 w-full items-center justify-center rounded-ui-sm bg-[#0061AF] px-6 py-2.5 text-base font-normal text-white transition-colors duration-200 hover:bg-[#004174] sm:w-auto">
+                            Discuss Your Mobile Application
+                        </Link>
                     </div>
                 </div>
             </div>

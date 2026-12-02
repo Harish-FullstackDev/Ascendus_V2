@@ -1,104 +1,188 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { BarChart3, Check, Code2, FileDown, Inbox, LayoutDashboard, MonitorSmartphone, Package, RefreshCw, ShieldCheck, Workflow } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowDown, BarChart3, Check, ChevronRight, ClipboardCheck, Clock, Code2, FileDown, Hand, KeyRound, LayoutDashboard, LayoutGrid, Mail, MapPin, MonitorSmartphone, MousePointerClick, Package, ReceiptText, ShieldCheck, Unlink, Workflow } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import offeringsPhoto from "@/assets/Services/WebApplications/offerings.webp";
+import useAutoCycle from "@/components/Services/Hub/useAutoCycle";
 
 // Web Application Development (playbook section 48). One example runs down the
 // page: a customer order portal for a building materials distributor.
 
 // ---------------------------------------------------------------------------
-// Business challenges: the sales desk inbox, then the portal that answers the
-// same questions. Each email is tagged with the problem behind it.
+// Business challenges: the sales desk inbox beside the portal that answers it.
+// Each email sits on the same row as the portal feature that makes it
+// unnecessary. The pairs light up in turn; hovering a row holds it.
 // ---------------------------------------------------------------------------
 
-const EMAILS = [
-    { from: "Al Noor Contracting", subject: "Where is order 7781? Site is waiting", tag: "Limited real-time access", ans: 0 },
-    { from: "Gulf Build Co.", subject: "Re: Re: delivery time tomorrow?", tag: "Limited real-time access", ans: 0 },
-    { from: "Al Noor Contracting", subject: "Please resend invoice 2210", tag: "Manual process", ans: 1 },
-    { from: "Riyadh Interiors", subject: "Price for 40 bags of cement?", tag: "Manual process", ans: 2 },
-    { from: "Gulf Build Co.", subject: "Can't log in to the invoice portal again", tag: "Disconnected portals", ans: 1 },
-    { from: "Delta Projects", subject: "Order form keeps rejecting my item codes", tag: "Poor user experience", ans: 3 },
+const PAIRS = [
+    {
+        from: "Al Noor Contracting",
+        subject: "Where is order 7781? Site is waiting",
+        tag: "Limited real-time access",
+        TagIcon: Clock,
+        Icon: Package,
+        name: "Live order status",
+        meta: "75% dispatched",
+        bar: 75,
+    },
+    {
+        from: "Gulf Build Co.",
+        subject: "Re: Re: delivery time tomorrow?",
+        tag: "Limited real-time access",
+        TagIcon: Clock,
+        Icon: MapPin,
+        name: "Live delivery tracking",
+        meta: "Tomorrow 08:30–10:00",
+    },
+    {
+        from: "Al Noor Contracting",
+        subject: "Please resend invoice 2210",
+        tag: "Manual process",
+        TagIcon: Hand,
+        Icon: FileDown,
+        name: "Invoice download",
+        meta: "PDF ready",
+        link: true,
+    },
+    {
+        from: "Riyadh Interiors",
+        subject: "Price for 40 bags of cement?",
+        tag: "Manual process",
+        TagIcon: Hand,
+        Icon: ReceiptText,
+        name: "Price list and quotes",
+        meta: "Contract prices shown",
+    },
+    {
+        from: "Gulf Build Co.",
+        subject: "Can't log in to the invoice portal again",
+        tag: "Disconnected portals",
+        TagIcon: Unlink,
+        Icon: KeyRound,
+        name: "One login for every portal",
+        meta: "Single sign-on",
+    },
+    {
+        from: "Delta Projects",
+        subject: "Order form keeps rejecting my item codes",
+        tag: "Poor user experience",
+        TagIcon: MousePointerClick,
+        Icon: ClipboardCheck,
+        name: "Order form with validated item codes",
+        meta: "Instant validation",
+    },
 ];
 
-const PORTAL = [
-    { Icon: Package, name: "Orders, with live status", text: "Order 7781: out for delivery, arriving 14:30" },
-    { Icon: FileDown, name: "Invoices and statements", text: "Download invoice 2210, same login as orders" },
-    { Icon: BarChart3, name: "Your prices", text: "Cement 50 kg: contract price shown before ordering" },
-    { Icon: RefreshCw, name: "Reorder in two taps", text: "Last month's site order, ready to repeat" },
-];
+const PAIR_STEP_MS = 3000;
 
 export function Challenges() {
-    const [portal, setPortal] = useState(false);
+    const { active, setActive, playing, bind } = useAutoCycle(PAIRS.length, PAIR_STEP_MS);
+    const reduce = useReducedMotion();
+
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-                    <div className="flex max-w-[700px] flex-col gap-3">
-                        <Heading accent="a Web Application Could Answer">Every Email Here Is a Question </Heading>
-                        <Lead>Manual processes, disconnected portals, poor user experience and limited real-time access all end up in someone&apos;s inbox.</Lead>
-                    </div>
-                    <div role="group" aria-label="View" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
-                        {[[false, "The sales inbox"], [true, "The portal"]].map(([v, l]) => (
-                            <button key={l} type="button" aria-pressed={portal === v} onClick={() => setPortal(v)} className={`min-h-10 rounded-[6px] px-4 text-sm font-medium transition-colors sm:text-base ${portal === v ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}>{l}</button>
-                        ))}
-                    </div>
+                <div className="flex max-w-[760px] flex-col gap-3">
+                    <Heading accent="Web Application" after=" Could Answer">Every Email Here Is a Question a </Heading>
+                    <Lead>Manual processes, disconnected portals and limited real-time access all end up in someone&apos;s inbox.</Lead>
                 </div>
 
-                <div className="flex flex-col gap-4">
-                    <ExampleLabel>Example: a building materials distributor, one morning</ExampleLabel>
-                    <div className={`overflow-hidden rounded-ui-lg border border-[#D3DAE2] bg-white ${shadow}`}>
-                        <AnimatePresence mode="wait" initial={false}>
-                            {!portal ? (
-                                <motion.div key="inbox" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                                    <div className="flex items-center gap-2 border-b border-[#E2E7EC] bg-[#F8FAFC] px-5 py-3 text-sm">
-                                        <Inbox aria-hidden className="size-4 text-[#55595E]" />
-                                        <span className="font-medium text-[#2E3033]">sales@ inbox</span>
-                                        <span className="ml-auto text-[#55595E]">6 unread before 9:00</span>
-                                    </div>
-                                    <ul>
-                                        {EMAILS.map((e) => (
-                                            <li key={e.subject} className="grid grid-cols-1 gap-1 border-b border-[#EEF1F4] px-5 py-3 last:border-0 sm:grid-cols-[200px_1fr_auto] sm:items-center sm:gap-6">
-                                                <span className="text-sm font-medium text-[#2E3033]">{e.from}</span>
-                                                <span className="text-sm text-[#55595E]">{e.subject}</span>
-                                                <span className="w-fit rounded-[4px] border border-[#E8D3B5] bg-[#FDF8F1] px-2 py-0.5 text-xs font-medium text-[#8A5300]">{e.tag}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </motion.div>
-                            ) : (
-                                <motion.div key="portal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                                    <div className="flex items-center justify-between gap-2 bg-[#00223D] px-5 py-3 text-sm text-white">
-                                        <span className="font-medium">Customer portal</span>
-                                        <span className="text-white/70">Al Noor Contracting</span>
-                                    </div>
-                                    <ul className="grid grid-cols-1 sm:grid-cols-2">
-                                        {PORTAL.map(({ Icon, name, text }, i) => (
-                                            <li key={name} className="flex gap-4 border-b border-[#EEF1F4] p-5 sm:[&:nth-child(odd)]:border-r">
-                                                <span className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-[#ECF2F9]"><Icon aria-hidden strokeWidth={1.75} className="size-5 text-[#1C5F85]" /></span>
-                                                <div className="flex flex-col gap-1">
-                                                    <span className="font-medium text-[#2E3033]">{name}</span>
-                                                    <span className="text-sm text-[#55595E]">{text}</span>
-                                                    <span className="mt-1 text-xs text-[#1C7A4A]">Answers {EMAILS.filter((e) => e.ans === i).length} of the 6 emails</span>
-                                                </div>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </div>
-                    <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-ui-md border border-[#E2E7EC] bg-[#E2E7EC]">
-                        {[["Questions answered without asking", "0 of 6", "6 of 6"], ["Logins a customer needs", "2", "1"], ["Order status known", "On request", "Live"]].map(([k, b, a]) => (
-                            <div key={k} className="flex flex-col gap-1 bg-white p-3 sm:p-4">
-                                <dt className="text-xs text-[#55595E] sm:text-sm">{k}</dt>
-                                <dd className={`text-xl font-medium tabular-nums transition-colors ${portal ? "text-[#1C7A4A]" : "text-[#8A5300]"}`}>{portal ? a : b}</dd>
+                <figure className="flex flex-col gap-3">
+                    <figcaption className="text-sm text-[#55595E]">Example: a building materials distributor, one morning</figcaption>
+
+                    <div {...bind} className={`rounded-ui-lg border border-[#E2E6EC] bg-white p-3 sm:p-6 ${shadow}`}>
+                        {/* Column headers (desktop) */}
+                        <div className="hidden grid-cols-[minmax(0,1fr)_112px_minmax(0,1fr)] items-end pb-3 lg:grid">
+                            <div className="flex items-center justify-between gap-3 border-b border-[#E2E7EC] pb-3">
+                                <span className="flex items-center gap-2 text-lg font-medium text-[#2E3033]">
+                                    <Mail aria-hidden strokeWidth={1.75} className="size-5 text-[#55595E]" />
+                                    sales@ inbox
+                                </span>
+                                <span className="text-sm text-[#55595E]">6 unread before 9:00</span>
                             </div>
-                        ))}
-                    </dl>
-                </div>
+                            <span />
+                            <div className="flex items-center justify-between gap-3 rounded-t-ui-sm bg-[#EEF2F7] px-4 py-3">
+                                <span className="flex items-center gap-2 text-lg font-medium text-[#2E3033]">
+                                    <LayoutGrid aria-hidden strokeWidth={1.75} className="size-5 text-[#55595E]" />
+                                    Customer portal
+                                </span>
+                                <span className="text-sm text-[#55595E]">Illustrative</span>
+                            </div>
+                        </div>
+
+                        <ul className="flex flex-col gap-4 lg:gap-0">
+                            {PAIRS.map((p, i) => {
+                                const on = i === active;
+                                return (
+                                    <li
+                                        key={p.subject}
+                                        onMouseEnter={() => setActive(i)}
+                                        className="grid grid-cols-1 overflow-hidden rounded-ui-md border border-[#E2E7EC] lg:grid-cols-[minmax(0,1fr)_112px_minmax(0,1fr)] lg:overflow-visible lg:rounded-none lg:border-0"
+                                    >
+                                        {/* Email */}
+                                        <div className={`flex flex-col items-start gap-2 px-4 py-3 transition-colors duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-3 lg:min-h-[64px] lg:border-b lg:border-[#EEF1F4] lg:px-0 lg:py-0 ${on ? "bg-[#FDF8F1] lg:bg-transparent" : ""}`}>
+                                            <div className="min-w-0">
+                                                <p className="text-sm font-medium text-[#2E3033]">{p.from}</p>
+                                                <p className="text-sm text-[#55595E] sm:truncate">{p.subject}</p>
+                                            </div>
+                                            <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[4px] border px-2 py-0.5 text-xs font-medium transition-colors duration-300 ${on ? "border-[#E8D3B5] bg-[#FDF8F1] text-[#8A5300]" : "border-[#D3DAE2] bg-white text-[#55595E]"}`}>
+                                                <p.TagIcon aria-hidden strokeWidth={1.75} className="size-3.5" />
+                                                {p.tag}
+                                            </span>
+                                        </div>
+
+                                        {/* Link: line on desktop, arrow on phones */}
+                                        <div aria-hidden className="relative flex items-center justify-center bg-[#F8FAFC] py-1.5 lg:bg-transparent lg:px-3 lg:py-0">
+                                            <ArrowDown strokeWidth={1.75} className={`size-4 transition-colors duration-300 lg:hidden ${on ? "text-[#0061AF]" : "text-[#A4A9B0]"}`} />
+                                            <span className="relative hidden h-px w-full bg-[#C9D3DE] lg:block">
+                                                <motion.span
+                                                    key={on ? `on-${active}` : "off"}
+                                                    initial={reduce ? false : { scaleX: 0 }}
+                                                    animate={{ scaleX: on ? 1 : 0 }}
+                                                    transition={{ duration: on ? 0.5 : 0.2, ease }}
+                                                    className="absolute inset-0 origin-left bg-[#0061AF]"
+                                                />
+                                                <ChevronRight className={`absolute -right-1.5 top-1/2 size-3.5 -translate-y-1/2 transition-colors duration-300 ${on ? "text-[#0061AF]" : "text-[#A4B4C4]"}`} />
+                                            </span>
+                                        </div>
+
+                                        {/* Portal answer */}
+                                        <div className={`flex items-center gap-3 px-4 py-3 transition-colors duration-300 lg:min-h-[64px] lg:border-b lg:border-[#EEF1F4] lg:py-0 ${on ? "bg-[#EEF6FC]" : "bg-white"}`}>
+                                            <span className={`grid size-9 shrink-0 place-items-center rounded-[8px] transition-colors duration-300 ${on ? "bg-[#0061AF] text-white" : "bg-[#ECF2F9] text-[#1C5F85]"}`}>
+                                                <p.Icon aria-hidden strokeWidth={1.75} className="size-[18px]" />
+                                            </span>
+                                            <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                                            <span className="min-w-0 text-[15px] font-medium leading-snug text-[#2E3033]">{p.name}</span>
+                                            {p.bar ? (
+                                                <span className="flex shrink-0 items-center gap-2 text-xs text-[#55595E]">
+                                                    <span className="block h-1.5 w-16 overflow-hidden rounded-full bg-[#E2E7EC]">
+                                                        <motion.span
+                                                            initial={reduce ? false : { width: 0 }}
+                                                            whileInView={{ width: `${p.bar}%` }}
+                                                            viewport={{ once: true }}
+                                                            transition={{ duration: 0.9, ease }}
+                                                            className="block h-full rounded-full bg-[#1C7A4A]"
+                                                            style={reduce ? { width: `${p.bar}%` } : undefined}
+                                                        />
+                                                    </span>
+                                                    {p.meta}
+                                                </span>
+                                            ) : (
+                                                <span className={`shrink-0 text-xs sm:text-right ${p.link ? "font-medium text-[#0061AF]" : "text-[#55595E]"}`}>{p.meta}</span>
+                                            )}
+                                            </div>
+                                        </div>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                        <span className="sr-only" aria-live={playing ? "off" : "polite"}>
+                            {PAIRS[active].subject}: answered by {PAIRS[active].name}
+                        </span>
+                    </div>
+                </figure>
             </div>
         </section>
     );

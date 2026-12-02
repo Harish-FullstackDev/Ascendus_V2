@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { AlertTriangle, ArrowRight, Bell, Check, Play, RotateCcw } from "lucide-react";
+import { useId, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Check, X } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import dataCentrePhoto from "@/assets/Services/MicrosoftMigration/why-migrate-band.webp";
 
@@ -11,24 +11,18 @@ import dataCentrePhoto from "@/assets/Services/MicrosoftMigration/why-migrate-ba
 // the e-invoicing platform.
 
 // ---------------------------------------------------------------------------
-// Business challenges: tonight's batch. Today the links are a CSV file, a
-// manual export and a custom script, and a failure goes unnoticed until
-// customers call. With an integration layer the same failure raises an alert
-// and recovers. The visitor runs the night both ways.
+// Business challenges: today's links around SAP ECC. Four systems sit in
+// the corners, each tied to the core by a fragile, dashed link with the
+// problem it causes; the warehouse link breaks at 2 a.m. The links fade in one
+// after another, the break last. Hovering a system or a problem on the right
+// highlights its link.
 // ---------------------------------------------------------------------------
 
-const NODES = [
-    { id: "shop", label: "Web shop", x: 30, y: 30 },
-    { id: "crm", label: "CRM", x: 30, y: 278 },
-    { id: "sap", label: "SAP S/4HANA", x: 305, y: 154 },
-    { id: "wh", label: "Warehouse system", x: 580, y: 30 },
-    { id: "einv", label: "E-invoicing platform", x: 580, y: 278 },
-];
-const LINKS = [
-    { from: "Web shop", to: "SAP", d: "M180 56 H240 V172 H305", today: "Nightly CSV file", after: "API", problem: 0 },
-    { from: "CRM", to: "SAP", d: "M180 304 H240 V198 H305", today: "Export, then re-keyed", after: "API", problem: 1 },
-    { from: "SAP", to: "Warehouse", d: "M455 172 H520 V56 H580", today: "Custom script", after: "Event", problem: 2 },
-    { from: "SAP", to: "E-invoicing", d: "M455 198 H520 V304 H580", today: "API, no alerts", after: "API", problem: 3 },
+const SYSTEMS = [
+    { name: "Web shop", via: "Nightly CSV file", x: 0, y: 16, problem: 0, tag: { x: 268, y: 92, w: 142 }, d: "M190 52 H318 V162", head: "318,170 313,160 323,160" },
+    { name: "Warehouse system", via: "Custom script", x: 570, y: 16, problem: 2, tag: { x: 492, y: 92, w: 136 }, d: "M442 170 V52 H562", head: "570,52 560,47 560,57", breaks: true },
+    { name: "CRM", via: "Export, then re-keyed", x: 0, y: 312, problem: 1, tag: { x: 268, y: 296, w: 124 }, d: "M190 348 H318 V238", head: "318,230 313,240 323,240" },
+    { name: "E-invoicing platform", via: "API, no alerts", x: 570, y: 312, problem: 3, tag: { x: 492, y: 296, w: 164 }, d: "M442 230 V348 H562", head: "570,348 560,343 560,353" },
 ];
 const PROBLEMS = [
     ["Manual data transfer", "Files are exported, moved and imported by hand or by fragile schedules."],
@@ -36,118 +30,129 @@ const PROBLEMS = [
     ["Fragile connections", "Scripts written years ago break when either side changes."],
     ["Limited error visibility", "When something fails, nobody is told until a customer calls."],
 ];
+const CARD = { w: 190, h: 72 };
+
+// SAP logo mark, from the supplied SAP ECC artwork (22 x 10.88 units).
+function SapMark({ gradientId, ...props }) {
+    return (
+        <g {...props}>
+            <defs>
+                <linearGradient id={gradientId} x1="11" y1="0" x2="11" y2="10.88" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stopColor="#00AAEE" />
+                    <stop offset="1" stopColor="#0055AA" />
+                </linearGradient>
+            </defs>
+            <path fill={`url(#${gradientId})`} d="M22.01,0H0v10.88h11.12" />
+            <path fill="#fff" d="M10.88,2.18v5.12l-1.88-5.12h-1.89l-1.6,4.25c-.19-1.06-1.3-1.45-2.17-1.74-.58-.19-1.21-.43-1.21-.77,0-.24.34-.49.97-.44.43.05.82.05,1.59.44l.78-1.31c-.73-.39-1.7-.58-2.47-.58-.92,0-1.69.29-2.18.78-.34.33-.48.77-.53,1.25,0,.68.24,1.16.77,1.55.44.29.97.48,1.46.63.62.19,1.11.39,1.11.72-.05.44-.53.54-.87.54-.58.05-1.07-.05-1.79-.49l-.68,1.31c.73.43,1.5.63,2.42.63.63,0,1.59-.2,2.13-.68l-.1.44h1.84l.34-.83c.72.2,1.54.25,2.27,0l.24.83h3.29v-1.94h.68c1.69,0,2.71-.82,2.71-2.27,0-1.65-.97-2.32-3.05-2.32H10.88ZM7.35,6.43l.68-2.17h.05l.67,2.17C8.27,6.58,7.79,6.58,7.35,6.43ZM12.72,5.32v-1.74h.48c.63,0,1.12.19,1.12.82,0,.68-.49.92-1.12.92H12.72Z" />
+        </g>
+    );
+}
 
 export function Challenges() {
-    const [layer, setLayer] = useState(false);
-    const [run, setRun] = useState("idle"); // idle | running | done
     const [hover, setHover] = useState(-1);
-    const timer = useRef(null);
-    useEffect(() => () => clearTimeout(timer.current), []);
-
-    const start = () => {
-        clearTimeout(timer.current);
-        setRun("running");
-        timer.current = setTimeout(() => setRun("done"), 2200);
-    };
-    const switchTo = (v) => {
-        setLayer(v);
-        setRun("idle");
-    };
-
-    const failed = run !== "idle";
-    const outcome = layer
-        ? { tone: "green", head: "Alert at 02:16, delivered at 02:20", text: "The file link failed at 02:14. The integration layer retried twice, delivered all 37 orders and logged it. Nobody had to act." }
-        : { tone: "amber", head: "37 orders missing, found at 09:30", text: "The nightly file failed at 02:14 and nothing raised an alarm. The warehouse never saw the orders; customers called in the morning." };
+    const reduce = useReducedMotion();
+    const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+    const fade = (delay) =>
+        reduce
+            ? {}
+            : {
+                initial: { opacity: 0 },
+                whileInView: { opacity: 1 },
+                viewport: { once: true, amount: 0.4 },
+                transition: { duration: 0.38, ease: "easeOut", delay },
+            };
 
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-                    <div className="flex max-w-[700px] flex-col gap-3">
-                        <Heading accent="Nobody Hears It Break">The Link That Fails at 2 a.m., When </Heading>
-                        <Lead>Modern business platforms depend on secure and well-governed interfaces. Run tonight&apos;s batch on today&apos;s links, then with an integration layer.</Lead>
-                    </div>
-                    <div role="group" aria-label="Links" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
-                        {[[false, "Today's links"], [true, "Integration layer"]].map(([v, l]) => (
-                            <button key={l} type="button" aria-pressed={layer === v} onClick={() => switchTo(v)} className={`min-h-10 rounded-[6px] px-4 text-sm font-medium transition-colors sm:text-base ${layer === v ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}>{l}</button>
-                        ))}
-                    </div>
+                <div className="flex max-w-[760px] flex-col gap-3">
+                    <Heading accent="Nobody Hears It Break">The Link That Fails at 2 a.m., When </Heading>
+                    <Lead>Modern business platforms depend on secure and well-governed interfaces.</Lead>
                 </div>
 
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-                    <div className="flex flex-col gap-4 lg:col-span-8">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                            <ExampleLabel>Example: one night of web shop orders</ExampleLabel>
-                            <button type="button" onClick={start} disabled={run === "running"} className="inline-flex min-h-11 items-center gap-2 rounded-ui-sm bg-[#0061AF] px-5 text-sm font-medium text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#004174] active:scale-[0.98] disabled:opacity-60">
-                                {run === "idle" ? <Play aria-hidden className="size-4" /> : <RotateCcw aria-hidden className="size-4" />}
-                                {run === "idle" ? "Run tonight's batch" : "Run it again"}
-                            </button>
-                        </div>
-                        <div className={`rounded-ui-lg border border-[#D3DAE2] bg-white p-4 sm:p-6 ${shadow}`}>
-                            <svg viewBox="0 0 760 360" className="hidden h-auto w-full font-switzer sm:block" role="img" aria-label={layer ? "Systems connected through an integration layer" : "Systems connected by files, scripts and manual exports"}>
-                                {layer && (
-                                    <g>
-                                        <rect x="225" y="120" width="310" height="120" rx="10" fill="#F3F7FB" stroke="#2D8EC5" strokeDasharray="6 5" />
-                                        <text x="380" y="110" textAnchor="middle" fontSize="12" fill="#0061AF">Integration layer: validation, retries, monitoring</text>
+                    <figure className={`flex flex-col gap-5 rounded-ui-lg border border-[#E2E6EC] bg-white p-4 sm:p-6 lg:col-span-8 ${shadow}`}>
+                        <figcaption className="text-sm text-[#55595E]">Illustrative example: one night of web shop orders</figcaption>
+
+                        {/* Tablet and desktop: hub and spokes */}
+                        <svg viewBox="0 0 760 400" className="mx-auto hidden h-auto w-full max-w-[860px] font-switzer sm:block" role="img" aria-label="Web shop, warehouse system, CRM and e-invoicing platform linked to SAP ECC by files, scripts and manual exports. The warehouse link fails at 2 a.m.">
+                            {SYSTEMS.map((s, i) => {
+                                const on = hover === s.problem;
+                                return (
+                                    <motion.g key={s.name} {...fade(i * 0.14)}>
+                                        <path d={s.d} fill="none" stroke={on ? "#8A5300" : "#B26A00"} strokeWidth={on ? 2 : 1.5} strokeDasharray="5 4" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "stroke 160ms, stroke-width 160ms" }} />
+                                        <polygon points={s.head} fill={on ? "#8A5300" : "#B26A00"} style={{ transition: "fill 160ms" }} />
+                                    </motion.g>
+                                );
+                            })}
+
+                            {/* The warehouse link breaks */}
+                            <motion.g {...fade(0.62)}>
+                                <rect x="432" y="117" width="20" height="22" fill="#fff" />
+                                <path d="M436 122 L448 134 M448 122 L436 134" stroke="#8A5300" strokeWidth="1.75" strokeLinecap="round" />
+                                <text x="458" y="132" fontSize="12" fontWeight="600" fill="#8A5300">Fails at 2 a.m.</text>
+                            </motion.g>
+
+                            {/* Problem tags on each link */}
+                            {SYSTEMS.map((s) => {
+                                const on = hover === s.problem;
+                                return (
+                                    <g key={`tag-${s.name}`}>
+                                        <rect x={s.tag.x - s.tag.w / 2} y={s.tag.y - 12} width={s.tag.w} height="24" rx="4" fill="#FDF8F1" stroke={on ? "#B26A00" : "#E8D3B5"} style={{ transition: "stroke 160ms" }} />
+                                        <text x={s.tag.x} y={s.tag.y + 4} textAnchor="middle" fontSize="12" fontWeight="500" fill="#8A5300">{PROBLEMS[s.problem][0]}</text>
                                     </g>
-                                )}
-                                {LINKS.map((l, i) => {
-                                    const isFail = i === 0 && failed;
-                                    const color = isFail ? (layer && run === "done" ? "#1C7A4A" : "#B26A00") : layer ? "#2D8EC5" : hover === l.problem ? "#B26A00" : "#A4A9B0";
-                                    return (
-                                        <g key={l.d}>
-                                            <path id={`link-${i}`} d={l.d} fill="none" stroke={color} strokeWidth={isFail || hover === l.problem ? 2.5 : 1.75} strokeDasharray={layer || isFail ? "0" : "5 5"} style={{ transition: "stroke 400ms" }} />
-                                            <text x={i < 2 ? 194 : 466} y={i === 0 ? 46 : i === 1 ? 324 : i === 2 ? 46 : 324} fontSize="12" fill={layer ? "#0061AF" : "#55595E"}>{layer ? l.after : l.today}</text>
-                                            {run === "running" && (
-                                                <circle r="5" fill={i === 0 ? "#B26A00" : "#0061AF"}>
-                                                    <animateMotion dur="1.4s" repeatCount="indefinite" path={l.d} />
-                                                </circle>
+                                );
+                            })}
+
+                            {/* SAP ECC core */}
+                            <rect x="298" y="170" width="164" height="60" rx="8" fill="#fff" stroke="#0061AF" strokeWidth="1.5" />
+                            <SapMark gradientId={`${uid}-sap`} transform="translate(343 191.3) scale(1.6)" />
+                            <text x="385" y="205.5" fontSize="15" fontWeight="700" fill="#0061AF">ECC</text>
+
+                            {/* Systems */}
+                            {SYSTEMS.map((s) => {
+                                const on = hover === s.problem;
+                                return (
+                                    <g key={`card-${s.name}`} onMouseEnter={() => setHover(s.problem)} onMouseLeave={() => setHover(-1)}>
+                                        <rect x={s.x} y={s.y} width={CARD.w} height={CARD.h} rx="8" fill={on ? "#FFFDF7" : "#fff"} stroke={on ? "#B26A00" : "#E2E6EC"} style={{ transition: "fill 180ms, stroke 180ms" }} />
+                                        <text x={s.x + 18} y={s.y + 32} fontSize="15" fontWeight="500" fill="#2E3033">{s.name}</text>
+                                        <text x={s.x + 18} y={s.y + 52} fontSize="12" fill="#55595E">{s.via}</text>
+                                    </g>
+                                );
+                            })}
+                        </svg>
+
+                        {/* Phones: the core, then each system with its problem */}
+                        <div className="flex flex-col gap-3 sm:hidden">
+                            <div className="flex items-center justify-center gap-2 self-center rounded-[8px] border-[1.5px] border-[#0061AF] px-4 py-2">
+                                <svg viewBox="0 0 22.01 10.88" aria-hidden className="h-4 w-auto">
+                                    <SapMark gradientId={`${uid}-sap-m`} />
+                                </svg>
+                                <span className="text-sm font-bold text-[#0061AF]">ECC</span>
+                                <span className="sr-only">SAP ECC</span>
+                            </div>
+                            <ul className="flex flex-col gap-3">
+                                {SYSTEMS.map((s) => (
+                                    <li key={s.name} className="flex flex-col gap-2.5 rounded-[8px] border border-[#E2E6EC] px-4 py-3.5">
+                                        <div className="flex items-baseline justify-between gap-3">
+                                            <span className="text-[15px] font-medium text-[#2E3033]">{s.name}</span>
+                                            <span className="text-right text-xs text-[#55595E]">{s.via}</span>
+                                        </div>
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <span className="rounded-[4px] border border-[#E8D3B5] bg-[#FDF8F1] px-2 py-1 text-xs font-medium text-[#8A5300]">{PROBLEMS[s.problem][0]}</span>
+                                            {s.breaks && (
+                                                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#8A5300]">
+                                                    <X aria-hidden strokeWidth={2} className="size-3.5" />
+                                                    Fails at 2 a.m.
+                                                </span>
                                             )}
-                                        </g>
-                                    );
-                                })}
-                                {NODES.map((n) => (
-                                    <g key={n.id}>
-                                        <rect x={n.x} y={n.y} width="150" height="52" rx="6" fill={n.id === "sap" ? "#004174" : "#FFFFFF"} stroke={n.id === "sap" ? "#004174" : "#C9CFD6"} />
-                                        <text x={n.x + 75} y={n.y + 31} textAnchor="middle" fontSize="14" fontWeight="500" fill={n.id === "sap" ? "#FFFFFF" : "#2E3033"}>{n.label}</text>
-                                    </g>
+                                        </div>
+                                    </li>
                                 ))}
-                                {failed && (
-                                    <g transform="translate(222 96)">
-                                        <rect x="-60" y="-16" width="120" height="26" rx="4" fill={layer && run === "done" ? "#E7F4EC" : "#FDF3E3"} stroke={layer && run === "done" ? "#BFDCCB" : "#E8D3B5"} />
-                                        <text x="0" y="1" textAnchor="middle" fontSize="11" fill={layer && run === "done" ? "#1C7A4A" : "#8A5300"}>{layer && run === "done" ? "Retried, delivered" : "Failed at 02:14"}</text>
-                                    </g>
-                                )}
-                            </svg>
-                            {/* Phones: the same links as a list */}
-                            <ul className="flex flex-col sm:hidden">
-                                {LINKS.map((l, i) => {
-                                    const isFail = i === 0 && failed;
-                                    return (
-                                        <li key={l.d} className="flex items-center justify-between gap-3 border-b border-[#EEF1F4] py-3 text-sm last:border-0">
-                                            <span className="font-medium text-[#2E3033]">{l.from} → {l.to}</span>
-                                            <span className={isFail ? (layer && run === "done" ? "text-[#1C7A4A]" : "text-[#8A5300]") : layer ? "text-[#0061AF]" : "text-[#55595E]"}>
-                                                {isFail ? (layer && run === "done" ? "Retried, delivered" : "Failed at 02:14") : layer ? l.after : l.today}
-                                            </span>
-                                        </li>
-                                    );
-                                })}
                             </ul>
                         </div>
-                        <div aria-live="polite" className="min-h-[92px]">
-                            <AnimatePresence mode="wait" initial={false}>
-                                {run === "done" && (
-                                    <motion.div key={String(layer)} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease }} className={`flex gap-3 rounded-ui-md border p-4 ${outcome.tone === "green" ? "border-[#BFDCCB] bg-[#F3FAF5]" : "border-[#E8D3B5] bg-[#FDF8F1]"}`}>
-                                        {outcome.tone === "green" ? <Bell aria-hidden className="mt-0.5 size-5 shrink-0 text-[#1C7A4A]" /> : <AlertTriangle aria-hidden className="mt-0.5 size-5 shrink-0 text-[#B26A00]" />}
-                                        <div>
-                                            <p className="font-medium text-[#2E3033]">{outcome.head}</p>
-                                            <p className="mt-1 text-sm leading-[1.5] text-[#55595E]">{outcome.text}</p>
-                                        </div>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </div>
-                    </div>
+                    </figure>
+
                     <ul className="flex flex-col border-t border-[#E2E7EC] lg:col-span-4">
                         {PROBLEMS.map(([t, d], i) => (
                             <li key={t} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(-1)} className="flex flex-col gap-1 border-b border-[#E2E7EC] py-4">

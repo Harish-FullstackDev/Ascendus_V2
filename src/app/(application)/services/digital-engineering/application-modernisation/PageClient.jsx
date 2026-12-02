@@ -5,7 +5,7 @@ import Footer from "@/components/Footer/Footer";
 import StickyHero from "@/components/CommonComponents/StickyHero";
 import PageCta from "@/components/CommonComponents/PageCta";
 import { Faq, HeroBackground, HeroText, RelatedServices } from "@/components/Services/DigitalEngineering/Common";
-import { Assessment, Challenges, Offerings, Phased } from "@/components/Services/AppModernisation/Sections";
+import { Challenges, Offerings, Phased } from "@/components/Services/AppModernisation/Sections";
 import { Continuity, FAQ, Industries, RELATED, Stack } from "@/components/Services/AppModernisation/More";
 import heroBg from "@/assets/Services/AmazonWebServices/best-cloud.webp";
 
@@ -23,14 +23,13 @@ export default function PageClient() {
                         crumb="Application Modernisation"
                         title="Modernise Legacy Applications "
                         accent="Without Losing Sight of Continuity"
-                        intro="Legacy applications may be costly to maintain, difficult to integrate and slow to change. We assess every module first, then modernise in phases while the business keeps running."
+                        intro="Legacy applications may be costly to maintain, difficult to integrate and slow to change. We assess the application first, then modernise in phases while the business keeps running."
                         primary={{ label: "Assess your modernisation options", href: "/contact/" }}
-                        secondary={{ label: "See a module-by-module assessment", href: "#assessment" }}
+                        secondary={{ label: "See our modernisation services", href: "#services" }}
                     />
                 }
             >
                 <Challenges />
-                <Assessment />
                 <Offerings />
                 <Phased />
                 <Stack />

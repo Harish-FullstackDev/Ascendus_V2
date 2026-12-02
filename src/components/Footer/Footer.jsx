@@ -251,7 +251,8 @@ const columns = [
   {
     heading: "Services",
     headingHref: "/services/",
-    items: NAV_SERVICE_COLUMNS.flat().map(({ name, href }) => ({ name, href })),
+    // menuLabel: the shorter category names the navbar's Services panel shows.
+    items: NAV_SERVICE_COLUMNS.flat().map(({ name, menuLabel, href }) => ({ name: menuLabel ?? name, href })),
   },
   {
     heading: "Insights",
