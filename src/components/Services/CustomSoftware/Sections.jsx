@@ -4,7 +4,22 @@ import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { FileSpreadsheet, Keyboard, Mail, MoveHorizontal, RefreshCw } from "lucide-react";
+import {
+    BadgeCheck,
+    Check,
+    ClipboardList,
+    CornerRightDown,
+    FilePlus2,
+    FileSpreadsheet,
+    Keyboard,
+    Mail,
+    MoveHorizontal,
+    PackageCheck,
+    ReceiptText,
+    RefreshCw,
+    UserCheck,
+    Wallet,
+} from "lucide-react";
 import heroBg from "@/assets/Services/SoftwareDevelopment/hero.webp";
 
 // Custom Software Development page. The page follows one example the whole
@@ -82,41 +97,44 @@ export function HeroText() {
 }
 
 // ---------------------------------------------------------------------------
-// 1. Where packaged software stops: the example process drawn as a strip of
-// steps. Steps the package covers sit on a navy band; the ones it doesn't drop
-// down to the workaround that handles them today. The band draws in once.
+// 1. Where packaged software stops: the example process drawn as a row of step
+// cards on one line. Cards the package covers close on a navy foot; the ones it
+// doesn't break the line with an amber dashed foot and drop down to the
+// workaround that handles them today. Everything reads at rest; the cards,
+// feet and drops draw in once.
 // ---------------------------------------------------------------------------
 
 const PROCESS = [
-    { step: "Raise a request", covered: true },
-    { step: "Check the budget", covered: false, via: "Tracked in a spreadsheet", Icon: FileSpreadsheet },
-    { step: "Department approval", covered: true },
-    { step: "GM approval above SAR 50,000", covered: false, via: "Chased by email", Icon: Mail },
-    { step: "Create the purchase order", covered: false, via: "Re-keyed into SAP", Icon: Keyboard },
-    { step: "Receive the goods", covered: true },
-    { step: "Match the invoice", covered: true },
+    { step: "Raise a request", covered: true, StepIcon: FilePlus2 },
+    { step: "Check the budget", StepIcon: Wallet, covered: false, via: "Tracked in a spreadsheet", cost: "Whoever saved last decides the balance.", Icon: FileSpreadsheet },
+    { step: "Department approval", covered: true, StepIcon: UserCheck },
+    { step: "GM approval above SAR 50,000", StepIcon: BadgeCheck, covered: false, via: "Chased by email", cost: "The rule lives in a cell comment.", Icon: Mail },
+    { step: "Create the purchase order", StepIcon: ClipboardList, covered: false, via: "Re-keyed into SAP", cost: "PO numbers are typed across by hand.", Icon: Keyboard },
+    { step: "Receive the goods", covered: true, StepIcon: PackageCheck },
+    { step: "Match the invoice", covered: true, StepIcon: ReceiptText },
 ];
+
+// Legend swatches mirror the card feet exactly.
+const FOOT_IN = "h-1 bg-[#004174]";
+const FOOT_OUT = "h-1 bg-[repeating-linear-gradient(90deg,#B26A00_0_6px,transparent_6px_10px)]";
+const STEM = "w-[2px] bg-[repeating-linear-gradient(180deg,#B26A00_0_4px,transparent_4px_7px)]";
 
 export function PackageGap() {
     const reduce = useReducedMotion();
-    const reveal = (delay) =>
-        reduce
-            ? {}
-            : {
-                initial: { scaleX: 0 },
-                whileInView: { scaleX: 1 },
-                viewport: { once: true, amount: 0.5 },
-                transition: { duration: 0.6, ease, delay },
-            };
-    const drop = (delay) =>
-        reduce
-            ? {}
-            : {
-                initial: { opacity: 0, y: -10 },
-                whileInView: { opacity: 1, y: 0 },
-                viewport: { once: true, amount: 0.5 },
-                transition: { duration: 0.5, ease, delay },
-            };
+    // Same props on server and client (reduced motion is only known after
+    // hydration); reduced motion just snaps to the end state.
+    // Each step is one in-view trigger (its li); the card, its foot, the stem
+    // and the workaround all follow it, so no piece misses its own trigger.
+    const motionProps = (from, to, duration) => (delay) => ({
+        variants: {
+            hidden: from,
+            shown: { ...to, transition: reduce ? { duration: 0 } : { duration, ease, delay } },
+        },
+    });
+    const rise = motionProps({ opacity: 0, y: 16 }, { opacity: 1, y: 0 }, 0.6);
+    const draw = motionProps({ scaleX: 0 }, { scaleX: 1 }, 0.5);
+    const drop = motionProps({ opacity: 0, y: -8 }, { opacity: 1, y: 0 }, 0.5);
+    const stem = motionProps({ scaleY: 0 }, { scaleY: 1 }, 0.3);
 
     return (
         <section className={`w-full bg-white ${pad} py-16 sm:py-20`}>
@@ -132,53 +150,94 @@ export function PackageGap() {
                     </Lead>
                 </div>
 
-                <div className="flex flex-col gap-6">
-                    <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm text-[#55595E]">
-                        <span className="font-medium text-[#2E3033]">Example: a purchase request</span>
-                        <span className="flex items-center gap-2">
-                            <span aria-hidden className="h-2 w-6 rounded-[2px] bg-[#004174]" />
-                            Handled by the package
-                        </span>
-                        <span className="flex items-center gap-2">
-                            <span aria-hidden className="h-2 w-6 rounded-[2px] border border-dashed border-[#B26A00]" />
-                            Handled outside it
-                        </span>
+                <div className="flex flex-col gap-6 lg:gap-8">
+                    <div className="border-b border-[#E2E7EC] pb-5">
+                        <div className="flex flex-col gap-3">
+                            <span className="text-sm font-medium uppercase tracking-[0.05em] text-[#5C7088]">
+                                Example: a purchase request
+                            </span>
+                            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm text-[#55595E]">
+                                <span className="flex items-center gap-2">
+                                    <span aria-hidden className={`w-6 ${FOOT_IN}`} />
+                                    Handled by the package
+                                </span>
+                                <span className="flex items-center gap-2">
+                                    <span aria-hidden className={`w-6 ${FOOT_OUT}`} />
+                                    Handled outside it
+                                </span>
+                            </div>
+                        </div>
                     </div>
 
-                    {/* Desktop: seven columns on one band. Phones: the same steps as a list. */}
-                    <ol className="grid grid-cols-1 gap-3 lg:grid-cols-7 lg:gap-0">
-                        {PROCESS.map((p, i) => (
-                            <li key={p.step} className="flex flex-row gap-4 lg:flex-col lg:gap-0">
-                                <div className="flex w-[40%] shrink-0 flex-col justify-center lg:w-auto lg:min-h-[92px] lg:justify-end lg:pb-4 lg:pr-4">
-                                    <span className="text-sm tabular-nums text-[#8A9099]">{String(i + 1).padStart(2, "0")}</span>
-                                    <span className="mt-1 text-base font-medium leading-snug text-[#2E3033]">{p.step}</span>
-                                </div>
-                                <div className="flex flex-1 flex-col justify-center gap-3 lg:flex-none lg:justify-start">
-                                    {p.covered ? (
-                                        <motion.span
-                                            {...reveal(i * 0.08)}
-                                            aria-label="Handled by the package"
-                                            className="block h-2 origin-left bg-[#004174] lg:h-3"
-                                        />
-                                    ) : (
-                                        <>
+                    {/* Desktop: seven cards on one connecting line, workarounds hanging
+                        below. Phones and tablets: a rail of cards, workarounds indented. */}
+                    <ol className="relative grid w-full max-w-[720px] grid-cols-1 gap-3 xl:max-w-none xl:grid-cols-7">
+                        {/* The line that runs behind the cards (desktop) or down the rail (phones). */}
+                        <span aria-hidden className="absolute bottom-6 left-[15px] top-6 w-px bg-[#D3DAE2] xl:hidden" />
+                        <span aria-hidden className="absolute inset-x-0 top-[66px] hidden h-px bg-[#D3DAE2] xl:block" />
+
+                        {PROCESS.map((p, i) => {
+                            const t = i * 0.07;
+                            return (
+                                <motion.li
+                                    key={p.step}
+                                    initial="hidden"
+                                    whileInView="shown"
+                                    viewport={{ once: true, amount: 0.3 }}
+                                    className="relative flex flex-col gap-0 pl-10 xl:pl-0"
+                                >
+                                    {/* Phone rail marker */}
+                                    <span
+                                        aria-hidden
+                                        className={`absolute left-[8px] top-[29px] grid size-[15px] place-items-center rounded-[3px] border xl:hidden ${p.covered ? "border-[#004174] bg-[#004174]" : "border-dashed border-[#B26A00] bg-white"}`}
+                                    />
+
+                                    <motion.div
+                                        {...rise(t)}
+                                        className={`relative flex flex-col overflow-hidden rounded-ui-sm border bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] xl:h-[132px] ${p.covered ? "border-[#D3DAE2]" : "border-[#E8D3B5]"}`}
+                                    >
+                                        <div className="flex flex-1 flex-col gap-3 p-4 xl:gap-0 xl:justify-between">
+                                            <div className="flex items-start justify-between gap-2">
+                                                {/* Step icon on the site's pale tile (Contact page style). */}
+                                                <span
+                                                    aria-hidden
+                                                    className={`grid size-10 shrink-0 place-items-center rounded-[10px] ${p.covered ? "bg-[#ECF2F9] text-[#1C5F85]" : "bg-[#FBF0E1] text-[#B26A00]"}`}
+                                                >
+                                                    <p.StepIcon strokeWidth={1.75} className="size-5" />
+                                                </span>
+                                                {p.covered ? (
+                                                    <Check aria-hidden strokeWidth={2} className="size-4 text-[#004174]" />
+                                                ) : (
+                                                    <CornerRightDown aria-hidden strokeWidth={2} className="size-4 text-[#B26A00]" />
+                                                )}
+                                            </div>
+                                            <span className="text-base font-medium leading-snug text-[#2E3033]">{p.step}</span>
+                                            <span className="sr-only">{p.covered ? "Handled by the package" : `Handled outside it: ${p.via}`}</span>
+                                        </div>
+                                        <motion.span {...draw(0.35 + t)} aria-hidden className={`block origin-left ${p.covered ? FOOT_IN : FOOT_OUT}`} />
+                                    </motion.div>
+
+                                    {!p.covered && (
+                                        <div aria-hidden className="flex flex-col items-start xl:items-center">
                                             <motion.span
-                                                {...reveal(i * 0.08)}
-                                                aria-hidden
-                                                className="hidden h-3 origin-left border border-dashed border-[#B26A00] lg:block"
+                                                {...stem(0.75 + t)}
+                                                className={`ml-6 h-4 origin-top xl:ml-0 ${STEM}`}
                                             />
                                             <motion.div
-                                                {...drop(0.6 + i * 0.08)}
-                                                className="flex items-start gap-3 rounded-ui-sm border border-[#E8D3B5] bg-[#FDF8F1] p-3 lg:mr-3 lg:mt-1"
+                                                {...drop(0.9 + t)}
+                                                className="flex w-full flex-col gap-1.5 rounded-ui-sm border border-[#E8D3B5] bg-[#FDF8F1] p-3"
                                             >
-                                                <p.Icon aria-hidden strokeWidth={1.75} className="mt-0.5 size-5 shrink-0 text-[#B26A00]" />
-                                                <span className="text-sm leading-snug text-[#6B4A1A]">{p.via}</span>
+                                                <span className="flex items-center gap-2 text-sm font-medium leading-snug text-[#6B4A1A]">
+                                                    <p.Icon strokeWidth={1.75} className="size-4 shrink-0 text-[#B26A00]" />
+                                                    {p.via}
+                                                </span>
+                                                <span className="text-[13px] font-light leading-snug text-[#6B4A1A]/85">{p.cost}</span>
                                             </motion.div>
-                                        </>
+                                        </div>
                                     )}
-                                </div>
-                            </li>
-                        ))}
+                                </motion.li>
+                            );
+                        })}
                     </ol>
                 </div>
             </div>

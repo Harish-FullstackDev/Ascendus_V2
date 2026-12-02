@@ -2,7 +2,28 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BarChart3, Check, Code2, FileDown, Inbox, LayoutDashboard, MonitorSmartphone, Package, RefreshCw, ShieldCheck, Workflow } from "lucide-react";
+import {
+    BarChart3,
+    Check,
+    ChevronRight,
+    Code2,
+    FileDown,
+    FileText,
+    Inbox,
+    LayoutDashboard,
+    ListChecks,
+    MonitorSmartphone,
+    Network,
+    Package,
+    ReceiptText,
+    RefreshCw,
+    ShieldCheck,
+    ShoppingCart,
+    Tag as PriceTag,
+    Truck,
+    UserCog,
+    Workflow,
+} from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import offeringsPhoto from "@/assets/Services/WebApplications/offerings.webp";
 
@@ -116,14 +137,14 @@ const ROLES = [
     { name: "Warehouse", journey: "Pick lists by delivery slot, confirm what was loaded." },
 ];
 const SCREENS = [
-    { name: "Dashboard", roles: [0, 1, 2, 3] },
-    { name: "Price list", roles: [0, 2] },
-    { name: "Place order", roles: [0, 2] },
-    { name: "Orders and tracking", roles: [0, 2, 3] },
-    { name: "Invoices and statements", roles: [1, 2] },
-    { name: "Accounts", roles: [2] },
-    { name: "Quotes", roles: [2] },
-    { name: "Pick lists", roles: [3] },
+    { name: "Dashboard", Icon: LayoutDashboard, roles: [0, 1, 2, 3] },
+    { name: "Price list", Icon: PriceTag, roles: [0, 2] },
+    { name: "Place order", Icon: ShoppingCart, roles: [0, 2] },
+    { name: "Orders and tracking", Icon: Truck, roles: [0, 2, 3] },
+    { name: "Invoices and statements", Icon: ReceiptText, roles: [1, 2] },
+    { name: "Accounts", Icon: UserCog, roles: [2] },
+    { name: "Quotes", Icon: FileText, roles: [2] },
+    { name: "Pick lists", Icon: ListChecks, roles: [3] },
 ];
 const SYSTEMS = [
     { name: "SAP S/4HANA", what: "Prices, orders, invoices", roles: [0, 1, 2, 3] },
@@ -144,13 +165,34 @@ export function Journeys() {
 
                 <div className={`grid grid-cols-1 gap-8 rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 ${shadow}`}>
                     <div className="flex flex-col gap-4 lg:col-span-4">
-                        <div role="tablist" aria-label="Roles" className="flex flex-col border-t border-[#E2E7EC]">
-                            {ROLES.map((r, i) => (
-                                <button key={r.name} type="button" role="tab" aria-selected={i === role} onClick={() => setRole(i)} className={`flex min-h-12 items-center justify-between border-b border-[#E2E7EC] text-left text-lg font-medium transition-colors ${i === role ? "text-[#0061AF]" : "text-[#2E3033] hover:text-[#0061AF]"}`}>
-                                    {r.name}
-                                    <span aria-hidden className={`h-px bg-[#0061AF] transition-all duration-500 ${i === role ? "w-8" : "w-0"}`} />
-                                </button>
-                            ))}
+                        {/* Role cards: the one under the pointer (or focus) lights up. */}
+                        <div role="tablist" aria-label="Roles" className="flex flex-col gap-2">
+                            {ROLES.map((r, i) => {
+                                const on = i === role;
+                                return (
+                                    <button
+                                        key={r.name}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={on}
+                                        onMouseEnter={() => setRole(i)}
+                                        onFocus={() => setRole(i)}
+                                        onClick={() => setRole(i)}
+                                        className={`group flex min-h-14 items-center justify-between gap-4 rounded-ui-sm border px-4 text-left text-lg font-medium transition-[background-color,border-color,color,box-shadow] duration-300 ${
+                                            on
+                                                ? "border-[#1C5F85] bg-[#ECF2F9] text-[#00223D] shadow-[0_2px_8px_rgba(10,58,82,0.08)]"
+                                                : "border-[#E2E7EC] bg-white text-[#2E3033] hover:border-[#9FB4C7]"
+                                        }`}
+                                    >
+                                        {r.name}
+                                        <ChevronRight
+                                            aria-hidden
+                                            strokeWidth={1.75}
+                                            className={`size-5 shrink-0 transition-[translate,color] duration-300 ${on ? "translate-x-0.5 text-[#1C5F85]" : "text-[#8A9099]"}`}
+                                        />
+                                    </button>
+                                );
+                            })}
                         </div>
                         <AnimatePresence mode="wait" initial={false}>
                             <motion.p key={role} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease }} className="text-base leading-[1.6] text-[#55595E]">
@@ -158,28 +200,60 @@ export function Journeys() {
                             </motion.p>
                         </AnimatePresence>
                     </div>
-                    <div className="flex flex-col gap-6 lg:col-span-8">
-                        <ExampleLabel>Example: the portal&apos;s screens and the systems behind them</ExampleLabel>
-                        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                            {SCREENS.map((s) => {
-                                const on = s.roles.includes(role);
+                    {/* The portal map: every screen as an icon tile, lit for the role
+                        under the pointer (or focus), then the systems behind it. */}
+                    <div className="flex flex-col gap-5 rounded-ui-md border border-[#E2E7EC] bg-[#F8FAFC] p-4 sm:p-6 lg:col-span-8">
+                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                            <ExampleLabel>Example: the portal&apos;s screens and the systems behind them</ExampleLabel>
+                            <Tag tone="blue">View: {ROLES[role].name}</Tag>
+                        </div>
+
+                        <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
+                            {SCREENS.map(({ name, Icon, roles }, i) => {
+                                const on = roles.includes(role);
                                 return (
-                                    <li key={s.name} className={`flex min-h-16 items-center rounded-[8px] border px-3 py-2 text-sm font-medium transition-all duration-300 ${on ? "border-[#004174] bg-[#004174] text-white" : "border-dashed border-[#D3DAE2] bg-white text-[#A4A9B0]"}`}>{s.name}</li>
-                                );
-                            })}
-                        </ul>
-                        <div className="flex items-center gap-3 text-sm text-[#55595E]"><span aria-hidden className="h-px flex-1 bg-[#C9CFD6]" />Connected through APIs<span aria-hidden className="h-px flex-1 bg-[#C9CFD6]" /></div>
-                        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                            {SYSTEMS.map((s) => {
-                                const on = s.roles.includes(role);
-                                return (
-                                    <li key={s.name} className={`flex flex-col gap-0.5 rounded-[8px] border p-3 transition-colors duration-300 ${on ? "border-[#2D8EC5] bg-[#E8F1FA]" : "border-[#E2E7EC] bg-[#F8FAFC] opacity-60"}`}>
-                                        <span className="text-sm font-medium text-[#2E3033]">{s.name}</span>
-                                        <span className="text-xs text-[#55595E]">{s.what}</span>
+                                    <li
+                                        key={name}
+                                        style={{ transitionDelay: `${i * 30}ms` }}
+                                        className={`flex min-h-[112px] flex-col items-center justify-center gap-3 rounded-ui-sm border px-3 py-4 text-center transition-[background-color,border-color,color,box-shadow] duration-300 ${
+                                            on
+                                                ? "border-[#1C5F85] bg-white text-[#00223D] shadow-[0_2px_8px_rgba(10,58,82,0.08)]"
+                                                : "border-[#E6EAEE] bg-[#F3F6F9] text-[#A4A9B0]"
+                                        }`}
+                                    >
+                                        <Icon
+                                            aria-hidden
+                                            strokeWidth={1.75}
+                                            style={{ transitionDelay: `${i * 30}ms` }}
+                                            className={`size-6 transition-colors duration-300 ${on ? "text-[#1C5F85]" : "text-[#B8BDC4]"}`}
+                                        />
+                                        <span data-no-typography className="text-sm font-medium leading-snug">{name}</span>
+                                        <span className="sr-only">{on ? "(in this role's view)" : "(not in this role's view)"}</span>
                                     </li>
                                 );
                             })}
                         </ul>
+
+                        <div className="flex flex-col gap-3 border-t border-[#E2E7EC] pt-5">
+                            <p className="flex items-center gap-2 text-sm font-medium uppercase tracking-[0.05em] text-[#5C7088]">
+                                <Network aria-hidden strokeWidth={1.75} className="size-4 text-[#1C5F85]" />
+                                Connected through APIs
+                            </p>
+                            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                                {SYSTEMS.map((sys) => {
+                                    const on = sys.roles.includes(role);
+                                    return (
+                                        <li
+                                            key={sys.name}
+                                            className={`flex flex-col gap-0.5 rounded-ui-sm border bg-white p-3 transition-[border-color,opacity] duration-300 ${on ? "border-[#2D8EC5]" : "border-[#E2E7EC] opacity-50"}`}
+                                        >
+                                            <span className="text-sm font-medium text-[#2E3033]">{sys.name}</span>
+                                            <span className="text-sm text-[#55595E]">{sys.what}</span>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
                     </div>
                 </div>
 

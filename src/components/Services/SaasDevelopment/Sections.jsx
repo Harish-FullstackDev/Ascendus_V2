@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { AlertTriangle, ArrowDown, ArrowUp, Check, FileSearch, GitBranch, Layers } from "lucide-react";
-import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AlertTriangle, Check, FileSearch, GitBranch, Layers } from "lucide-react";
+import { ExampleLabel, Heading, Lead, Photo, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import discoveryPhoto from "@/assets/Services/MicrosoftAms/why-choose-ams.webp";
 
 // SaaS Development page (playbook section 47). One example product runs down
@@ -11,35 +11,80 @@ import discoveryPhoto from "@/assets/Services/MicrosoftAms/why-choose-ams.webp";
 // every customer company is a tenant.
 
 // ---------------------------------------------------------------------------
-// 1. The MVP cut. Twelve candidate features in priority order; the visitor
-// moves the line, and the readout says what that version one would prove.
+// 1. The MVP cut. Twelve candidate features in priority order, drawn as a two
+// level staircase: version one on the raised step, the rest one step down
+// under "Later", with the cut line between them. Fully readable at rest; on
+// entry the version one blocks rise, the cut line draws down and the later
+// blocks settle onto their lower step.
 // ---------------------------------------------------------------------------
 
-const FEATURES = [
-    "Supplier invitation and sign-up",
+const V1 = [
+    "Supplier invitation and sign‑up",
     "Document upload with expiry tracking",
     "Approval workflow",
     "Customer admin and roles",
-    "Email notifications",
+    "Email alerts",
     "Basic reports",
-    "Single sign-on with the customer's identity provider",
-    "Export to SAP and other ERPs",
-    "Supplier risk scoring",
-    "Mobile app for suppliers",
-    "Custom branding per customer",
-    "Marketplace integrations",
 ];
 
-function verdict(n) {
-    if (n <= 3) return { tone: "amber", head: "Too thin to sell", text: "Customers could try it, but nothing here proves they would pay for it." };
-    if (n <= 7) return { tone: "green", head: "Enough to prove the idea", text: "Real customers can run their supplier onboarding end to end, and you learn what they use." };
-    return { tone: "amber", head: "A big first release", text: "More to build and test before anyone uses it, and slower to learn what matters." };
+const LATER = [
+    "Single sign‑on with the customer's identity provider",
+    "Export to SAP and other ERPs",
+    "Supplier risk scoring",
+    "Automated renewal reminders",
+    "Invoicing in any currency",
+    "Custom approval rules",
+];
+
+const TOTAL = V1.length + LATER.length;
+
+// Small drawn "SAP" tag under the ERP export feature (a plain mark, not
+// SAP's artwork).
+function SapMark() {
+    return (
+        <svg viewBox="0 0 44 20" role="img" aria-label="SAP" className="mt-2 block h-3.5 w-auto text-[#8A9099]">
+            <path d="M0.5 0.5H43.2L33.7 19.5H0.5V0.5Z" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1" />
+            <text x="6" y="14" fill="currentColor" fontSize="10.5" fontWeight="700" letterSpacing="0.4">SAP</text>
+        </svg>
+    );
+}
+
+function FeatureBlock({ name, n, v1, className = "" }) {
+    return (
+        <div
+            className={`flex flex-col justify-between gap-3 rounded-ui-sm border p-3 transition-[translate,border-color] duration-200 hover:-translate-y-0.5 ${
+                v1 ? "border-[#004174] bg-[#004174] text-white hover:border-[#00223D]" : "border-[#D3DAE2] bg-white text-[#55595E] hover:border-[#9FB4C7]"
+            } ${className}`}
+        >
+            <span>
+                <span data-no-typography className={`block leading-snug ${v1 ? "font-medium" : ""}`}>{name}</span>
+                {/^Export to SAP/.test(name) && <SapMark />}
+            </span>
+            <span className={`text-xs font-medium tabular-nums ${v1 ? "text-white/75" : "text-[#8A9099]"}`}>{String(n).padStart(2, "0")}</span>
+        </div>
+    );
+}
+
+function CutTag() {
+    return <span className="whitespace-nowrap rounded-[4px] bg-[#0061AF] px-2.5 py-1 text-xs font-medium text-white">Version one ends here</span>;
+}
+
+function V1Meta({ className = "" }) {
+    return (
+        <span className={`flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm ${className}`}>
+            <span className="tabular-nums text-[#55595E]">{V1.length} of {TOTAL} features</span>
+            <span className="font-medium text-[#1C7A4A]">Enough to prove the idea</span>
+        </span>
+    );
 }
 
 export function MvpCut() {
-    const [cut, setCut] = useState(6);
-    const v = verdict(cut);
-    const move = (d) => setCut((c) => Math.min(FEATURES.length - 1, Math.max(1, c + d)));
+    const reduce = useReducedMotion();
+    // Same props on server and client; reduced motion snaps to the end state.
+    const v = (from, to, duration, delay) => ({
+        variants: { hidden: from, shown: { ...to, transition: reduce ? { duration: 0 } : { duration, ease, delay } } },
+    });
+    const view = { initial: "hidden", whileInView: "shown", viewport: { once: true, amount: 0.3 } };
 
     return (
         <section className={`${section} bg-white`}>
@@ -50,69 +95,95 @@ export function MvpCut() {
                     </Heading>
                     <Lead className="max-w-[767px]">
                         An unclear MVP is where many SaaS products lose their first year. We shape the scope around the
-                        users who must adopt it and the customers who must pay for it. Move the line to see the trade.
+                        users who must adopt it and the customers who must pay for it.
                     </Lead>
                 </div>
 
-                <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-                    <div className="lg:col-span-7">
-                        <ExampleLabel className="mb-3">Example product: a supplier onboarding platform</ExampleLabel>
-                        <ol className="flex flex-col">
-                            {FEATURES.map((f, i) => {
-                                const inMvp = i < cut;
-                                return (
-                                    <li key={f}>
-                                        {i === cut && (
-                                            <motion.div layoutId="mvp-line" transition={{ duration: 0.45, ease }} className="relative my-2 flex items-center gap-3" aria-hidden>
-                                                <span className="h-0 flex-1 border-t-2 border-dashed border-[#0061AF]" />
-                                                <span className="rounded-[4px] bg-[#0061AF] px-2.5 py-1 text-xs font-medium text-white">Version one ends here</span>
-                                            </motion.div>
-                                        )}
-                                        <button
-                                            type="button"
-                                            onClick={() => setCut(Math.min(FEATURES.length - 1, i + 1))}
-                                            className={`group flex w-full items-center gap-4 border-b border-[#E2E7EC] py-3 text-left transition-colors duration-300 hover:bg-[#F8FAFC] ${inMvp ? "" : "opacity-60 hover:opacity-100"}`}
-                                        >
-                                            <span className="w-6 text-sm tabular-nums text-[#8A9099]">{i + 1}</span>
-                                            <span className={`flex-1 text-base sm:text-lg ${inMvp ? "text-[#2E3033]" : "text-[#55595E]"}`}>{f}</span>
-                                            <Tag tone={inMvp ? "blue" : "grey"}>{inMvp ? "Version one" : "Later"}</Tag>
-                                        </button>
-                                    </li>
-                                );
-                            })}
-                        </ol>
-                    </div>
+                <div className={`flex flex-col gap-6 rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-7 ${shadow}`}>
+                    <ExampleLabel className="text-[#55595E]">Example product: a supplier onboarding platform</ExampleLabel>
 
-                    <div className="lg:col-span-5">
-                        <div className={`flex flex-col gap-6 rounded-ui-lg border border-[#D3DAE2] bg-white p-6 lg:sticky lg:top-[calc(var(--nav-offset,0px)+32px)] ${shadow}`}>
-                            <div className="flex items-baseline justify-between">
-                                <p className="text-sm text-[#55595E]">Version one</p>
-                                <p className="text-sm tabular-nums text-[#55595E]">{cut} of {FEATURES.length} features</p>
-                            </div>
-                            <div aria-hidden className="flex gap-1">
-                                {FEATURES.map((f, i) => (
-                                    <span key={f} className={`h-2 flex-1 rounded-[2px] transition-colors duration-300 ${i < cut ? "bg-[#0061AF]" : "bg-[#E2E7EC]"}`} />
-                                ))}
-                            </div>
-                            <AnimatePresence mode="wait" initial={false}>
-                                <motion.div key={v.head} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.25, ease }} className="flex flex-col gap-2">
-                                    <p className={`text-xl font-medium ${v.tone === "green" ? "text-[#1C7A4A]" : "text-[#8A5300]"}`}>{v.head}</p>
-                                    <p className="text-base leading-[1.5] text-[#55595E]">{v.text}</p>
-                                </motion.div>
-                            </AnimatePresence>
-                            <div className="flex gap-3">
-                                <button type="button" onClick={() => move(-1)} disabled={cut <= 1} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-ui-sm border border-[#C9CFD6] text-[#2E3033] transition-colors hover:border-[#0061AF] hover:text-[#0061AF] disabled:opacity-40">
-                                    <ArrowUp aria-hidden className="size-4" /> Fewer
-                                </button>
-                                <button type="button" onClick={() => move(1)} disabled={cut >= FEATURES.length - 1} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-ui-sm border border-[#C9CFD6] text-[#2E3033] transition-colors hover:border-[#0061AF] hover:text-[#0061AF] disabled:opacity-40">
-                                    <ArrowDown aria-hidden className="size-4" /> More
-                                </button>
-                            </div>
-                            <p className="border-t border-[#E2E7EC] pt-4 text-sm leading-[1.5] text-[#55595E]">
-                                Click any feature to end version one after it.
-                            </p>
+                    {/* 1440 and up: the staircase on one 12-column grid (narrower, the
+                        blocks get too thin for whole words). */}
+                    <motion.div {...view} className="hidden min-[1440px]:block">
+                        <div className="grid grid-cols-12 items-end gap-2">
+                            <motion.div {...v({ opacity: 0 }, { opacity: 1 }, 0.5, 0)} className="col-span-6 flex flex-col items-center">
+                                <span className="text-sm font-medium text-[#0061AF]">Version one</span>
+                                <span aria-hidden className="mt-1.5 h-2 w-full border-x-[1.5px] border-t-[1.5px] border-[#0061AF]" />
+                                <V1Meta className="mt-2 flex-col items-center" />
+                            </motion.div>
+                            <motion.div {...v({ opacity: 0 }, { opacity: 1 }, 0.5, 0.55)} className="col-span-6 flex flex-col items-center">
+                                <span className="text-sm font-medium text-[#55595E]">Later</span>
+                                <span aria-hidden className="mt-1.5 h-2 w-full border-x-[1.5px] border-t-[1.5px] border-[#C9CFD6]" />
+                            </motion.div>
                         </div>
-                    </div>
+
+                        <div className="relative mt-3 pt-10">
+                            {/* The cut line sits in the middle of the gap between blocks 6 and 7. */}
+                            <motion.span
+                                {...v({ scaleY: 0 }, { scaleY: 1 }, 0.5, 0.4)}
+                                aria-hidden
+                                className="absolute bottom-0 left-1/2 top-3 w-[1.5px] origin-top -translate-x-1/2 bg-[repeating-linear-gradient(180deg,#0061AF_0_5px,transparent_5px_9px)]"
+                            />
+                            <motion.span {...v({ opacity: 0, y: -4 }, { opacity: 1, y: 0 }, 0.35, 0.35)} className="absolute left-1/2 top-0 z-10 -translate-x-1/2">
+                                <CutTag />
+                            </motion.span>
+
+                            <ol className="grid grid-cols-12 items-start gap-2 text-[13px]">
+                                {V1.map((f, i) => (
+                                    <motion.li key={f} {...v({ opacity: 0, y: 14 }, { opacity: 1, y: 0 }, 0.45, i * 0.055)}>
+                                        <FeatureBlock name={f} n={i + 1} v1 className="mb-9 h-[184px]" />
+                                    </motion.li>
+                                ))}
+                                {LATER.map((f, i) => (
+                                    <motion.li key={f} {...v({ opacity: 0, y: -20 }, { opacity: 1, y: 0 }, 0.5, 0.6 + i * 0.05)}>
+                                        <FeatureBlock name={f} n={V1.length + i + 1} className="mt-9 h-[184px]" />
+                                    </motion.li>
+                                ))}
+                            </ol>
+                        </div>
+                    </motion.div>
+
+                    {/* Narrower screens: the two groups stacked, the cut line between. */}
+                    <motion.div {...view} className="flex flex-col gap-5 min-[1440px]:hidden">
+                        <div className="flex flex-col gap-3">
+                            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                                <span className="text-sm font-medium text-[#0061AF]">Version one</span>
+                                <V1Meta />
+                            </div>
+                            <ol className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3 lg:grid-cols-6">
+                                {V1.map((f, i) => (
+                                    <motion.li key={f} {...v({ opacity: 0, y: 12 }, { opacity: 1, y: 0 }, 0.45, i * 0.05)}>
+                                        <FeatureBlock name={f} n={i + 1} v1 className="h-[124px] lg:h-[156px]" />
+                                    </motion.li>
+                                ))}
+                            </ol>
+                        </div>
+
+                        <div className="relative flex items-center justify-center py-1">
+                            <motion.span
+                                {...v({ scaleX: 0 }, { scaleX: 1 }, 0.5, 0.35)}
+                                aria-hidden
+                                className="absolute inset-x-0 top-1/2 h-[1.5px] origin-center bg-[repeating-linear-gradient(90deg,#0061AF_0_5px,transparent_5px_9px)]"
+                            />
+                            <span className="relative"><CutTag /></span>
+                        </div>
+
+                        <div className="flex flex-col gap-3">
+                            <span className="text-sm font-medium text-[#55595E]">Later</span>
+                            <ol className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3 lg:grid-cols-6">
+                                {LATER.map((f, i) => (
+                                    <motion.li key={f} {...v({ opacity: 0, y: -10 }, { opacity: 1, y: 0 }, 0.45, 0.5 + i * 0.05)}>
+                                        <FeatureBlock name={f} n={V1.length + i + 1} className="h-[124px] lg:h-[156px]" />
+                                    </motion.li>
+                                ))}
+                            </ol>
+                        </div>
+                    </motion.div>
+
+                    <p className="border-t border-[#E2E7EC] pt-5 text-base font-light leading-[1.5] text-[#55595E]">
+                        Real customers run their supplier onboarding end to end, and you learn what they use before
+                        building the rest.
+                    </p>
                 </div>
             </div>
         </section>

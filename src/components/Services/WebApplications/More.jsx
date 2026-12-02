@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import { Monitor, RotateCcw, Smartphone, Tablet } from "lucide-react";
-import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
-import methodologyPhoto from "@/assets/Services/WebApplications/methodology.webp";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { CalendarClock, CreditCard, FileDown, Flag, KeyRound, Layers, ListChecks, MapPin, Monitor, Presentation, ReceiptText, Repeat, Rocket, Smartphone, Tablet } from "lucide-react";
+import { ExampleLabel, Heading, Lead, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import distribution from "@/assets/Solutions/Procurement/overview.webp";
 import healthcare from "@/assets/HomePage/Industries/healthcare_life_sciences.webp";
 import banking from "@/assets/HomePage/Industries/banking_financial_services.webp";
@@ -149,64 +148,105 @@ export function Industries() {
 }
 
 // ---------------------------------------------------------------------------
-// Delivery methodology: two-week sprints on a board. Each press runs the next
-// sprint and moves the portal's features along; every sprint ends in a demo.
+// Delivery methodology: four two-week sprints side by side. Each sprint opens
+// with its demo and decision, then lists what the portal can do at that point:
+// what went live earlier in green, what this sprint added in blue. Fully
+// readable at rest; the columns rise in once.
 // ---------------------------------------------------------------------------
 
-const COLUMNS = ["Planned", "Building", "Testing", "Live"];
-const FEATURES = ["Sign-in with company accounts", "Order list", "Live delivery status", "Invoice download", "Price list", "Reorder", "Change a delivery", "Online payment"];
-// Column index of each feature after sprint 0..4
-const PLAN = [
-    [0, 0, 0, 0, 0, 0, 0, 0],
-    [2, 1, 1, 0, 0, 0, 0, 0],
-    [3, 2, 2, 1, 1, 0, 0, 0],
-    [3, 3, 3, 2, 2, 1, 1, 0],
-    [3, 3, 3, 3, 3, 2, 2, 1],
+const FEATURES = [
+    { name: "Sign-in with company accounts", Icon: KeyRound },
+    { name: "Order list", Icon: ListChecks },
+    { name: "Live delivery status", Icon: MapPin },
+    { name: "Invoice download", Icon: FileDown },
+    { name: "Price list", Icon: ReceiptText },
+    { name: "Reorder", Icon: Repeat },
+    { name: "Change a delivery", Icon: CalendarClock },
+    { name: "Online payment", Icon: CreditCard },
+];
+// How many features exist after each sprint (in FEATURES order), and the sprint's icon.
+const SPRINTS = [
+    { upTo: 3, Icon: Flag },
+    { upTo: 5, Icon: Layers },
+    { upTo: 7, Icon: Layers },
+    { upTo: 8, Icon: Rocket },
 ];
 
+const swatch = "inline-block size-3 shrink-0 rounded-[3px] border";
+// Timeline geometry for the lg four-column grid (gap-5 = 20px, three gaps).
+const COL_CENTRE = "(100% - 60px) / 8";
+const COL_STEP = "(100% - 60px) / 4 + 20px";
+
 export function Sprints() {
-    const [sprint, setSprint] = useState(1);
-    const cols = PLAN[sprint];
+    const reduce = useReducedMotion();
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
-                    <div className="flex flex-col justify-center gap-3 lg:col-span-5">
-                        <Heading accent="Every Two Weeks">Working Software </Heading>
-                        <Lead>We deliver in short sprints and show the portal working at the end of each one, so priorities change while change is still cheap.</Lead>
-                    </div>
-                    <Photo src={methodologyPhoto} alt="A developer designing a web interface at a desktop" className="aspect-[16/9] lg:col-span-7 lg:aspect-[21/9]" position="object-[50%_40%]" />
+                <div className="flex flex-col gap-3">
+                    <Heading accent="Every Two Weeks" className="max-w-[560px]">Working Software </Heading>
+                    <Lead className="max-w-[767px]">We deliver in short sprints and show the portal working at the end of each one, so priorities change while change is still cheap.</Lead>
                 </div>
 
-                <div className="flex flex-col gap-4">
-                    <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className={`flex flex-col gap-6 rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-8 ${shadow}`}>
+                    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
                         <ExampleLabel>Example: the customer portal, sprint by sprint</ExampleLabel>
-                        <div className="flex items-center gap-3">
-                            <span className="text-sm tabular-nums text-[#55595E]">{sprint === 0 ? "Before sprint 1" : `After sprint ${sprint} of 4`}</span>
-                            {sprint < 4 ? (
-                                <button type="button" onClick={() => setSprint(sprint + 1)} className="inline-flex min-h-11 items-center rounded-ui-sm bg-[#0061AF] px-5 text-sm font-medium text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#004174] active:scale-[0.98]">Run the next sprint</button>
-                            ) : (
-                                <button type="button" onClick={() => setSprint(0)} className="inline-flex min-h-11 items-center gap-2 px-2 text-sm text-[#0061AF] underline-offset-4 hover:underline"><RotateCcw aria-hidden className="size-4" /> Start again</button>
-                            )}
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#55595E]">
+                            <span className="flex items-center gap-2"><span aria-hidden className={`${swatch} border-[#0061AF] bg-[#ECF2F9]`} />New this sprint</span>
+                            <span className="flex items-center gap-2"><span aria-hidden className={`${swatch} border-[#1C7A4A] bg-[#E7F4EC]`} />Already live</span>
                         </div>
                     </div>
-                    <div className="overflow-x-auto">
-                        <div className="grid min-w-[720px] grid-cols-4 gap-3">
-                            {COLUMNS.map((c, ci) => (
-                                <div key={c} className="flex min-h-[300px] flex-col gap-2 rounded-ui-md bg-[#F3F6F9] p-3">
-                                    <p className="flex items-center justify-between px-1 text-sm font-medium text-[#2E3033]">{c}<span className="tabular-nums text-[#8A9099]">{cols.filter((x) => x === ci).length}</span></p>
-                                    {FEATURES.map((f, fi) =>
-                                        cols[fi] === ci ? (
-                                            <motion.div key={f} layoutId={`card-${fi}`} transition={{ duration: 0.5, ease }} className={`rounded-[6px] border bg-white px-3 py-2.5 text-sm ${ci === 3 ? "border-[#BFDCCB] text-[#2E3033]" : "border-[#D3DAE2] text-[#2E3033]"}`}>
-                                                {f}
-                                            </motion.div>
-                                        ) : null
-                                    )}
-                                </div>
-                            ))}
-                        </div>
+
+                    {/* Desktop: one timeline over the four columns, a tick at each
+                        column's centre, "2 weeks" over the first interval. */}
+                    <div aria-hidden className="relative hidden h-9 lg:block">
+                        <span className="absolute top-0 -translate-x-1/2 text-xs text-[#55595E]" style={{ left: `calc(${COL_CENTRE} + (${COL_STEP}) / 2)` }}>2 weeks</span>
+                        <span className="absolute bottom-[5px] h-[1.5px] bg-[#0061AF]" style={{ left: `calc(${COL_CENTRE})`, right: `calc(${COL_CENTRE})` }} />
+                        {SPRINTS.map((_, i) => (
+                            <span key={i} className="absolute bottom-0 h-3 w-[1.5px] -translate-x-1/2 bg-[#0061AF]" style={{ left: `calc(${COL_CENTRE} + ${i} * (${COL_STEP}))` }} />
+                        ))}
                     </div>
-                    <p className="text-sm text-[#55595E]">Each sprint ends with a demo to your team and a decision on what comes next.</p>
+
+                    <ol className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 lg:-mt-3 lg:grid-cols-4 lg:gap-5">
+                        {SPRINTS.map(({ upTo, Icon }, si) => {
+                            const before = si ? SPRINTS[si - 1].upTo : 0;
+                            return (
+                                <motion.li
+                                    key={si}
+                                    initial={{ opacity: 0, y: 16 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, amount: 0.2 }}
+                                    transition={reduce ? { duration: 0 } : { duration: 0.5, ease, delay: si * 0.08 }}
+                                    className="flex flex-col gap-2.5"
+                                >
+                                    <h3 className="mb-1 flex items-center justify-center gap-2 text-base font-medium text-[#2E3033]">
+                                        <Icon aria-hidden strokeWidth={1.75} className="size-4 text-[#1C5F85]" />
+                                        Sprint {si + 1}
+                                    </h3>
+                                    <div className="flex min-h-11 items-center justify-center gap-2 rounded-ui-sm border border-[#0061AF] bg-white px-3 text-sm font-medium text-[#0061AF]">
+                                        <Presentation aria-hidden strokeWidth={1.75} className="size-4" />
+                                        Demo and decision
+                                    </div>
+                                    <ul className="flex flex-col gap-2">
+                                        {FEATURES.slice(0, upTo).map(({ name, Icon: FIcon }, fi) => {
+                                            const isNew = fi >= before;
+                                            return (
+                                                <li
+                                                    key={name}
+                                                    className={`flex min-h-12 items-center gap-3 rounded-ui-sm border bg-white py-2 pl-2.5 pr-3 ${isNew ? "border-[#0061AF]" : "border-[#BFDCCB]"}`}
+                                                >
+                                                    <span aria-hidden className={`grid size-8 shrink-0 place-items-center rounded-[8px] ${isNew ? "bg-[#ECF2F9] text-[#1C5F85]" : "bg-[#E7F4EC] text-[#1C7A4A]"}`}>
+                                                        <FIcon strokeWidth={1.75} className="size-[18px]" />
+                                                    </span>
+                                                    <span className="text-sm leading-snug text-[#2E3033]">{name}</span>
+                                                    <span className="sr-only">{isNew ? "(new this sprint)" : "(already live)"}</span>
+                                                </li>
+                                            );
+                                        })}
+                                    </ul>
+                                </motion.li>
+                            );
+                        })}
+                    </ol>
                 </div>
             </div>
         </section>
