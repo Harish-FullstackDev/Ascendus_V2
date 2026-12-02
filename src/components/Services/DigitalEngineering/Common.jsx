@@ -34,9 +34,12 @@ export function ExampleLabel({ children, className = "" }) {
     return <p className={`text-sm font-medium text-[#2E3033] ${className}`}>{children}</p>;
 }
 
-export function Photo({ src, alt, className = "", sizes = "(min-width: 1024px) 45vw, 100vw", position = "object-center" }) {
+// `rounded`: corner radius class; pass "rounded-none" for a photo that sits
+// inside a card (the card's own overflow clips its top corners). A radius
+// class in `className` would fight the default, so it goes here instead.
+export function Photo({ src, alt, className = "", rounded = "rounded-ui-lg", sizes = "(min-width: 1024px) 45vw, 100vw", position = "object-center" }) {
     return (
-        <div className={`relative overflow-hidden rounded-ui-lg bg-[#565656] ${className}`}>
+        <div className={`relative overflow-hidden bg-[#565656] ${rounded} ${className}`}>
             <Image src={src} alt={alt} fill sizes={sizes} className={`object-cover ${position} transition-transform duration-700 hover:scale-[1.03]`} />
         </div>
     );
@@ -55,8 +58,11 @@ const button =
     "inline-flex min-h-12 items-center justify-center gap-2 rounded-ui-sm px-6 py-2.5 text-center text-lg leading-snug font-normal transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]";
 
 // Props: `crumb` (current page name), `title` + `accent` (+ optional `after`),
-// `intro`, `primary` and `secondary` ({ label, href }).
-export function HeroText({ crumb, title, accent, after = ".", intro, primary, secondary }) {
+// `intro`, `primary` and `secondary` ({ label, href }), and `parent` (the
+// breadcrumb's middle step, Digital Engineering unless given).
+const DE_PARENT = { label: "Digital Engineering", href: "/services/digital-engineering/" };
+
+export function HeroText({ crumb, title, accent, after = ".", intro, primary, secondary, parent = DE_PARENT }) {
     const reduce = useReducedMotion();
     return (
         <div className={`absolute inset-x-0 top-[16%] sm:top-[21%] ${pad}`}>
@@ -69,7 +75,7 @@ export function HeroText({ crumb, title, accent, after = ".", intro, primary, se
                 <nav aria-label="Breadcrumb" className="text-sm text-white/80 sm:text-base">
                     <Link href="/services/" className="hover:text-white">Services</Link>
                     <span aria-hidden className="px-2 text-white/40">/</span>
-                    <Link href="/services/digital-engineering/" className="hover:text-white">Digital Engineering</Link>
+                    <Link href={parent.href} className="hover:text-white">{parent.label}</Link>
                     <span aria-hidden className="px-2 text-white/40">/</span>
                     <span aria-current="page" className="text-white">{crumb}</span>
                 </nav>

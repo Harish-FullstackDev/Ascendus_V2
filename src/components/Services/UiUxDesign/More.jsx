@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Archive, BadgeCheck, Check, FileSearch, MonitorSmartphone, Network } from "lucide-react";
-import { ExampleLabel, Heading, Lead, Photo, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
+import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import workshopPhoto from "@/assets/Services/UiUxDesign/wireframing.jpg";
 import manufacturing from "@/assets/HomePage/Industries/manufacturing.webp";
 import healthcare from "@/assets/HomePage/Industries/healthcare_life_sciences.webp";
@@ -18,37 +18,89 @@ import energy from "@/assets/HomePage/Industries/energy_utilities.webp";
 // ---------------------------------------------------------------------------
 
 const LANGS = [
-    {
-        id: "fiori",
-        name: "SAP Fiori",
-        note: "For SAP S/4HANA and BTP apps, following the SAP Fiori design guidelines.",
-        card: "rounded-[4px] border border-[#D9D9D9] bg-white",
-        head: "bg-[#F7F7F7] border-b border-[#E5E5E5] text-[#1D2D3E]",
-        primary: "rounded-[4px] bg-[#0064D9] text-white",
-        secondary: "rounded-[4px] border border-[#0064D9] text-[#0064D9]",
-        font: "text-[#1D2D3E]",
-    },
-    {
-        id: "fluent",
-        name: "Microsoft Fluent",
-        note: "For Microsoft 365, Teams and Power Apps, following Fluent 2.",
-        card: "rounded-[8px] bg-white shadow-[0_2px_4px_rgba(0,0,0,0.14),0_0_2px_rgba(0,0,0,0.12)]",
-        head: "text-[#242424]",
-        primary: "rounded-[4px] bg-[#0F6CBD] text-white",
-        secondary: "rounded-[4px] border border-[#D1D1D1] text-[#242424]",
-        font: "text-[#242424]",
-    },
-    {
-        id: "own",
-        name: "Your own design system",
-        note: "For web and mobile products with their own brand, built as a design system.",
-        card: "rounded-ui-md border border-[#D3DAE2] bg-white",
-        head: "text-[#2E3033]",
-        primary: "rounded-ui-sm bg-[#0061AF] text-white",
-        secondary: "rounded-ui-sm border border-[#C9CFD6] text-[#2E3033]",
-        font: "text-[#2E3033]",
-    },
+    { id: "fiori", name: "SAP Fiori", note: "For SAP S/4HANA and BTP apps, following the SAP Fiori design guidelines: an object page with label and value pairs, semantic status colours and actions in a footer toolbar." },
+    { id: "fluent", name: "Microsoft Fluent", note: "For Microsoft 365, Teams and Power Apps, following Fluent 2: a card in the chat, a fact list and actions right under it." },
+    { id: "own", name: "Your own design system", note: "For web and mobile products with their own brand, built as a design system: your colours, type and components." },
 ];
+
+// The same approval, drawn in each design language's own structure (styles
+// only, no product logos).
+const APPROVAL = { supplier: "Gulf Cooling Supplies", invoice: "INV-2210", amount: "SAR 61,900", due: "18 Dec 2026", po: "4500018231" };
+
+function FioriCard() {
+    const a = APPROVAL;
+    return (
+        <div className="w-full max-w-[420px] overflow-hidden rounded-[4px] border border-[#D9D9D9] bg-white text-[#1D2D3E] shadow-[0_0_2px_rgba(34,53,72,0.2)]">
+            <div className="flex items-center gap-2 bg-[#354A5F] px-4 py-2 text-sm text-white">
+                <span className="font-medium">Approve Supplier Invoices</span>
+            </div>
+            <div className="flex flex-col gap-1 border-b border-[#E5E5E5] px-4 py-3">
+                <p className="text-lg font-medium">{a.supplier}</p>
+                <p className="text-sm text-[#556B82]">Invoice {a.invoice}</p>
+            </div>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-3 px-4 py-4 text-sm">
+                <div><dt className="text-[#556B82]">Amount</dt><dd className="text-base font-medium">{a.amount}</dd></div>
+                <div><dt className="text-[#556B82]">Status</dt><dd className="flex items-center gap-1.5 font-medium text-[#256F3A]"><Check aria-hidden className="size-4" strokeWidth={2.5} />Matched</dd></div>
+                <div><dt className="text-[#556B82]">Purchase order</dt><dd>{a.po}</dd></div>
+                <div><dt className="text-[#556B82]">Due</dt><dd>{a.due}</dd></div>
+            </dl>
+            <div className="flex justify-end gap-2 border-t border-[#E5E5E5] bg-[#F7F7F7] px-4 py-2.5">
+                <span className="rounded-[4px] bg-[#0064D9] px-4 py-1.5 text-sm font-medium text-white">Approve</span>
+                <span className="rounded-[4px] px-4 py-1.5 text-sm font-medium text-[#0064D9]">Reject</span>
+            </div>
+        </div>
+    );
+}
+
+function FluentCard() {
+    const a = APPROVAL;
+    return (
+        <div className="flex w-full max-w-[420px] gap-3">
+            <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[#E8EBFA] text-xs font-semibold text-[#5B5FC7]">AP</span>
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <p className="text-xs text-[#616161]"><span className="font-semibold text-[#242424]">Approvals</span> &nbsp;10:42</p>
+                <div className="overflow-hidden rounded-[8px] bg-white text-[#242424] shadow-[0_2px_4px_rgba(0,0,0,0.14),0_0_2px_rgba(0,0,0,0.12)]">
+                    <div className="flex flex-col gap-3 p-4">
+                        <p className="text-base font-semibold">Invoice approval requested</p>
+                        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+                            <dt className="font-semibold">Supplier</dt><dd>{a.supplier}</dd>
+                            <dt className="font-semibold">Amount</dt><dd>{a.amount}</dd>
+                            <dt className="font-semibold">Due</dt><dd>{a.due}</dd>
+                            <dt className="font-semibold">Check</dt><dd>Matches PO {a.po}</dd>
+                        </dl>
+                    </div>
+                    <div className="flex gap-2 border-t border-[#E0E0E0] p-3">
+                        <span className="flex-1 rounded-[4px] bg-[#5B5FC7] py-1.5 text-center text-sm font-semibold text-white">Approve</span>
+                        <span className="flex-1 rounded-[4px] border border-[#D1D1D1] py-1.5 text-center text-sm font-semibold">Reject</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+function OwnCard() {
+    const a = APPROVAL;
+    return (
+        <div className="w-full max-w-[420px] overflow-hidden rounded-ui-md border border-[#D3DAE2] bg-white text-[#2E3033] shadow-[0px_10px_28px_rgba(10,58,82,0.10)]">
+            <div className="flex items-center justify-between gap-3 bg-[#00223D] px-5 py-3 text-white">
+                <span className="text-sm text-white/75">Invoice to approve</span>
+                <Tag tone="green">Matched</Tag>
+            </div>
+            <div className="flex flex-col gap-1 px-5 pt-4">
+                <p className="text-base font-medium">{a.supplier}</p>
+                <p className="text-[28px] font-medium leading-tight tabular-nums text-[#0061AF]">{a.amount}</p>
+                <p className="text-sm text-[#55595E]">Due {a.due} · PO {a.po}</p>
+            </div>
+            <div className="flex gap-2 p-5">
+                <span className="flex min-h-11 flex-1 items-center justify-center rounded-ui-sm bg-[#0061AF] text-sm font-medium text-white">Approve</span>
+                <span className="flex min-h-11 flex-1 items-center justify-center rounded-ui-sm border border-[#C9CFD6] text-sm font-medium">Ask a question</span>
+            </div>
+        </div>
+    );
+}
+
+const CARDS = { fiori: FioriCard, fluent: FluentCard, own: OwnCard };
 
 const TOOLS = [
     ["Design and prototyping", "Figma, FigJam"],
@@ -60,6 +112,7 @@ const TOOLS = [
 export function Platforms() {
     const [sel, setSel] = useState(0);
     const l = LANGS[sel];
+    const Card = CARDS[l.id];
     return (
         <section className={`${section} bg-white`}>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
@@ -89,19 +142,8 @@ export function Platforms() {
                     <ExampleLabel>Illustrative: the same approval card in each language</ExampleLabel>
                     <div className="flex min-h-[300px] items-center justify-center">
                         <AnimatePresence mode="wait" initial={false}>
-                            <motion.div key={l.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3, ease }} className={`w-full max-w-[400px] overflow-hidden ${l.card} ${l.font}`}>
-                                <div className={`px-5 py-3 ${l.head}`}>
-                                    <p className="text-xs opacity-70">Invoice to approve</p>
-                                    <p className="text-base font-medium">Gulf Cooling Supplies</p>
-                                </div>
-                                <div className="flex flex-col gap-3 px-5 pb-5 pt-3">
-                                    <p className="text-2xl font-medium tabular-nums">SAR 61,900</p>
-                                    <p className="flex items-center gap-2 text-sm"><Check className="size-4 text-[#1C7A4A]" strokeWidth={2.5} /> Matches purchase order</p>
-                                    <div className="flex gap-2 pt-1">
-                                        <span className={`flex min-h-10 flex-1 items-center justify-center text-sm font-medium ${l.primary}`}>Approve</span>
-                                        <span className={`flex min-h-10 flex-1 items-center justify-center text-sm font-medium ${l.secondary}`}>Ask a question</span>
-                                    </div>
-                                </div>
+                            <motion.div key={l.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3, ease }} className="flex w-full justify-center">
+                                <Card />
                             </motion.div>
                         </AnimatePresence>
                     </div>

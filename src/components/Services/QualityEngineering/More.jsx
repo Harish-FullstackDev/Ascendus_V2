@@ -111,7 +111,7 @@ export function Industries() {
                 <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {INDUSTRIES.map((x) => (
                         <li key={x.name} className="group flex flex-col overflow-hidden rounded-ui-lg border border-[#D3DAE2] bg-white">
-                            <Photo src={x.photo} alt={x.alt} className="aspect-[16/9] rounded-none" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
+                            <Photo src={x.photo} alt={x.alt} className="aspect-[16/9]" rounded="rounded-none" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
                             <div className="flex flex-col gap-2 p-5">
                                 <h3 className="text-lg font-medium text-[#2E3033]">{x.name}</h3>
                                 <p className="text-base font-light leading-[1.5] text-[#55595E]"><span className="text-[#8A9099]">Test first: </span>{x.test}</p>
