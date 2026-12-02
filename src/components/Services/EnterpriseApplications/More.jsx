@@ -84,19 +84,25 @@ const INDUSTRIES = [
     { name: "Government", photo: government, alt: "A government building", app: "Case management shared between departments with clear ownership." },
 ];
 
-export function Industries() {
+// Props (all optional; defaults are this page's content, other service pages
+// pass their own): `items` ({ name, photo, alt, app }), `title` ({ text,
+// accent }), `lead`, `bg`.
+const INDUSTRIES_TITLE = { text: "Every Industry Has a Process ", accent: "Nobody Owns End to End" };
+const INDUSTRIES_LEAD = "These are the cross-department processes we see most often turned into enterprise applications.";
+
+export function Industries({ items = INDUSTRIES, title = INDUSTRIES_TITLE, lead = INDUSTRIES_LEAD, bg = "bg-[#F3F6F9]" }) {
     const [open, setOpen] = useState(0);
     return (
-        <section className={`${section} bg-[#F3F6F9]`}>
+        <section className={`${section} ${bg}`}>
             <div className="flex flex-col gap-10">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="Nobody Owns End to End" className="max-w-[560px]">Every Industry Has a Process </Heading>
-                    <Lead className="max-w-[767px]">These are the cross-department processes we see most often turned into enterprise applications.</Lead>
+                    <Heading accent={title.accent} className="max-w-[560px]">{title.text}</Heading>
+                    <Lead className="max-w-[767px]">{lead}</Lead>
                 </div>
 
                 {/* Desktop: panels widen on hover */}
                 <ul className="hidden h-[440px] gap-3 lg:flex">
-                    {INDUSTRIES.map((x, i) => {
+                    {items.map((x, i) => {
                         const on = i === open;
                         return (
                             <li key={x.name} onMouseEnter={() => setOpen(i)} className="relative overflow-hidden rounded-ui-lg transition-[flex-grow] duration-700 ease-[cubic-bezier(.16,1,.3,1)]" style={{ flexGrow: on ? 4 : 1, flexBasis: 0 }}>
@@ -119,9 +125,9 @@ export function Industries() {
 
                 {/* Phones and tablets: stacked */}
                 <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
-                    {INDUSTRIES.map((x) => (
+                    {items.map((x) => (
                         <li key={x.name} className="overflow-hidden rounded-ui-lg border border-[#D3DAE2] bg-white">
-                            <Photo src={x.photo} alt={x.alt} className="aspect-[16/9] rounded-none" />
+                            <Photo src={x.photo} alt={x.alt} className="aspect-[16/9]" rounded="rounded-none" />
                             <div className="flex flex-col gap-1 p-5">
                                 <h3 className="text-lg font-medium text-[#2E3033]">{x.name}</h3>
                                 <p className="text-base font-light leading-[1.5] text-[#55595E]">{x.app}</p>
@@ -149,12 +155,18 @@ const LOOP = [
     { name: "Support", text: "Fixes, changes and new needs feed straight back into discovery." },
 ];
 
-export function Lifecycle() {
+// Props (all optional; defaults are this page's content): `steps` ({ name,
+// text }; the first four run along the top), `title` ({ text, accent }),
+// `lead`, `photo` + `photoAlt`, `bg`.
+const LIFECYCLE_TITLE = { text: "A Lifecycle, ", accent: "Not a One-Off Project" };
+const LIFECYCLE_LEAD = "Enterprise applications live for years. Support is part of the plan from the first workshop, and what users ask for flows back into the next round.";
+
+export function Lifecycle({ steps = LOOP, title = LIFECYCLE_TITLE, lead = LIFECYCLE_LEAD, photo = lifecyclePhoto, photoAlt = "A colleague reviewing plans on a laptop in an office", bg = "bg-white" }) {
     const [sel, setSel] = useState(0);
-    const top = LOOP.slice(0, 4);
-    const bottom = LOOP.slice(4);
+    const top = steps.slice(0, 4);
+    const bottom = steps.slice(4);
     const Node = ({ s }) => {
-        const i = LOOP.indexOf(s);
+        const i = steps.indexOf(s);
         const on = i === sel;
         return (
             <button type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} aria-pressed={on} className={`relative z-10 flex min-h-14 flex-1 items-center gap-3 rounded-[8px] border px-4 text-left text-base font-medium transition-colors ${on ? "border-[#004174] bg-[#004174] text-white" : "border-[#D3DAE2] bg-white text-[#2E3033] hover:border-[#5189C5]"}`}>
@@ -164,12 +176,12 @@ export function Lifecycle() {
         );
     };
     return (
-        <section className={`${section} bg-white`}>
+        <section className={`${section} ${bg}`}>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-8 lg:col-span-8">
                     <div className="flex flex-col gap-3">
-                        <Heading accent="Not a One-Off Project">A Lifecycle, </Heading>
-                        <Lead>Enterprise applications live for years. Support is part of the plan from the first workshop, and what users ask for flows back into the next round.</Lead>
+                        <Heading accent={title.accent}>{title.text}</Heading>
+                        <Lead>{lead}</Lead>
                     </div>
                     <div className="relative flex flex-col gap-6 rounded-ui-lg bg-[#F3F6F9] p-5 sm:p-8">
                         {/* the loop track */}
@@ -179,12 +191,12 @@ export function Lifecycle() {
                     </div>
                     <AnimatePresence mode="wait" initial={false}>
                         <motion.p key={sel} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease }} className="text-lg leading-[1.6] text-[#2E3033]">
-                            <span className="font-medium">{LOOP[sel].name}. </span>
-                            <span className="font-light text-[#55595E]">{LOOP[sel].text}</span>
+                            <span className="font-medium">{steps[sel].name}. </span>
+                            <span className="font-light text-[#55595E]">{steps[sel].text}</span>
                         </motion.p>
                     </AnimatePresence>
                 </div>
-                <Photo src={lifecyclePhoto} alt="A colleague reviewing plans on a laptop in an office" className="hidden aspect-[3/4] sm:block lg:col-span-4 lg:aspect-auto" position="object-[50%_30%]" />
+                <Photo src={photo} alt={photoAlt} className="hidden aspect-[3/4] sm:block lg:col-span-4 lg:aspect-auto" position="object-[50%_30%]" />
             </div>
         </section>
     );

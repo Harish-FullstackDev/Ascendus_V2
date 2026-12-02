@@ -2,48 +2,52 @@
 
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
+import StickyHero from "@/components/CommonComponents/StickyHero";
+import PageCta from "@/components/CommonComponents/PageCta";
+import { Faq, HeroBackground, HeroText, RelatedServices } from "@/components/Services/DigitalEngineering/Common";
+import { Industries, Lifecycle } from "@/components/Services/EnterpriseApplications/More";
+import { Blocks, Challenges, DataRoute, Tools } from "@/components/Services/PowerBi/Sections";
+import { ENGAGEMENT, FAQ, INDUSTRY_VIEWS, KpiAgreement, RELATED } from "@/components/Services/PowerBi/More";
+import heroBg from "@/assets/Services/PowerBi/hero.webp";
 
-import Hero from "@/components/Services/PowerBi/Hero";
-import HeroText from "@/components/Services/PowerBi/HeroText";
-import WhyChoosePowerBi from "@/components/Services/PowerBi/WhyChoosePowerBi";
-import PowerBiForYourBusiness from "@/components/Services/PowerBi/PowerBiForYourBusiness";
-import PowerBiFeatures from "@/components/Services/PowerBi/PowerBiFeatures";
-import ImplementationRoadmap from "@/components/Services/PowerBi/ImplementationRoadmap";
-import WhoPowerBiIsFor from "@/components/Services/PowerBi/WhoPowerBiIsFor";
-import PowerBiFaq from "@/components/Services/PowerBi/PowerBiFaq";
-import ReadyToTransform from "@/components/Services/PowerBi/ReadyToTransform";
-
-const page = () => {
+// Power BI & Business Analytics (playbook section 38), on the standard service
+// page template. One example runs through it: gross margin, reported three
+// ways until it is agreed once and built on one model.
+export default function PageClient() {
     return (
-        <div className="min-h-screen bg-white flex flex-col font-sans">
+        <div className="flex min-h-screen flex-col bg-white font-switzer">
             <Navbar />
-
-            <div className="relative -mt-[64px] lg:-mt-[68px] h-[680px] sm:h-[200vh]">
-                <div className="sticky top-0 h-[340px] sm:h-screen z-0">
-                    <Hero />
-                </div>
-
-                <div className="absolute inset-x-0 top-0 h-[340px] sm:h-screen z-[5]">
-                    <HeroText />
-                </div>
-            </div>
-            <div className="relative z-10 -mt-[340px] sm:-mt-[100vh] bg-white">
-                <WhyChoosePowerBi />
-                <PowerBiForYourBusiness />
-                <PowerBiFeatures />
-                <ImplementationRoadmap />
-                <WhoPowerBiIsFor />
-                <PowerBiFaq />
-            </div>
-
-            <ReadyToTransform
-                title="Make Every Insight Count."
-                description="Transform complex data into actionable insights for smarter decisions."
-                buttonLabel="Get in Touch"
+            <StickyHero
+                background={<HeroBackground src={heroBg} position="object-[50%_50%]" />}
+                overlay={
+                    <HeroText
+                        parent={{ label: "Microsoft & Cloud Solutions", href: "/services/microsoft/" }}
+                        crumb="Power BI & Business Analytics"
+                        title="Give Business Leaders a "
+                        accent="Clearer View of Performance"
+                        intro="Executives need trusted measures and timely insight, not dashboards that reproduce inconsistent spreadsheets."
+                        primary={{ label: "Discuss your Power BI reporting priorities", href: "/contact/" }}
+                        secondary={{ label: "See what we build", href: "#building-blocks" }}
+                    />
+                }
+            >
+                <DataRoute />
+                <Challenges />
+                <Blocks />
+                <Tools />
+                <KpiAgreement />
+                <Lifecycle {...ENGAGEMENT} bg="bg-[#F3F6F9]" />
+                <Industries {...INDUSTRY_VIEWS} bg="bg-white" />
+                <RelatedServices items={RELATED} lead="Reporting draws on the rest of your Microsoft landscape. These services cover it." />
+                <Faq items={FAQ} />
+            </StickyHero>
+            <PageCta stacked
+                title="Discuss Your Power BI Reporting Priorities."
+                description="Bring the packs your leaders rely on today. We will show you where the numbers disagree and how one model fixes it."
+                ctaLabel="Book a Consultation"
+                href="/contact/"
             />
             <Footer />
         </div>
     );
-};
-
-export default page;
+}

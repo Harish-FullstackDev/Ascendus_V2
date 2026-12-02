@@ -210,18 +210,34 @@ function Artefact({ i }) {
         );
     }
     if (i === 2) {
-        const tree = [
-            ["Approvals", 0], ["Invoices", 1], ["Summary", 2], ["Match to PO and receipt", 2], ["Documents", 2], ["History", 2], ["Purchase requests", 1], ["Expenses", 1],
-        ];
+        // The structure as the approver meets it: a section, its three
+        // areas, and the invoice's four tabs in the order they are needed.
+        const areas = ["Invoices", "Purchase requests", "Expenses"];
+        const tabs = ["Summary", "Match to PO and receipt", "Documents", "History"];
         return (
-            <ul className="flex flex-col gap-1.5 font-medium">
-                {tree.map(([t, d]) => (
-                    <li key={t} className="flex items-center gap-2 text-sm text-[#2E3033]" style={{ paddingLeft: d * 28 }}>
-                        {d > 0 && <span aria-hidden className="h-px w-4 bg-[#A4A9B0]" />}
-                        <span className={`rounded-[4px] border px-2.5 py-1 ${d === 0 ? "border-[#004174] bg-[#004174] text-white" : d === 1 ? "border-[#2D8EC5] bg-[#E8F1FA]" : "border-[#D3DAE2] bg-white font-normal"}`}>{t}</span>
-                    </li>
-                ))}
-            </ul>
+            <div className="flex flex-col gap-4">
+                <span className="w-fit rounded-[4px] bg-[#00223D] px-2.5 py-1 text-xs font-medium uppercase tracking-[0.05em] text-white">Approvals</span>
+                <div className="flex flex-col">
+                    <div className="flex flex-wrap gap-2">
+                        {areas.map((a, k) => (
+                            <span key={a} className={`rounded-ui-sm border px-4 py-2 text-sm font-medium ${k === 0 ? "border-[#004174] bg-[#004174] text-white" : "border-[#D3DAE2] bg-white text-[#2E3033]"}`}>{a}</span>
+                        ))}
+                    </div>
+                    {/* Ties the open area to its tabs. */}
+                    <span aria-hidden className="ml-[26px] h-3 w-[1.5px] bg-[#004174]" />
+                    <div className="flex flex-wrap gap-x-6 gap-y-1 border-b border-[#E2E7EC]">
+                        {tabs.map((t, k) => (
+                            <span key={t} className={`-mb-px border-b-2 py-2 text-sm font-medium ${k === 0 ? "border-[#004174] text-[#004174]" : "border-transparent text-[#55595E]"}`}>{t}</span>
+                        ))}
+                    </div>
+                </div>
+                <div aria-hidden className="flex flex-col gap-2.5 rounded-ui-sm border border-[#E2E7EC] bg-white p-4">
+                    <span className="h-3 w-[70%] rounded-[2px] bg-[#E2E7EC]" />
+                    <span className="h-2.5 w-[45%] rounded-[2px] bg-[#EEF1F4]" />
+                    <span className="h-2.5 w-[60%] rounded-[2px] bg-[#EEF1F4]" />
+                </div>
+                <p className="text-sm text-[#55595E]">Four tabs, in the order an approver needs them.</p>
+            </div>
         );
     }
     if (i === 3) {
@@ -287,7 +303,7 @@ export function Approach() {
                 <div role="tablist" aria-label="Design stages" className="relative grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6 lg:gap-0">
                     <span aria-hidden className="absolute left-0 right-0 top-[15px] hidden h-px bg-[#C9CFD6] lg:block" />
                     {STAGES.map((s, i) => (
-                        <button key={s.name} type="button" role="tab" aria-selected={i === sel} onClick={() => setSel(i)} className="group relative flex flex-col items-start gap-2 rounded-ui-sm p-2 text-left lg:p-0 lg:pr-4">
+                        <button key={s.name} type="button" role="tab" aria-selected={i === sel} onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} onClick={() => setSel(i)} className="group relative flex flex-col items-start gap-2 rounded-ui-sm p-2 text-left lg:p-0 lg:pr-4">
                             <span className={`relative z-10 grid size-8 place-items-center rounded-[6px] border-2 text-sm tabular-nums transition-colors ${i === sel ? "border-[#0061AF] bg-[#0061AF] text-white" : i < sel ? "border-[#2D8EC5] bg-white text-[#2D8EC5]" : "border-[#C9CFD6] bg-white text-[#8A9099] group-hover:border-[#2D8EC5]"}`}>{i + 1}</span>
                             <span className={`text-base font-medium leading-snug transition-colors ${i === sel ? "text-[#0061AF]" : "text-[#2E3033] group-hover:text-[#0061AF]"}`}>{s.name}</span>
                         </button>
