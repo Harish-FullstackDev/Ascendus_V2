@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, BarChart3, Briefcase, Database, FileText, UserRound } from "lucide-react";
-import { ExampleLabel, Heading, Lead, ease, section } from "@/components/Services/DigitalEngineering/Common";
+import { Heading, Lead, ease, section } from "@/components/Services/DigitalEngineering/Common";
 import engagementPhoto from "@/assets/Services/PowerBi/engagement.webp";
 import manufacturing from "@/assets/HomePage/Industries/manufacturing.webp";
 import energy from "@/assets/HomePage/Industries/energy_utilities.webp";
@@ -35,12 +35,11 @@ export function KpiAgreement() {
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <div className="flex flex-col items-center gap-3 text-center">
+                <div className="flex flex-col gap-3">
                     <Heading accent="for Every KPI" className="max-w-[640px]">What We Agree </Heading>
                     <Lead className="max-w-[767px]">Before anything is built, each measure gets a question, a definition, an owner, a source and a home. That is what stops three answers.</Lead>
                 </div>
                 <div className="flex flex-col gap-4">
-                    <ExampleLabel>Example: gross margin, agreed once</ExampleLabel>
                     <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] lg:gap-2">
                         {AGREE.map(({ Icon, title, text, example }, i) => (
                             <li key={title} className="contents">
@@ -96,8 +95,8 @@ export const ENGAGEMENT = {
 };
 
 export const INDUSTRY_VIEWS = {
-    title: { text: "The View Each Industry ", accent: "Asks For First" },
-    lead: "The first dashboard we usually build, industry by industry.",
+    title: { text: "Every Industry Has a Process ", accent: "Nobody Owns End to End" },
+    lead: "These are the cross-department processes we see most often turned into one Power BI view.",
     items: [
         { name: "Manufacturing", photo: manufacturing, alt: "A worker on a factory floor", app: "Plant performance: output, scrap and margin per line, from SAP production and cost data." },
         { name: "Energy and utilities", photo: energy, alt: "Engineers checking solar panels with a tablet", app: "Asset availability and maintenance backlog across sites, in one view for operations." },

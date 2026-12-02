@@ -101,21 +101,35 @@ export function Industries({ items = INDUSTRIES, title = INDUSTRIES_TITLE, lead 
                 </div>
 
                 {/* Desktop: panels widen on hover */}
-                <ul className="hidden h-[440px] gap-3 lg:flex">
+                <ul data-industry-panels className="hidden h-[440px] gap-3 lg:flex">
                     {items.map((x, i) => {
                         const on = i === open;
                         return (
-                            <li key={x.name} onMouseEnter={() => setOpen(i)} className="relative overflow-hidden rounded-ui-lg transition-[flex-grow] duration-700 ease-[cubic-bezier(.16,1,.3,1)]" style={{ flexGrow: on ? 4 : 1, flexBasis: 0 }}>
+                            <li key={x.name} onMouseEnter={() => setOpen(i)} className="relative overflow-hidden rounded-ui-lg transition-[flex-grow] duration-700 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none" style={{ flexGrow: on ? 4 : 1, flexBasis: 0 }}>
                                 <button type="button" onFocus={() => setOpen(i)} onClick={() => setOpen(i)} aria-expanded={on} className="absolute inset-0 text-left">
                                     <Image src={x.photo} alt={x.alt} fill sizes="40vw" className="object-cover" />
                                     <span aria-hidden className={`absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent transition-opacity duration-500 ${on ? "opacity-100" : "opacity-80"}`} />
-                                    <span className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-5 text-white">
-                                        <span className={`font-medium transition-all ${on ? "text-xl" : "text-base [writing-mode:vertical-rl] rotate-180 self-start"}`}>{x.name}</span>
-                                        {on && (
-                                            <motion.span initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.25, ease }} className="max-w-[420px] text-base leading-[1.5] text-white/90">
-                                                {x.app}
-                                            </motion.span>
-                                        )}
+                                    {/* Collapsed: the name reads up the panel. It only fades,
+                                        never rotates, and returns once the panel has narrowed. */}
+                                    <span
+                                        aria-hidden={on}
+                                        className={`absolute bottom-5 left-5 rotate-180 text-base font-medium text-white transition-opacity [writing-mode:vertical-rl] ${on ? "opacity-0 duration-150" : "opacity-100 duration-300 delay-[320ms]"}`}
+                                    >
+                                        {x.name}
+                                    </span>
+                                    {/* Open: the title rises out of a line mask, a hairline
+                                        draws under it, then the text unmasks top-down. Entrances
+                                        wait for the panel to widen; exits are quick and undelayed. */}
+                                    <span aria-hidden={!on} className="absolute inset-x-0 bottom-0 flex max-w-[460px] flex-col p-5 text-white">
+                                        <span className="block overflow-hidden pb-0.5">
+                                            <span className={`block text-xl font-medium transition-[translate,opacity] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:translate-y-0 ${on ? "translate-y-0 opacity-100 duration-[550ms] delay-[160ms]" : "translate-y-full opacity-0 duration-150 motion-reduce:duration-0"}`}>
+                                                {x.name}
+                                            </span>
+                                        </span>
+                                        <span className={`mt-2.5 block h-px w-12 origin-left bg-[#2D8EC5] transition-[scale,opacity] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:scale-x-100 ${on ? "scale-x-100 opacity-100 duration-[450ms] delay-[300ms]" : "scale-x-0 opacity-0 duration-150 motion-reduce:duration-0"}`} />
+                                        <span className={`mt-3 block text-base leading-[1.5] text-white/90 transition-[clip-path,opacity] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:[clip-path:inset(0)] ${on ? "opacity-100 duration-[600ms] delay-[340ms] [clip-path:inset(0_0_0_0)]" : "opacity-0 duration-150 motion-reduce:duration-0 [clip-path:inset(0_0_100%_0)]"}`}>
+                                            {x.app}
+                                        </span>
                                     </span>
                                 </button>
                             </li>
@@ -157,11 +171,11 @@ const LOOP = [
 
 // Props (all optional; defaults are this page's content): `steps` ({ name,
 // text }; the first four run along the top), `title` ({ text, accent }),
-// `lead`, `photo` + `photoAlt`, `bg`.
+// `lead`, `photo` + `photoAlt`, `bg`, `numbered` (stage numbers, on by default).
 const LIFECYCLE_TITLE = { text: "A Lifecycle, ", accent: "Not a One-Off Project" };
 const LIFECYCLE_LEAD = "Enterprise applications live for years. Support is part of the plan from the first workshop, and what users ask for flows back into the next round.";
 
-export function Lifecycle({ steps = LOOP, title = LIFECYCLE_TITLE, lead = LIFECYCLE_LEAD, photo = lifecyclePhoto, photoAlt = "A colleague reviewing plans on a laptop in an office", bg = "bg-white" }) {
+export function Lifecycle({ steps = LOOP, title = LIFECYCLE_TITLE, lead = LIFECYCLE_LEAD, photo = lifecyclePhoto, photoAlt = "A colleague reviewing plans on a laptop in an office", bg = "bg-white", numbered = true }) {
     const [sel, setSel] = useState(0);
     const top = steps.slice(0, 4);
     const bottom = steps.slice(4);
@@ -169,8 +183,8 @@ export function Lifecycle({ steps = LOOP, title = LIFECYCLE_TITLE, lead = LIFECY
         const i = steps.indexOf(s);
         const on = i === sel;
         return (
-            <button type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} aria-pressed={on} className={`relative z-10 flex min-h-14 flex-1 items-center gap-3 rounded-[8px] border px-4 text-left text-base font-medium transition-colors ${on ? "border-[#004174] bg-[#004174] text-white" : "border-[#D3DAE2] bg-white text-[#2E3033] hover:border-[#5189C5]"}`}>
-                <span className={`text-sm tabular-nums ${on ? "text-white/70" : "text-[#8A9099]"}`}>{i + 1}</span>
+            <button type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} aria-pressed={on} className={`relative z-10 flex min-h-14 flex-1 items-center gap-3 rounded-[8px] border px-4 text-base font-medium transition-colors ${numbered ? "text-left" : "justify-center text-center"} ${on ? "border-[#004174] bg-[#004174] text-white" : "border-[#D3DAE2] bg-white text-[#2E3033] hover:border-[#5189C5]"}`}>
+                {numbered && <span className={`text-sm tabular-nums ${on ? "text-white/70" : "text-[#8A9099]"}`}>{i + 1}</span>}
                 {s.name}
             </button>
         );

@@ -36,7 +36,7 @@ export default function PageClient() {
                 <Blocks />
                 <Tools />
                 <KpiAgreement />
-                <Lifecycle {...ENGAGEMENT} bg="bg-[#F3F6F9]" />
+                <Lifecycle {...ENGAGEMENT} bg="bg-[#F3F6F9]" numbered={false} />
                 <Industries {...INDUSTRY_VIEWS} bg="bg-white" />
                 <RelatedServices items={RELATED} lead="Reporting draws on the rest of your Microsoft landscape. These services cover it." />
                 <Faq items={FAQ} />
