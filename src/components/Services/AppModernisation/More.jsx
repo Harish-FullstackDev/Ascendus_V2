@@ -86,24 +86,31 @@ const INDUSTRIES = [
     { name: "Healthcare", photo: healthcare, alt: "A clinician in a laboratory", legacy: "Departmental databases with shared logins", now: "Proper sign-in and an audit trail" },
 ];
 
-export function Industries() {
+// Props (all optional; defaults are this page's content, other service pages
+// pass their own): `items` ({ name, photo, alt, legacy, now }), `labels`
+// ({ before, after }), `title` ({ text, accent }), `lead`, `bg`.
+const INDUSTRIES_TITLE = { text: "The Legacy Applications ", accent: "We See Most Often" };
+const INDUSTRIES_LEAD = "Every industry has its own version of the application nobody wants to touch, and its own reason to modernise it.";
+const INDUSTRIES_LABELS = { before: "Legacy", after: "After" };
+
+export function Industries({ items = INDUSTRIES, labels = INDUSTRIES_LABELS, title = INDUSTRIES_TITLE, lead = INDUSTRIES_LEAD, bg = "bg-[#F3F6F9]" }) {
     return (
-        <section className={`${section} bg-[#F3F6F9]`}>
+        <section className={`${section} ${bg}`}>
             <div className="flex flex-col gap-10">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="We See Most Often" className="max-w-[560px]">The Legacy Applications </Heading>
-                    <Lead className="max-w-[767px]">Every industry has its own version of the application nobody wants to touch, and its own reason to modernise it.</Lead>
+                    <Heading accent={title.accent} className="max-w-[560px]">{title.text}</Heading>
+                    <Lead className="max-w-[767px]">{lead}</Lead>
                 </div>
                 <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {INDUSTRIES.map((x) => (
+                    {items.map((x) => (
                         <li key={x.name} className="group grid grid-cols-[38%_1fr] overflow-hidden rounded-ui-lg border border-[#D3DAE2] bg-white">
                             <div className="relative min-h-[170px] bg-[#565656]">
                                 <Image src={x.photo} alt={x.alt} fill sizes="(min-width: 768px) 20vw, 40vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                             </div>
                             <div className="flex flex-col justify-center gap-2 p-5">
                                 <h3 className="text-lg font-medium text-[#2E3033]">{x.name}</h3>
-                                <p className="text-sm text-[#1A3454]"><span className="text-[#8A9099]">Legacy: </span>{x.legacy}</p>
-                                <p className="text-sm text-[#0061AF]"><span className="text-[#8A9099]">After: </span>{x.now}</p>
+                                <p className="text-sm text-[#1A3454]"><span className="text-[#55595E]">{labels.before}: </span>{x.legacy}</p>
+                                <p className="text-sm text-[#0061AF]"><span className="text-[#55595E]">{labels.after}: </span>{x.now}</p>
                             </div>
                         </li>
                     ))}

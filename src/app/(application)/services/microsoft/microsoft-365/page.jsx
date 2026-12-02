@@ -3,7 +3,7 @@ import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 const description =
-  "Microsoft 365 consulting in Saudi Arabia and the UAE: environment assessment, Teams and SharePoint use cases, access and governance, and adoption planning.";
+  "Productivity platforms create value when collaboration, information management and security reflect how people work. Microsoft 365 assessment and adoption.";
 
 export const metadata = {
   alternates: { canonical: "/services/microsoft/microsoft-365/" },
@@ -12,15 +12,15 @@ export const metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Ascendus",
-    title: "Microsoft 365 Consulting Services | Ascendus",
+    title: "Microsoft 365 Solutions & Adoption | Ascendus",
     description,
     url: "/services/microsoft/microsoft-365/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "Microsoft 365 Consulting Services",
+  title: "Microsoft 365 Solutions & Adoption",
   twitter: {
     card: "summary_large_image",
-    title: "Microsoft 365 Consulting Services | Ascendus",
+    title: "Microsoft 365 Solutions & Adoption | Ascendus",
     description,
     images: ["/og-image.png?v=4"],
   },
@@ -29,7 +29,7 @@ export const metadata = {
 export default function Page() {
   const breadcrumbSchema = generateBreadcrumbSchema(buildBreadcrumbItems("/services/microsoft/microsoft-365/"));
   const serviceSchema = generateServiceSchema({
-    name: "Microsoft 365 Consulting",
+    name: "Microsoft 365 Solutions & Adoption",
     description,
     url: "/services/microsoft/microsoft-365/",
   });

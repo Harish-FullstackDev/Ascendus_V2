@@ -178,9 +178,12 @@ export function Industries() {
                     <Heading accent="Every Industry Has One" className="max-w-[560px]">A Workflow That Needs Fixing: </Heading>
                     <Lead className="max-w-[767px]">The screens differ by industry; the problem is the same. These are workflows where better design pays back quickly.</Lead>
                 </div>
-                <div role="tablist" aria-label="Industries" className="flex gap-1 overflow-x-auto border-b border-[#C9CFD6]">
+                {/* The baseline is an inset shadow and the underline sits inside the
+                    row, so nothing pokes out and no scrollbar appears; phones can
+                    still swipe the row sideways (scrollbar hidden). */}
+                <div role="tablist" aria-label="Industries" className="flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_#C9CFD6] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {INDUSTRIES.map((ind, i) => (
-                        <button key={ind.name} type="button" role="tab" aria-selected={i === sel} onClick={() => setSel(i)} className={`relative min-h-12 shrink-0 px-4 text-base font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-[2px] after:transition-colors ${i === sel ? "text-[#0061AF] after:bg-[#0061AF]" : "text-[#55595E] after:bg-transparent hover:text-[#2E3033]"}`}>
+                        <button key={ind.name} type="button" role="tab" aria-selected={i === sel} onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} onClick={() => setSel(i)} className={`relative min-h-12 shrink-0 px-4 text-base font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:transition-colors ${i === sel ? "text-[#0061AF] after:bg-[#0061AF]" : "text-[#55595E] after:bg-transparent hover:text-[#2E3033]"}`}>
                             {ind.name}
                         </button>
                     ))}
