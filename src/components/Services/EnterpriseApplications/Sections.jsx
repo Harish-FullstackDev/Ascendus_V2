@@ -227,34 +227,39 @@ export function Ownership() {
 }
 
 // ---------------------------------------------------------------------------
-// Detailed service offerings, under a wide photograph of a working team.
+// Detailed service offerings beside a photograph of a working team (same
+// arrangement as the SaaS page's capabilities), each with what it hands over.
 // ---------------------------------------------------------------------------
 
 const OFFERINGS = [
-    { name: "Employee and partner portals", text: "One front door for staff, suppliers or customers, with the right view for each." },
-    { name: "Role-based workflow applications", text: "Processes that cross departments, with approvals, rules and a record of every step." },
-    { name: "APIs and data interfaces", text: "Connections to SAP, Microsoft and in-house systems, so data is entered once." },
-    { name: "Architecture for in-house applications", text: "Structure, security and hosting decided for the life of the application, not the first release." },
-    { name: "Testing and release", text: "Functional, integration and access testing, released with your IT team." },
-    { name: "Support and maintenance", text: "Fixes, updates and changes as the organisation and its systems evolve." },
+    { name: "Employee and partner portals", text: "One front door for staff, suppliers or customers, with the right view for each.", get: "Portal with role-based views" },
+    { name: "Role-based workflow applications", text: "Processes that cross departments, with approvals, rules and a record of every step.", get: "Workflow application and audit trail" },
+    { name: "APIs and data interfaces", text: "Connections to SAP, Microsoft and in-house systems, so data is entered once.", get: "Documented interfaces to your systems" },
+    { name: "Architecture for in-house applications", text: "Structure, security and hosting decided for the life of the application, not the first release.", get: "Architecture and hosting design" },
+    { name: "Testing and release", text: "Functional, integration and access testing, released with your IT team.", get: "Tested release, signed off by each department" },
+    { name: "Support and maintenance", text: "Fixes, updates and changes as the organisation and its systems evolve.", get: "Support plan and change roadmap" },
 ];
 
 export function Offerings() {
     return (
         <section className={`${section} bg-white`}>
-            <div className="flex flex-col gap-10">
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
-                    <div className="flex flex-col justify-end gap-3 lg:col-span-5">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+                <div className="flex flex-col gap-6 lg:col-span-5">
+                    <div className="flex flex-col gap-3">
                         <Heading accent="That Cross Departments">Applications for Work </Heading>
                         <Lead>Build a new application, connect the ones you have, or take over one that has outgrown its first design.</Lead>
                     </div>
-                    <Photo src={teamPhoto} alt="Colleagues from several departments working together at a meeting table" className="aspect-[16/9] lg:col-span-7 lg:aspect-[21/9]" position="object-[50%_45%]" />
+                    <Photo src={teamPhoto} alt="Colleagues from several departments working together at a meeting table" className="aspect-[4/3] lg:sticky lg:top-[calc(var(--nav-offset,0px)+32px)]" position="object-[50%_45%]" />
                 </div>
-                <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:col-span-7">
                     {OFFERINGS.map((o) => (
                         <li key={o.name} className="group flex flex-col gap-2 border-t border-[#C9CFD6] py-6">
                             <h3 className="text-lg font-medium text-[#2E3033] transition-colors group-hover:text-[#0061AF] sm:text-xl">{o.name}</h3>
                             <p className="text-base font-light leading-[1.5] text-[#55595E]">{o.text}</p>
+                            <p className="mt-1 text-sm text-[#1C5F85]">
+                                <span className="text-[#8A9099]">Hands over: </span>
+                                {o.get}
+                            </p>
                         </li>
                     ))}
                 </ul>

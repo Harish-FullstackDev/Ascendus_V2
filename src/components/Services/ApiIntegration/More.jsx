@@ -113,18 +113,24 @@ const INDUSTRIES = [
     { name: "Energy and utilities", photo: energy, alt: "Engineers checking solar panels with a tablet", flow: "Meter and field data into billing and maintenance" },
 ];
 
-export function Industries() {
+// Props (all optional; defaults are this page's content, other service pages
+// pass their own): `items` ({ name, photo, alt, flow }), `title` ({ text,
+// accent }), `lead`, `bg`.
+const INDUSTRIES_TITLE = { text: "The Integration ", accent: "Every Industry Runs On" };
+const INDUSTRIES_LEAD = "Each industry has one flow of data that, if it stops, stops the business. That is where integration work starts.";
+
+export function Industries({ items = INDUSTRIES, title = INDUSTRIES_TITLE, lead = INDUSTRIES_LEAD, bg = "bg-[#F3F6F9]" }) {
     const [sel, setSel] = useState(0);
     return (
-        <section className={`${section} bg-[#F3F6F9]`}>
+        <section className={`${section} ${bg}`}>
             <div className="flex flex-col gap-10">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="Every Industry Runs On" className="max-w-[560px]">The Integration </Heading>
-                    <Lead className="max-w-[767px]">Each industry has one flow of data that, if it stops, stops the business. That is where integration work starts.</Lead>
+                    <Heading accent={title.accent} className="max-w-[560px]">{title.text}</Heading>
+                    <Lead className="max-w-[767px]">{lead}</Lead>
                 </div>
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
                     <ul className="flex flex-col border-t border-[#C9CFD6] lg:col-span-7">
-                        {INDUSTRIES.map((x, i) => (
+                        {items.map((x, i) => (
                             <li key={x.name}>
                                 <button type="button" onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} onClick={() => setSel(i)} aria-pressed={i === sel} className="group grid w-full grid-cols-1 gap-1 border-b border-[#C9CFD6] py-5 text-left sm:grid-cols-[260px_1fr] sm:items-baseline sm:gap-8">
                                     <span className={`text-lg font-medium transition-colors sm:text-xl ${i === sel ? "text-[#0061AF]" : "text-[#2E3033] group-hover:text-[#0061AF]"}`}>{x.name}</span>
@@ -134,7 +140,7 @@ export function Industries() {
                         ))}
                     </ul>
                     <div className="relative hidden overflow-hidden rounded-ui-lg bg-[#565656] lg:col-span-5 lg:block">
-                        {INDUSTRIES.map((x, i) => (
+                        {items.map((x, i) => (
                             <Image key={x.name} src={x.photo} alt={i === sel ? x.alt : ""} fill sizes="40vw" className={`object-cover transition-opacity duration-500 ${i === sel ? "opacity-100" : "opacity-0"}`} />
                         ))}
                     </div>
@@ -162,15 +168,14 @@ export function Delivery() {
     const [sel, setSel] = useState(0);
     return (
         <section className={`${section} bg-white`}>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-                <div className="flex flex-col gap-6 lg:col-span-5">
-                    <div className="flex flex-col gap-3">
-                        <Heading accent="Something You Can Check">Six Steps, Each Leaving </Heading>
-                        <Lead>Interfaces outlive projects. Each step produces something your teams can read, test or use long after go-live.</Lead>
-                    </div>
-                    <Photo src={teamPhoto} alt="A team reviewing a plan on a screen in a meeting room" className="aspect-[4/3]" />
+            {/* Heading on its own row; the steps sit centred against the photo. */}
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-6">
+                <div className="flex flex-col gap-3 lg:col-span-5">
+                    <Heading accent="Something You Can Check">Six Steps, Each Leaving </Heading>
+                    <Lead>Interfaces outlive projects. Each step produces something your teams can read, test or use long after go-live.</Lead>
                 </div>
-                <ol className="flex flex-col lg:col-span-7">
+                <Photo src={teamPhoto} alt="A team reviewing a plan on a screen in a meeting room" className="aspect-[4/3] -mt-4 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-center" />
+                <ol className="flex flex-col lg:col-span-7 lg:col-start-6 lg:row-start-2 lg:self-center">
                     {STEPS.map((s, i) => {
                         const on = i === sel;
                         return (
