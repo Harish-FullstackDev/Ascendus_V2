@@ -83,6 +83,8 @@ const STATIC_SECTIONS: { priority: number; changeFrequency: 'weekly' | 'monthly'
       '/services/digital-transformation/iot',
       // E-invoicing
       '/services/e-invoicing',
+      '/services/e-invoicing/implementation',
+      '/services/e-invoicing/support-maintenance',
     ],
   },
   {
