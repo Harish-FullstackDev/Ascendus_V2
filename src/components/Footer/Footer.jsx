@@ -309,12 +309,12 @@ const Footer = () => {
   return (
     <footer ref={footerRef} className="relative bg-neutral-900 text-gray-400">
       <div className="relative z-10 bg-neutral-900 px-8 py-8 md:px-16 md:pt-16 md:pb-9">
-        <div className="relative h-8 w-auto aspect-[4/1] mb-6 md:hidden">
+        <div className="relative h-9 w-40 mb-8 ml-auto md:ml-0 md:mb-10">
           <Image
             src={logoSecondary}
             alt="Ascendus logo"
-            fill
-            style={{ objectFit: "contain", objectPosition: "left" }}
+            fill sizes="160px"
+            className="object-contain object-right md:object-left"
           />
         </div>
 
@@ -356,19 +356,9 @@ const Footer = () => {
           ))}
 
 
-          {/* Logo, registered-office address and socials — stacked, right
-            aligned on desktop (ml-auto pins the whole block to the row's
-            right edge); centred if it wraps onto its own line on mobile. */}
-          <div className="ml-auto xl:ml-0 shrink-0 flex flex-col items-center sm:items-end gap-6 text-center sm:text-right">
-            <div className="relative h-9 w-40 aspect-[4/1]">
-              <Image
-                src={logoSecondary}
-                alt="Ascendus logo"
-                fill sizes="160px"
-                style={{ objectFit: "contain", objectPosition: "right" }}
-              />
-            </div>
-
+          {/* Regional office address and socials — stacked and centred; ml-auto
+            pins the block to the row's right edge on desktop. */}
+          <div className="mx-auto sm:mx-0 sm:ml-auto xl:ml-0 shrink-0 flex flex-col items-center gap-6 text-center">
             <div className="text-sm space-y-1">
               <p className="text-white text-lg font-medium">Regional Office</p>
               <a

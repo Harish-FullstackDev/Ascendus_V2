@@ -55,6 +55,7 @@ const STATIC_SECTIONS: { priority: number; changeFrequency: 'weekly' | 'monthly'
       '/services/microsoft',
       '/services/microsoft/microsoft-365',
       '/services/microsoft/azure',
+      '/services/microsoft/security',
       '/services/microsoft/dynamics-365',
       '/services/microsoft/power-bi-analytics',
       '/services/microsoft/cloud-migration',
@@ -78,9 +79,14 @@ const STATIC_SECTIONS: { priority: number; changeFrequency: 'weekly' | 'monthly'
       '/services/digital-transformation/ai-automation',
       '/services/digital-transformation/data-analytics',
       '/services/digital-transformation/cybersecurity',
+      '/services/digital-transformation/ecommerce-development',
+      '/services/digital-transformation/technology-advisory',
+      '/services/digital-transformation/website-development',
+      '/services/digital-transformation/infrastructure-management',
       '/services/digital-transformation/iot',
       // E-invoicing
       '/services/e-invoicing',
+      '/services/e-invoicing/erp-integration',
     ],
   },
   {

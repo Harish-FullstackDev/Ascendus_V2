@@ -2,49 +2,52 @@
 
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
+import StickyHero from "@/components/CommonComponents/StickyHero";
+import PageCta from "@/components/CommonComponents/PageCta";
+import { Faq, HeroBackground, HeroText, RelatedServices } from "@/components/Services/DigitalEngineering/Common";
+import { IndustryCards } from "@/components/Services/MicrosoftSecurity/Sections";
+import { AccessCreep, Exposure, FAQ, INDUSTRIES, Platforms, Posture, RELATED, Recover, Roadmap, Suppliers } from "@/components/Services/CybersecuritySolutions/Sections";
+import heroBg from "@/assets/Services/CyberSecurity/hero-bg.webp";
 
-import Hero from "@/components/Services/CyberSecurity/Hero";
-import HeroText from "@/components/Services/CyberSecurity/HeroText";
-import CyberOverview from "@/components/Services/CyberSecurity/CyberOverview";
-import CyberServices from "@/components/Services/CyberSecurity/CyberServices";
-import WhyCyber from "@/components/Services/CyberSecurity/WhyCyber";
-import CyberMatters from "@/components/Services/CyberSecurity/CyberMatters";
-import CyberApproach from "@/components/Services/CyberSecurity/CyberApproach";
-import CyberAssessment from "@/components/Services/CyberSecurity/CyberAssessment";
-import ReadyToTransform from "@/components/Services/CyberSecurity/ReadyToTransform";
+const PARENT = { label: "Digital Transformation", href: "/services/digital-transformation/" };
 
-const page = () => {
+// Cybersecurity Solutions, on the standard service page template.
+export default function PageClient() {
     return (
-        <div className="min-h-screen bg-white flex flex-col font-sans">
+        <div className="flex min-h-screen flex-col bg-white font-switzer">
             <Navbar />
-
-            <div className="relative -mt-[64px] lg:-mt-[68px] h-[680px] sm:h-[200vh]">
-                <div className="sticky top-0 h-[340px] sm:h-screen z-0">
-                    <Hero />
-                </div>
-
-                <div className="absolute inset-x-0 top-0 h-[340px] sm:h-screen z-[5]">
-                    <HeroText />
-                </div>
-            </div>
-
-            <div className="relative z-10 -mt-[340px] sm:-mt-[100vh] bg-white">
-                <CyberOverview />
-                <CyberServices />
-                <WhyCyber />
-                <CyberMatters />
-                <CyberApproach />
-                <CyberAssessment />
-            </div>
-
-            <ReadyToTransform
-                title="Secure Your Business with Confidence."
-                description="Strengthen digital protection through proactive security and threat detection."
-                buttonLabel="Get in Touch"
+            <StickyHero
+                background={<HeroBackground src={heroBg} />}
+                overlay={
+                    <HeroText
+                        parent={PARENT}
+                        crumb="Cybersecurity Solutions"
+                        title="Protect Business Operations "
+                        accent="While Enabling Digital Growth"
+                        intro="Cybersecurity is an enterprise risk and continuity issue across identity, endpoints, cloud, applications and data."
+                        primary={{ label: "Discuss your security priorities", href: "/contact/" }}
+                        secondary={{ label: "See where the exposure sits", href: "#where-the-exposure-sits" }}
+                    />
+                }
+            >
+                <Exposure />
+                <Posture />
+                <AccessCreep />
+                <Recover />
+                <Suppliers />
+                <Roadmap />
+                <Platforms />
+                <IndustryCards {...INDUSTRIES} bg="bg-[#F3F6F9]" />
+                <RelatedServices items={RELATED} bg="bg-white" />
+                <Faq items={FAQ} bg="bg-[#F3F6F9]" />
+            </StickyHero>
+            <PageCta stacked
+                title="Discuss Your Security Priorities."
+                description="Tell us what you run and what concerns you. We will help scope a first review."
+                ctaLabel="Request a Consultation"
+                href="/contact/"
             />
             <Footer />
         </div>
     );
-};
-
-export default page;
+}
