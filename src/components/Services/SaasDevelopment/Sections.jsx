@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { AlertTriangle, Check, FileSearch, GitBranch, Layers } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import discoveryPhoto from "@/assets/Services/MicrosoftAms/why-choose-ams.webp";
+import useAutoCycle from "@/components/Services/Hub/useAutoCycle";
 
 // SaaS Development page (playbook section 47). One example product runs down
 // the page: a supplier onboarding platform sold to procurement teams, where
@@ -224,9 +225,11 @@ const MOMENTS = [
 ];
 
 export function AfterLaunch() {
-    const [built, setBuilt] = useState(false);
+    const { active: builtStep, setActive: setBuiltStep, bind } = useAutoCycle(2, 4000);
+    const built = builtStep === 1;
+    const setBuilt = (v) => setBuiltStep(v ? 1 : 0);
     return (
-        <section className={`${section} bg-[#F3F6F9]`}>
+        <section {...bind} className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[680px] flex-col gap-3">
@@ -245,8 +248,8 @@ export function AfterLaunch() {
                                 key={label}
                                 type="button"
                                 aria-pressed={built === val}
-                                onClick={() => setBuilt(val)}
-                                className={`min-h-10 rounded-[6px] px-4 text-sm font-medium transition-colors duration-300 sm:text-base ${built === val ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}
+                                onClick={() => setBuilt(val)} onMouseEnter={() => setBuilt(val)} onFocus={() => setBuilt(val)}
+                                className={`min-h-10 rounded-[6px] px-4 text-sm font-medium transition-colors duration-300 sm:text-base ${built === val ? "bg-[#00223D] text-white" : "cursor-pointer text-[#55595E] hover:bg-[#F1F3F5] hover:text-[#00223D]"}`}
                             >
                                 {label}
                             </button>
@@ -465,7 +468,9 @@ function TenancyStack({ model }) {
 }
 
 export function Tenancy() {
-    const [sel, setSel] = useState(0);
+    // Steps through the three models on its own; hovering or focusing a model
+    // shows it and pauses the cycle until the pointer or focus leaves.
+    const { active: sel, setActive: setSel, playing, bind } = useAutoCycle(MODELS.length, 4500);
     const model = MODELS[sel];
     return (
         <section id="foundations" className={`${section} scroll-mt-[68px] bg-white`}>
@@ -478,7 +483,7 @@ export function Tenancy() {
                     </Lead>
                 </div>
 
-                <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+                <div {...bind} className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                     <div className="flex flex-col gap-6 lg:col-span-5">
                         <div role="tablist" aria-label="Tenancy models" className="flex flex-col border-t border-[#C9CFD6]">
                             {MODELS.map((m, i) => (
@@ -488,8 +493,21 @@ export function Tenancy() {
                                     role="tab"
                                     aria-selected={i === sel}
                                     onClick={() => setSel(i)}
-                                    className={`group flex min-h-14 items-center justify-between gap-4 border-b border-[#C9CFD6] text-left text-lg font-medium transition-colors sm:text-xl ${i === sel ? "text-[#0061AF]" : "text-[#2E3033] hover:text-[#0061AF]"}`}
+                                    onMouseEnter={() => setSel(i)}
+                                    onFocus={() => setSel(i)}
+                                    className={`group relative flex min-h-14 cursor-pointer items-center justify-between gap-4 border-b border-[#C9CFD6] px-3 text-left text-lg font-medium transition-colors duration-300 sm:text-xl ${i === sel ? "bg-[#ECF2F9] text-[#0061AF]" : "text-[#2E3033] hover:bg-[#F1F3F5] hover:text-[#0061AF]"}`}
                                 >
+                                    {i === sel && (
+                                        <span aria-hidden className="absolute inset-x-0 bottom-[-1px] h-[2px] overflow-hidden bg-[#AFC9E6]">
+                                            <motion.span
+                                                key={`${sel}-${playing}`}
+                                                className="block h-full origin-left bg-[#0061AF]"
+                                                initial={{ scaleX: playing ? 0 : 1 }}
+                                                animate={{ scaleX: 1 }}
+                                                transition={{ duration: playing ? 4.5 : 0, ease: "linear" }}
+                                            />
+                                        </span>
+                                    )}
                                     {m.name}
                                     <Layers aria-hidden strokeWidth={1.75} className={`size-5 transition-opacity ${i === sel ? "opacity-100" : "opacity-0 group-hover:opacity-50"}`} />
                                 </button>

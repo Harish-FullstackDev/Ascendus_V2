@@ -12,6 +12,7 @@ import banking from "@/assets/HomePage/Industries/banking_financial_services.web
 import government from "@/assets/HomePage/Industries/government_public_sector.webp";
 import logistics from "@/assets/HomePage/Industries/transportation_logistics.webp";
 import healthcare from "@/assets/HomePage/Industries/healthcare_life_sciences.webp";
+import useAutoCycle from "@/components/Services/Hub/useAutoCycle";
 
 // ---------------------------------------------------------------------------
 // Technologies and platforms: from the stack the application runs on today to
@@ -30,9 +31,9 @@ const STACK = [
 ];
 
 export function Stack() {
-    const [h, setH] = useState(0);
+    const { active: h, setActive: setH, bind } = useAutoCycle(HOSTS.length, 4000);
     return (
-        <section className={`${section} bg-white`}>
+        <section {...bind} className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[680px] flex-col gap-3">
@@ -41,7 +42,7 @@ export function Stack() {
                     </div>
                     <div role="group" aria-label="Hosting" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
                         {HOSTS.map((x, i) => (
-                            <button key={x} type="button" aria-pressed={i === h} onClick={() => setH(i)} className={`min-h-10 rounded-[6px] px-4 text-sm font-medium transition-colors ${i === h ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}>{x}</button>
+                            <button key={x} type="button" aria-pressed={i === h} onClick={() => setH(i)} onMouseEnter={() => setH(i)} onFocus={() => setH(i)} className={`min-h-10 rounded-[6px] px-4 text-sm font-medium transition-colors ${i === h ? "bg-[#00223D] text-white" : "cursor-pointer text-[#55595E] hover:bg-[#F1F3F5] hover:text-[#00223D]"}`}>{x}</button>
                         ))}
                     </div>
                 </div>
@@ -148,10 +149,10 @@ export function Continuity() {
                 </div>
                 <div className="overflow-x-auto pb-2">
                     <div className="flex min-w-[800px] flex-col gap-3">
-                        <div className="flex items-center gap-3 rounded-[6px] bg-[#EEF6F1] px-4 py-2 text-sm font-medium text-[#00794C]">
-                            <span aria-hidden className="h-[3px] flex-1 rounded-full bg-[#00794C]" />
+                        <div className="flex items-center gap-4 py-2 text-sm font-medium text-[#1A3454]">
+                            <span aria-hidden className="h-px flex-1 bg-[#8BB0DA]" />
                             Business running normally throughout
-                            <span aria-hidden className="h-[3px] flex-1 rounded-full bg-[#00794C]" />
+                            <span aria-hidden className="h-px flex-1 bg-[#8BB0DA]" />
                         </div>
                         <div className="grid grid-cols-6 gap-3">
                             {STAGES.map((s, i) => (

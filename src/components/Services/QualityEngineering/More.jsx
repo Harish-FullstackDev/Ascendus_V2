@@ -10,6 +10,7 @@ import banking from "@/assets/HomePage/Industries/banking_financial_services.web
 import healthcare from "@/assets/HomePage/Industries/healthcare_life_sciences.webp";
 import logistics from "@/assets/HomePage/Industries/transportation_logistics.webp";
 import government from "@/assets/HomePage/Industries/government_public_sector.webp";
+import useAutoCycle from "@/components/Services/Hub/useAutoCycle";
 
 // ---------------------------------------------------------------------------
 // Technologies and platforms: the test automation pyramid, with the tools we
@@ -23,14 +24,16 @@ const LAYERS = [
 ];
 
 export function Automation() {
-    const [cone, setCone] = useState(false);
+    const { active: coneStep, setActive: setConeStep, bind } = useAutoCycle(2, 4000);
+    const cone = coneStep === 0;
+    const setCone = (v) => setConeStep(v ? 0 : 1);
     const [sel, setSel] = useState(1);
     // Widths as a share of the drawing, top to bottom.
     const pyramid = [34, 64, 94];
     const iceCream = [94, 46, 20];
     const widths = cone ? iceCream : pyramid;
     return (
-        <section className={`${section} bg-white`}>
+        <section {...bind} className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[680px] flex-col gap-3">
@@ -39,7 +42,7 @@ export function Automation() {
                     </div>
                     <div role="group" aria-label="Test shape" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
                         {[[true, "Where many start"], [false, "What we build"]].map(([v, l]) => (
-                            <button key={l} type="button" aria-pressed={cone === v} onClick={() => setCone(v)} className={`min-h-10 rounded-[6px] px-4 text-sm font-medium transition-colors sm:text-base ${cone === v ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}>{l}</button>
+                            <button key={l} type="button" aria-pressed={cone === v} onClick={() => setCone(v)} onMouseEnter={() => setCone(v)} onFocus={() => setCone(v)} className={`min-h-10 rounded-[6px] px-4 text-sm font-medium transition-colors sm:text-base ${cone === v ? "bg-[#00223D] text-white" : "cursor-pointer text-[#55595E] hover:bg-[#F1F3F5] hover:text-[#00223D]"}`}>{l}</button>
                         ))}
                     </div>
                 </div>

@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import Link from "next/link";
 import { Bell, Camera, Check, ClipboardList, FileText, Keyboard, MapPin, PenLine, QrCode, Truck, Inbox, Smartphone, Server, WifiOff, RefreshCw } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import techPhoto from "@/assets/Solutions/HumanCapitalManagement/AI_Intelligent_Assistants.webp";
 import supplierPhoto from "@/assets/Services/RoboticProcessAutomation/use-case-supply-chain.webp";
 import customerPhoto from "@/assets/Services/EInvoicing/why-e-invoicing-bg.webp";
 import employeePhoto from "@/assets/Services/MicrosoftAms/hero.webp";
+import useAutoCycle from "@/components/Services/Hub/useAutoCycle";
 
 // Mobile Application Development page (playbook section 49). One example job
 // runs down the page: a technician's chiller service visit, from paper job
@@ -33,11 +33,13 @@ const APP = [
 ];
 
 export function FieldGap() {
-    const [app, setApp] = useState(false);
+    const { active: appStep, setActive: setAppStep, bind } = useAutoCycle(2, 4000);
+    const app = appStep === 1;
+    const setApp = (v) => setAppStep(v ? 1 : 0);
     const reduce = useReducedMotion();
     const steps = app ? APP : PAPER;
     return (
-        <section className={`${section} bg-white`}>
+        <section {...bind} className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[700px] flex-col gap-3">
@@ -56,8 +58,8 @@ export function FieldGap() {
                                 key={label}
                                 type="button"
                                 aria-pressed={app === val}
-                                onClick={() => setApp(val)}
-                                className={`min-h-10 rounded-[6px] px-5 text-sm font-medium transition-colors duration-300 sm:text-base ${app === val ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}
+                                onClick={() => setApp(val)} onMouseEnter={() => setApp(val)} onFocus={() => setApp(val)}
+                                className={`min-h-10 rounded-[6px] px-5 text-sm font-medium transition-colors duration-300 sm:text-base ${app === val ? "bg-[#00223D] text-white" : "cursor-pointer text-[#55595E] hover:bg-[#F1F3F5] hover:text-[#00223D]"}`}
                             >
                                 {label}
                             </button>
@@ -155,11 +157,13 @@ const USERS = [
 ];
 
 export function UserContext() {
-    const [sel, setSel] = useState(0);
+    // Steps through the four users on its own; hovering or focusing a user
+    // shows them and pauses the cycle until the pointer or focus leaves.
+    const { active: sel, setActive: setSel, playing, bind } = useAutoCycle(USERS.length, 4500);
     const u = USERS[sel];
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+            <div {...bind} className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="flex flex-col gap-8 lg:col-span-5">
                     <div className="flex flex-col gap-3">
                         <Heading accent="Where They Are">Designed for Who Uses It, and </Heading>
@@ -176,8 +180,21 @@ export function UserContext() {
                                 role="tab"
                                 aria-selected={i === sel}
                                 onClick={() => setSel(i)}
-                                className={`flex min-h-14 items-center justify-between border-b border-[#C9CFD6] text-left text-lg font-medium transition-colors sm:text-xl ${i === sel ? "text-[#0061AF]" : "text-[#2E3033] hover:text-[#0061AF]"}`}
+                                onMouseEnter={() => setSel(i)}
+                                onFocus={() => setSel(i)}
+                                className={`relative flex min-h-14 cursor-pointer items-center justify-between border-b border-[#C9CFD6] px-3 text-left text-lg font-medium transition-colors duration-300 sm:text-xl ${i === sel ? "bg-white text-[#0061AF]" : "text-[#2E3033] hover:bg-[#E4E7EB] hover:text-[#0061AF]"}`}
                             >
+                                {i === sel && (
+                                    <span aria-hidden className="absolute inset-x-0 bottom-[-1px] h-[2px] overflow-hidden bg-[#AFC9E6]">
+                                        <motion.span
+                                            key={`${sel}-${playing}`}
+                                            className="block h-full origin-left bg-[#0061AF]"
+                                            initial={{ scaleX: playing ? 0 : 1 }}
+                                            animate={{ scaleX: 1 }}
+                                            transition={{ duration: playing ? 4.5 : 0, ease: "linear" }}
+                                        />
+                                    </span>
+                                )}
                                 {x.name}
                                 <span aria-hidden className={`h-px bg-[#0061AF] transition-all duration-500 ${i === sel ? "w-10" : "w-0"}`} />
                             </button>
@@ -478,16 +495,6 @@ export function PlatformChoice() {
                                 })}
                             </ul>
                         </div>
-
-                        <p className="mt-2 border-t border-[#EEF1F5] pt-5 text-left text-[15px] font-medium text-[#2E3033] sm:text-center">
-                            Tell us what matters. We help you choose.
-                        </p>
-                    </div>
-
-                    <div className="flex justify-center">
-                        <Link href="/contact/" className="inline-flex min-h-12 w-full items-center justify-center rounded-ui-sm bg-[#0061AF] px-6 py-2.5 text-base font-normal text-white transition-colors duration-200 hover:bg-[#004174] sm:w-auto">
-                            Discuss Your Mobile Application
-                        </Link>
                     </div>
                 </div>
             </div>

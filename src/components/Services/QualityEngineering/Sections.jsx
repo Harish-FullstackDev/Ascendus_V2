@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUp, Bot, Check, CircleDollarSign, CircleDot, ClipboardCheck, Hand, Hash, Info, TimerOff } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, Bot, Bug, Check, CircleDollarSign, ClipboardCheck, ClipboardList, Database, Gauge, Hand, Hash, Info, RefreshCcw, TimerOff, UserCheck, Workflow } from "lucide-react";
 import { Heading, Lead, Photo, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import reviewPhoto from "@/assets/Solutions/S4hanaOnPremise/overview.webp";
 
@@ -196,13 +196,14 @@ export function Coverage() {
 // ---------------------------------------------------------------------------
 
 const OFFERINGS = [
-    { name: "Test strategy and planning", text: "Scope, risk, environments, data and entry and exit criteria, agreed before testing starts." },
-    { name: "Functional and integration testing", text: "Each journey checked end to end, across SAP and the systems around it." },
-    { name: "Regression testing", text: "A maintained pack that proves existing processes still work after every change." },
-    { name: "UAT coordination", text: "Scripts, scheduling and support for business users, through to formal sign-off." },
-    { name: "Defect tracking and triage", text: "One list, clear severities, owners and retests, reported as the release progresses." },
-    { name: "Automation opportunities", text: "Where automated checks will pay back, and where manual testing is the better choice." },
-    { name: "Performance testing", text: "Volume and response checks for the moments that peak, such as month-end." },
+    { name: "Test strategy and planning", icon: ClipboardList, text: "Scope, risk, environments, data and entry and exit criteria, agreed before testing starts." },
+    { name: "Functional and integration testing", icon: Workflow, text: "Each journey checked end to end, across SAP and the systems around it." },
+    { name: "Regression testing", icon: RefreshCcw, text: "A maintained pack that proves existing processes still work after every change." },
+    { name: "UAT coordination", icon: UserCheck, text: "Scripts, scheduling and support for business users, through to formal sign-off." },
+    { name: "Defect tracking and triage", icon: Bug, text: "One list, clear severities, owners and retests, reported as the release progresses." },
+    { name: "Automation opportunities", icon: Bot, text: "Where automated checks will pay back, and where manual testing is the better choice." },
+    { name: "Performance testing", icon: Gauge, text: "Volume and response checks for the moments that peak, such as month-end." },
+    { name: "Test data and environments", icon: Database, text: "Realistic, anonymised data and stable test systems, ready before each round begins." },
 ];
 
 export function Offerings() {
@@ -218,8 +219,10 @@ export function Offerings() {
                         <Photo src={reviewPhoto} alt="Two colleagues reviewing test results on screen" className="h-full min-h-[260px]" />
                     </li>
                     {OFFERINGS.map((o) => (
-                        <li key={o.name} className="group flex flex-col gap-2 rounded-ui-md border border-[#D3DAE2] bg-white p-5 transition-colors hover:border-[#2D8EC5]">
-                            <CircleDot aria-hidden strokeWidth={1.75} className="size-5 text-[#1C5F85]" />
+                        <li key={o.name} className="group flex flex-col gap-2 rounded-ui-md border border-[#D3DAE2] bg-white p-5 transition-colors hover:border-[#5189C5]">
+                            <span className="mb-1 flex size-10 items-center justify-center rounded-[8px] bg-[#C9D0D8] text-[#1A3454] transition-colors duration-200 group-hover:bg-[#0061AF] group-hover:text-white">
+                                <o.icon aria-hidden strokeWidth={1.75} className="size-5" />
+                            </span>
                             <h3 className="text-lg font-medium leading-snug text-[#2E3033] transition-colors group-hover:text-[#0061AF]">{o.name}</h3>
                             <p className="text-base font-light leading-[1.5] text-[#55595E]">{o.text}</p>
                         </li>

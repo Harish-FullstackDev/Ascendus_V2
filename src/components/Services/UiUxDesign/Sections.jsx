@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, AtSign, BadgeCheck, Calendar, Check, CircleCheck, Landmark, TriangleAlert } from "lucide-react";
 import { Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
 import researchPhoto from "@/assets/Services/UiUxDesign/user-research.jpg";
+import useAutoCycle from "@/components/Services/Hub/useAutoCycle";
 
 // UI/UX Design (playbook section 51). One example runs down the page: a
 // manager approving a supplier invoice in a finance system.
@@ -390,12 +391,14 @@ function linePath(vals, w, h) {
 }
 
 export function Outcomes() {
-    const [after, setAfter] = useState(true);
+    const { active: afterStep, setActive: setAfterStep, bind } = useAutoCycle(2, 4000);
+    const after = afterStep === 1;
+    const setAfter = (v) => setAfterStep(v ? 1 : 0);
     const W = 640;
     const H = 200;
     const vals = after ? AFTER : BEFORE;
     return (
-        <section className={`${section} bg-[#F3F6F9]`}>
+        <section {...bind} className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div className="flex max-w-[680px] flex-col gap-3">
@@ -404,7 +407,7 @@ export function Outcomes() {
                     </div>
                     <div role="group" aria-label="Journey" className="inline-flex w-fit rounded-ui-sm border border-[#C9CFD6] bg-white p-1">
                         {[[false, "Before"], [true, "After"]].map(([v, l]) => (
-                            <button key={l} type="button" aria-pressed={after === v} onClick={() => setAfter(v)} onMouseEnter={() => setAfter(v)} className={`min-h-10 rounded-[6px] px-5 text-sm font-medium transition-colors sm:text-base ${after === v ? "bg-[#00223D] text-white" : "text-[#55595E] hover:text-[#2E3033]"}`}>{l}</button>
+                            <button key={l} type="button" aria-pressed={after === v} onClick={() => setAfter(v)} onMouseEnter={() => setAfter(v)} onFocus={() => setAfter(v)} className={`min-h-10 rounded-[6px] px-5 text-sm font-medium transition-colors sm:text-base ${after === v ? "bg-[#00223D] text-white" : "cursor-pointer text-[#55595E] hover:bg-[#F1F3F5] hover:text-[#00223D]"}`}>{l}</button>
                         ))}
                     </div>
                 </div>

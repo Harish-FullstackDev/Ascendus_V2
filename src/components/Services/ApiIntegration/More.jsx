@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Heading, Lead, Photo, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
+import useAutoCycle from "@/components/Services/Hub/useAutoCycle";
 import teamPhoto from "@/assets/Services/SapMigration/outcomes.webp";
 import manufacturing from "@/assets/HomePage/Industries/manufacturing.webp";
 import retail from "@/assets/HomePage/Industries/retail_consumer.webp";
@@ -50,7 +51,8 @@ const PLATFORMS = [
 ];
 
 export function Patterns() {
-    const [sel, setSel] = useState(1);
+    const STEP = 4000;
+    const { active: sel, setActive: setSel, playing, bind } = useAutoCycle(PATTERNS.length, STEP);
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
@@ -59,10 +61,15 @@ export function Patterns() {
                     <Lead className="max-w-[767px]">There is no single best way to integrate. We choose per connection, with security and day-to-day operations in mind.</Lead>
                 </div>
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-                    <div className="flex flex-col gap-5 lg:col-span-7">
+                    <div {...bind} className="flex flex-col gap-5 lg:col-span-7">
                         <div role="tablist" aria-label="Patterns" className="flex flex-wrap gap-2">
                             {PATTERNS.map((p, i) => (
-                                <button key={p.name} type="button" role="tab" aria-selected={i === sel} onClick={() => setSel(i)} className={`min-h-10 rounded-ui-sm border px-4 text-sm font-medium transition-colors ${i === sel ? "border-[#00223D] bg-[#00223D] text-white" : "border-[#C9CFD6] bg-white text-[#2E3033] hover:border-[#0061AF]"}`}>{p.name}</button>
+                                <button key={p.name} type="button" role="tab" aria-selected={i === sel} onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} className={`relative min-h-10 cursor-pointer overflow-hidden rounded-ui-sm border px-4 text-sm font-medium transition-colors ${i === sel ? "border-[#00223D] bg-[#00223D] text-white" : "border-[#C9CFD6] bg-white text-[#2E3033] hover:border-[#0061AF] hover:bg-[#F1F3F5]"}`}>
+                                    {p.name}
+                                    {i === sel && playing && (
+                                        <motion.span key={`${i}-${playing}`} aria-hidden className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[#8BB0DA]" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: STEP / 1000, ease: "linear" }} />
+                                    )}
+                                </button>
                             ))}
                         </div>
                         <div className={`rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-6 ${shadow}`}>
