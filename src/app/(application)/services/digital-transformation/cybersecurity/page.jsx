@@ -4,13 +4,13 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/digital-transformation/cybersecurity/" },
-  description: "Cybersecurity services: threat detection and response, network and endpoint security, identity and access management, encryption and incident response.",
+  description: "Cybersecurity solutions: posture assessment across identity, endpoints, cloud, applications and data, access reviews, backup and recovery, supplier access and a remediation roadmap.",
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Ascendus",
     title: "Cybersecurity Services in Saudi Arabia & UAE | Ascendus",
-    description: "Cybersecurity services: threat detection and response, network and endpoint security, identity and access management, encryption and incident response.",
+    description: "Cybersecurity solutions: posture assessment across identity, endpoints, cloud, applications and data, access reviews, backup and recovery, supplier access and a remediation roadmap.",
     url: "/services/digital-transformation/cybersecurity/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
@@ -18,7 +18,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Cybersecurity Services in Saudi Arabia & UAE | Ascendus",
-    description: "Cybersecurity services: threat detection and response, network and endpoint security, identity and access management, encryption and incident response.",
+    description: "Cybersecurity solutions: posture assessment across identity, endpoints, cloud, applications and data, access reviews, backup and recovery, supplier access and a remediation roadmap.",
     images: ["/og-image.png?v=4"],
   },
 };
@@ -28,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/digital-transformation/cybersecurity/")
   );
   const serviceSchema = generateServiceSchema({
-    name: "Cybersecurity",
+    name: "Cybersecurity Solutions",
     description: metadata.description,
     url: "/services/digital-transformation/cybersecurity/",
   });

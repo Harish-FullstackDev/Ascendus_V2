@@ -29,6 +29,26 @@ export function Lead({ children, className = "" }) {
     return <p className={`text-base font-light leading-[1.5] text-[#55595E] sm:text-lg ${className}`}>{children}</p>;
 }
 
+// Section heading block: the heading with its blue phrase and a lead line.
+export function Intro({ title, accent, lead }) {
+    return (
+        <div className="flex flex-col gap-3">
+            <Heading accent={accent} className="max-w-[760px]">{title}</Heading>
+            {lead && <Lead className="max-w-[767px]">{lead}</Lead>}
+        </div>
+    );
+}
+
+// White card that frames an illustration, with its "illustrative" note on top.
+export function Panel({ note, children, className = "" }) {
+    return (
+        <div className={`rounded-ui-lg border border-[#D3DAE2] bg-white p-5 sm:p-10 ${shadow} ${className}`}>
+            {note && <p className="mb-6 text-sm text-[#55595E]">{note}</p>}
+            {children}
+        </div>
+    );
+}
+
 // Small label above an illustration that marks its data as an example.
 export function ExampleLabel({ children, className = "" }) {
     return <p className={`text-sm font-medium text-[#2E3033] ${className}`}>{children}</p>;

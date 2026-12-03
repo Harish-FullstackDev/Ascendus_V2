@@ -1,0 +1,134 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "ref/data_analytics.html"
+        ],
+        "createdAt": "2026-12-03T07:54:38.546Z",
+        "reason": "Claude: user-supplied design reference in ref/, read-only input, not shipped code"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "ref/data_analytics.html"
+        ],
+        "createdAt": "2026-12-03T07:54:38.647Z",
+        "reason": "Claude: user-supplied design reference in ref/, read-only input, not shipped code"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "ref/cybersecurity_solutions.html"
+        ],
+        "createdAt": "2026-12-03T07:54:38.760Z",
+        "reason": "Claude: user-supplied design reference in ref/, read-only input, not shipped code"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "ref/cybersecurity_solutions.html"
+        ],
+        "createdAt": "2026-12-03T07:54:38.854Z",
+        "reason": "Claude: user-supplied design reference in ref/, read-only input, not shipped code"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "ref/enterprise_technology_advisory.html"
+        ],
+        "createdAt": "2026-12-03T08:22:53.327Z",
+        "reason": "Claude: user-supplied design reference in ref/, read-only input, not shipped code"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "ref/enterprise_technology_advisory.html"
+        ],
+        "createdAt": "2026-12-03T08:22:53.426Z",
+        "reason": "Claude: user-supplied design reference in ref/, read-only input, not shipped code"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "ref/enterprise_website_development.html"
+        ],
+        "createdAt": "2026-12-03T08:22:53.520Z",
+        "reason": "Claude: user-supplied design reference in ref/, read-only input, not shipped code"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "ref/enterprise_website_development.html"
+        ],
+        "createdAt": "2026-12-03T08:22:53.623Z",
+        "reason": "Claude: user-supplied design reference in ref/, read-only input, not shipped code"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "ref/it_infrastructure_management.html"
+        ],
+        "createdAt": "2026-12-03T08:22:53.744Z",
+        "reason": "Claude: user-supplied design reference in ref/, read-only input, not shipped code"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "ref/it_infrastructure_management.html"
+        ],
+        "createdAt": "2026-12-03T08:22:53.841Z",
+        "reason": "Claude: user-supplied design reference in ref/, read-only input, not shipped code"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "ref/e_commerce_development.html"
+        ],
+        "createdAt": "2026-12-03T08:22:53.947Z",
+        "reason": "Claude: user-supplied design reference in ref/, read-only input, not shipped code"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "ref/e_commerce_development.html"
+        ],
+        "createdAt": "2026-12-03T08:22:54.045Z",
+        "reason": "Claude: user-supplied design reference in ref/, read-only input, not shipped code"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "ref/erp_e_invoicing_integration.html"
+        ],
+        "createdAt": "2026-12-03T11:46:01.589Z",
+        "reason": "Claude: ref/ file is the user-supplied design reference, not shipped code"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "ref/erp_e_invoicing_integration.html"
+        ],
+        "createdAt": "2026-12-03T11:46:01.868Z",
+        "reason": "Claude: ref/ file is the user-supplied design reference, not shipped code"
+      }
+    ]
+  }
+}

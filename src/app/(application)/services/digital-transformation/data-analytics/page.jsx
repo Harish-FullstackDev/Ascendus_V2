@@ -4,21 +4,21 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/digital-transformation/data-analytics/" },
-  description: "Big data services covering data storage, integration, processing, analytics and visualisation, so your teams can make real-time, data-driven business decisions.",
+  description: "Data and analytics services: data assessment, reporting strategy, integration, dashboards, BI enablement and data governance, built back from the decisions leaders need to make.",
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Ascendus",
-    title: "Big Data & Analytics Services | Ascendus",
-    description: "Big data services covering data storage, integration, processing, analytics and visualisation, so your teams can make real-time, data-driven business decisions.",
+    title: "Data & Analytics Services | Ascendus",
+    description: "Data and analytics services: data assessment, reporting strategy, integration, dashboards, BI enablement and data governance, built back from the decisions leaders need to make.",
     url: "/services/digital-transformation/data-analytics/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "Big Data & Analytics Services",
+  title: "Data & Analytics Services",
   twitter: {
     card: "summary_large_image",
-    title: "Big Data & Analytics Services | Ascendus",
-    description: "Big data services covering data storage, integration, processing, analytics and visualisation, so your teams can make real-time, data-driven business decisions.",
+    title: "Data & Analytics Services | Ascendus",
+    description: "Data and analytics services: data assessment, reporting strategy, integration, dashboards, BI enablement and data governance, built back from the decisions leaders need to make.",
     images: ["/og-image.png?v=4"],
   },
 };
@@ -28,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/digital-transformation/data-analytics/")
   );
   const serviceSchema = generateServiceSchema({
-    name: "Big Data & Analytics",
+    name: "Data & Analytics",
     description: metadata.description,
     url: "/services/digital-transformation/data-analytics/",
   });
