@@ -14,15 +14,8 @@ import { BLOCKERS, CHECKS, DATES, FLOW, HANDOVER, KPIS, SECTORS, STAGES } from "
 // E-Invoicing Implementation (playbook section 33). Section order and
 // designs follow the reference; step numbers are replaced with icons.
 
-function Header({ title, accent, lead, side = false }) {
-    if (side) {
-        return (
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-                <Heading accent={accent} className="max-w-[440px]">{title}</Heading>
-                <Lead className="max-w-[500px] lg:pb-1">{lead}</Lead>
-            </div>
-        );
-    }
+// Every lead sits below its heading, never beside it.
+function Header({ title, accent, lead }) {
     return (
         <div className="flex flex-col gap-3">
             <Heading accent={accent} className="max-w-[720px]">{title}</Heading>
@@ -334,7 +327,7 @@ export function Sectors() {
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <Header side title="Tailored to How " accent="Your Industry Bills" lead="Every sector has its own invoicing moments, from high-volume retail receipts to staged project milestones." />
+                <Header title="Tailored to How " accent="Your Industry Bills" lead="Every sector has its own invoicing moments, from high-volume retail receipts to staged project milestones." />
                 <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {SECTORS.map((s) => {
                         const Icon = ICONS[s.icon];
@@ -392,7 +385,7 @@ export function Stages() {
     return (
         <section id="stages" className={`${section} scroll-mt-24 bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <Header side title="From Discovery " accent="to Stabilisation" lead="Four stages take an approved design to a stable go-live, each with its own deliverables." />
+                <Header title="From Discovery " accent="to Stabilisation" lead="Four stages take an approved design to a stable go-live, each with its own deliverables." />
                 <ol className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
                     {STAGES.map((s) => {
                         const Icon = ICONS[s.icon];

@@ -13,15 +13,8 @@ import {
 // E-Invoicing Support & Maintenance (playbook section 34). Section order
 // and designs follow the reference; step numbers are replaced with icons.
 
-function Header({ title, accent, lead, side = false }) {
-    if (side) {
-        return (
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-                <Heading accent={accent} className="max-w-[460px]">{title}</Heading>
-                <Lead className="max-w-[520px] lg:pb-1">{lead}</Lead>
-            </div>
-        );
-    }
+// Every lead sits below its heading, never beside it.
+function Header({ title, accent, lead }) {
     return (
         <div className="flex flex-col gap-3">
             <Heading accent={accent} className="max-w-[720px]">{title}</Heading>
@@ -197,7 +190,6 @@ export function Chain() {
         <section id="support" className={`${section} scroll-mt-24 bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
                 <Header
-                    side
                     title="How Your Tools "
                     accent="Stay Connected"
                     lead="Your billing system, Microsoft cloud layer and tax provider work as one chain. When something stalls, we see where it stopped and who fixes it."
@@ -268,7 +260,7 @@ export function Board() {
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <Header side title="One Board for " accent="Every Invoice in Flight" lead="Statuses, rejections and retries in one place, each with a named owner." />
+                <Header title="One Board for " accent="Every Invoice in Flight" lead="Statuses, rejections and retries in one place, each with a named owner." />
                 <div>
                     <div className={`${card} p-5 sm:p-8`}>
                         <ul className="grid grid-cols-2 gap-3 border-b border-[#E2E6EC] pb-6 sm:grid-cols-3 lg:grid-cols-5">
@@ -334,7 +326,7 @@ export function Triage() {
     return (
         <section className={`${section} bg-[#F3F6F9]`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <Header side title="From Rejected Invoice " accent="to Closed Ticket" lead="Every incident follows the same five steps so nothing gets lost between teams." />
+                <Header title="From Rejected Invoice " accent="to Closed Ticket" lead="Every incident follows the same five steps so nothing gets lost between teams." />
                 <div>
                     <ol className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
                         <span aria-hidden className="absolute left-6 right-[10%] top-6 hidden border-t-2 border-[#0061AF] lg:block" />
@@ -390,7 +382,7 @@ export function Escalation() {
     return (
         <section className={`${section} bg-white`}>
             <div className="flex flex-col gap-10 sm:gap-12">
-                <Header side title="What Gets Fixed First, " accent="and Who Steps In Next" lead="Priority follows business impact and urgency. Escalation follows the cause." />
+                <Header title="What Gets Fixed First, " accent="and Who Steps In Next" lead="Priority follows business impact and urgency. Escalation follows the cause." />
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-8">
                     <div className={`${card} p-5 sm:p-8`}>
                         <div className="grid grid-cols-[92px_repeat(3,minmax(0,1fr))] gap-1.5 sm:grid-cols-[120px_repeat(3,minmax(0,1fr))] sm:gap-2">
