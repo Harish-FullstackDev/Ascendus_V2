@@ -4,21 +4,21 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/microsoft/cloud-migration/" },
-  description: "Move from your current ERP to Microsoft with certified experts: data cleansing and migration, reconciliation, change management, go-live and hypercare support.",
+  description: "Migration is not complete when workloads move. Security, performance, cost, backup, monitoring and ownership matter after transition.",
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Ascendus",
-    title: "ERP Migration to Microsoft Solutions | Ascendus",
-    description: "Move from your current ERP to Microsoft with certified experts: data cleansing and migration, reconciliation, change management, go-live and hypercare support.",
+    title: "Cloud Migration & Management Services | Ascendus",
+    description: "Migration is not complete when workloads move. Security, performance, cost, backup, monitoring and ownership matter after transition.",
     url: "/services/microsoft/cloud-migration/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "ERP Migration to Microsoft Solutions",
+  title: "Cloud Migration & Management Services",
   twitter: {
     card: "summary_large_image",
-    title: "ERP Migration to Microsoft Solutions | Ascendus",
-    description: "Move from your current ERP to Microsoft with certified experts: data cleansing and migration, reconciliation, change management, go-live and hypercare support.",
+    title: "Cloud Migration & Management Services | Ascendus",
+    description: "Migration is not complete when workloads move. Security, performance, cost, backup, monitoring and ownership matter after transition.",
     images: ["/og-image.png?v=4"],
   },
 };
@@ -28,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/microsoft/cloud-migration/")
   );
   const serviceSchema = generateServiceSchema({
-    name: "ERP Migration to Microsoft",
+    name: "Cloud Migration & Management Services",
     description: metadata.description,
     url: "/services/microsoft/cloud-migration/",
   });

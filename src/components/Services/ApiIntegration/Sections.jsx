@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, X } from "lucide-react";
 import { ExampleLabel, Heading, Lead, Photo, Tag, ease, section, shadow } from "@/components/Services/DigitalEngineering/Common";
-import dataCentrePhoto from "@/assets/Services/MicrosoftMigration/why-migrate-band.webp";
+import dataCentrePhoto from "@/assets/Services/CloudMigration/hero.webp";
 
 // API Development & Integration (playbook section 50). One example runs down
 // the page: web shop orders moving into SAP S/4HANA, the warehouse system and

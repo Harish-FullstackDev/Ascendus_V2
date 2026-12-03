@@ -2,48 +2,50 @@
 
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
+import StickyHero from "@/components/CommonComponents/StickyHero";
+import PageCta from "@/components/CommonComponents/PageCta";
+import { Faq, HeroBackground, HeroText, RelatedServices } from "@/components/Services/DigitalEngineering/Common";
+import { Industries } from "@/components/Services/EnterpriseApplications/More";
+import { AfterTheMove, Problems, Route, Tools, Waves } from "@/components/Services/CloudMigration/Sections";
+import { FAQ, INDUSTRIES, RELATED } from "@/components/Services/CloudMigration/More";
+import heroBg from "@/assets/Services/CloudMigration/hero.webp";
 
-import Hero from "@/components/Services/MicrosoftMigration/Hero";
-import HeroText from "@/components/Services/MicrosoftMigration/HeroText";
-import WhyMigrateToMicrosoftErp from "@/components/Services/MicrosoftMigration/WhyMigrateToMicrosoftErp";
-import WhyMigrateBand from "@/components/Services/MicrosoftMigration/WhyMigrateBand";
-import MigrationStartingPoints from "@/components/Services/MicrosoftMigration/MigrationStartingPoints";
-import MigrationScope from "@/components/Services/MicrosoftMigration/MigrationScope";
-import MigrationJourney from "@/components/Services/MicrosoftMigration/MigrationJourney";
-import MigrationBenefits from "@/components/Services/MicrosoftMigration/MigrationBenefits";
-import ReadyToTransform from "@/components/Services/MicrosoftMigration/ReadyToTransform";
-
-const page = () => {
+// Cloud Migration & Management (playbook section 41), on the standard service
+// page template.
+export default function PageClient() {
     return (
-        <div className="min-h-screen bg-white flex flex-col font-sans">
+        <div className="flex min-h-screen flex-col bg-white font-switzer">
             <Navbar />
-
-            <div className="relative -mt-[64px] lg:-mt-[68px] h-[680px] sm:h-[200vh]">
-                <div className="sticky top-0 h-[340px] sm:h-screen z-0">
-                    <Hero />
-                </div>
-
-                <div className="absolute inset-x-0 top-0 h-[340px] sm:h-screen z-[5]">
-                    <HeroText />
-                </div>
-            </div>
-            <div className="relative z-10 -mt-[340px] sm:-mt-[100vh] bg-white">
-                <WhyMigrateToMicrosoftErp />
-                <WhyMigrateBand />
-                <MigrationStartingPoints />
-                <MigrationScope />
-                <MigrationJourney />
-                <MigrationBenefits />
-            </div>
-
-            <ReadyToTransform
-                title="Move Your Business to Modern Platforms."
-                description="Migrate applications securely while minimizing disruption and protecting continuity."
-                buttonLabel="Assess Your Cloud Opportunities"
+            <StickyHero
+                background={<HeroBackground src={heroBg} position="object-[70%_50%]" />}
+                overlay={
+                    <HeroText
+                        parent={{ label: "Microsoft & Cloud Solutions", href: "/services/microsoft/" }}
+                        crumb="Cloud Migration & Management"
+                        title="Move Workloads with a Plan for "
+                        accent="What Comes After Migration"
+                        intro="Migration is not complete when workloads move. Security, performance, cost, backup, monitoring and ownership matter after transition."
+                        primary={{ label: "Plan your cloud migration", href: "/contact/" }}
+                        secondary={{ label: "See the route", href: "#route" }}
+                    />
+                }
+            >
+                <Problems />
+                <Route />
+                <Waves />
+                <Tools />
+                <AfterTheMove />
+                <Industries {...INDUSTRIES} bg="bg-[#F3F6F9]" />
+                <RelatedServices items={RELATED} bg="bg-white" lead="A migration touches the rest of your landscape. These services cover what sits around it." />
+                <Faq items={FAQ} bg="bg-[#F3F6F9]" />
+            </StickyHero>
+            <PageCta stacked
+                title="Plan Your Cloud Migration."
+                description="Tell us which workloads you want to move. We will show you what discovery would look at first."
+                ctaLabel="Book a Consultation"
+                href="/contact/"
             />
             <Footer />
         </div>
     );
-};
-
-export default page;
+}

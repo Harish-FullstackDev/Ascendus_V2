@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { BookOpenText, BookX, Bug, ClipboardCheck, ListChecks, Repeat, ScanSearch, SlidersHorizontal, UserX, Wrench } from "lucide-react";
-import heroBg from "@/assets/Services/MicrosoftMigration/why-migrate-band.webp";
+import heroBg from "@/assets/Services/CloudMigration/hero.webp";
 import problemsImg from "@/assets/Services/SapAms/hero.webp";
 
 // SAP Support & Maintenance page. Copy follows playbook section 18.
