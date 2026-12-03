@@ -84,7 +84,9 @@ const STATIC_SECTIONS: { priority: number; changeFrequency: 'weekly' | 'monthly'
       // E-invoicing
       '/services/e-invoicing',
       '/services/e-invoicing/implementation',
+      '/services/e-invoicing/sap-integration',
       '/services/e-invoicing/support-maintenance',
+      '/services/e-invoicing/uae',
     ],
   },
   {

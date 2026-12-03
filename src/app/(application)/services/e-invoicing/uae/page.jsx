@@ -1,32 +1,39 @@
-import ServiceComingSoon from "@/components/Services/ComingSoon/ServiceComingSoon";
-import { generateBreadcrumbSchema } from "@/lib/seo";
+import PageClient from "./PageClient";
+import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
-// Placeholder until this page has content: kept out of the index and sitemap.
+const description = "The UAE is rolling out electronic invoicing in phases. Understand applicability, timelines, data requirements, ERP integration and the role of an Accredited Service Provider.";
+
 export const metadata = {
   alternates: { canonical: "/services/e-invoicing/uae/" },
-  description: "UAE e-invoicing solutions to help businesses prepare for the UAE e-invoicing mandate. Full details are coming soon; start a readiness review with us.",
+  description,
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Ascendus",
-    title: "UAE E-Invoicing Solutions & Readiness | Ascendus",
-    description: "UAE e-invoicing solutions to help businesses prepare for the UAE e-invoicing mandate. Full details are coming soon; start a readiness review with us.",
+    title: "UAE E-Invoicing Readiness & Integration | Ascendus",
+    description,
     url: "/services/e-invoicing/uae/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  robots: { index: false, follow: true },
-  title: "UAE E-Invoicing Solutions & Readiness",
+  title: "UAE E-Invoicing Readiness & Integration",
   twitter: {
     card: "summary_large_image",
-    title: "UAE E-Invoicing Solutions & Readiness | Ascendus",
-    description: "UAE e-invoicing solutions to help businesses prepare for the UAE e-invoicing mandate. Full details are coming soon; start a readiness review with us.",
+    title: "UAE E-Invoicing Readiness & Integration | Ascendus",
+    description,
     images: ["/og-image.png?v=4"],
   },
 };
 
 export default function Page() {
-  const breadcrumbSchema = generateBreadcrumbSchema(buildBreadcrumbItems("/services/e-invoicing/uae/"));
+  const breadcrumbSchema = generateBreadcrumbSchema(
+    buildBreadcrumbItems("/services/e-invoicing/uae/")
+  );
+  const serviceSchema = generateServiceSchema({
+    name: "UAE E-Invoicing Readiness & Integration",
+    description,
+    url: "/services/e-invoicing/uae/",
+  });
 
   return (
     <>
@@ -34,7 +41,11 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ServiceComingSoon category="E-Invoicing & Tax Technology" title="UAE E-Invoicing" ctaLabel="Start Your UAE E-Invoicing Readiness Review" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <PageClient />
     </>
   );
 }

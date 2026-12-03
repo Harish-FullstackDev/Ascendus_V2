@@ -103,21 +103,26 @@ const INDUSTRIES = [
     { name: "Government and public sector", photo: government, alt: "A government building", test: "Citizen requests in Arabic and English, end to end." },
 ];
 
-export function Industries() {
+// Prop-driven so other pages can reuse the card grid; the defaults are
+// this page's own content. `label` prefixes each card's text.
+const INDUSTRIES_TITLE = { text: "In Every Industry, the Journey ", accent: "We Would Test First" };
+const INDUSTRIES_LEAD = "Each industry has a journey where a defect costs more than anywhere else. That is where test scope starts.";
+
+export function Industries({ items = INDUSTRIES, title = INDUSTRIES_TITLE, lead = INDUSTRIES_LEAD, label = "Test first", bg = "bg-[#F3F6F9]" }) {
     return (
-        <section className={`${section} bg-[#F3F6F9]`}>
+        <section className={`${section} ${bg}`}>
             <div className="flex flex-col gap-10">
                 <div className="flex flex-col gap-3">
-                    <Heading accent="We Would Test First" className="max-w-[560px]">In Every Industry, the Journey </Heading>
-                    <Lead className="max-w-[767px]">Each industry has a journey where a defect costs more than anywhere else. That is where test scope starts.</Lead>
+                    <Heading accent={title.accent} className="max-w-[560px]">{title.text}</Heading>
+                    <Lead className="max-w-[767px]">{lead}</Lead>
                 </div>
                 <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {INDUSTRIES.map((x) => (
+                    {items.map((x) => (
                         <li key={x.name} className="group flex flex-col overflow-hidden rounded-ui-lg border border-[#D3DAE2] bg-white">
                             <Photo src={x.photo} alt={x.alt} className="aspect-[16/9]" rounded="rounded-none" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
                             <div className="flex flex-col gap-2 p-5">
                                 <h3 className="text-lg font-medium text-[#2E3033]">{x.name}</h3>
-                                <p className="text-base font-light leading-[1.5] text-[#55595E]"><span className="text-[#8A9099]">Test first: </span>{x.test}</p>
+                                <p className="text-base font-light leading-[1.5] text-[#55595E]"><span className="text-[#8A9099]">{label}: </span>{x.text ?? x.test}</p>
                             </div>
                         </li>
                     ))}

@@ -1,32 +1,39 @@
-import ServiceComingSoon from "@/components/Services/ComingSoon/ServiceComingSoon";
-import { generateBreadcrumbSchema } from "@/lib/seo";
+import PageClient from "./PageClient";
+import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/seo";
 import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
-// Placeholder until this page has content: kept out of the index and sitemap.
+const description = "For SAP users, readiness depends on billing, tax determination, master data, output management and external integration working together.";
+
 export const metadata = {
   alternates: { canonical: "/services/e-invoicing/sap-integration/" },
-  description: "SAP e-invoicing integration for ZATCA in Saudi Arabia and for UAE e-invoicing. Full details are coming soon; book a consultation with our SAP team.",
+  description,
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Ascendus",
-    title: "SAP E-Invoicing Integration for ZATCA & UAE | Ascendus",
-    description: "SAP e-invoicing integration for ZATCA in Saudi Arabia and for UAE e-invoicing. Full details are coming soon; book a consultation with our SAP team.",
+    title: "SAP E-Invoicing Integration | ZATCA & UAE | Ascendus",
+    description,
     url: "/services/e-invoicing/sap-integration/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  robots: { index: false, follow: true },
-  title: "SAP E-Invoicing Integration for ZATCA & UAE",
+  title: "SAP E-Invoicing Integration | ZATCA & UAE",
   twitter: {
     card: "summary_large_image",
-    title: "SAP E-Invoicing Integration for ZATCA & UAE | Ascendus",
-    description: "SAP e-invoicing integration for ZATCA in Saudi Arabia and for UAE e-invoicing. Full details are coming soon; book a consultation with our SAP team.",
+    title: "SAP E-Invoicing Integration | ZATCA & UAE | Ascendus",
+    description,
     images: ["/og-image.png?v=4"],
   },
 };
 
 export default function Page() {
-  const breadcrumbSchema = generateBreadcrumbSchema(buildBreadcrumbItems("/services/e-invoicing/sap-integration/"));
+  const breadcrumbSchema = generateBreadcrumbSchema(
+    buildBreadcrumbItems("/services/e-invoicing/sap-integration/")
+  );
+  const serviceSchema = generateServiceSchema({
+    name: "SAP E-Invoicing Integration",
+    description,
+    url: "/services/e-invoicing/sap-integration/",
+  });
 
   return (
     <>
@@ -34,7 +41,11 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ServiceComingSoon category="E-Invoicing & Tax Technology" title="SAP E-Invoicing Integration" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <PageClient />
     </>
   );
 }
