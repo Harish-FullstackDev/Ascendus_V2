@@ -74,7 +74,7 @@ export const hub = {
                 name: "UAE",
                 authority: "Ministry of Finance",
                 events: [
-                    { date: "2026-10-31", kind: "prep", label: "Revenue AED 50m or more: appoint an ASP" },
+                    { date: "2026-10-30", kind: "prep", label: "Revenue AED 50m or more: appoint an ASP" },
                     { date: "2027-01-01", kind: "golive", label: "Revenue AED 50m or more: implement" },
                     { date: "2027-03-31", kind: "prep", label: "Revenue below AED 50m: appoint an ASP" },
                     { date: "2027-07-01", kind: "golive", label: "Revenue below AED 50m: implement" },

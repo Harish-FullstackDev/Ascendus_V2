@@ -38,17 +38,14 @@ function useReveal() {
     });
 }
 
-// The arrow between blocks: across on desktop, down on phones and tablets.
+// One arrow icon between blocks: across on desktop, down on phones and
+// tablets. Nothing is drawn beside it.
 function Connector({ reveal, delay }) {
     return (
-        <>
-            <motion.span aria-hidden {...reveal({ scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1 }, 0.45, delay)} className="relative hidden h-px w-full origin-left self-center bg-[#2D8EC5] lg:block">
-                <ArrowRight strokeWidth={1.75} className="absolute -right-1.5 -top-[9px] size-[18px] text-[#2D8EC5]" />
-            </motion.span>
-            <motion.span aria-hidden {...reveal({ scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1 }, 0.4, delay)} className="relative mx-auto block h-8 w-px origin-top bg-[#2D8EC5] lg:hidden">
-                <ArrowDown strokeWidth={1.75} className="absolute -bottom-2 left-1/2 size-[18px] -translate-x-1/2 text-[#2D8EC5]" />
-            </motion.span>
-        </>
+        <motion.span aria-hidden {...reveal({ opacity: 0 }, { opacity: 1 }, 0.4, delay)} className="grid place-items-center py-1 text-[#2D8EC5] lg:py-0">
+            <ArrowRight strokeWidth={1.75} className="hidden size-6 lg:block" />
+            <ArrowDown strokeWidth={1.75} className="size-6 lg:hidden" />
+        </motion.span>
     );
 }
 
@@ -261,25 +258,30 @@ export function Platforms() {
                         <Image src="/logos/tech/azure.svg" alt="" width={36} height={36} className="size-9 object-contain" />
                         <span className="text-xl font-medium text-[#00223D]">Microsoft Azure</span>
                     </motion.div>
-                    {/* The branch: a trunk down, a rail across, a drop to each tile. */}
-                    <motion.span aria-hidden {...reveal({ scaleY: 0 }, { scaleY: 1 }, 0.3, 0.35)} className="block h-6 w-px origin-top bg-[#2D8EC5]" />
-                    <div className="relative w-full">
-                        <motion.span aria-hidden {...reveal({ scaleX: 0 }, { scaleX: 1 }, 0.5, 0.6)} className="absolute left-[10%] right-[10%] top-0 hidden h-px bg-[#2D8EC5] sm:block" />
-                        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-3">
-                            {PLATFORMS.map((p, i) => (
-                                <li key={p.name} className="flex flex-col items-center">
-                                    <motion.span aria-hidden {...reveal({ scaleY: 0 }, { scaleY: 1 }, 0.25, 1 + i * 0.06)} className="hidden h-6 w-px origin-top bg-[#2D8EC5] sm:block" />
-                                    <motion.div
-                                        {...reveal({ opacity: 0, y: 8 }, { opacity: 1, y: 0 }, 0.4, 1.1 + i * 0.06)}
-                                        className="flex w-full flex-col items-center gap-2 rounded-ui-sm border border-[#D3DAE2] bg-white px-2 py-4"
-                                    >
-                                        <Image src={p.logo} alt="" width={p.w} height={28} style={{ width: p.w }} className="h-7 object-contain" />
-                                        <span className="text-center text-sm font-medium text-[#2E3033]">{p.name}</span>
-                                    </motion.div>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+                    {/* The branch (sm+): a trunk down from Azure, then each tile
+                        draws its own share of the rail and its own drop, so the
+                        joins land exactly on the tile centres at any width. All
+                        lines share one 1px stroke and colour. */}
+                    <motion.div {...reveal({ opacity: 0 }, { opacity: 1 }, 0.5, 0.3)} aria-hidden className="hidden h-6 w-px bg-[#2D8EC5] sm:block" />
+                    <ul className="mt-4 grid w-full grid-cols-2 gap-3 sm:mt-0 sm:grid-cols-5 sm:gap-0">
+                        {PLATFORMS.map((p, i) => (
+                            <li key={p.name} className="relative flex flex-col items-center sm:px-1.5">
+                                <motion.span
+                                    aria-hidden
+                                    {...reveal({ opacity: 0 }, { opacity: 1 }, 0.5, 0.3)}
+                                    className={`absolute top-0 hidden h-px bg-[#2D8EC5] sm:block ${i === 0 ? "left-1/2 right-0" : i === PLATFORMS.length - 1 ? "left-0 right-1/2" : "inset-x-0"}`}
+                                />
+                                <motion.span aria-hidden {...reveal({ opacity: 0 }, { opacity: 1 }, 0.5, 0.3)} className="hidden h-6 w-px bg-[#2D8EC5] sm:block" />
+                                <motion.div
+                                    {...reveal({ opacity: 0, y: 8 }, { opacity: 1, y: 0 }, 0.4, 0.5 + i * 0.06)}
+                                    className="flex w-full flex-1 flex-col items-center gap-2 rounded-ui-sm border border-[#D3DAE2] bg-white px-2 py-4"
+                                >
+                                    <Image src={p.logo} alt="" width={p.w} height={28} style={{ width: p.w }} className="h-7 object-contain" />
+                                    <span className="text-center text-sm font-medium text-[#2E3033]">{p.name}</span>
+                                </motion.div>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </div>
         </section>
@@ -314,7 +316,7 @@ export function Engagement() {
                         <motion.li
                             key={name}
                             {...reveal({ opacity: 0, x: -10 }, { opacity: 1, x: 0 }, 0.45, i * 0.07)}
-                            className="group relative flex min-h-16 flex-1 flex-col justify-center rounded-ui-sm border border-[#D3DAE2] bg-white px-5 py-3 transition-[background-color,border-color] duration-300 hover:border-[#004174] hover:bg-[#004174] lg:rounded-none lg:border-0 lg:py-0 lg:pl-8 lg:pr-6 lg:[clip-path:polygon(0_0,calc(100%-16px)_0,100%_50%,calc(100%-16px)_100%,0_100%,16px_50%)] lg:first:[clip-path:polygon(0_0,calc(100%-16px)_0,100%_50%,calc(100%-16px)_100%,0_100%)] lg:first:pl-5"
+                            className="group relative flex min-h-16 flex-1 flex-col justify-center rounded-ui-sm border border-[#D3DAE2] bg-white px-5 py-3 transition-[background-color,border-color] duration-300 hover:border-[#004174] hover:bg-[#004174] lg:min-h-[84px] lg:rounded-none lg:border-0 lg:py-5 lg:pl-8 lg:pr-6 lg:[clip-path:polygon(0_0,calc(100%-16px)_0,100%_50%,calc(100%-16px)_100%,0_100%,16px_50%)] lg:first:[clip-path:polygon(0_0,calc(100%-16px)_0,100%_50%,calc(100%-16px)_100%,0_100%)] lg:first:pl-5"
                         >
                             <span className="text-base font-medium text-[#2E3033] transition-colors duration-300 group-hover:text-white">{name}</span>
                             {note && <span className="text-sm text-[#1C5F85] transition-colors duration-300 group-hover:text-white/85">{note}</span>}
