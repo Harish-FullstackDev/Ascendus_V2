@@ -4,21 +4,21 @@ import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 export const metadata = {
   alternates: { canonical: "/services/digital-transformation/ai-automation/" },
-  description: "AI and machine learning services: NLP, computer vision, predictive analytics, recommendation engines, RPA and chatbots that turn data into decisions.",
+  description: "AI initiatives need a defined business case, usable data, integration, governance and human oversight.",
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Ascendus",
-    title: "AI & Machine Learning Services | Ascendus",
-    description: "AI and machine learning services: NLP, computer vision, predictive analytics, recommendation engines, RPA and chatbots that turn data into decisions.",
+    title: "AI & Intelligent Automation for Business | Ascendus",
+    description: "AI initiatives need a defined business case, usable data, integration, governance and human oversight.",
     url: "/services/digital-transformation/ai-automation/",
     images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, alt: "Ascendus" }],
   },
-  title: "AI & Machine Learning Services",
+  title: "AI & Intelligent Automation for Business",
   twitter: {
     card: "summary_large_image",
-    title: "AI & Machine Learning Services | Ascendus",
-    description: "AI and machine learning services: NLP, computer vision, predictive analytics, recommendation engines, RPA and chatbots that turn data into decisions.",
+    title: "AI & Intelligent Automation for Business | Ascendus",
+    description: "AI initiatives need a defined business case, usable data, integration, governance and human oversight.",
     images: ["/og-image.png?v=4"],
   },
 };
@@ -28,7 +28,7 @@ export default function Page() {
     buildBreadcrumbItems("/services/digital-transformation/ai-automation/")
   );
   const serviceSchema = generateServiceSchema({
-    name: "AI & Machine Learning",
+    name: "AI & Intelligent Automation for Business",
     description: metadata.description,
     url: "/services/digital-transformation/ai-automation/",
   });

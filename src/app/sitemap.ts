@@ -76,6 +76,8 @@ const STATIC_SECTIONS: { priority: number; changeFrequency: 'weekly' | 'monthly'
       // Digital transformation
       '/services/digital-transformation',
       '/services/digital-transformation/ai-automation',
+      '/services/digital-transformation/application-support',
+      '/services/digital-transformation/business-process-optimisation',
       '/services/digital-transformation/data-analytics',
       '/services/digital-transformation/cybersecurity',
       '/services/digital-transformation/iot',
